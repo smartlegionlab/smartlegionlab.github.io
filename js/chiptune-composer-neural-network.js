@@ -403,7 +403,7 @@ function toggleLog() {
     if (logBody.style.display === 'none') {
         logBody.style.display = 'block';
         if (logBox) logBox.style.maxHeight = '260px';
-        setToggleBtn('\u2212');
+        setToggleBtn('-');
     } else {
         logBody.style.display = 'none';
         if (logBox) logBox.style.maxHeight = '30px';
@@ -412,7 +412,7 @@ function toggleLog() {
 }
 function copyLogs() {
     var txt = logLines.join('\n'), cb = document.getElementById('logCopyBtn');
-    function mark() { if (cb) { cb.textContent = '\u2713'; setTimeout(function () { cb.textContent = 'Copy'; }, 900); } }
+    function mark() { if (cb) { cb.textContent = 'OK'; setTimeout(function () { cb.textContent = 'Copy'; }, 900); } }
     if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(mark, mark);
     } else {
@@ -432,7 +432,7 @@ function log(msg) {
             right.style.cssText = 'display:flex;gap:4px;';
             var tb = document.createElement('button');
             tb.id = 'logToggleBtn';
-            tb.textContent = '\u2212';
+            tb.textContent = '-';
             tb.title = 'Collapse / expand';
             tb.style.cssText = 'background:rgba(13,110,253,0.2);color:#7ab3ff;border:1px solid #0d6efd;border-radius:5px;padding:2px 10px;font-size:12px;cursor:pointer;';
             tb.addEventListener('click', toggleLog);
@@ -504,7 +504,7 @@ function computeAcc() {
     var acc = cnt ? ok / cnt : 0, pct = Math.round(acc * 100);
     if (pct !== lastAccLogged) { lastAccLogged = pct; log('acc top3=' + pct + '% (ok=' + ok + '/' + cnt + ')'); }
     if (harmValPool.length) {
-        var okh = 0, okh2 = 0, oktr = 0;
+        var okh = 0, okh2 = 0;
         for (var j = 0; j < harmValPool.length; j++) {
             var hs = harmValPool[j];
             var hp = nn.predictHarm(hs.x);
@@ -1241,7 +1241,7 @@ function renderPlaylist() {
         h.appendChild(nm);
         h.appendChild(du);
         var g = document.createElement('div');
-        g.className = 'btn-group btn-group-sm';
+        g.className = 'btn-group';
         var pb = document.createElement('button');
         pb.type = 'button';
         pb.className = 'btn btn-green';
@@ -1858,7 +1858,22 @@ function scheduleStep(step, t) {
     }
     if (stepInBar === 0) updateStatus();
 }
-function openModal(id) { bootstrap.Modal.getOrCreateInstance(document.getElementById(id)).show(); }
+function openModal(id) {
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+function closeModal(el) {
+    el.closest('.modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-overlay').forEach(function (o) {
+    o.addEventListener('click', function (e) {
+        if (e.target === o) { o.classList.remove('open'); document.body.style.overflow = ''; }
+    });
+});
+window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.open').forEach(function (o) { o.classList.remove('open'); document.body.style.overflow = ''; });
+});
 function loop() {
     anim = performance.now() / 1000;
     if (isTraining) trainOneEpoch();

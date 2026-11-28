@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chiptune Composer Neural Network · Smart Legion Lab</title>
-    <meta name="description" content="Interactive Chiptune Composer Neural Network by Smart Legion Lab. A from-scratch MLP (53 → 48 → 12 + rhythm + harmony) in pure JavaScript that composes 8-bit chiptune live: New Song, Loop, Note Pad, Track Playlist, Web Audio engine.">
+    <meta name="description" content="Interactive Chiptune Composer Neural Network by Smart Legion Lab. A from-scratch MLP (53 → 48 → 12 + rhythm + harmony) in pure JavaScript that composes 8-bit chiptune live.">
     <meta name="author" content="Alexander Suvorov Sr.">
     <meta name="copyright" content="Smart Legion Lab">
     <link rel="canonical" href="https://smartlegionlab.com/interactive/chiptune-composer-neural-network.html">
@@ -146,23 +146,23 @@
             <i class="bi bi-info-circle me-1"></i> About
         </button>
     </div>
-    <div class="app-scope" id="chiptuneApp">
+    <div class="page">
         <div class="workspace">
-            <div class="panel">
+            <section class="panel">
                 <h3>1. Controls &amp; Track</h3>
-                <div class="btn-group btn-group-sm" role="group" aria-label="Playback controls">
+                <div class="btn-group">
                     <button type="button" class="btn btn-primary" id="playBtn" onclick="togglePlay()">Play</button>
                     <button type="button" class="btn btn-info" onclick="newSong()">New Song</button>
                     <button type="button" class="btn btn-info" onclick="retrainNow()">Retrain</button>
                 </div>
-                <div class="btn-group btn-group-sm" role="group" aria-label="Auto key and loop">
-                    <label class="pl-chk"><input type="checkbox" id="autoKey" checked onchange="setAuto(this.checked)"> Auto key</label>
-                    <label class="pl-chk"><input type="checkbox" id="loopChk"> Loop</label>
+                <div class="btn-group" style="flex-wrap:nowrap;">
+                    <label style="font-size:12px;color:#8b949e;display:inline-flex;align-items:center;gap:5px;flex:1 1 0;white-space:nowrap;padding:6px 8px;border:1px solid rgba(13,110,253,0.25);border-radius:8px;"><input type="checkbox" id="autoKey" checked onchange="setAuto(this.checked)" style="accent-color:#0d6efd;"> Auto key</label>
+                    <label style="font-size:12px;color:#8b949e;display:inline-flex;align-items:center;gap:5px;flex:1 1 0;white-space:nowrap;padding:6px 8px;border:1px solid rgba(13,110,253,0.25);border-radius:8px;"><input type="checkbox" id="loopChk" style="accent-color:#0d6efd;"> Loop</label>
                 </div>
                 <div class="notepad">
                     <div class="np-head">
                         <span class="lbl">Note Pad (teach it)</span>
-                        <div class="btn-group btn-group-sm" role="group" aria-label="Note pad controls">
+                        <div class="btn-group" style="flex:1 1 0;">
                             <button type="button" class="rec-btn" id="npRecBtn" onclick="npRec()">Rec</button>
                             <button type="button" class="btn btn-info" onclick="npSave()">Save Ex</button>
                             <button type="button" class="btn btn-green" onclick="npLearn()">Learn Ex</button>
@@ -172,7 +172,7 @@
                     <div class="stats raw" id="npStats">examples: 0 | new: 0</div>
                 </div>
                 <div class="recbox">
-                    <div class="btn-group btn-group-sm" role="group" aria-label="Recording controls">
+                    <div class="btn-group">
                         <button type="button" class="rec-btn" id="recBtn" onclick="recStart()">REC</button>
                         <button type="button" class="stop-btn" id="recStopBtn" onclick="stopWav()" disabled>Stop</button>
                         <button type="button" class="dl-btn" id="recDlBtn" onclick="downloadWav()" disabled>Download</button>
@@ -186,18 +186,18 @@
                     <div class="pl-head">
                         <span class="lbl">Track Playlist</span>
                         <span style="display:inline-flex;align-items:center;gap:8px;">
-                            <button type="button" class="btn btn-sm btn-info" onclick="plStop()">Stop</button>
+                            <button type="button" class="btn btn-info" onclick="plStop()">Stop</button>
                             <b id="plCount">0/3</b>
                         </span>
                     </div>
                     <div id="plList"></div>
-                    <div class="pl-hint">Every track the composer plays is auto-saved here (max 3). Play / Pause to listen, Stop to end. The composer and the playlist mute each other automatically.</div>
+                    <div class="pl-hint">Each track the composer plays is auto-saved here (max 3). Play / Pause to listen, Stop to end. The composer and playlist mute each other automatically.</div>
                 </div>
                 <div class="slider">
                     <label>Master Volume <b id="volVal">90</b></label>
                     <input type="range" id="volSlider" min="0" max="100" value="90" oninput="setMaster()">
                 </div>
-                <button type="button" class="btn btn-primary btn-sm w-100" id="muteAllBtn" onclick="toggleMaster()">Mute All</button>
+                <button type="button" class="btn btn-primary btn-block" id="muteAllBtn" onclick="toggleMaster()">Mute All</button>
                 <div class="slider">
                     <label>Key / Tonality <b id="keyName">A minor</b></label>
                     <select id="keySelect" onchange="setKey(+this.value)">
@@ -247,8 +247,8 @@
                     <span><i style="background:#b388ff"></i>Pad</span>
                 </div>
                 <div class="bars" id="barsWrap"></div>
-            </div>
-            <div class="panel">
+            </section>
+            <section class="panel">
                 <h3>2. Network Brain (53 → 48 → 12+r+h)</h3>
                 <div class="canvas-area">
                     <canvas id="netCanvas" width="640" height="540"></canvas>
@@ -256,12 +256,12 @@
                 <div class="stats" id="trainStats">Epoch: 0 | Loss: - | Top3: - | Harm: -</div>
                 <div class="stats raw" id="rawStats" title="Click to copy" onclick="copyStats()"></div>
                 <div class="hint">green ring follows the note being played (x = off scale)</div>
-                <div class="btn-group btn-group-sm" role="group" aria-label="Training controls">
+                <div class="btn-group">
                     <button type="button" class="btn btn-primary" id="trainBtn" onclick="toggleTrain()">Start Training</button>
                     <button type="button" class="btn btn-green" onclick="trainEpochs(300)">Fast Learn</button>
                     <button type="button" class="btn btn-red" onclick="resetNetwork()">Reset</button>
                 </div>
-                <div class="btn-group btn-group-sm" role="group" aria-label="Optimizer and learning rate">
+                <div class="btn-group">
                     <span class="lbl">opt</span>
                     <button type="button" class="opt-btn" data-opt="adam" onclick="setOpt('adam',this)">Adam</button>
                     <button type="button" class="opt-btn active" data-opt="sgd" onclick="setOpt('sgd',this)">SGD</button>
@@ -270,15 +270,15 @@
                     <button type="button" class="lr-btn active" data-lr="0.2" onclick="setLR(0.2,this)">Precise</button>
                     <button type="button" class="lr-btn" data-lr="0.6" onclick="setLR(0.6,this)">Fast</button>
                 </div>
-                <div class="btn-group btn-group-sm" role="group" aria-label="Model controls">
+                <div class="btn-group">
                     <button type="button" class="btn btn-info" onclick="exportModel()">Export</button>
                     <button type="button" class="btn btn-info" onclick="importModel()">Import</button>
                     <button type="button" class="btn btn-info" onclick="copyStats()">Copy Stats</button>
                 </div>
                 <input type="file" id="modelFile" accept="application/json" style="display:none" onchange="onImportFile(event)">
                 <div class="toast" id="toast"></div>
-            </div>
-            <div class="panel">
+            </section>
+            <section class="panel">
                 <h3>3. Learning Curve &amp; Watch</h3>
                 <div class="canvas-area"><canvas id="lossCanvas" width="300" height="170"></canvas></div>
                 <div class="status-box" id="statusBox">
@@ -292,51 +292,36 @@
                 <div class="canvas-area"><canvas id="distCanvas" width="300" height="120"></canvas></div>
                 <div class="stats" id="lossStats">Current: - | Best: -</div>
                 <div class="hint">scale degrees 1-7, x = off scale</div>
-            </div>
+            </section>
         </div>
     </div>
-    <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="helpModalLabel">How to Use</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <ol>
-                        <li><b class="accent">Play</b> composes a whole song: intro, verses, choruses, bridge and finale. Auto key picks the tonality.</li>
-                        <li><b class="accent">New Song</b> rolls a new arrangement. <b class="accent">Loop</b> keeps going forever.</li>
-                        <li>Track Playlist: every track the composer plays is auto-saved (max 3). <b class="accent">Play / Pause</b> to listen, <b class="accent">Stop</b> to end, <b class="accent">Download</b> or <b class="accent">Delete</b>. The composer and the playlist mute each other automatically.</li>
-                        <li>Note Pad: press <b class="accent">Rec</b>, click notes to play a melody, <b class="accent">Save Ex</b> adds it to training, <b class="accent">Learn Ex</b> teaches the network your style.</li>
-                        <li>Record: <b class="accent">REC</b> - <b class="accent">Stop</b> - <b class="accent">Download</b> (.wav); <b class="accent">Reset</b> clears.</li>
-                        <li>Key, Tempo, Temperature, Lead Density, Model influence, Echo; each channel has Mute. Volume is controlled only by the Master Volume slider.</li>
-                        <li><b class="accent">Copy Stats</b> / <b class="accent">Export / Import</b>.</li>
-                    </ol>
-                </div>
-            </div>
+    <div class="modal-overlay" id="helpModal">
+        <div class="modal">
+            <button type="button" class="modal-close" onclick="closeModal(this)">&#10005;</button>
+            <h3>How to Use</h3>
+            <ol>
+                <li><b class="accent">Play</b> composes a whole song: intro, verses, choruses, bridge and finale. Auto key picks the tonality; Genre sets the mood.</li>
+                <li><b class="accent">New Song</b> rolls a new arrangement. <b class="accent">Loop</b> keeps going forever.</li>
+                <li>Track Playlist: every track the composer plays is auto-saved (max 3). <b class="accent">Play / Pause</b> to listen, <b class="accent">Stop</b> to end, <b class="accent">Download</b> or <b class="accent">Delete</b>. The composer and the playlist mute each other automatically. Your <b class="accent">REC</b> recordings stay separate.</li>
+                <li>Note Pad: press <b class="accent">Rec</b>, click notes to play a beautiful melody, <b class="accent">Save Ex</b> adds it to training, <b class="accent">Learn Ex</b> teaches the network your style.</li>
+                <li>Record your track: <b class="accent">REC</b> - <b class="accent">Stop</b> - <b class="accent">Download</b> (.wav); <b class="accent">Reset</b> clears.</li>
+                <li>Key, Tempo, Temperature, Lead Density, Model influence, Echo; each channel has Mute. Volume is controlled only by the Master Volume slider.</li>
+                <li><b class="accent">Copy Stats</b> / <b class="accent">Export / Import</b>.</li>
+            </ol>
         </div>
     </div>
-    <div class="modal fade" id="aboutModal" tabindex="-1" aria-labelledby="aboutModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="aboutModalLabel">About</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="ab-head">
-                        <div class="ab-name">Chiptune Composer Neural Network</div>
-                        <div class="ab-ver">version 1.0.2</div>
-                    </div>
-                    <p><b>Chiptune Composer Neural Network</b> is a from-scratch MLP (53 -&gt; 48 -&gt; 12 + rhythm + harmony) in pure JavaScript. No libraries, no samples.</p>
-                    <p>It learns chord progressions, rhythm grooves and melodic taste. The Note Pad lets you play examples with the mouse and teach it your style: Rec, Save Ex, Learn Ex.</p>
-                    <p>Every Play builds a structured track: intro, verses, choruses, a calm bridge and a big finale - synthesized live with the Web Audio API and recordable to 16-bit PCM .wav. Tracks you hear are auto-saved to the Track Playlist.</p>
-                    <div class="ab-meta">
-                        <div><b>Author:</b> Alexander Suvorov</div>
-                        <div><b>License:</b> BSD 3-Clause</div>
-                        <div><b>Repository:</b> <a href="https://github.com/smartlegionlab/chiptune-composer-neural-network" target="_blank" rel="noopener">github.com/smartlegionlab/chiptune-composer-neural-network</a></div>
-                    </div>
-                </div>
+    <div class="modal-overlay" id="aboutModal">
+        <div class="modal">
+            <button type="button" class="modal-close" onclick="closeModal(this)">&#10005;</button>
+            <h3>About</h3>
+            <div class="ab-head"><div class="ab-name">Chiptune Composer Neural Network</div><div class="ab-ver">version 1.0.2</div></div>
+            <p>A from-scratch MLP (53 -&gt; 48 -&gt; 12 + rhythm + harmony) in pure JavaScript. No libraries, no samples.</p>
+            <p>It learns chord progressions, rhythm grooves and melodic taste. The Note Pad lets you play examples with the mouse and teach it your style.</p>
+            <p>Every Play builds a structured track: intro, verses, choruses, a calm bridge and a big finale - synthesized live with the Web Audio API and recordable to 16-bit PCM .wav. Tracks you hear are auto-saved to the Track Playlist, and each song ends cleanly on the last beat with its echo.</p>
+            <div class="ab-meta">
+                <div><b>Author:</b> Alexander Suvorov</div>
+                <div><b>License:</b> BSD 3-Clause</div>
+                <div><b>Repository:</b> <a href="https://github.com/smartlegionlab/chiptune-composer-neural-network" target="_blank" rel="noopener">github.com/smartlegionlab/chiptune-composer-neural-network</a></div>
             </div>
         </div>
     </div>
@@ -356,11 +341,11 @@
 </button>
 <div id="devConsole" class="smart-dev-console" style="display: none;">
     <div style="padding: 8px 12px; background: rgba(13,110,253,0.15); border-bottom: 1px solid #0d6efd;">
-        <span style="color: #7ab3ff; font-size: 12px;">╭─[Smart Legion Lab Console]</span>
+        <span style="color: #7ab3ff; font-size: 12px;">&#9484;&#9472;[Smart Legion Lab Console]</span>
         <button id="consoleClose" aria-label="Close console" style="float: right; background: none; border: none; color: #ff4444; cursor: pointer; font-size: 16px;"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
     </div>
     <div id="consoleOutput" style="height: 300px; overflow-y: auto; padding: 8px; color: #7ab3ff; font-size: 11px; line-height: 1.4;">
-        <div style="color: #666;">╰─$ Type 'help' for commands</div>
+        <div style="color: #666;">&#9584;&#8211;$ Type 'help' for commands</div>
     </div>
     <div style="padding: 6px 10px; border-top: 1px solid #0d6efd;">
         <span style="color: #7ab3ff; font-size: 11px;">$</span>
