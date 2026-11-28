@@ -978,7 +978,7 @@ var leadDry, echoSend, delayNode, feedbackGain, lowpass, echoOut, noiseBuffer = 
 var playing = false, schedulerId = 0, stepDur = 0, nextTime = 0, mute = [false, false, false, false, false, false], bassCount = 0, tailTimer = 0;
 var wavRec = false, wavSamples = [], recNode = null, recMonitor = null, wavStartT = 0, wavTimer = 0, wavDur = 0, wavBlob = null, wavReady = false;
 var exPool = [], npPending = [], exNew = 0, npRecOn = false;
-var playlist = [], plSeq = 0, plAudio = null, plItem = null, plCurrent = -1, plPlaying = false, autoRecOn = false, autoSamples = [], autoNode = null, autoStartT = 0, liveTones = [], songLive = false;
+var playlist = [], plSeq = 0, plAudio = null, plItem = null, plCurrent = -1, plPlaying = false, autoRecOn = false, autoSamples = [], autoNode = null, autoSink = null, autoStartT = 0, liveTones = [], songLive = false;
 function updateNpStats() {
     var el = document.getElementById('npStats');
     if (el) el.textContent = 'examples: ' + exPool.length + ' | new: ' + exNew + ' | rec: ' + (npRecOn ? 'on' : 'off');
@@ -1164,7 +1164,7 @@ function clearWav() {
     showToast('Recording cleared');
 }
 function autoRecStart() {
-    if (!actx || !master) return;
+    if (!actx || !master || !actx.destination) return;
     autoSamples = [];
     autoRecOn = true;
     autoStartT = performance.now();
@@ -1174,10 +1174,15 @@ function autoRecStart() {
         var c0 = e.inputBuffer.getChannelData(0);
         var c1 = e.inputBuffer.getChannelData(1);
         for (var i = 0; i < c0.length; i++) {
-            autoSamples.push(c0[i], c1[i]);
+            autoSamples.push(isFinite(c0[i]) ? c0[i] : 0);
+            autoSamples.push(isFinite(c1[i]) ? c1[i] : 0);
         }
     };
     master.connect(autoNode);
+    autoSink = actx.createGain();
+    autoSink.gain.value = 0;
+    autoNode.connect(autoSink);
+    autoSink.connect(actx.destination);
 }
 function autoRecStop() {
     if (!autoRecOn) return;
@@ -1186,6 +1191,10 @@ function autoRecStop() {
     if (autoNode) {
         try { autoNode.disconnect(); } catch (e) { }
         autoNode = null;
+    }
+    if (autoSink) {
+        try { autoSink.disconnect(); } catch (e) { }
+        autoSink = null;
     }
     if (dur > 0.4 && autoSamples.length > 0) {
         var blob = encodeWav(autoSamples, actx.sampleRate, 2, 16);
