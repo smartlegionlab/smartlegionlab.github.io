@@ -2065,7 +2065,7 @@ const CONFIG = {
             langColor: "#3572A5",
             langDark: false,
             title: "smart-file-duplicate-manager",
-            description: "App for finding and managing duplicate files. Written in Python using PyQt6.",
+            description: "App for finding and managing duplicate files.",
             tags: ["duplicate-finder", "desktop", "linux"],
             viewLink: "/projects/smart-file-duplicate-manager.html",
             github: "https://github.com/smartlegionlab/smart-file-duplicate-manager"

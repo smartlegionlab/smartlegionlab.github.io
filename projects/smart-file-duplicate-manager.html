@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart File Duplicate Manager · Alexander Suvorov Sr.</title>
-    <meta name="description" content="Smart File Duplicate Manager - App for finding and managing duplicate files. Written in Python using PyQt6. Multi-threaded scanning, duplicate management, move, restore, and dark theme.">
+    <meta name="description" content="Smart File Duplicate Manager - App for finding and managing duplicate files. Written in Python using PyQt5. Multi-threaded scanning, duplicate management, move, restore, and dark theme.">
     <meta name="author" content="Alexander Suvorov Sr.">
     <link rel="canonical" href="https://smartlegionlab.com/projects/smart-file-duplicate-manager.html">
     <link rel="author" href="https://github.com/smartlegionlab">
     <meta property="og:title" content="Smart File Duplicate Manager · Alexander Suvorov Sr.">
-    <meta property="og:description" content="App for finding and managing duplicate files. Written in Python using PyQt6. Multi-threaded scanning, duplicate management, move, restore, and dark theme.">
+    <meta property="og:description" content="App for finding and managing duplicate files. Written in Python using PyQt5. Multi-threaded scanning, duplicate management, move, restore, and dark theme.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://smartlegionlab.com/projects/smart-file-duplicate-manager.html">
     <meta property="og:site_name" content="Smart Legion Lab · Projects">
@@ -24,7 +24,6 @@
     <link rel="manifest" href="/site.webmanifest?v=5">
 </head>
 <body>
-
 <!-- nav -->
 <nav class="fixed-top-nav">
     <div class="nav-container">
@@ -70,7 +69,6 @@
         <div class="nav-progress-ball">0%</div>
     </div>
 </nav>
-
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 <div class="boot-sidebar" id="bootSidebar">
     <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
@@ -95,18 +93,15 @@
         <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
     </div>
 </div>
-
 <div class="scroll-progress"><div class="scroll-progress-bar"></div></div>
 <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top"><i class="bi bi-chevron-up" aria-hidden="true"></i></button>
-
 <!-- content -->
 <main class="container custom-margin-top">
-
         <!-- Header -->
         <div class="text-center mb-4">
             <h1 class="text-primary">Smart File Duplicate Manager</h1>
             <p class="text-light">App for finding and managing duplicate files</p>
-            <p class="text-light">Written in Python using <span class="text-primary">PyQt6</span>. Multi-threaded scanning, duplicate management, move, restore, and <span class="text-primary">dark theme</span>.</p>
+            <p class="text-light">Written in Python using <span class="text-primary">PyQt5</span>. Multi-stage duplicate detection, move, restore, and <span class="text-primary">dark theme</span>.</p>
             <hr>
             <div class="d-flex flex-wrap justify-content-center gap-2">
                 <a target="_blank" href="https://github.com/smartlegionlab/smart-file-duplicate-manager" class="btn btn-outline-primary btn-sm">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
@@ -114,19 +109,17 @@
                 <a target="_blank" href="https://github.com/smartlegionlab/smart-file-duplicate-manager/blob/master/DISCLAIMER.md" class="btn btn-outline-warning btn-sm">Disclaimer <i class="bi bi-box-arrow-up-right ms-1"></i></a>
             </div>
         </div>
-
         <!-- Description -->
         <div class="mb-4">
             <div class="smart-small-card">
                 <p class="text-light">
-                    <strong>Smart File Duplicate Manager</strong> - app for finding and managing duplicate files. Written in Python using PyQt6.
+                    <strong>Smart File Duplicate Manager</strong> - app for finding and managing duplicate files. Written in Python using PyQt5.
                 </p>
                 <p class="text-light">
                     <strong>Platforms:</strong> Windows, Linux, macOS.
                 </p>
             </div>
         </div>
-
         <!-- Screenshot -->
         <div class="mb-4">
             <div class="smart-small-card">
@@ -139,10 +132,8 @@
                 </div>
             </div>
         </div>
-
         <!-- Features Accordion -->
         <div class="accordion accordion-flush mb-4" id="featuresAccordion">
-
             <!-- Features -->
             <div class="accordion-item bg-transparent">
                 <h2 class="accordion-header">
@@ -154,10 +145,12 @@
                     <div class="accordion-body text-light">
                         <p class="text-light"><strong>Duplicate Search</strong></p>
                         <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Scan selected folder and all subfolders</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Compare files by size, then by hash (xxHash, or MD5 if none)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Multi-threaded scanning (uses all available processor cores)</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Multi-stage pipeline: scan, group by size, prefix hash (4 KB), full hash, byte-by-byte confirmation</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Fast directory walk (os.scandir) and multi-threaded scanning</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Byte-level accuracy: duplicates confirmed byte by byte, not only by a hash</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Filters by file size and extension</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Path exclusion and hidden files (excluded by default)</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Reversible by design: files are only moved, never deleted</li>
                         </ul>
                         <p class="text-light mt-2"><strong>Duplicate Management</strong></p>
                         <ul class="list-unstyled">
@@ -168,8 +161,9 @@
                         </ul>
                         <p class="text-light mt-2"><strong>File Actions</strong></p>
                         <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Move</strong> - duplicates moved to destination folder with timestamp and JSON log</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Move</strong> - duplicates moved to a timestamped subfolder with a JSON log</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Test Mode</strong> - simulates actions without actually moving</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>No permanent deletion: every action is reversible via restore</li>
                         </ul>
                         <p class="text-light mt-2"><strong>Restore</strong></p>
                         <ul class="list-unstyled">
@@ -179,7 +173,7 @@
                         </ul>
                         <p class="text-light mt-2"><strong>Interface</strong></p>
                         <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Three main panels: scan settings, duplicate groups, group details</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Three resizable panels with headers and inner scrollbars</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Search by file name</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Progress bar and status bar</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Confirmation of all important actions</li>
@@ -189,7 +183,6 @@
                     </div>
                 </div>
             </div>
-
             <!-- Installation -->
             <div class="accordion-item bg-transparent">
                 <h2 class="accordion-header">
@@ -204,22 +197,16 @@
 # Cloning the repository
 git clone https://github.com/smartlegionlab/smart-file-duplicate-manager.git
 cd smart-file-duplicate-manager
-
 python -m venv venv
 source venv/bin/activate
-
 # Installing dependencies
 pip install -r requirements.txt
-
-sudo apt install libxcb-cursor0
-
 # Running
 python app.py</pre>
-                        <p class="text-light small mt-2"><strong>Dependencies:</strong> PyQt6 - GUI · xxhash - fast hashing (optional)</p>
+                        <p class="text-light small mt-2"><strong>Dependencies:</strong> PyQt5 - GUI · xxhash - fast hashing (optional)</p>
                     </div>
                 </div>
             </div>
-
             <!-- Usage -->
             <div class="accordion-item bg-transparent">
                 <h2 class="accordion-header">
@@ -239,7 +226,6 @@ python app.py</pre>
                     </div>
                 </div>
             </div>
-
             <!-- Hotkeys -->
             <div class="accordion-item bg-transparent">
                 <h2 class="accordion-header">
@@ -281,7 +267,6 @@ python app.py</pre>
                     </div>
                 </div>
             </div>
-
             <!-- Disclaimer -->
             <div class="accordion-item bg-transparent">
                 <h2 class="accordion-header">
@@ -298,9 +283,7 @@ python app.py</pre>
                     </div>
                 </div>
             </div>
-
         </div>
-
         <!-- Author & Links -->
         <div class="mb-4">
             <div class="smart-small-card">
@@ -314,9 +297,7 @@ python app.py</pre>
                 </div>
             </div>
         </div>
-
 </main>
-
 <!-- footer -->
 <div class="content-section">
     <div class="sidebar-footer">
@@ -334,11 +315,9 @@ python app.py</pre>
         </p>
     </div>
 </div>
-
 <button id="consoleToggle" class="smart-console-toggle" aria-label="Toggle console">
     <i class="bi bi-terminal" aria-hidden="true"></i>
 </button>
-
 <div id="devConsole" class="smart-dev-console" style="display: none;">
     <div style="padding: 8px 12px; background: rgba(13,110,253,0.15); border-bottom: 1px solid #0d6efd;">
         <span style="color: #7ab3ff; font-size: 12px;">╭─[Smart Legion Lab Console]</span>
@@ -352,18 +331,13 @@ python app.py</pre>
         <input type="text" id="consoleInput" placeholder="command" class="smart-console-input">
     </div>
 </div>
-
-
 <div id="background-trigger" hidden></div>
-
 <script src="../css/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="../js/config.js"></script>
 <script src="../js/stats-manager.js"></script>
 <script src="../js/background-dispatcher.js"></script>
 <script src="../js/scroll-manager.js"></script>
-
 <script src="../js/console.js"></script>
 <script src="../js/sidebar.js"></script>
-
 </body>
 </html>
