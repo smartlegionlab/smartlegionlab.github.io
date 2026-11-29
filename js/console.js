@@ -328,7 +328,7 @@ function startRocketAnimation() {
                         container.appendChild(redirectMsg);
 
                         setTimeout(() => {
-                            window.location.href = 'smartlegionlab-map.html';
+                            window.location.href = '/smartlegionlab-map.html';
                         }, 1500);
                     }, 2000);
                 }
