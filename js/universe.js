@@ -252,7 +252,7 @@
     let sectionObjects = [], sectionData = [], pageData = [], orbitLines = [], labelObjects = [];
     let stars, belt = null;
     let comets = [], cometSpawnT = 60;
-    let aliens = [], alienSpawnT = 750, impacts = [], impactSpawnT = 750, fx = [];
+    let aliens = [], alienSpawnT = 750, lasers = [], impacts = [], impactSpawnT = 750, fx = [];
     let raycaster, mouse;
     let ships = [], shipTargets = [], clickableObjects = [];
     let allNodes = [], allSections = [], allPages = [];
@@ -646,233 +646,66 @@
         return group;
     }
 
-    function makeCatTail(furMat, stripeMat) {
-        const g = new THREE.Group();
-        const shape = [
-            [0,    0.14, -0.18],
-            [0.02, 0.20, -0.30],
-            [0.04, 0.26, -0.40],
-            [0.07, 0.29, -0.50],
-            [0.12, 0.27, -0.60],
-            [0.16, 0.23, -0.66]
-        ];
-        const pts = shape.map(p => new THREE.Vector3(p[0], p[1], p[2]));
-        const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.5);
-        const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.022, 8, false), furMat);
-        g.add(tube);
-        const tip = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 6), stripeMat);
-        tip.position.copy(curve.getPoint(1));
-        g.add(tip);
-        return g;
-    }
-
-    function makeArrivalSubject() {
-        const g = new THREE.Group();
-        const fur = 0xd98b3a, furDark = 0xb06a22, cream = 0xffe6c2, pink = 0xf2a3b0;
-        const furMat = new THREE.MeshPhongMaterial({ color: fur, emissive: fur, emissiveIntensity: 0.18, shininess: 30, specular: 0x332211 });
-        const stripeMat = new THREE.MeshPhongMaterial({ color: furDark, emissive: furDark, emissiveIntensity: 0.1 });
-        const creamMat = new THREE.MeshPhongMaterial({ color: cream, emissive: cream, emissiveIntensity: 0.08 });
-        const pinkMat = new THREE.MeshPhongMaterial({ color: pink, emissive: pink, emissiveIntensity: 0.12 });
-        const whMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-
-        const body = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), furMat);
-        body.scale.set(1.2, 0.85, 1.4);
-        body.position.y = 0.14;
-        g.add(body);
-
-        for (let i = 0; i < 3; i++) {
-            const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.17, 0.02), stripeMat);
-            stripe.position.set(0, 0.17, -0.36 + i * 0.22);
-            stripe.rotation.x = 0.12;
-            g.add(stripe);
-        }
-
-        const belly = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), creamMat);
-        belly.scale.set(1.1, 0.7, 1.2);
-        belly.position.set(0, 0.08, 0.06);
-        g.add(belly);
-
-        for (const sx of [-0.09, 0.09]) {
-            for (const sz of [0.1, -0.09]) {
-                const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.03, 0.12, 8), furMat);
-                leg.position.set(sx, 0.05, sz);
-                g.add(leg);
-                const paw = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 6), creamMat);
-                paw.position.set(sx, 0.0, sz);
-                g.add(paw);
-            }
-        }
-
-        g.add(makeCatTail(furMat, stripeMat));
-
-        const head = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), furMat);
-        head.scale.set(1, 0.92, 0.92);
-        head.position.set(0, 0.3, 0.16);
-        g.add(head);
-
-        for (const sx of [-0.055, 0.055]) {
-            const ear = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.07, 6), furMat);
-            ear.position.set(sx, 0.4, 0.13);
-            g.add(ear);
-            const inner = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.04, 6), pinkMat);
-            inner.position.set(sx, 0.4, 0.13);
-            g.add(inner);
-        }
-
-        for (const sx of [-0.04, 0.04]) {
-            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.017, 8, 6), new THREE.MeshPhongMaterial({ color: 0x66ff88, emissive: 0x66ff88, emissiveIntensity: 0.9, shininess: 90 }));
-            eye.position.set(sx, 0.31, 0.27);
-            eye.scale.set(0.8, 1.4, 0.3);
-            g.add(eye);
-        }
-
-        const nose = new THREE.Mesh(new THREE.SphereGeometry(0.012, 6, 4), pinkMat);
-        nose.position.set(0, 0.27, 0.27);
-        g.add(nose);
-        for (const sx of [-0.024, 0.024]) {
-            const m = new THREE.Mesh(new THREE.SphereGeometry(0.02, 6, 5), creamMat);
-            m.position.set(sx, 0.25, 0.26);
-            m.scale.set(1, 0.8, 0.8);
-            g.add(m);
-        }
-
-        for (const sx of [-1, 1]) {
-            for (let w = -1; w <= 1; w++) {
-                const wh = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.0012, 0.0012), whMat);
-                wh.position.set(sx * 0.07, 0.26 + w * 0.02, 0.25);
-                wh.rotation.z = sx * (0.12 + Math.abs(w) * 0.06);
-                g.add(wh);
-            }
-        }
-
-        g.scale.setScalar(0.72);
-        return g;
-    }
-
-    function makeTractorBeam(fromLocal, toLocal, color) {
-        const dir = new THREE.Vector3().subVectors(toLocal, fromLocal);
-        const len = dir.length();
-        const mid = new THREE.Vector3().addVectors(fromLocal, toLocal).multiplyScalar(0.5);
-        const geom = new THREE.CylinderGeometry(0.05, 0.14, len, 8, 1, true);
-        const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
-        const mesh = new THREE.Mesh(geom, mat);
-        mesh.position.copy(mid);
-        mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
-        return mesh;
-    }
-
-    function updateBeamTo(beam, fromLocal, toLocal) {
-        const dir = new THREE.Vector3().subVectors(toLocal, fromLocal);
-        const len = dir.length();
-        if (len < 0.0001) return;
-        const mid = new THREE.Vector3().addVectors(fromLocal, toLocal).multiplyScalar(0.5);
-        beam.position.copy(mid);
-        beam.scale.set(1, len / beam.userData.baseLen, 1);
-        beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
-    }
-
-    function removeBeam(d) {
-        if (d.beam) { if (d.section) d.section.remove(d.beam); d.beam = null; }
-    }
-
-    function beginAbduction(a, section) {
-        const d = a.userData;
-        const size = (section.userData.sectionSize || 1);
-        const topY = size * 2.6;
-        const surfaceY = size * 1.02;
-
-        d.state = 'beam';
-        d.beamT = 0;
-        d.duration = 140;
-        d.action = Math.random() < 0.5 ? 'send' : 'abduct';
-        d.kind = 'cat';
-
-        scene.remove(a);
-        section.add(a);
-        a.position.set(0, topY, 0);
-
-        const subj = makeArrivalSubject();
-        d.subj = subj;
-        if (d.action === 'abduct') subj.position.set(0, surfaceY, 0);
-        else subj.position.set(0, topY - 0.2, 0);
-        subj.scale.setScalar(0.55);
-        section.add(subj);
-
-        d.surfaceY = surfaceY;
-        d.beamFrom = new THREE.Vector3(0, topY - 0.2, 0);
-        const toSurface = new THREE.Vector3(0, surfaceY, 0);
-        d.beam = makeTractorBeam(d.beamFrom.clone(), toSurface.clone(), d.action === 'send' ? 0x2ecc71 : 0x7ab3ff);
-        d.beam.userData.baseLen = topY - 0.2 - surfaceY;
-        section.add(d.beam);
-    }
-
     function spawnAlien() {
-        if (allSections.length === 0) return;
         const a = makeAlienShip();
         const r = 60 + Math.random() * 25, th = Math.random() * 6.28, ph = Math.acos((Math.random() * 2) - 1);
         a.position.set(Math.sin(ph) * Math.cos(th) * r, Math.sin(ph) * Math.sin(th) * r * 0.7, Math.cos(ph) * r);
-        a.userData = { state: 'fly', speed: 0.5, section: allSections[(Math.random() * allSections.length) | 0] };
+        a.userData = { state: 'fly', speed: 0.4 + Math.random() * 0.25, target: null, battleT: 0, laserTimer: 0 };
         scene.add(a);
         aliens.push(a);
+    }
+
+    function spawnLaser(fromPos, toPos, colorHex) {
+        const geo = new THREE.BufferGeometry().setFromPoints([fromPos.clone(), toPos.clone()]);
+        const mat = new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false });
+        const line = new THREE.Line(geo, mat);
+        scene.add(line);
+        lasers.push({ line, life: 14, maxLife: 14 });
+    }
+
+    function updateLasers(delta) {
+        for (let i = lasers.length - 1; i >= 0; i--) {
+            const l = lasers[i];
+            l.life -= delta;
+            l.line.material.opacity = Math.max(0, (l.life / l.maxLife)) * 0.9;
+            if (l.life <= 0) { scene.remove(l.line); l.line.geometry.dispose(); lasers.splice(i, 1); }
+        }
     }
 
     function updateAliens(delta) {
         alienSpawnT -= delta;
         if (alienSpawnT <= 0 && aliens.length < 1) { spawnAlien(); alienSpawnT = 7200; }
 
+        const centers = new THREE.Vector3(0, 0, 0);
         for (let i = aliens.length - 1; i >= 0; i--) {
             const a = aliens[i];
             const d = a.userData;
-
             if (d.state === 'fly') {
-                const target = d.section;
-                const toT = new THREE.Vector3().subVectors(target.position, a.position);
-                const dist = toT.length();
-                if (dist > 0.001) {
-                    toT.normalize();
-                    a.position.addScaledVector(toT, Math.min(d.speed, dist) * delta);
+                const toC = centers.clone().sub(a.position);
+                if (toC.length() > 1) { toC.normalize(); a.position.addScaledVector(toC, d.speed * delta); }
+                a.lookAt(a.position.clone().add(toC));
+                let engaged = null;
+                for (const s of ships) {
+                    if (a.position.distanceTo(s.position) < 6) { engaged = s; break; }
                 }
-                a.lookAt(target.position);
-                if (dist < 4.5) beginAbduction(a, target);
-
-            } else if (d.state === 'beam') {
-                d.beamT += delta;
-                if (d.beam && d.subj) updateBeamTo(d.beam, d.beamFrom, d.subj.position);
-
-                const size = (d.section.userData.sectionSize || 1);
-                const topY = size * 2.6;
-                const surfaceY = size * 1.02;
-                const t = Math.min(1, d.beamT / d.duration);
-
-                if (d.subj) {
-                    if (d.action === 'abduct') {
-                        const y = surfaceY + (topY - surfaceY) * t;
-                        d.subj.position.y = y;
-                        d.subj.scale.setScalar(Math.max(0.08, 0.55 * (1 - t)));
-                        if (t >= 1) {
-                            d.section.remove(d.subj);
-                            d.subj = null;
-                        }
-                    } else {
-                        const y = topY - (topY - surfaceY) * t;
-                        d.subj.position.y = y;
-                        d.subj.scale.setScalar(Math.min(0.55, Math.max(0.05, t * 0.6)));
+                if (engaged) { d.state = 'battle'; d.target = engaged; d.battleT = 190 + Math.random() * 80; d.laserTimer = 0; }
+            } else if (d.state === 'battle') {
+                d.battleT -= delta;
+                d.laserTimer -= delta;
+                const tgt = d.target;
+                if (tgt) {
+                    const dir = tgt.position.clone().sub(a.position).normalize();
+                    a.position.addScaledVector(dir, Math.min(d.speed, a.position.distanceTo(tgt.position) * 0.05) * delta);
+                    a.lookAt(tgt.position);
+                    if (d.laserTimer <= 0) {
+                        spawnLaser(a.position, tgt.position, 0xff5a6e);
+                        spawnLaser(tgt.position, a.position, 0x0d6efd);
+                        d.laserTimer = 11;
                     }
                 }
-
-                if (t >= 1) {
-                    d.state = 'leave';
-                    removeBeam(d);
-                    const worldPos = new THREE.Vector3();
-                    a.getWorldPosition(worldPos);
-                    d.section.remove(a);
-                    scene.add(a);
-                    a.position.copy(worldPos);
-                }
-
+                if (d.battleT <= 0) d.state = 'leave';
             } else if (d.state === 'leave') {
-                const out = a.position.clone();
-                if (out.length() < 0.001) out.set(1, 0, 0);
+                const out = a.position.clone(); if (out.length() < 0.001) out.set(1, 0, 0);
                 out.normalize();
                 a.position.addScaledVector(out, d.speed * 1.6 * delta);
                 a.lookAt(a.position.clone().add(out));
@@ -1331,6 +1164,7 @@
             updateShips(delta);
             updateComets(delta);
             updateAliens(delta);
+            updateLasers(delta);
             updateImpacts(delta);
             updateFx(delta);
         }
