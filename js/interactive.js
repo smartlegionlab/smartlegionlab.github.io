@@ -75,11 +75,6 @@
             '</div>';
 
         const media = '<div class="text-center flex-grow-1">' +
-            '<div class="mb-2"><div class="smart-small-card"><div class="row g-2 justify-content-center">' +
-            '<div class="col-12 col-md-12 text-center">' +
-            '<a href="' + p.image + '" target="_blank" class="d-block" referrerpolicy="no-referrer">' +
-            '<img src="' + p.image + '" class="img-fluid rounded mx-auto d-block" style="max-height: 140px;" alt="' + esc(p.title) + '" referrerpolicy="no-referrer">' +
-            '</a></div></div></div></div>' +
             '<p class="small text-center mb-0">' + p.description + '</p></div>';
 
         let features = '';
