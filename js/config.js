@@ -26,7 +26,7 @@ const CONFIG = {
                 { icon: "bi-box-arrow-down", label: "JSON export" }
             ],
             tryLink: "/interactive/morse-decoder-neural-network.html",
-            repo: "https://github.com/smartlegionlab/from-scratch-neural-networks"
+            repo: "https://github.com/smartlegionlab/morse-decoder-neural-network"
         },
         {
             type: "Neural Network",
@@ -43,7 +43,7 @@ const CONFIG = {
                 { icon: "bi-box-arrow-down", label: "JSON export" }
             ],
             tryLink: "/interactive/tic-tac-toe-brain-neural-network.html",
-            repo: "https://github.com/smartlegionlab/from-scratch-neural-networks"
+            repo: "https://github.com/smartlegionlab/tic-tac-toe-brain-neural-network"
         },
         {
             type: "Neural Network",
@@ -60,7 +60,7 @@ const CONFIG = {
                 { icon: "bi-box-arrow-down", label: "JSON export" }
             ],
             tryLink: "/interactive/name-gender-classifier-neural-network.html",
-            repo: "https://github.com/smartlegionlab/from-scratch-neural-networks"
+            repo: "https://github.com/smartlegionlab/name-gender-classifier-neural-network"
         },
         {
             type: "Neural Network",
@@ -77,7 +77,7 @@ const CONFIG = {
                 { icon: "bi-box-arrow-down", label: "JSON export" }
             ],
             tryLink: "/interactive/digit-recognition-neural-network.html",
-            repo: "https://github.com/smartlegionlab/from-scratch-neural-networks"
+            repo: "https://github.com/smartlegionlab/digit-recognition-neural-network"
         },
         {
             type: "Neural Network",
@@ -94,7 +94,7 @@ const CONFIG = {
                 { icon: "bi-box-arrow-down", label: "JSON export" }
             ],
             tryLink: "/interactive/chiptune-composer-neural-network.html",
-            repo: "https://github.com/smartlegionlab/from-scratch-neural-networks"
+            repo: "https://github.com/smartlegionlab/chiptune-composer-neural-network"
         },
         {
             type: "Neural Network",
@@ -111,7 +111,7 @@ const CONFIG = {
                 { icon: "bi-box-arrow-down", label: "JSON export" }
             ],
             tryLink: "/interactive/logic-gates-neural-network.html",
-            repo: "https://github.com/smartlegionlab/from-scratch-neural-networks"
+            repo: "https://github.com/smartlegionlab/logic-gates-neural-network"
         },
         {
             type: "Neural Network",
@@ -128,7 +128,7 @@ const CONFIG = {
                 { icon: "bi-graph-down", label: "Loss graph" }
             ],
             tryLink: "/interactive/x-o-recognition-neural-network.html",
-            repo: "https://github.com/smartlegionlab/from-scratch-neural-networks"
+            repo: "https://github.com/smartlegionlab/x-o-recognition-neural-network"
         },
         {
             type: "Neural Network",
@@ -145,7 +145,7 @@ const CONFIG = {
                 { icon: "bi-box-arrow-down", label: "JSON export" }
             ],
             tryLink: "/interactive/rgb-color-name-guesser-neural-network.html",
-            repo: "https://github.com/smartlegionlab/from-scratch-neural-networks"
+            repo: "https://github.com/smartlegionlab/rgb-color-name-guesser-neural-network"
         },
         {
             type: "Application",
