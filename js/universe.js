@@ -251,7 +251,7 @@
     let scene, camera, renderer, controls;
     let sectionObjects = [], sectionData = [], pageData = [], orbitLines = [], labelObjects = [];
     let stars, belt = null;
-    let comets = [], nebulae = [], cometSpawnT = 60;
+    let comets = [], cometSpawnT = 60;
     let aliens = [], alienSpawnT = 750, impacts = [], impactSpawnT = 750, fx = [];
     let raycaster, mouse;
     let ships = [], shipTargets = [], clickableObjects = [];
@@ -438,7 +438,6 @@
 
         createStars();
         createAsteroidBelt();
-        createNebulae();
         createComets();
 
         raycaster = new THREE.Raycaster();
@@ -509,41 +508,6 @@
         scene.add(belt);
     }
 
-    function createNebulaTexture(colorHex) {
-        const canvas = document.createElement('canvas');
-        canvas.width = 512; canvas.height = 512;
-        const ctx = canvas.getContext('2d');
-        const col = new THREE.Color(colorHex);
-        const g = ctx.createRadialGradient(256, 256, 0, 256, 256, 256);
-        g.addColorStop(0, 'rgba(' + (col.r*255|0) + ',' + (col.g*255|0) + ',' + (col.b*255|0) + ',0.5)');
-        g.addColorStop(0.4, 'rgba(' + (col.r*255|0) + ',' + (col.g*255|0) + ',' + (col.b*255|0) + ',0.18)');
-        g.addColorStop(0.7, 'rgba(' + (col.r*255|0) + ',' + (col.g*255|0) + ',' + (col.b*255|0) + ',0.05)');
-        g.addColorStop(1, 'rgba(' + (col.r*255|0) + ',' + (col.g*255|0) + ',' + (col.b*255|0) + ',0)');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, 512, 512);
-        return new THREE.CanvasTexture(canvas);
-    }
-
-    function createNebulae() {
-        const cols = [0x0d6efd, 0x1f6feb, 0x4d96ff];
-        cols.forEach(colorHex => {
-            const sp = new THREE.Sprite(new THREE.SpriteMaterial({
-                map: createNebulaTexture(colorHex),
-                transparent: true,
-                opacity: 0.16,
-                depthWrite: false,
-                blending: THREE.AdditiveBlending
-            }));
-            const sc = 150 + Math.random() * 60;
-            sp.scale.set(sc, sc, 1);
-            const r = 55 + Math.random() * 35, theta = Math.random() * Math.PI * 2, phi = Math.acos((Math.random() * 2) - 1);
-            sp.position.set(Math.sin(phi) * Math.cos(theta) * r, Math.sin(phi) * Math.sin(theta) * r * 0.7, Math.cos(phi) * r);
-            sp.userData = { base: 0.16, phase: Math.random() * Math.PI * 2, speed: 0.1 };
-            scene.add(sp);
-            nebulae.push(sp);
-        });
-    }
-
     function spawnComet() {
         const group = new THREE.Group();
         const head = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(0x4d96ff), color: 0xa8c8ff, transparent: true, opacity: 1, depthWrite: false, blending: THREE.AdditiveBlending }));
@@ -589,14 +553,6 @@
                 scene.remove(c);
                 comets.splice(i, 1);
             }
-        }
-    }
-
-    function updateNebulae(delta) {
-        for (let i = 0; i < nebulae.length; i++) {
-            const n = nebulae[i];
-            n.userData.phase += n.userData.speed * 0.01 * delta;
-            n.material.opacity = n.userData.base * (0.85 + 0.15 * Math.sin(n.userData.phase));
         }
     }
 
@@ -1374,7 +1330,6 @@
 
             updateShips(delta);
             updateComets(delta);
-            updateNebulae(delta);
             updateAliens(delta);
             updateImpacts(delta);
             updateFx(delta);
