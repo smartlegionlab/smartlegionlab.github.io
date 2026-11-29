@@ -629,7 +629,7 @@ function onImportFile(e) {
             isTraining = false;
             document.getElementById('trainBtn').textContent = 'Start Training';
             nn.lr = typeof data.lr === 'number' ? data.lr : nn.lr;
-            nn.opt = (data.opt === 'sgd' || data.opt === 'adam') ? data.opt : nn.opt;
+            nn.opt = (data.opt === 'sgd') ? data.opt : nn.opt;
             nn.wIH = data.wIH;
             nn.wHO = data.wHO;
             nn.bH = Array.isArray(data.bH) ? data.bH : nn.bH;
@@ -667,7 +667,7 @@ var netCanvas = document.getElementById('netCanvas'), nCtx = netCanvas.getContex
 var lossCanvas = document.getElementById('lossCanvas'), lCtx = lossCanvas.getContext('2d');
 var trackCanvas = document.getElementById('trackCanvas'), tCtx = trackCanvas.getContext('2d');
 var distCanvas = document.getElementById('distCanvas'), dCtx = distCanvas ? distCanvas.getContext('2d') : null;
-var DPR = window.devicePixelRatio || 1;
+var DPR = Math.min(window.devicePixelRatio || 1, 2);
 var NET_W = netCanvas.width, NET_H = netCanvas.height;
 var fitTimer = 0;
 function fitCanvases() {
@@ -802,8 +802,10 @@ function drawNetwork() {
     var outX = hidX + 150, outStep = NET_H / (OUT + 1);
     for (var i = 0; i < HID; i++) for (var j = 0; j < IN; j++) { var aw = Math.abs(nn.wIH[i][j]); if (aw > wMax) wMax = aw; }
     for (var k = 0; k < OUT; k++) for (var j = 0; j < HID; j++) { var aw2 = Math.abs(nn.wHO[k][j]); if (aw2 > wMax) wMax = aw2; }
-    for (var i = 0; i < HID; i++) for (var j = 0; j < inPts.length; j++) drawSynapse({ x: inPts[j].x + cell / 2, y: inPts[j].y + cell / 2 }, { x: hidX, y: hidY[i] }, nn.wIH[i][j], 'rgba(0,210,255,0.14)', 'rgba(255,82,82,0.14)', 1.8, wMax);
-    for (var k = 0; k < OUT; k++) for (var j = 0; j < HID; j++) drawSynapse({ x: hidX, y: hidY[j] }, { x: outX, y: outStep * (k + 1) }, nn.wHO[k][j], 'rgba(0,230,118,0.42)', 'rgba(255,82,82,0.32)', 2.8, wMax);
+    if (!isMobile) {
+        for (var i = 0; i < HID; i++) for (var j = 0; j < inPts.length; j++) drawSynapse({ x: inPts[j].x + cell / 2, y: inPts[j].y + cell / 2 }, { x: hidX, y: hidY[i] }, nn.wIH[i][j], 'rgba(0,210,255,0.14)', 'rgba(255,82,82,0.14)', 1.8, wMax);
+        for (var k = 0; k < OUT; k++) for (var j = 0; j < HID; j++) drawSynapse({ x: hidX, y: hidY[j] }, { x: outX, y: outStep * (k + 1) }, nn.wHO[k][j], 'rgba(0,230,118,0.42)', 'rgba(255,82,82,0.32)', 2.8, wMax);
+    }
     for (var p = 0; p < inPts.length; p++) {
         var ip = inPts[p], colIn = ip.act > 0 ? [0, 200, 255] : [40, 55, 70];
         nCtx.fillStyle = rgba(colIn[0], colIn[1], colIn[2], 0.2 + 0.8 * ip.act);
@@ -1609,7 +1611,7 @@ function nextLeadPc(last, prev, root, quality, stepInBar, scaleId, chord, c) {
     var out = nn.predict(f);
     var aEl = document.getElementById('modelSlider'), a = aEl ? +aEl.value : 0.3;
     if (!isFinite(a)) a = 0.2;
-    a = Math.max(0, Math.min(0.35, a));
+    a = Math.max(0, Math.min(0.7, a));
     var TEl = document.getElementById('tempSlider'), T = TEl ? +TEl.value : 1.0;
     if (!isFinite(T) || T <= 0) T = 1.0;
     var isScale = new Array(OUT).fill(0);
@@ -1887,7 +1889,7 @@ function loop() {
     anim = performance.now() / 1000;
     if (isTraining) trainOneEpoch();
     accTick++;
-    if (accCache === null || accTick % 30 === 0) accCache = computeAcc();
+    if ((isTraining || accCache === null) && accTick % 60 === 0) accCache = computeAcc();
     updateStats();
     drawNetwork();
     drawLoss();
@@ -1902,12 +1904,7 @@ function startupTrain() {
     if (ak) ak.checked = false;
     genData();
     log('init: arch=53-48-12+r+h v1.0.2 key=' + TONIC + ' opt=' + nn.opt + ' lr=' + nn.lr);
-    function step() {
-        for (var e = 0; e < 2 && epoch < RUN_EPOCHS; e++) trainOneEpoch();
-        updateStats();
-        if (epoch < RUN_EPOCHS) setTimeout(step, 0);
-    }
-    setTimeout(step, 0);
+    updateStats();
 }
 buildNotePad();
 updateRecUI();

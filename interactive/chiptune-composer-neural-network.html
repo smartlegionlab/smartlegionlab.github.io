@@ -222,8 +222,8 @@
                     <input type="range" id="densitySlider" min="0" max="100" value="100" oninput="densityVal.textContent=this.value">
                 </div>
                 <div class="slider">
-                    <label>Model influence <b id="modelVal">0.30</b></label>
-                    <input type="range" id="modelSlider" min="0" max="1" step="0.05" value="0.3" oninput="modelVal.textContent=Number(this.value).toFixed(2)">
+                    <label>Model influence <b id="modelVal">0.50</b></label>
+                    <input type="range" id="modelSlider" min="0" max="1" step="0.05" value="0.5" oninput="modelVal.textContent=Number(this.value).toFixed(2)">
                 </div>
                 <div class="slider">
                     <label>Echo / Delay <b id="echoVal">30</b></label>
@@ -263,7 +263,6 @@
                 </div>
                 <div class="btn-group">
                     <span class="lbl">opt</span>
-                    <button type="button" class="opt-btn" data-opt="adam" onclick="setOpt('adam',this)">Adam</button>
                     <button type="button" class="opt-btn active" data-opt="sgd" onclick="setOpt('sgd',this)">SGD</button>
                     <span class="lbl">lr</span>
                     <button type="button" class="lr-btn" data-lr="0.3" onclick="setLR(0.3,this)">Med</button>
@@ -305,7 +304,7 @@
                 <li>Track Playlist: every track the composer plays is auto-saved (max 3). <b class="accent">Play / Pause</b> to listen, <b class="accent">Stop</b> to end, <b class="accent">Download</b> or <b class="accent">Delete</b>. The composer and the playlist mute each other automatically. Your <b class="accent">REC</b> recordings stay separate.</li>
                 <li>Note Pad: press <b class="accent">Rec</b>, click notes to play a beautiful melody, <b class="accent">Save Ex</b> adds it to training, <b class="accent">Learn Ex</b> teaches the network your style.</li>
                 <li>Record your track: <b class="accent">REC</b> - <b class="accent">Stop</b> - <b class="accent">Download</b> (.wav); <b class="accent">Reset</b> clears.</li>
-                <li>Key, Tempo, Temperature, Lead Density, Model influence, Echo; each channel has Mute. Volume is controlled only by the Master Volume slider.</li>
+                <li>Key, Tempo, Temperature, Lead Density, Model influence (raise it to hear the learning), Echo; each channel has Mute. Volume is controlled only by the Master Volume slider.</li>
                 <li><b class="accent">Copy Stats</b> / <b class="accent">Export / Import</b>.</li>
             </ol>
         </div>

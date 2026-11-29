@@ -104,7 +104,7 @@
                 <strong>chiptune-composer-neural-network</strong> - a standalone application that implements the full training pipeline by hand: forward pass, error backpropagation, weight updates with gradient descent. The main MLP (53 → 48 → 12) predicts the next pitch class and the groove for bass + drums, and a second harmony net learns chord transitions from classic minor progressions: Am-F-C-G, Am-Dm-Em-Am, Am-G-F-E (Andalusian) and more.
             </p>
             <p class="text-light">
-                Each new track starts with a randomly chosen key, tempo and arrangement, and every 4-bar phrase resolves through the dominant (V7 - i), so the song always lands on proper cadences. A pre-composed chiptune sample is included at <code>data/audio/example.mp3</code>.
+                The <strong>model influence</strong> slider blends how strongly the trained network (vs. the built-in theory model) shapes the melody - raise it to make the learning clearly audible. Each new track starts with a randomly chosen key, tempo and arrangement and resolves on proper cadences (V7 - i).
             </p>
         </div>
     </div>
@@ -137,10 +137,11 @@
                         <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Cadence grammar</strong> - every 4th bar resolves (V7 - i), the final bar lands on the tonic</li>
                         <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>12 minor keys</strong> - with strictly diatonic chords (Am, Dm, Em, F#m, Bm and more); the composer always stays in key</li>
                         <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Note Pad</strong> - play a melody with the mouse, save it as a training example, and teach the network your style</li>
+                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Model influence</strong> - blend the trained network against the built-in theory model; raise it to hear the learning (capped at 0.7)</li>
                         <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Native Web Audio engine</strong> - square and triangle voices plus noise drums, echo/delay feedback, low-pass, per-channel mutes, master volume</li>
                         <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Live visualization</strong> - pulsing neuron orbs, synapse lines, pitch-probability bars with scale degrees (1-7, x = off scale)</li>
                         <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Record to .wav</strong> - capture a 16-bit PCM recording and download it</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Track Playlist</strong> - every composed track is auto-saved (max 3, oldest dropped); Play / Pause / Resume, Stop, Download or Delete; the composer and the playlist mute each other automatically</li>
+                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Track Playlist</strong> - every composed track is auto-saved (max 3, oldest dropped); Play / Resume, Stop, Download or Delete; the composer and the playlist mute each other automatically</li>
                         <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Model persistence</strong> - export / import the trained composer (including your examples) as JSON</li>
                         <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Responsive layout</strong> - 3-column panels on desktop/landscape, single column in portrait</li>
                         <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Built-in Help and About dialogs</strong></li>
@@ -164,7 +165,7 @@
                         <li class="mb-1">Note Pad: press <strong>Rec</strong>, click notes to play a beautiful melody, <strong>Save Ex</strong> adds it to the training set, <strong>Learn Ex</strong> teaches the network your style.</li>
                         <li class="mb-1">Record your track: <strong>REC</strong> - <strong>Stop</strong> - <strong>Download</strong> (.wav); <strong>Reset</strong> clears. REC recordings stay separate from the Track Playlist.</li>
                         <li class="mb-1">Adjust <strong>Master Volume</strong>, <strong>Mute All / Unmute All</strong> and each channel's own Mute (echo is shared by Lead, Arp and Lead2).</li>
-                        <li class="mb-1">Choose <strong>Key</strong>, <strong>Tempo</strong>, <strong>Temperature</strong>, <strong>Lead Density</strong>, <strong>Model influence</strong>, <strong>Echo</strong>.</li>
+                        <li class="mb-1">Choose <strong>Key</strong>, <strong>Tempo</strong>, <strong>Temperature</strong>, <strong>Lead Density</strong>, <strong>Model influence</strong> (raise it to hear the learning), <strong>Echo</strong>.</li>
                         <li class="mb-1"><strong>Copy Stats</strong> / <strong>Export / Import</strong> saves and loads the trained composer as JSON.</li>
                     </ol>
                 </div>
@@ -179,7 +180,7 @@
             </h2>
             <div id="collapseArch" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
                 <div class="accordion-body text-light">
-                    <p class="text-light small">Melody/groove MLP: 53 inputs → 48 sigmoid hidden neurons → 12 pitch-class outputs + 4 groove outputs. Harmony MLP: 53 inputs → 16 sigmoid hidden neurons → 7 chord-function outputs, trained with label smoothing. Loss is cross-entropy with softmax for all heads, mini-batch SGD (momentum 0.9), weight decay, gradient and weight clipping. Features are relative to the key so the model transposes; melody is temperature-sampled and always stays in key.</p>
+                    <p class="text-light small">Melody/groove MLP: 53 inputs → 48 sigmoid hidden neurons → 12 pitch-class outputs + 4 groove outputs. Harmony MLP: 53 inputs → 16 sigmoid hidden neurons → 7 chord-function outputs, trained with label smoothing. Loss is cross-entropy with softmax for all heads, mini-batch SGD (momentum 0.9), weight decay, gradient and weight clipping. Features are relative to the key so the model transposes; melody is temperature-sampled and blended with the theory model (model influence capped at 0.7) so it always stays in key.</p>
                 </div>
             </div>
         </div>
@@ -204,7 +205,7 @@
     <div class="mb-4">
         <div class="smart-small-card">
             <div class="text-center mb-3"><h5 class="text-primary mb-0"><i class="bi bi-diagram-3 me-2"></i>Ecosystem</h5></div>
-            <p class="text-light small text-center">Part of the <strong>Smart Legion Lab</strong> from-scratch neural-network ecosystem - eight from-scratch MLPs in pure JavaScript with live visualization, model export/import and a responsive 3-column layout. Collection hub: <a class="text-primary" href="/projects/from-scratch-neural-networks.html">from-scratch-neural-networks</a> · index: <a class="text-primary" href="/interactive.html">interactive.html</a>.</p>
+            <p class="text-light small text-center">Part of the <strong>Smart Legion Lab</strong> from-scratch neural-network ecosystem - from-scratch neural networks in pure JavaScript with live visualization, model export/import and a responsive 3-column layout. Collection hub: <a class="text-primary" href="/projects/from-scratch-neural-networks.html">from-scratch-neural-networks</a> · index: <a class="text-primary" href="/interactive.html">interactive.html</a>.</p>
             <div class="table-responsive">
                 <table class="table table-dark table-sm">
                     <thead>
@@ -219,6 +220,7 @@
                         <tr><td>6</td><td>RGB Color Name Guesser</td><td><code>3 → 24 → 12</code></td><td>Names any RGB color</td><td><a href="/projects/rgb-color-name-guesser-neural-network.html" class="text-primary">page</a></td><td><a href="/interactive/rgb-color-name-guesser-neural-network.html" class="text-primary" target="_blank">try it</a></td><td><a href="https://github.com/smartlegionlab/rgb-color-name-guesser-neural-network" class="text-primary" target="_blank">repo</a></td></tr>
                         <tr><td>7</td><td>Morse Decoder</td><td><code>10 → 16 → 36</code></td><td>Morse code A-Z and 0-9</td><td><a href="/projects/morse-decoder-neural-network.html" class="text-primary">page</a></td><td><a href="/interactive/morse-decoder-neural-network.html" class="text-primary" target="_blank">try it</a></td><td><a href="https://github.com/smartlegionlab/morse-decoder-neural-network" class="text-primary" target="_blank">repo</a></td></tr>
                         <tr><td>8</td><td>Tic-Tac-Toe Brain</td><td><code>27 → 48 → 32 → 9</code></td><td>Perfect Tic-Tac-Toe play</td><td><a href="/projects/tic-tac-toe-brain-neural-network.html" class="text-primary">page</a></td><td><a href="/interactive/tic-tac-toe-brain-neural-network.html" class="text-primary" target="_blank">try it</a></td><td><a href="https://github.com/smartlegionlab/tic-tac-toe-brain-neural-network" class="text-primary" target="_blank">repo</a></td></tr>
+                        <tr><td>9</td><td>Melody Generator</td><td><code>13 → 24 → 13</code></td><td>Compose melodies from a motif</td><td><a href="/projects/melody-generator-neural-network.html" class="text-primary">page</a></td><td><a href="/interactive/melody-generator-neural-network.html" class="text-primary" target="_blank">try it</a></td><td><a href="https://github.com/smartlegionlab/melody-generator-neural-network" class="text-primary" target="_blank">repo</a></td></tr>
                     </tbody>
                 </table>
             </div>
