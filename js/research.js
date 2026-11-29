@@ -131,7 +131,7 @@
 
     function updateCount() {
         if (countBadge) {
-            countBadge.textContent = data.length + '+';
+            countBadge.textContent = data.length + '';
         }
     }
 

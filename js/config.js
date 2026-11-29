@@ -8,6 +8,52 @@
  */
 
 const CONFIG = {
+    ARTICLES: [
+    {
+        title: "Pointer-Based Security Paradigm",
+        type: "Article",
+        typeClass: "text-light",
+        author: "Alexander Suvorov Sr.",
+        authorLink: "/profiles/smartlegionlab.html",
+        owner: "alexander suvorov sr.",
+        description: "Architectural shift from data protection to data non-existence. Security through data non-existence - eliminate vulnerable data instead of protecting it.",
+        tags: ["smartpasslib", "deterministic", "decentralization"],
+        viewLink: "/articles/pointer-based-security-paradigm-article.html"
+    },
+    {
+        title: "Local Data Regeneration Paradigm",
+        type: "Article",
+        typeClass: "text-light",
+        author: "Alexander Suvorov Sr.",
+        authorLink: "/profiles/smartlegionlab.html",
+        owner: "alexander suvorov sr.",
+        description: "Ontological shift from data transmission to synchronous state discovery. Communication as pointer synchronization - regenerate data locally rather than transmit it.",
+        tags: ["deterministic", "smartpasslib", "decentralization"],
+        viewLink: "/articles/local-data-regeneration-paradigm-article.html"
+    },
+    {
+        title: "Deterministic Game Engine",
+        type: "Article",
+        typeClass: "text-light",
+        author: "Alexander Suvorov Sr.",
+        authorLink: "/profiles/smartlegionlab.html",
+        owner: "alexander suvorov sr.",
+        description: "Experimental validation of Security & Regeneration paradigms. 2.8M elements/second, O(1) state access.",
+        tags: ["local-data-regeneration", "deterministic", "game-dev"],
+        viewLink: "/articles/deterministic-game-engine-tech-report-article.html"
+    },
+    {
+        title: "Position-Candidate-Hypothesis Paradigm",
+        type: "Article",
+        typeClass: "text-light",
+        author: "Alexander Suvorov Sr.",
+        authorLink: "/profiles/smartlegionlab.html",
+        owner: "alexander suvorov sr.",
+        description: "Structural-statistical approach to NP-complete problems",
+        tags: ["np-problem", "tsp-solvers", "tsp-oracle"],
+        viewLink: "/articles/position-candidate-hypothesis-paradigm-article.html"
+    }
+],
     RESEARCH: [
     {
         title: "Pointer-Based Security Paradigm",
