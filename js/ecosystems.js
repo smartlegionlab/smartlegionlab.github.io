@@ -38,7 +38,7 @@
         if (!value) {
             return '';
         }
-        return '<span class="badge bg-primary">' + icon(iconCls) + '<span class="text-warning">' + esc(value) + '</span> ' + esc(type) + '</span>';
+        return '<span class="badge bg-primary">' + icon(iconCls + ' me-1') + '<span class="text-warning">' + esc(value) + '</span> ' + esc(type) + '</span>';
     }
 
     function getFiltered() {
@@ -135,7 +135,7 @@
 
     function updateCount() {
         if (countBadge) {
-            countBadge.textContent = data.length + '';
+            countBadge.textContent = data.length;
         }
     }
 

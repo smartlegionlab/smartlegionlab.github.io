@@ -35,7 +35,7 @@
     }
 
     function featureBadge(f) {
-        let html = '<span class="badge bg-primary">' + icon(f.icon);
+        let html = '<span class="badge bg-primary">' + icon(f.icon + ' me-1');
         if (f.value) {
             html += '<span class="text-warning">' + esc(f.value) + '</span> ';
         }

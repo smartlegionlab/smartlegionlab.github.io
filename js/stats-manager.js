@@ -7,12 +7,15 @@
  * The Projects/Libraries/... page counts and data-smart-key numbers
  * always match because CONFIG is the single source of truth.
  *
+ * The manager writes plain numbers only. Append the suffix (for
+ * example "+") yourself in the HTML markup around data-smart-key.
+ *
  * data-smart-key="<key>"   renders a number on the element.
  * data-smart-profile="<id>" + data-smart-profile-field="<field>"
  *                           fills a profile block.
  * data-smart-version        writes CONFIG.VERSION.
  *
- * Count keys ("<number>+"):
+ * Count keys:
  *   projects | libraries | applications | ecosystems | articles |
  *   research | interactive | publications | paradigms | repos |
  *   profiles | experience
@@ -24,7 +27,7 @@
  * Metric keys ("1.9K"/"12M"):
  *   <zenodoKey>.unique_views | total_views | unique_downloads |
  *   total_downloads
- *   paradigm.unique_views ... (aggregated, "+" appended)
+ *   paradigm.unique_views ... (aggregated)
  *
  * Profile blocks:
  *   <div data-smart-profile="alexander-suvorov-sr">
@@ -250,10 +253,9 @@ class StatsManager {
     formatKey(key, val) {
         const num = Number(val) || 0;
         if (this.isMetricKey(key)) {
-            const out = this.formatMetric(num);
-            return key.indexOf('paradigm.') === 0 ? out + '+' : out;
+            return this.formatMetric(num);
         }
-        return num + '+';
+        return String(num);
     }
 
     updateAll() {
@@ -282,7 +284,7 @@ class StatsManager {
             if (name) name.textContent = profile.name;
             if (github) github.textContent = profile.github;
             if (orcid) orcid.textContent = profile.orcid;
-            if (career) career.textContent = self.calcExperience(profile) + '+ years';
+            if (career) career.textContent = self.calcExperience(profile) + ' years';
         });
     }
 

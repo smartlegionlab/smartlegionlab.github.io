@@ -3144,30 +3144,30 @@ const CONFIG = {
     DEFAULTS: {
         RESEARCH_STATS: {
             pointerParadigm: {
-                unique_views: 569,
-                unique_downloads: 424,
-                total_views: 818,
-                total_downloads: 783
+                unique_views: 594,
+                unique_downloads: 449,
+                total_views: 844,
+                total_downloads: 819
             },
             localDataParadigm: {
-                unique_views: 372,
-                unique_downloads: 343,
-                total_views: 477,
-                total_downloads: 529
+                unique_views: 392,
+                unique_downloads: 365,
+                total_views: 497,
+                total_downloads: 560
             },
             deterministicEngine: {
-                unique_views: 299,
-                unique_downloads: 249,
-                total_views: 369,
-                total_downloads: 388
+                unique_views: 319,
+                unique_downloads: 278,
+                total_views: 389,
+                total_downloads: 417
             },
             pchParadigm: {
-                unique_views: 207,
-                unique_downloads: 209,
-                total_views: 251,
-                total_downloads: 316
+                unique_views: 228,
+                unique_downloads: 234,
+                total_views: 273,
+                total_downloads: 345
             }
         }
     },
-    VERSION: "v7.7.6"
+    VERSION: "v7.7.7"
 };
