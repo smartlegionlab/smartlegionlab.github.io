@@ -8,6 +8,52 @@
  */
 
 const CONFIG = {
+    RESEARCH: [
+    {
+        title: "Pointer-Based Security Paradigm",
+        type: "Paradigm",
+        typeClass: "text-warning",
+        author: "Alexander Suvorov Sr.",
+        authorLink: "/profiles/smartlegionlab.html",
+        owner: "alexander suvorov sr.",
+        description: "Architectural shift from data protection to data non-existence. Security through data non-existence - eliminate vulnerable data instead of protecting it.",
+        tags: ["smartpasslib", "deterministic", "decentralization"],
+        viewLink: "/research/pointer-based-security-paradigm.html"
+    },
+    {
+        title: "Local Data Regeneration Paradigm",
+        type: "Paradigm",
+        typeClass: "text-warning",
+        author: "Alexander Suvorov Sr.",
+        authorLink: "/profiles/smartlegionlab.html",
+        owner: "alexander suvorov sr.",
+        description: "Ontological shift from data transmission to synchronous state discovery. Communication as pointer synchronization - regenerate data locally rather than transmit it.",
+        tags: ["deterministic", "smartpasslib", "decentralization"],
+        viewLink: "/research/local-data-regeneration-paradigm.html"
+    },
+    {
+        title: "Deterministic Game Engine",
+        type: "Tech Report",
+        typeClass: "text-light",
+        author: "Alexander Suvorov Sr.",
+        authorLink: "/profiles/smartlegionlab.html",
+        owner: "alexander suvorov sr.",
+        description: "Experimental validation of Security & Regeneration paradigms. 2.8M elements/second, O(1) state access.",
+        tags: ["local-data-regeneration", "deterministic", "game-dev"],
+        viewLink: "/research/deterministic-game-engine-tech-report.html"
+    },
+    {
+        title: "Position-Candidate-Hypothesis Paradigm",
+        type: "Paradigm",
+        typeClass: "text-warning",
+        author: "Alexander Suvorov Sr.",
+        authorLink: "/profiles/smartlegionlab.html",
+        owner: "alexander suvorov sr.",
+        description: "Structural-statistical approach to NP-complete problems",
+        tags: ["np-problem", "tsp-solvers", "tsp-oracle"],
+        viewLink: "/research/position-candidate-hypothesis-paradigm.html"
+    }
+],
     ECOSYSTEMS: [
     {
         title: "Smart Passwords Ecosystem",
