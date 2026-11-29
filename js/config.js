@@ -17,7 +17,6 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             owner: "smartlegionlab",
-            image: "https://raw.githubusercontent.com/smartlegionlab/morse-decoder-neural-network/master/data/images/morse-decoder-neural-network.png",
             description: "A <strong>10 → 16 → 36</strong> network that learns the International Morse code and decodes your key presses with real telegraph sound.",
             features: [
                 { icon: "bi-diagram-3", value: "10 → 16 → 36", label: "net" },
@@ -34,7 +33,6 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             owner: "smartlegionlab",
-            image: "https://raw.githubusercontent.com/smartlegionlab/tic-tac-toe-brain-neural-network/master/data/images/tic-tac-toe-brain-neural-network.png",
             description: "A <strong>27 → 48 → 32 → 9</strong> policy network that learns a perfect game from every reachable position via minimax - and never loses.",
             features: [
                 { icon: "bi-diagram-3", value: "27 → 48 → 32 → 9", label: "net" },
@@ -51,7 +49,6 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             owner: "smartlegionlab",
-            image: "https://raw.githubusercontent.com/smartlegionlab/name-gender-classifier-neural-network/master/data/images/name-gender-classifier-neural-network.png",
             description: "A <strong>2,746 → 48 → 1</strong> network that guesses gender from Russian, English, or transliterated names.",
             features: [
                 { icon: "bi-diagram-3", value: "2746 → 48 → 1", label: "net" },
@@ -68,7 +65,6 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             owner: "smartlegionlab",
-            image: "https://raw.githubusercontent.com/smartlegionlab/digit-recognition-neural-network/master/data/images/digit-recognition-neural-network.png",
             description: "A <strong>144 → 24 → 10</strong> network that recognizes handwritten digits 0-9 on a 12x12 grid.",
             features: [
                 { icon: "bi-diagram-3", value: "144 → 24 → 10", label: "net" },
@@ -85,7 +81,6 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             owner: "smartlegionlab",
-            image: "https://raw.githubusercontent.com/smartlegionlab/melody-generator-neural-network/master/data/images/melody-generator-neural-network.png",
             description: "A <strong>13 → 24 → 13</strong> GRU network that learns a melody from a pattern you draw on a 16 x 13 piano roll and composes improvised variations.",
             features: [
                 { icon: "bi-diagram-3", value: "13 → 24 → 13", label: "GRU" },
@@ -102,7 +97,6 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             owner: "smartlegionlab",
-            image: "https://raw.githubusercontent.com/smartlegionlab/chiptune-composer-neural-network/master/data/images/chiptune-composer-neural-network.png",
             description: "A <strong>53 → 48 → 12</strong> network that composes 8-bit chiptune live: melody, rhythm grooves, bass and drums via Web Audio.",
             features: [
                 { icon: "bi-diagram-3", value: "53 → 48 → 12", label: "net" },
@@ -119,7 +113,6 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             owner: "smartlegionlab",
-            image: "https://raw.githubusercontent.com/smartlegionlab/logic-gates-neural-network/master/data/images/logic-gates-neural-network.png",
             description: "A small <strong>2 → 3 → 1</strong> network that learns classic logic gates: XOR, AND, OR, NAND, XNOR.",
             features: [
                 { icon: "bi-diagram-3", value: "2 → 3 → 1", label: "net" },
@@ -136,7 +129,6 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             owner: "smartlegionlab",
-            image: "https://raw.githubusercontent.com/smartlegionlab/x-o-recognition-neural-network/master/data/images/x-o-recognition-neural-network.png",
             description: "A minimal <strong>64 → 12 → 2</strong> dense network that learns to distinguish the letters X and O.",
             features: [
                 { icon: "bi-diagram-3", value: "64 → 12 → 2", label: "net" },
@@ -153,7 +145,6 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             owner: "smartlegionlab",
-            image: "https://raw.githubusercontent.com/smartlegionlab/rgb-color-name-guesser-neural-network/master/data/images/rgb-color-name-guesser-neural-network.png",
             description: "A <strong>3 → 24 → 12</strong> network that names any RGB color across 12 color classes: from red to white.",
             features: [
                 { icon: "bi-diagram-3", value: "3 → 24 → 12", label: "net" },
@@ -170,7 +161,6 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             owner: "smartlegionlab",
-            image: "/data/images/smartpasslib-js.png",
             description: "Deterministic <strong>zero-storage</strong> smart password generator - the same secret + length gives the same password on any platform.",
             features: [
                 { icon: "bi-lock", label: "Smart password" },
@@ -187,7 +177,6 @@ const CONFIG = {
             author: "Alexander Suvorov Jr.",
             authorLink: "/profiles/aixandrolab.html",
             owner: "aixandrolab",
-            image: "/data/images/tanks.png",
             description: "A retro <strong>Battle City</strong>-style tank game: <strong>35 levels</strong>, 4 enemy types, 4 power-ups, and 2-player co-op.",
             features: [
                 { icon: "bi-controller", label: "1-2 players" },
@@ -204,7 +193,6 @@ const CONFIG = {
             author: "Alexander Suvorov Jr.",
             authorLink: "/profiles/aixandrolab.html",
             owner: "aixandrolab",
-            image: "/data/images/tetris.png",
             description: "Classic block-stacking puzzle in pure JavaScript: <strong>7-bag randomizer</strong>, hold, ghost piece, levels and a local high score.",
             features: [
                 { icon: "bi-collection", label: "7-bag random" },
@@ -221,7 +209,6 @@ const CONFIG = {
             author: "Alexander Suvorov Jr.",
             authorLink: "/profiles/aixandrolab.html",
             owner: "aixandrolab",
-            image: "/data/images/linux-quest.png",
             description: "A terminal-based training quest: <strong>18 missions</strong> using real Linux commands, XP, ranks and 3 difficulty levels.",
             features: [
                 { icon: "bi-terminal", label: "Terminal" },
