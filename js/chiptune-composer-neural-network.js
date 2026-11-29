@@ -629,7 +629,7 @@ function onImportFile(e) {
             isTraining = false;
             document.getElementById('trainBtn').textContent = 'Start Training';
             nn.lr = typeof data.lr === 'number' ? data.lr : nn.lr;
-            nn.opt = (data.opt === 'sgd') ? data.opt : nn.opt;
+            nn.opt = (data.opt === 'sgd' || data.opt === 'adam') ? data.opt : nn.opt;
             nn.wIH = data.wIH;
             nn.wHO = data.wHO;
             nn.bH = Array.isArray(data.bH) ? data.bH : nn.bH;
@@ -802,10 +802,8 @@ function drawNetwork() {
     var outX = hidX + 150, outStep = NET_H / (OUT + 1);
     for (var i = 0; i < HID; i++) for (var j = 0; j < IN; j++) { var aw = Math.abs(nn.wIH[i][j]); if (aw > wMax) wMax = aw; }
     for (var k = 0; k < OUT; k++) for (var j = 0; j < HID; j++) { var aw2 = Math.abs(nn.wHO[k][j]); if (aw2 > wMax) wMax = aw2; }
-    if (!isMobile) {
-        for (var i = 0; i < HID; i++) for (var j = 0; j < inPts.length; j++) drawSynapse({ x: inPts[j].x + cell / 2, y: inPts[j].y + cell / 2 }, { x: hidX, y: hidY[i] }, nn.wIH[i][j], 'rgba(0,210,255,0.14)', 'rgba(255,82,82,0.14)', 1.8, wMax);
-        for (var k = 0; k < OUT; k++) for (var j = 0; j < HID; j++) drawSynapse({ x: hidX, y: hidY[j] }, { x: outX, y: outStep * (k + 1) }, nn.wHO[k][j], 'rgba(0,230,118,0.42)', 'rgba(255,82,82,0.32)', 2.8, wMax);
-    }
+    for (var i = 0; i < HID; i++) for (var j = 0; j < inPts.length; j++) drawSynapse({ x: inPts[j].x + cell / 2, y: inPts[j].y + cell / 2 }, { x: hidX, y: hidY[i] }, nn.wIH[i][j], 'rgba(0,210,255,0.14)', 'rgba(255,82,82,0.14)', 1.8, wMax);
+    for (var k = 0; k < OUT; k++) for (var j = 0; j < HID; j++) drawSynapse({ x: hidX, y: hidY[j] }, { x: outX, y: outStep * (k + 1) }, nn.wHO[k][j], 'rgba(0,230,118,0.42)', 'rgba(255,82,82,0.32)', 2.8, wMax);
     for (var p = 0; p < inPts.length; p++) {
         var ip = inPts[p], colIn = ip.act > 0 ? [0, 200, 255] : [40, 55, 70];
         nCtx.fillStyle = rgba(colIn[0], colIn[1], colIn[2], 0.2 + 0.8 * ip.act);
