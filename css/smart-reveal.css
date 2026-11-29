@@ -1,0 +1,114 @@
+:root {
+    --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.js .reveal {
+    opacity: 0;
+    transform: translateY(48px) scale(0.95);
+    transition: opacity 1.2s var(--reveal-ease) var(--reveal-delay, 0ms),
+                transform 1.2s var(--reveal-ease) var(--reveal-delay, 0ms);
+}
+
+html.js .reveal.is-revealed {
+    opacity: 1;
+    transform: none;
+}
+
+html.js .reveal:nth-child(1) { --reveal-delay: 0ms; }
+html.js .reveal:nth-child(2) { --reveal-delay: 90ms; }
+html.js .reveal:nth-child(3) { --reveal-delay: 180ms; }
+html.js .reveal:nth-child(4) { --reveal-delay: 270ms; }
+html.js .reveal:nth-child(5) { --reveal-delay: 360ms; }
+html.js .reveal:nth-child(6) { --reveal-delay: 450ms; }
+html.js .reveal:nth-child(7) { --reveal-delay: 540ms; }
+html.js .reveal:nth-child(8) { --reveal-delay: 630ms; }
+html.js .reveal:nth-child(9) { --reveal-delay: 720ms; }
+html.js .reveal:nth-child(10) { --reveal-delay: 810ms; }
+html.js .reveal:nth-child(11) { --reveal-delay: 900ms; }
+html.js .reveal:nth-child(12) { --reveal-delay: 990ms; }
+
+.card-custom.explore-block-style {
+    position: relative;
+    overflow: visible;
+    transform: translateZ(0);
+    transition: transform 0.35s var(--reveal-ease),
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.card-custom.explore-block-style:hover {
+    transform: translateY(-6px) scale(1.02);
+    border: 1px solid rgba(13, 110, 253, 0.6);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35),
+                0 0 0 1px rgba(13, 110, 253, 0.25),
+                0 0 24px rgba(13, 110, 253, 0.35);
+}
+
+.card-shine {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.card-shine::before {
+    content: "";
+    position: absolute;
+    top: -10%;
+    left: -70%;
+    height: 120%;
+    width: 45%;
+    background: linear-gradient(105deg, transparent, rgba(13, 110, 253, 0.16), transparent);
+    transform: translateX(0) skewX(-18deg);
+    transition: transform 0.7s ease;
+}
+
+.card-custom.explore-block-style:hover .card-shine::before {
+    transform: translateX(460%) skewX(-18deg);
+}
+
+.explore-block-style .bi {
+    display: inline-block;
+    vertical-align: middle;
+    transition: transform 0.35s var(--reveal-ease);
+}
+
+.explore-block-style:hover .bi {
+    transform: scale(1.18) translateY(-2px);
+}
+
+.explore-block-style:hover .fw-bold {
+    color: #0d6efd !important;
+}
+
+.smart-badge {
+    z-index: 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.js .reveal,
+    html.js .reveal.is-revealed {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .card-custom.explore-block-style,
+    .card-custom.explore-block-style:hover,
+    .explore-block-style .bi,
+    .explore-block-style:hover .bi {
+        transform: none;
+        transition: none;
+    }
+    .card-shine,
+    .card-shine::before {
+        display: none;
+    }
+}
+
+@media (hover: none) {
+    .card-shine {
+        display: none;
+    }
+}
