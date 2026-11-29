@@ -4,6 +4,8 @@
  * All counts are derived from CONFIG arrays, so adding an entry to any
  * collection updates every matching badge with no code changes.
  * PROFILES_DATA is regenerated from the arrays on page load.
+ * The Projects/Libraries/... page counts and data-smart-key numbers
+ * always match because CONFIG is the single source of truth.
  *
  * data-smart-key="<key>"   renders a number on the element.
  * data-smart-profile="<id>" + data-smart-profile-field="<field>"
@@ -183,10 +185,6 @@ class StatsManager {
         const roots = new Set(keys.map(function (k) { return k.split('.')[0]; }));
         const tasks = [];
 
-        if (roots.has('projects') || roots.has('repos') || roots.has('libraries')) {
-            tasks.push(this.loadRepos());
-        }
-
         const records = Object.keys(this.getRecords());
         if (roots.has('paradigm') || keys.some(function (k) { return records.indexOf(k.split('.')[0]) !== -1; })) {
             tasks.push(this.loadZenodo());
@@ -196,25 +194,6 @@ class StatsManager {
             await Promise.allSettled(tasks);
         }
         this.updateAll();
-    }
-
-    async loadRepos() {
-        try {
-            const res = await fetch('/data/repos.json');
-            if (!res.ok) throw new Error();
-            const repos = await res.json();
-            const valid = repos.filter(function (r) { return !r.archived; });
-            if (valid.length > 0) {
-                this.values.projects = valid.length;
-                this.values.repos = valid.length;
-                const libraries = valid.filter(function (r) { return r.pypi_url && r.pypi_url !== ''; });
-                if (libraries.length > 0) {
-                    this.values.libraries = libraries.length;
-                }
-            }
-        } catch (e) {
-            /* keep CONFIG-derived values */
-        }
     }
 
     async loadZenodo() {
