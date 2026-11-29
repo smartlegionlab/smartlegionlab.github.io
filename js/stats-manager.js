@@ -1,132 +1,201 @@
 /**
- * StatsManager
+ * StatsManager v2
  *
- * Usage:
+ * All counts are derived from CONFIG arrays, so adding an entry to any
+ * collection updates every matching badge with no code changes.
+ * PROFILES_DATA is regenerated from the arrays on page load.
  *
- * Add data-smart-key to any element to display stats.
+ * data-smart-key="<key>"   renders a number on the element.
+ * data-smart-profile="<id>" + data-smart-profile-field="<field>"
+ *                           fills a profile block.
+ * data-smart-version        writes CONFIG.VERSION.
  *
- * Available keys:
- *   experience, paradigms, ecosystems, repos, pypi,
- *   projects, articles, applications, publications, libraries
+ * Count keys ("<number>+"):
+ *   projects | libraries | applications | ecosystems | articles |
+ *   research | interactive | publications | paradigms | repos |
+ *   profiles | experience
  *
- * Nested keys:
- *   {recordKey}.unique_views, {recordKey}.unique_downloads
- *   {recordKey}.total_views, {recordKey}.total_downloads
- *   paradigm.unique_views, paradigm.unique_downloads (sum of all records)
- *   paradigm.total_views, paradigm.total_downloads (sum of all records)
+ * Profile-scoped keys (profile id or github handle):
+ *   <profileId>.projects ... <profileId>.experience
+ *   smartlegionlab.libraries  aixandrolab.applications ...
  *
- * Performance:
- *   Data is loaded lazily based on page requirements.
- *   Only needed JSON files (repos.json, zenodo.json)
- *   are fetched when corresponding data-smart-key elements exist.
+ * Metric keys ("1.9K"/"12M"):
+ *   <zenodoKey>.unique_views | total_views | unique_downloads |
+ *   total_downloads
+ *   paradigm.unique_views ... (aggregated, "+" appended)
  *
- * Example:
- *   <span data-smart-key="projects">90+</span>
- *   <span data-smart-key="paradigm.unique_views">1K+</span>
- *   <span data-smart-key="pointerParadigm.unique_views">425</span>
- *
- * Profiles:
- *   <div data-smart-profile="alexander-suvorov">
- *       <span data-smart-profile-field="name">Alexander Suvorov</span>
- *       <span data-smart-profile-field="github">smartlegionlab</span>
- *       <span data-smart-profile-field="orcid">0009-0006-3427-9611</span>
- *       <span data-smart-profile-field="career_start">2015</span>
+ * Profile blocks:
+ *   <div data-smart-profile="alexander-suvorov-sr">
+ *       <span data-smart-profile-field="name">..</span>
+ *       <span data-smart-profile-field="github">..</span>
+ *       <span data-smart-profile-field="orcid">..</span>
+ *       <span data-smart-profile-field="career_start">..</span>
  *   </div>
  */
 
 class StatsManager {
     constructor() {
         this.config = CONFIG;
-        this.data = null;
-        this.loaded = false;
+        this.collectionKeys = ['projects', 'libraries', 'applications', 'ecosystems', 'articles', 'research', 'interactive'];
+        this.profileCollections = {
+            ecosystems: 'ECOSYSTEMS',
+            publications: 'RESEARCH',
+            articles: 'ARTICLES',
+            applications: 'APPLICATIONS',
+            projects: 'PROJECTS',
+            libraries: 'LIBRARIES'
+        };
+        this.values = {};
         this.init();
     }
 
     async init() {
-        this.data = this.getDefaultData();
-        await this.loadRequiredData();
+        this.buildValues();
+        this.buildProfilesData();
+        await this.loadRemoteData();
         this.updateAll();
-        this.loaded = true;
     }
 
-    getDefaultData() {
-        const data = {
-            experience: this.calcExperienceForProfile(this.config.PROFILES[0]),
-            paradigms: this.config.CONSTANTS.PARADIGMS,
-            ecosystems: this.config.CONSTANTS.ECOSYSTEMS_COUNT,
-            applications: this.config.CONSTANTS.APPLICATIONS,
-            projects: this.config.CONSTANTS.PROJECTS_COUNT,
-            articles: this.config.CONSTANTS.ARTICLES_COUNT,
-            publications: this.config.CONSTANTS.PUBLICATIONS,
-            libraries: this.config.CONSTANTS.LIBRARIES_COUNT,
-            repos: this.config.CONSTANTS.PROJECTS_COUNT,
-            paradigm: {
-                unique_views: 0,
-                unique_downloads: 0,
-                total_views: 0,
-                total_downloads: 0
-            }
-        };
-
-        for (const key in this.config.ZENODO_RECORDS) {
-            data[key] = {
-                unique_views: 0,
-                unique_downloads: 0,
-                total_views: 0,
-                total_downloads: 0
-            };
-        }
-
-        for (const key in this.config.DEFAULTS.RESEARCH_STATS) {
-            if (data[key]) {
-                data[key] = this.config.DEFAULTS.RESEARCH_STATS[key];
-                data.paradigm.unique_views += data[key].unique_views;
-                data.paradigm.unique_downloads += data[key].unique_downloads;
-                data.paradigm.total_views += data[key].total_views;
-                data.paradigm.total_downloads += data[key].total_downloads;
-            }
-        }
-
-        return data;
+    getArray(key) {
+        return (this.config && this.config[key]) ? this.config[key] : [];
     }
 
-    calcExperienceForProfile(profile) {
+    getRecords() {
+        return (this.config && this.config.ZENODO_RECORDS) ? this.config.ZENODO_RECORDS : {};
+    }
+
+    getDefaults() {
+        return (this.config && this.config.DEFAULTS) ? (this.config.DEFAULTS.RESEARCH_STATS || {}) : {};
+    }
+
+    buildValues() {
+        const v = this.values;
+        const self = this;
+
+        this.collectionKeys.forEach(function (key) {
+            v[key] = self.getArray(key.toUpperCase()).length;
+        });
+
+        v.publications = v.research;
+        v.repos = v.projects;
+        v.profiles = this.getArray('PROFILES').length;
+        v.experience = this.calcExperience(this.config.PROFILES[0]);
+        v.paradigms = this.getArray('RESEARCH').filter(function (i) {
+            return (i.type || '').toLowerCase() === 'paradigm';
+        }).length;
+
+        const records = this.getRecords();
+        const defaults = this.getDefaults();
+        let uv = 0, ud = 0, tv = 0, td = 0;
+
+        Object.keys(records).forEach(function (key) {
+            const d = defaults[key] || {};
+            const unique_views = Number(d.unique_views) || 0;
+            const unique_downloads = Number(d.unique_downloads) || 0;
+            const total_views = Number(d.total_views) || 0;
+            const total_downloads = Number(d.total_downloads) || 0;
+
+            v[key + '.unique_views'] = unique_views;
+            v[key + '.unique_downloads'] = unique_downloads;
+            v[key + '.total_views'] = total_views;
+            v[key + '.total_downloads'] = total_downloads;
+
+            uv += unique_views;
+            ud += unique_downloads;
+            tv += total_views;
+            td += total_downloads;
+        });
+
+        v['paradigm.unique_views'] = uv;
+        v['paradigm.unique_downloads'] = ud;
+        v['paradigm.total_views'] = tv;
+        v['paradigm.total_downloads'] = td;
+
+        (this.config.PROFILES || []).forEach(function (profile) {
+            const aliases = [profile.id, profile.github];
+            aliases.forEach(function (alias, ai) {
+                const prefix = ai === 0 ? profile.id : profile.github;
+                self.collectionKeys.forEach(function (key) {
+                    v[prefix + '.' + key] = self.countOwned(profile, self.getArray(key.toUpperCase()));
+                });
+                v[prefix + '.publications'] = self.countOwned(profile, self.getArray('RESEARCH'));
+                v[prefix + '.paradigms'] = self.countOwned(profile, self.getArray('RESEARCH').filter(function (i) {
+                    return (i.type || '').toLowerCase() === 'paradigm';
+                }));
+                v[prefix + '.experience'] = self.calcExperience(profile);
+            });
+        });
+    }
+
+    buildProfilesData() {
+        const self = this;
+        const out = {};
+        (this.config.PROFILES || []).forEach(function (profile) {
+            const handle = (profile.github || '').toLowerCase();
+            out[handle] = {};
+            Object.keys(self.profileCollections).forEach(function (section) {
+                out[handle][section] = self.getArray(self.profileCollections[section])
+                    .filter(function (item) { return self.owned(profile, item); })
+                    .map(function (item) {
+                        return {
+                            title: item.title,
+                            href: item.viewLink || item.tryLink || '#',
+                            desc: item.description || ''
+                        };
+                    });
+            });
+        });
+        this.config.PROFILES_DATA = out;
+    }
+
+    calcExperience(profile) {
         if (!profile || !profile.career_start) return 1;
-        const start = profile.career_start;
-        const now = new Date().getFullYear();
-        let years = now - start;
-        const month = new Date().getMonth();
-        if (month < 5) years -= 1;
+        const start = Number(profile.career_start);
+        if (!start) return 1;
+        const now = new Date();
+        let years = now.getFullYear() - start;
+        if (now.getMonth() < 5) years -= 1;
         return Math.max(years, 1);
     }
 
+    owned(profile, item) {
+        const gh = (profile.github || '').toLowerCase();
+        const name = (profile.name || '').toLowerCase();
+        const owner = (item.owner || '').toLowerCase();
+        if (owner === gh || owner === '@' + gh) return true;
+        return (item.author || '').toLowerCase() === name;
+    }
+
+    countOwned(profile, list) {
+        return list.filter(function (item) { return this.owned(profile, item); }, this).length;
+    }
+
     getRequiredKeys() {
-        const elements = document.querySelectorAll('[data-smart-key]');
-        const keys = new Set();
-        elements.forEach(el => {
-            const key = el.getAttribute('data-smart-key');
-            keys.add(key.split('.')[0]);
+        const keys = [];
+        document.querySelectorAll('[data-smart-key]').forEach(function (el) {
+            keys.push(el.getAttribute('data-smart-key'));
         });
         return keys;
     }
 
-    async loadRequiredData() {
-        const requiredKeys = this.getRequiredKeys();
+    async loadRemoteData() {
+        const keys = this.getRequiredKeys();
+        const roots = new Set(keys.map(function (k) { return k.split('.')[0]; }));
         const tasks = [];
 
-        if (requiredKeys.has('projects') || requiredKeys.has('repos') || requiredKeys.has('libraries')) {
+        if (roots.has('projects') || roots.has('repos') || roots.has('libraries')) {
             tasks.push(this.loadRepos());
         }
 
-        const zenodoKeys = Object.keys(this.config.ZENODO_RECORDS);
-        const needsZenodo = zenodoKeys.some(key => requiredKeys.has(key)) || requiredKeys.has('paradigm');
-        if (needsZenodo) {
+        const records = Object.keys(this.getRecords());
+        if (roots.has('paradigm') || keys.some(function (k) { return records.indexOf(k.split('.')[0]) !== -1; })) {
             tasks.push(this.loadZenodo());
         }
 
         if (tasks.length > 0) {
             await Promise.allSettled(tasks);
         }
+        this.updateAll();
     }
 
     async loadRepos() {
@@ -134,19 +203,17 @@ class StatsManager {
             const res = await fetch('/data/repos.json');
             if (!res.ok) throw new Error();
             const repos = await res.json();
-            const valid = repos.filter(r => !r.archived);
-
+            const valid = repos.filter(function (r) { return !r.archived; });
             if (valid.length > 0) {
-                this.data.projects = valid.length;
-                this.data.repos = valid.length;
-
-                const libraries = valid.filter(r => r.pypi_url && r.pypi_url !== '');
+                this.values.projects = valid.length;
+                this.values.repos = valid.length;
+                const libraries = valid.filter(function (r) { return r.pypi_url && r.pypi_url !== ''; });
                 if (libraries.length > 0) {
-                    this.data.libraries = libraries.length;
+                    this.values.libraries = libraries.length;
                 }
             }
-        } catch(e) {
-            // Keep default values from CONFIG.CONSTANTS
+        } catch (e) {
+            /* keep CONFIG-derived values */
         }
     }
 
@@ -155,116 +222,100 @@ class StatsManager {
             const res = await fetch('/data/zenodo.json');
             if (!res.ok) throw new Error();
             const zenodo = await res.json();
+            const records = this.getRecords();
+            let uv = 0, ud = 0, tv = 0, td = 0;
 
-            let uniqueViews = 0, uniqueDownloads = 0;
-            let totalViews = 0, totalDownloads = 0;
+            Object.keys(records).forEach(function (key) {
+                const hit = zenodo[key] || {};
+                const unique_views = Number(hit.unique_views) || 0;
+                const unique_downloads = Number(hit.unique_downloads) || 0;
+                const total_views = Number(hit.total_views) || 0;
+                const total_downloads = Number(hit.total_downloads) || 0;
 
-            for (const key in this.config.ZENODO_RECORDS) {
-                if (zenodo[key]) {
-                    this.data[key] = zenodo[key];
-                    uniqueViews += zenodo[key].unique_views || 0;
-                    uniqueDownloads += zenodo[key].unique_downloads || 0;
-                    totalViews += zenodo[key].total_views || 0;
-                    totalDownloads += zenodo[key].total_downloads || 0;
-                }
+                this.values[key + '.unique_views'] = unique_views;
+                this.values[key + '.unique_downloads'] = unique_downloads;
+                this.values[key + '.total_views'] = total_views;
+                this.values[key + '.total_downloads'] = total_downloads;
+
+                uv += unique_views;
+                ud += unique_downloads;
+                tv += total_views;
+                td += total_downloads;
+            }, this);
+
+            if (uv > 0) {
+                this.values['paradigm.unique_views'] = uv;
+                this.values['paradigm.unique_downloads'] = ud;
+                this.values['paradigm.total_views'] = tv;
+                this.values['paradigm.total_downloads'] = td;
             }
-
-            if (uniqueViews > 0) {
-                this.data.paradigm.unique_views = uniqueViews;
-                this.data.paradigm.unique_downloads = uniqueDownloads;
-                this.data.paradigm.total_views = totalViews;
-                this.data.paradigm.total_downloads = totalDownloads;
-            }
-        } catch(e) {
-            // Keep default values from DEFAULTS.RESEARCH_STATS
+        } catch (e) {
+            /* keep CONFIG-derived defaults */
         }
     }
 
+    resolve(key) {
+        return (this.values[key] !== undefined) ? this.values[key] : undefined;
+    }
+
+    isMetricKey(key) {
+        return /(unique_views|unique_downloads|total_views|total_downloads)$/.test(key);
+    }
+
+    formatMetric(num) {
+        if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+        if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+        return String(num);
+    }
+
+    formatKey(key, val) {
+        const num = Number(val) || 0;
+        if (this.isMetricKey(key)) {
+            const out = this.formatMetric(num);
+            return key.indexOf('paradigm.') === 0 ? out + '+' : out;
+        }
+        return num + '+';
+    }
+
     updateAll() {
-        const flatKeys = [
-            'experience', 'paradigms', 'ecosystems', 'repos',
-            'projects', 'articles', 'applications', 'publications', 'libraries'
-        ];
-
-        flatKeys.forEach(key => {
-            const val = this.data[key];
+        const self = this;
+        document.querySelectorAll('[data-smart-key]').forEach(function (el) {
+            const key = el.getAttribute('data-smart-key');
+            const val = self.resolve(key);
             if (val === undefined) return;
-            const display = val + '+';
-            document.querySelectorAll(`[data-smart-key="${key}"]`).forEach(el => {
-                el.textContent = display;
-            });
+            el.textContent = self.formatKey(key, val);
         });
-
-        this.updateNested(this.data);
         this.updateProfiles();
         this.updateVersion();
     }
 
-    updateNested(obj, prefix = '') {
-        for (const key in obj) {
-            if (typeof obj[key] === 'object' && obj[key] !== null) {
-                this.updateNested(obj[key], prefix ? `${prefix}.${key}` : key);
-            } else {
-                const fullKey = prefix ? `${prefix}.${key}` : key;
-                let val = obj[key];
-                if (val === undefined) return;
-
-                let display = val;
-                if (fullKey.includes('views') || fullKey.includes('downloads')) {
-                    display = this.formatNumberRound(val);
-                    if (fullKey.startsWith('paradigm.')) display += '+';
-                } else {
-                    display = val + '+';
-                }
-
-                document.querySelectorAll(`[data-smart-key="${fullKey}"]`).forEach(el => {
-                    el.textContent = display;
-                });
-            }
-        }
-    }
-
     updateProfiles() {
-        const profiles = this.config.PROFILES || [];
-        profiles.forEach(profile => {
-            const container = document.querySelector(`[data-smart-profile="${profile.id}"]`);
+        const self = this;
+        (this.config.PROFILES || []).forEach(function (profile) {
+            const container = document.querySelector('[data-smart-profile="' + profile.id + '"]');
             if (!container) return;
 
-            const nameEl = container.querySelector('[data-smart-profile-field="name"]');
-            const githubEl = container.querySelector('[data-smart-profile-field="github"]');
-            const orcidEl = container.querySelector('[data-smart-profile-field="orcid"]');
-            const careerEl = container.querySelector('[data-smart-profile-field="career_start"]');
+            const name = container.querySelector('[data-smart-profile-field="name"]');
+            const github = container.querySelector('[data-smart-profile-field="github"]');
+            const orcid = container.querySelector('[data-smart-profile-field="orcid"]');
+            const career = container.querySelector('[data-smart-profile-field="career_start"]');
 
-            if (nameEl) nameEl.textContent = profile.name;
-            if (githubEl) githubEl.textContent = profile.github;
-            if (orcidEl) orcidEl.textContent = profile.orcid;
-            if (careerEl) {
-                const years = this.calcExperienceForProfile(profile);
-                careerEl.textContent = years + '+ years';
-            }
+            if (name) name.textContent = profile.name;
+            if (github) github.textContent = profile.github;
+            if (orcid) orcid.textContent = profile.orcid;
+            if (career) career.textContent = self.calcExperience(profile) + '+ years';
         });
     }
 
     updateVersion() {
         const version = this.config.VERSION;
         if (!version) return;
-
-        document.querySelectorAll('[data-smart-version]').forEach(el => {
+        document.querySelectorAll('[data-smart-version]').forEach(function (el) {
             el.textContent = version;
         });
     }
-
-    formatNumberRound(num) {
-        if (num >= 1000000) {
-            return (num / 1000000).toFixed(1) + 'M';
-        }
-        if (num >= 1000) {
-            return (num / 1000).toFixed(1) + 'K';
-        }
-        return num.toString();
-    }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', function () {
     window.statsManager = new StatsManager();
 });
