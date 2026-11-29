@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melody Generator Neural Network · Smart Legion Lab</title>
+    <meta name="description" content="Interactive Melody Generator Neural Network by Smart Legion Lab. A from-scratch GRU (13 → 24 → 13) in pure JavaScript that learns a melody from a 16 x 13 piano roll and composes new variations with the Web Audio API.">
+    <meta name="author" content="Alexander Suvorov Sr.">
+    <meta name="copyright" content="Smart Legion Lab">
+    <link rel="canonical" href="https://smartlegionlab.com/interactive/melody-generator-neural-network.html">
+    <link rel="author" href="https://github.com/smartlegionlab">
+    <meta property="og:title" content="Melody Generator Neural Network · Smart Legion Lab">
+    <meta property="og:description" content="A from-scratch GRU (13 → 24 → 13) in pure JavaScript that learns a melody from a 16 x 13 piano roll and composes new variations with the Web Audio API.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://smartlegionlab.com/interactive/melody-generator-neural-network.html">
+    <meta property="og:site_name" content="Smart Legion Lab">
+    <meta name="theme-color" content="#0d1117">
+    <link href="/css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/melody-generator-neural-network.css">
+    <style>
+        body { display: block; padding: 0; }
+        #melodyApp .workspace { max-width: 1500px; margin: 0 auto; }
+    </style>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=5">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=5">
+    <link rel="manifest" href="/site.webmanifest?v=5">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Melody Generator Neural Network",
+        "description": "A from-scratch GRU (13 -> 24 -> 13) in pure JavaScript that learns a melody from a 16 x 13 piano roll and composes new variations with the Web Audio API.",
+        "url": "https://smartlegionlab.com/interactive/melody-generator-neural-network.html",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "author": {
+            "@type": "Person",
+            "name": "Alexander Suvorov Sr.",
+            "url": "https://github.com/smartlegionlab",
+            "sameAs": [
+                "https://orcid.org/0009-0006-3427-9611",
+                "https://github.com/smartlegionlab",
+                "https://pypi.org/user/smartlegionlab",
+                "https://crates.io/users/smartlegionlab",
+                "https://zenodo.org/communities/smartlegionlab"
+            ]
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Smart Legion Lab",
+            "url": "https://smartlegionlab.com/"
+        },
+        "isPartOf": {
+            "@type": "CollectionPage",
+            "name": "Interactive · Smart Legion Lab",
+            "url": "https://smartlegionlab.com/interactive.html"
+        }
+    }
+    </script>
+</head>
+<body>
+<nav class="fixed-top-nav">
+    <div class="nav-container">
+        <div class="nav-left">
+            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
+                <i class="bi bi-list" aria-hidden="true"></i>
+            </button>
+            <a href="/" class="nav-logo">
+                <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
+                <span class="logo-text">Smart Legion Lab</span>
+            </a>
+        </div>
+        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+            <a href="/" class="small text-light">Home</a>
+            <a href="/research.html" class="small text-light">Research</a>
+            <a href="/ecosystems.html" class="small text-light">Ecosystems</a>
+            <a href="/applications.html" class="small text-light">Apps</a>
+            <a href="/interactive.html" class="small text-primary">Interactive</a>
+            <a href="/projects.html" class="small text-light">Projects</a>
+            <a href="/libraries.html" class="small text-light">Libraries</a>
+            <a href="/articles.html" class="small text-light">Articles</a>
+            <a href="/team.html" class="small text-light">About & Team</a>
+        </div>
+    </div>
+    <div class="nav-progress">
+        <div class="nav-progress-bar"></div>
+        <div class="nav-progress-ball">0%</div>
+    </div>
+</nav>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="boot-sidebar" id="bootSidebar">
+    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+    <div class="sidebar-header">
+        <a href="/" class="nav-logo">
+            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
+            <span class="logo-text">Smart Legion Lab</span>
+        </a>
+    </div>
+    <div class="sidebar-menu">
+        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
+        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
+        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
+        <a href="/interactive.html" class="menu-item active"><i class="bi bi-cpu"></i><span>Interactive</span></a>
+        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
+        <a href="/projects.html" class="menu-item"><i class="bi bi-code-slash"></i><span>Projects</span></a>
+        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
+        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
+        <a href="/team.html" class="menu-item"><i class="bi bi-people"></i><span>About & Team</span></a>
+    </div>
+    <div class="sidebar-footer">
+        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+    </div>
+</div>
+<div class="scroll-progress">
+    <div class="scroll-progress-bar"></div>
+</div>
+<button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
+    <i class="bi bi-chevron-up" aria-hidden="true"></i>
+</button>
+<main class="container-fluid custom-margin-top px-lg-4">
+    <div class="container">
+        <h1 class="text-center text-primary mb-1">Melody Generator <sup class="text-warning">Neural Network</sup></h1>
+        <p class="text-light text-center">
+            Interactive machine learning. A from-scratch GRU (13 -&gt; 24 -&gt; 13) in pure JavaScript
+            that learns the melody you draw on a 16 x 13 piano roll and composes improvised variations - synthesized offline with the Web Audio API.
+        </p>
+        <hr>
+    </div>
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+        <a href="/interactive.html" class="btn btn-sm btn-outline-primary">
+            <i class="bi bi-arrow-left me-1"></i> Back
+        </a>
+        <a href="https://github.com/smartlegionlab/melody-generator-neural-network" target="_blank" rel="noopener" class="btn btn-sm btn-outline-warning">
+            <i class="bi bi-github me-1"></i> Repo
+        </a>
+        <a href="/projects/from-scratch-neural-networks.html" target="_blank" rel="noopener" class="btn btn-sm btn-outline-warning">
+            <i class="bi bi-box-arrow-up-right me-1"></i> Projects
+        </a>
+        <button type="button" class="btn btn-sm btn-outline-primary" onclick="openModal('helpModal')">
+            <i class="bi bi-question-circle me-1"></i> Help
+        </button>
+        <button type="button" class="btn btn-sm btn-outline-primary" onclick="openModal('aboutModal')">
+            <i class="bi bi-info-circle me-1"></i> About
+        </button>
+    </div>
+    <div class="app-scope" id="melodyApp">
+        <div class="workspace">
+            <div class="panel">
+                <h3>1. Piano Roll Pattern</h3>
+                <div class="pr-wrap">
+                    <div class="pr-grid" id="prGrid"></div>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn-info preset-btn" id="presetPunk" data-preset="punk" onclick="setPreset('punk')">Cyberpunk Bass</button>
+                    <button type="button" class="btn-info preset-btn" id="presetArp" data-preset="arp" onclick="setPreset('arp')">Classical Arpeggio</button>
+                    <button type="button" class="btn-info preset-btn" id="presetPenta" data-preset="penta" onclick="setPreset('penta')">Pentatonic</button>
+                    <button type="button" class="btn-primary" id="previewBtn" onclick="togglePreview()">Preview</button>
+                    <button type="button" class="btn-info" onclick="clearPattern()">Clear</button>
+                </div>
+                <div class="stats" id="presetStatus">Pattern: custom</div>
+                <div class="hint">left click = add note (plays it) · right click = erase · 16 steps x 13 rows (C..B + rest) · Preview plays the drawn pattern before training</div>
+            </div>
+            <div class="panel">
+                <h3>2. Network Brain (13 → 24 → 13)</h3>
+                <div class="canvas-area"><canvas id="netCanvas" width="470" height="430"></canvas></div>
+                <div class="ctl-row">
+                    <span class="model-lbl">epochs</span>
+                    <input type="number" id="epochsInput" min="10" max="5000" step="10" value="1500">
+                    <button type="button" class="btn-primary" id="trainBtn" onclick="toggleTrain()">Train Network</button>
+                </div>
+                <div class="slider-row">
+                    <span class="model-lbl">learning rate</span>
+                    <input type="range" id="lrSlider" min="0.001" max="0.3" step="0.001" value="0.03">
+                    <span class="range-val" id="lrVal">0.030</span>
+                </div>
+                <div class="progress"><div class="progress-bar" id="trainBar"></div></div>
+                <div class="stats" id="trainStats">Epoch: 0 | Loss: - | Note Acc: 0%</div>
+                <div class="btn-group">
+                    <button type="button" class="btn-green" onclick="trainEpochs(2000)">Fast Learn</button>
+                    <button type="button" class="btn-info" id="copyStatsBtn" onclick="copyStats()">Copy Stats</button>
+                    <button type="button" class="btn-red" onclick="resetNetwork()">Reset</button>
+                </div>
+                <div class="hint">left = 13 note inputs (one-hot) · middle = 24 GRU recurrent neurons · right = softmax over the next note</div>
+            </div>
+            <div class="panel">
+                <h3>3. Learning &amp; Generation</h3>
+                <div class="canvas-area"><canvas id="lossCanvas" width="300" height="200"></canvas></div>
+                <div class="stats" id="lossStats">Current: - | Best: -</div>
+                <div class="slider-row">
+                    <span class="model-lbl">temperature</span>
+                    <input type="range" id="tempSlider" min="0.2" max="1.5" step="0.05" value="0.8">
+                    <span class="range-val" id="tempVal">0.80</span>
+                </div>
+                <div class="slider-row">
+                    <span class="model-lbl">bpm</span>
+                    <input type="range" id="bpmSlider" min="60" max="220" step="5" value="120">
+                    <span class="range-val" id="bpmVal">120</span>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn-green" onclick="generateMelody()">Generate Melody</button>
+                    <button type="button" class="btn-primary" id="playBtn" onclick="togglePlay()">Play</button>
+                </div>
+                <div class="stats" id="genStats">Sequence: -</div>
+                <div class="now-playing" id="nowPlaying">-</div>
+                <div class="hint">green = loss · dashed cyan = note accuracy · training auto-freezes at 96% note accuracy · console (bottom-left) logs training, generation and playback</div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="helpModal">
+        <div class="modal">
+            <button type="button" class="modal-close" onclick="closeModal(this)">&#10005;</button>
+            <h3>How to Use</h3>
+            <ol>
+                <li>Draw your training melody on the piano roll (left click adds a note and plays it, right click erases), or pick a preset: <b class="accent">Cyberpunk Bass</b>, <b class="accent">Classical Arpeggio</b> or <b class="accent">Pentatonic</b>. Press <b class="accent">Preview</b> to hear the drawn pattern before training.</li>
+                <li>Set the target <b class="accent">epochs</b> (1500+ works best) and <b class="accent">learning rate</b>, then press <b class="accent">Train Network</b> or <b class="accent">Fast Learn</b>.</li>
+                <li>Watch the loss curve fall and the note accuracy rise. Training <b class="accent">auto-freezes at 96%</b> so the model cannot degrade.</li>
+                <li>Move <b class="accent">Temperature</b> (0.2 = strict copy, 1.5 = chaotic) and press <b class="accent">Generate Melody</b>.</li>
+                <li>Press <b class="accent">Play</b> and the network plays its own melody; the current note is highlighted on the grid and on the network canvas (green output = the predicted next note).</li>
+                <li>Adjust <b class="accent">BPM</b> for tempo. Every event is logged in the console (bottom-left) - press <b class="accent">Copy</b> to export the log, or <b class="accent">Copy Stats</b> for a compact training summary.</li>
+                <li><b class="accent">Reset</b> clears the learned weights and the loss history; <b class="accent">Clear</b> clears the pattern and any generated notes.</li>
+            </ol>
+        </div>
+    </div>
+    <div class="modal-overlay" id="aboutModal">
+        <div class="modal">
+            <button type="button" class="modal-close" onclick="closeModal(this)">&#10005;</button>
+            <h3>About</h3>
+            <div class="ab-head">
+                <div class="ab-name">Melody Generator Neural Network</div>
+                <div class="ab-ver">version 1.1.0</div>
+            </div>
+            <p><b>Melody Generator Neural Network</b> is a small gated recurrent network written from scratch in pure JavaScript: 13 one-hot note inputs (C..B plus rest) -&gt; 24 GRU recurrent neurons -&gt; 13 softmax outputs that predict the next note.</p>
+            <p><b>Teacher:</b> the pattern you draw on the piano roll is flattened into a repeated note sequence; the GRU trains with full Backpropagation Through Time (BPTT) through its update and reset gates, cross-entropy loss, gradient clipping and momentum SGD.</p>
+            <p><b>Sound:</b> generated notes are synthesized in the browser with the Web Audio API - a sawtooth oscillator with a sub-octave and a soft ADSR envelope through a low-pass filter, so it sounds like a synth pluck, not a sharp beep.</p>
+            <p><b>Result:</b> the GRU learns even rhythmic patterns with rests and freezes at 96% note accuracy; raise Temperature to improvise.</p>
+            <div class="ab-meta">
+                <div><b>Author:</b> Alexander Suvorov</div>
+                <div><b>License:</b> BSD 3-Clause</div>
+                <div><b>Repository:</b> <a href="https://github.com/smartlegionlab/melody-generator-neural-network" target="_blank" rel="noopener">github.com/smartlegionlab/melody-generator-neural-network</a></div>
+            </div>
+        </div>
+    </div>
+</main>
+<div class="content-section">
+    <div class="sidebar-footer">
+        <p>©
+            <span id="currentYear">2026</span>
+            <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a> |
+            <a href="https://github.com/smartlegionlab/smartlegionlab.github.io" target="_blank"><span data-smart-version>v7.7.7</span></a> |
+            <a href="/smartlegionlab-map.html" target="_blank">Site Map</a>
+        </p>
+    </div>
+</div>
+<button id="consoleToggle" class="smart-console-toggle" aria-label="Toggle console">
+    <i class="bi bi-terminal" aria-hidden="true"></i>
+</button>
+<div id="devConsole" class="smart-dev-console" style="display: none;">
+    <div style="padding: 8px 12px; background: rgba(13,110,253,0.15); border-bottom: 1px solid #0d6efd;">
+        <span style="color: #7ab3ff; font-size: 12px;">╭─[Smart Legion Lab Console]</span>
+        <button id="consoleClose" aria-label="Close console" style="float: right; background: none; border: none; color: #ff4444; cursor: pointer; font-size: 16px;"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+    <div id="consoleOutput" style="height: 300px; overflow-y: auto; padding: 8px; color: #7ab3ff; font-size: 11px; line-height: 1.4;">
+        <div style="color: #666;">╰─$ Type 'help' for commands</div>
+    </div>
+    <div style="padding: 6px 10px; border-top: 1px solid #0d6efd;">
+        <span style="color: #7ab3ff; font-size: 11px;">$</span>
+        <input type="text" id="consoleInput" placeholder="command" class="smart-console-input">
+    </div>
+</div>
+<div id="background-trigger" hidden></div>
+<script src="/css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/stats-manager.js"></script>
+<script src="/js/background-dispatcher.js"></script>
+<script src="/js/scroll-manager.js"></script>
+<script src="/js/console.js"></script>
+<script src="/js/sidebar.js"></script>
+<script src="/js/melody-generator-neural-network.js"></script>
+</body>
+</html>

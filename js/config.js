@@ -81,6 +81,23 @@ const CONFIG = {
         },
         {
             type: "Neural Network",
+            title: "Melody Generator",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            owner: "smartlegionlab",
+            image: "https://raw.githubusercontent.com/smartlegionlab/melody-generator-neural-network/master/data/images/melody-generator-neural-network.png",
+            description: "A <strong>13 → 24 → 13</strong> GRU network that learns a melody from a pattern you draw on a 16 x 13 piano roll and composes improvised variations.",
+            features: [
+                { icon: "bi-diagram-3", value: "13 → 24 → 13", label: "GRU" },
+                { icon: "bi-music-note-beamed", label: "Melody from pattern" },
+                { icon: "bi-music-note", label: "Web Audio" },
+                { icon: "bi-thermometer-half", label: "Temperature" }
+            ],
+            tryLink: "/interactive/melody-generator-neural-network.html",
+            repo: "https://github.com/smartlegionlab/melody-generator-neural-network"
+        },
+        {
+            type: "Neural Network",
             title: "Chiptune Composer Neural Network",
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
@@ -394,7 +411,7 @@ const CONFIG = {
             authorLink: "/profiles/smartlegionlab.html",
             owner: "smartlegionlab",
             description: "From-Scratch Neural Networks with Live Visualization",
-            apps: 10,
+            apps: 11,
             eco: 1,
             viewLink: "/ecosystems/neural-networks-ecosystem.html"
         },
@@ -441,6 +458,17 @@ const CONFIG = {
             tags: ["neural-networks", "machine-learning", "digit-recognition"],
             viewLink: "/projects/digit-recognition-neural-network.html",
             github: "https://github.com/smartlegionlab/digit-recognition-neural-network"
+        },
+        {
+            owner: "smartlegionlab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            lang: "Web",
+            title: "Melody Generator",
+            description: "A 13 → 24 → 13 GRU network from scratch that learns a melody from a 16 x 13 piano roll and composes improvised variations with the Web Audio API.",
+            tags: ["neural-networks", "machine-learning", "music-generation"],
+            viewLink: "/projects/melody-generator-neural-network.html",
+            github: "https://github.com/smartlegionlab/melody-generator-neural-network"
         },
         {
             owner: "smartlegionlab",
@@ -1612,6 +1640,19 @@ const CONFIG = {
             tags: ["neural-networks", "machine-learning", "digit-recognition"],
             viewLink: "/projects/digit-recognition-neural-network.html",
             github: "https://github.com/smartlegionlab/digit-recognition-neural-network"
+        },
+        {
+            owner: "smartlegionlab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            lang: "JS",
+            langColor: "#3572A5",
+            langDark: false,
+            title: "melody-generator-neural-network",
+            description: "A 13 → 24 → 13 GRU network from scratch in pure JavaScript that learns a melody from a 16 x 13 piano roll and composes improvised variations with the Web Audio API.",
+            tags: ["neural-networks", "machine-learning", "music-generation"],
+            viewLink: "/projects/melody-generator-neural-network.html",
+            github: "https://github.com/smartlegionlab/melody-generator-neural-network"
         },
         {
             owner: "smartlegionlab",
