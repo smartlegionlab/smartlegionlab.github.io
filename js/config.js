@@ -8,6 +8,106 @@
  */
 
 const CONFIG = {
+    ECOSYSTEMS: [
+    {
+        title: "Smart Passwords Ecosystem",
+        author: "Alexander Suvorov Sr.",
+        authorLink: "/profiles/smartlegionlab.html",
+        owner: "alexander suvorov sr.",
+        description: "Deterministic Smart Password Generators, Managers and Libraries",
+        apps: 11,
+        libs: 6,
+        research: 2,
+        eco: 2,
+        viewLink: "/ecosystems/smart-passwords-ecosystem.html"
+    },
+    {
+        title: "NP Problem Ecosystem",
+        author: "Alexander Suvorov Sr.",
+        authorLink: "/profiles/smartlegionlab.html",
+        owner: "alexander suvorov sr.",
+        description: "Traveling Salesman Problem Solvers and Benchmarks",
+        apps: 5,
+        libs: 4,
+        research: 1,
+        eco: 1,
+        viewLink: "/ecosystems/np-problem-ecosystem.html"
+    },
+    {
+        title: "2FA Management Ecosystem",
+        author: "Alexander Suvorov Sr.",
+        authorLink: "/profiles/smartlegionlab.html",
+        owner: "alexander suvorov sr.",
+        description: "Cross-Platform 2fa TOTP Managers",
+        apps: 5,
+        libs: 1,
+        research: 1,
+        eco: 1,
+        viewLink: "/ecosystems/2fa-management-ecosystem.html"
+    },
+    {
+        title: "Repository Management Ecosystem",
+        author: "Alexander Suvorov Sr.",
+        authorLink: "/profiles/smartlegionlab.html",
+        owner: "alexander suvorov sr.",
+        description: "Smart Repository Managers and Cores",
+        apps: 6,
+        libs: 2,
+        viewLink: "/ecosystems/repository-management-ecosystem.html"
+    },
+    {
+        title: "Project Management Ecosystem",
+        author: "Alexander Suvorov Sr.",
+        authorLink: "/profiles/smartlegionlab.html",
+        owner: "alexander suvorov sr.",
+        description: "An ecosystem of solutions for project and task management",
+        apps: 7,
+        viewLink: "/ecosystems/project-management-ecosystem.html"
+    },
+    {
+        title: "Deterministic Ecosystem",
+        author: "Alexander Suvorov Sr.",
+        authorLink: "/profiles/smartlegionlab.html",
+        owner: "alexander suvorov sr.",
+        description: "Deterministic Infinite Generators",
+        apps: 8,
+        libs: 8,
+        research: 2,
+        eco: 2,
+        viewLink: "/ecosystems/deterministic-ecosystem.html"
+    },
+    {
+        title: "Research Ecosystem",
+        author: "Alexander Suvorov Sr.",
+        authorLink: "/profiles/smartlegionlab.html",
+        owner: "alexander suvorov sr.",
+        description: "4+ paradigms with DOI and Ecosystems",
+        apps: 12,
+        libs: 10,
+        research: 4,
+        eco: 3,
+        viewLink: "/ecosystems/research-ecosystem.html"
+    },
+    {
+        title: "Neural Networks Ecosystem",
+        author: "Alexander Suvorov Sr.",
+        authorLink: "/profiles/smartlegionlab.html",
+        owner: "alexander suvorov sr.",
+        description: "From-Scratch Neural Networks with Live Visualization",
+        apps: 10,
+        eco: 1,
+        viewLink: "/ecosystems/neural-networks-ecosystem.html"
+    },
+    {
+        title: "ToDO Ecosystem",
+        author: "@aixandrolab",
+        authorLink: "/profiles/aixandrolab.html",
+        owner: "@aixandrolab",
+        description: "ToDO list apps - One Place == All Tasks - Cross-Platform",
+        apps: 4,
+        viewLink: "/ecosystems/todo-ecosystem.html"
+    }
+],
         PROFILES_DATA: {
         smartlegionlab: {
             ecosystems: [
