@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>from-scratch-neural-networks · Alexander Suvorov Sr.</title>
-    <meta name="description" content="from-scratch-neural-networks - Collection hub of eight real multilayer perceptrons (MLPs) implemented from scratch in pure JavaScript, each in its own standalone repository: logic gates, digit recognition, X/O, name gender classifier, live chiptune composer, RGB color name guesser, Morse decoder and a tic-tac-toe brain. No frameworks, no dependencies - train and run neural networks entirely in the browser with live visualization.">
+    <meta name="description" content="from-scratch-neural-networks - Collection hub of nine neural networks (MLPs and a GRU) implemented from scratch in pure JavaScript, each in its own standalone repository: logic gates, digit recognition, X/O, name gender classifier, live chiptune composer, RGB color name guesser, Morse decoder, a tic-tac-toe brain and a GRU melody generator. No frameworks, no dependencies - train and run neural networks entirely in the browser with live visualization.">
     <meta name="author" content="Alexander Suvorov Sr.">
     <link rel="canonical" href="https://smartlegionlab.com/projects/from-scratch-neural-networks.html">
     <link rel="author" href="https://github.com/smartlegionlab">
     <meta property="og:title" content="from-scratch-neural-networks · Alexander Suvorov Sr.">
-    <meta property="og:description" content="Collection hub of eight real multilayer perceptrons (MLPs) implemented from scratch in pure JavaScript. Each app lives in its own standalone repository: logic gates, digits, X/O, name gender, chiptune, RGB colors, Morse decoder and tic-tac-toe brain. No frameworks - train and run neural networks in the browser with live visualization.">
+    <meta property="og:description" content="Collection hub of nine neural networks (MLPs and a GRU) implemented from scratch in pure JavaScript. Each app lives in its own standalone repository: logic gates, digits, X/O, name gender, chiptune, RGB colors, Morse decoder, tic-tac-toe brain and a GRU melody generator. No frameworks - train and run neural networks in the browser with live visualization.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://smartlegionlab.com/projects/from-scratch-neural-networks.html">
     <meta property="og:site_name" content="Smart Legion Lab · Projects">
@@ -88,8 +88,8 @@
 
     <div class="text-center mb-4">
         <h1 class="text-primary">From-Scratch Neural Networks</h1>
-        <p class="text-light">Collection of real multilayer perceptrons (MLPs) implemented <span class="text-primary">from scratch in pure JavaScript</span>.</p>
-        <p class="text-light">This repository is the <strong>collection hub</strong>. Each of the eight demos now lives in its <span class="text-primary">own standalone repository</span> (own releases, issues, docs and live demo), and this page links you to all of them. No frameworks, no external libraries, no runtime dependencies - train and run a neural network entirely in the browser with live visualization.</p>
+        <p class="text-light">Collection of neural networks (MLPs and a GRU) implemented <span class="text-primary">from scratch in pure JavaScript</span>.</p>
+        <p class="text-light">This repository is the <strong>collection hub</strong>. Each of the nine demos now lives in its <span class="text-primary">own standalone repository</span> (own releases, issues, docs and live demo), and this page links you to all of them. No frameworks, no external libraries, no runtime dependencies - train and run a neural network entirely in the browser with live visualization.</p>
         <hr>
         <div class="d-flex flex-wrap justify-content-center gap-2">
             <a target="_blank" href="https://github.com/smartlegionlab/from-scratch-neural-networks" class="btn btn-outline-primary btn-sm">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
@@ -103,13 +103,14 @@
             <a href="/interactive/rgb-color-name-guesser-neural-network.html" target="_blank" class="btn btn-outline-warning btn-sm">Try RGB Color</a>
             <a href="/interactive/morse-decoder-neural-network.html" target="_blank" class="btn btn-outline-warning btn-sm">Try Morse Decoder</a>
             <a href="/interactive/tic-tac-toe-brain-neural-network.html" target="_blank" class="btn btn-outline-warning btn-sm">Try Tic-Tac-Toe</a>
+            <a href="/interactive/melody-generator-neural-network.html" target="_blank" class="btn btn-outline-warning btn-sm">Try Melody Generator</a>
         </div>
     </div>
 
     <div class="mb-4">
         <div class="smart-small-card">
             <p class="text-light">
-                <strong>from-scratch-neural-networks</strong> - a collection of eight independent applications. Each one implements a complete training pipeline by hand: the forward pass, error backpropagation, and weight updates with gradient descent. Everything runs client-side, so no server or build step is required.
+                <strong>from-scratch-neural-networks</strong> - a collection of nine independent applications. Each one implements a complete training pipeline by hand: the forward pass, the backward pass (backpropagation, and BPTT for the recurrent demo), and the weight updates with gradient descent. Everything runs client-side, so no server or build step is required.
             </p>
             <p class="text-light">
                 Each application is maintained in its own repository and described on its own project page below. All values rendered on screen correspond to the actual state of the network - the demos show, in real time, how a small network reorganizes its weights to solve a specific problem.
@@ -123,7 +124,8 @@
                 <a class="text-primary" href="/projects/chiptune-composer-neural-network.html">Chiptune</a> ·
                 <a class="text-primary" href="/projects/rgb-color-name-guesser-neural-network.html">RGB Color</a> ·
                 <a class="text-primary" href="/projects/morse-decoder-neural-network.html">Morse</a> ·
-                <a class="text-primary" href="/projects/tic-tac-toe-brain-neural-network.html">Tic-Tac-Toe</a>
+                <a class="text-primary" href="/projects/tic-tac-toe-brain-neural-network.html">Tic-Tac-Toe</a> ·
+                <a class="text-primary" href="/projects/melody-generator-neural-network.html">Melody Generator</a>
             </p>
         </div>
     </div>
@@ -145,6 +147,7 @@
                         <tr><td>6</td><td>RGB Color Name Guesser</td><td><code>3 → 24 → 12</code></td><td>Names any RGB color</td><td><a href="/projects/rgb-color-name-guesser-neural-network.html" class="text-primary">page</a></td><td><a href="/interactive/rgb-color-name-guesser-neural-network.html" class="text-primary" target="_blank">try it</a></td><td><a href="https://github.com/smartlegionlab/rgb-color-name-guesser-neural-network" class="text-primary" target="_blank">repo</a></td></tr>
                         <tr><td>7</td><td>Morse Decoder</td><td><code>10 → 16 → 36</code></td><td>Morse code A-Z and 0-9</td><td><a href="/projects/morse-decoder-neural-network.html" class="text-primary">page</a></td><td><a href="/interactive/morse-decoder-neural-network.html" class="text-primary" target="_blank">try it</a></td><td><a href="https://github.com/smartlegionlab/morse-decoder-neural-network" class="text-primary" target="_blank">repo</a></td></tr>
                         <tr><td>8</td><td>Tic-Tac-Toe Brain</td><td><code>27 → 48 → 32 → 9</code></td><td>Perfect Tic-Tac-Toe play</td><td><a href="/projects/tic-tac-toe-brain-neural-network.html" class="text-primary">page</a></td><td><a href="/interactive/tic-tac-toe-brain-neural-network.html" class="text-primary" target="_blank">try it</a></td><td><a href="https://github.com/smartlegionlab/tic-tac-toe-brain-neural-network" class="text-primary" target="_blank">repo</a></td></tr>
+                        <tr><td>9</td><td>Melody Generator</td><td><code>13 → 24 → 13</code></td><td>Compose melodies from a motif</td><td><a href="/projects/melody-generator-neural-network.html" class="text-primary">page</a></td><td><a href="/interactive/melody-generator-neural-network.html" class="text-primary" target="_blank">try it</a></td><td><a href="https://github.com/smartlegionlab/melody-generator-neural-network" class="text-primary" target="_blank">repo</a></td></tr>
                     </tbody>
                 </table>
             </div>
@@ -200,6 +203,11 @@
                         <img src="https://raw.githubusercontent.com/smartlegionlab/chiptune-composer-neural-network/master/data/images/chiptune-composer-neural-network.png" class="img-fluid rounded mx-auto d-block" alt="Chiptune Composer Neural Network" referrerpolicy="no-referrer">
                     </a>
                 </div>
+                <div class="col-12 col-md-6 text-center">
+                    <a href="https://raw.githubusercontent.com/smartlegionlab/melody-generator-neural-network/master/data/images/melody-generator-neural-network.png" target="_blank" class="d-block">
+                        <img src="https://raw.githubusercontent.com/smartlegionlab/melody-generator-neural-network/master/data/images/melody-generator-neural-network.png" class="img-fluid rounded mx-auto d-block" alt="Melody Generator Neural Network" referrerpolicy="no-referrer">
+                    </a>
+                </div>
             </div>
         </div>
     </div>
@@ -215,14 +223,15 @@
             <div id="collapseFeatures" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
                 <div class="accordion-body text-light">
                     <ul class="list-unstyled">
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Networks trained from scratch</strong> - plain JavaScript (sigmoid activation, backpropagation, mini-batch SGD; the Boolean, Chiptune, RGB Color, Morse and Tic-Tac-Toe apps also offer Adam as an optimizer)</li>
+                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Networks trained from scratch</strong> - plain JavaScript (sigmoid/tanh activations, backpropagation and BPTT, mini-batch SGD; the Boolean, RGB Color, Morse and Tic-Tac-Toe apps also offer Adam as an optimizer)</li>
+                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Recurrent demo</strong> - the Melody Generator app uses a from-scratch GRU (13 → 24 → 13) trained with full Backpropagation Through Time and auto-freezes at 96% note accuracy</li>
                         <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Interactive input</strong> - draw, type, flip values, press a telegraph key, play a board game, and watch predictions update live</li>
                         <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Live visualization</strong> - neurons rendered as pulsing orbs whose brightness reflects activation; synapse lines show weight sign and magnitude; loss graphs and decision maps reflect real training dynamics</li>
                         <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Policy learning</strong> - the Tic-Tac-Toe app (27 → 48 → 32 → 9) learns a perfect policy from every reachable position labeled by a minimax teacher and never loses</li>
                         <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Multi-head output</strong> - the Chiptune app predicts both the next pitch class and a per-bar rhythm groove</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Audio</strong> - a native Web Audio API engine (no samples) for chiptune with WAV recording, and synthesized telegraph key sounds (dit, dah, key click) for the Morse app</li>
+                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Audio</strong> - a native Web Audio API engine (no samples) for chiptune with WAV recording, synthesized telegraph key sounds (dit, dah, key click) for the Morse app, and a melody synthesizer with ADSR envelopes for the Melody Generator app</li>
                         <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Debug console</strong> - the Tic-Tac-Toe app logs live training diagnostics and every move with its top-3 candidates, with one-click copy</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Auto-stop at the learning target</strong> - the Boolean, RGB Color, Morse and Tic-Tac-Toe apps freeze the weights the moment training reaches the target</li>
+                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Auto-stop at the learning target</strong> - the Boolean, RGB Color, Morse, Tic-Tac-Toe and Melody Generator apps freeze the weights the moment training reaches the target</li>
                         <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Model persistence</strong> - every app can export its trained weights to a JSON file and import them back</li>
                         <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Responsive layout</strong> - the interfaces adapt for desktop, tablet, and mobile, including touch drawing</li>
                         <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Built-in Help and About dialogs</strong> - in every application</li>
@@ -239,7 +248,7 @@
             </h2>
             <div id="collapseGettingStarted" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
                 <div class="accordion-body text-light">
-                    <p class="text-light">Each of the eight applications is now maintained in its <strong>own standalone repository</strong> listed in the Applications table above. To run any of them, clone that repository and serve its folder over HTTP:</p>
+                    <p class="text-light">Each of the nine applications is now maintained in its <strong>own standalone repository</strong> listed in the Applications table above. To run any of them, clone that repository and serve its folder over HTTP:</p>
                     <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 git clone https://github.com/smartlegionlab/&lt;repo-name&gt;.git
 cd &lt;repo-name&gt;
