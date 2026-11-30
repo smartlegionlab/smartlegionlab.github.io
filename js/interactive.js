@@ -43,14 +43,20 @@
         return html;
     }
 
+    function matchesFilter(p, v) {
+        const w = v.replace(/^@/, '');
+        const type = (p.type || '').toLowerCase();
+        const owner = (p.owner || '').toLowerCase();
+        const author = (p.author || '').toLowerCase();
+        return type === v || type === w || owner === v || owner === w || author === v || author === w;
+    }
+
     function getFiltered() {
         let list = data.slice();
         if (currentFilter !== 'all') {
             const v = currentFilter.toLowerCase();
             list = list.filter(function (p) {
-                return (p.type || '').toLowerCase() === v
-                    || (p.owner || '').toLowerCase() === v
-                    || (p.author || '').toLowerCase() === v;
+                return matchesFilter(p, v);
             });
         }
         if (searchQuery) {

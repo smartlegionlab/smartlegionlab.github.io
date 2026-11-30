@@ -34,24 +34,30 @@
         return '<i class="bi ' + classes + '" aria-hidden="true"></i>';
     }
 
+    function matchesFilter(p, v) {
+        const w = v.replace(/^@/, '');
+        const owner = (p.owner || '').toLowerCase();
+        const author = (p.author || '').toLowerCase();
+        const lang = (p.lang || '').toLowerCase();
+        const github = (p.github || '').toLowerCase();
+        return owner === v || owner === w || author === v || author === w || lang === v || lang === w || github === v || github === w;
+    }
+
     function getFiltered() {
         let list = data.slice();
         if (currentFilter !== 'all') {
             const v = currentFilter.toLowerCase();
             list = list.filter(function (p) {
-                return p.owner.toLowerCase() === v
-                    || p.author.toLowerCase() === v
-                    || p.lang.toLowerCase() === v
-                    || p.github.toLowerCase() === v;
+                return matchesFilter(p, v);
             });
         }
         if (searchQuery) {
             const q = searchQuery.toLowerCase();
             list = list.filter(function (p) {
-                return p.title.toLowerCase().indexOf(q) !== -1
-                    || p.description.toLowerCase().indexOf(q) !== -1
-                    || p.author.toLowerCase().indexOf(q) !== -1
-                    || p.tags.some(function (t) { return t.toLowerCase().indexOf(q) !== -1; });
+                return (p.title || '').toLowerCase().indexOf(q) !== -1
+                    || (p.description || '').toLowerCase().indexOf(q) !== -1
+                    || (p.author || '').toLowerCase().indexOf(q) !== -1
+                    || (p.tags || []).some(function (t) { return t.toLowerCase().indexOf(q) !== -1; });
             });
         }
         return list;
@@ -76,7 +82,7 @@
             '<p class="mb-0 text-center small">' + esc(p.description) + '</p></div>';
 
         let tags = '';
-        p.tags.forEach(function (t) {
+        (p.tags || []).forEach(function (t) {
             tags += '<span class="badge bg-primary custom-style">' + esc(t) + '</span> ';
         });
         const tagsBlock = '<div class="badges mb-3">' + tags + '</div>';

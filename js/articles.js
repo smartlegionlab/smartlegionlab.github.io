@@ -34,13 +34,19 @@
         return '<i class="bi ' + classes + '" aria-hidden="true"></i>';
     }
 
+    function matchesFilter(p, v) {
+        const w = v.replace(/^@/, '');
+        const owner = (p.owner || '').toLowerCase();
+        const author = (p.author || '').toLowerCase();
+        return owner === v || owner === w || author === v || author === w;
+    }
+
     function getFiltered() {
         let list = data.slice();
         if (currentFilter !== 'all') {
             const v = currentFilter.toLowerCase();
             list = list.filter(function (p) {
-                return (p.owner || '').toLowerCase() === v
-                    || (p.author || '').toLowerCase() === v;
+                return matchesFilter(p, v);
             });
         }
         if (searchQuery) {
