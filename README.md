@@ -162,10 +162,10 @@ A curated list of articles and blog posts published on Dev.to and other platform
 
 ---
 
-### 9. About & Team
+### 9. About
 An overview of the team behind Smart Legion Lab.
 
-![Team Page Screenshot](https://github.com/smartlegionlab/smartlegionlab.github.io/blob/master/data/images/team.png)
+![Team Page Screenshot](https://github.com/smartlegionlab/smartlegionlab.github.io/blob/master/data/images/about.png)
 
 **Content:**
 - **Team Profiles**:

@@ -177,9 +177,9 @@
                 ]
             },
             {
-                name: 'team',
-                label: 'Team',
-                url: 'https://smartlegionlab.com/team.html',
+                name: 'about',
+                label: 'About',
+                url: 'https://smartlegionlab.com/about.htm',
                 description: 'People behind Smart Legion Lab.',
                 moons: [
                     { label: 'Smart Legion Lab profile', url: 'https://smartlegionlab.com/profiles/smartlegionlab.html' }
