@@ -38,15 +38,14 @@
 
 ## About the Website
 
-Smart Legion Lab is a software research and development laboratory founded by Alexander Suvorov and his team. This website serves as the central hub for all lab activities, presenting:
+Smart Legion Lab is a software research and development laboratory founded by Alexander Suvorov. This website serves as the central hub for all lab activities, presenting:
 
-- **116+ open-source projects** across multiple programming languages
-- **36+ libraries**
-- **4 foundational research paradigms** with DOI publications
-- **9 cross-platform ecosystems** (Smart Passwords, 2FA Management, NP Problem, etc.)
-- **67+ applications** (Desktop, Web, Mobile, CLI, Telegram Bots)
+- **93+ open-source projects** across multiple programming languages
+- **35+ libraries**
+- **4+ foundational research paradigms** with DOI publications
+- **8+ cross-platform ecosystems** (Smart Passwords, 2FA Management, NP Problem, etc.)
+- **50+ applications** (Desktop, Web, Mobile, CLI, Telegram Bots)
 - **Interactive browser demos** - neural networks (logic gates, digits, X/O, gender, chiptune, RGB colors, Morse, tic-tac-toe, melody), games (Tanks, Tetris, Linux Quest) and utilities that run live in the browser with zero setup
-- **Team of two** (Alexander Suvorov Sr. & Jr.)
 
 The site is designed to be a **static, secure, and comprehensive** showcase that requires **no database**, **no backend**, and can be hosted **anywhere** with zero maintenance overhead.
 
@@ -163,14 +162,9 @@ A curated list of articles and blog posts published on Dev.to and other platform
 ---
 
 ### 9. About
-An overview of the team behind Smart Legion Lab.
+Smart Legion Lab.
 
-![Team Page Screenshot](https://github.com/smartlegionlab/smartlegionlab.github.io/blob/master/data/images/about.png)
-
-**Content:**
-- **Team Profiles**:
-  - **Alexander Suvorov (Sr.)** - Founder, Chief Systems Architect & Researcher
-  - **Alexander Suvorov (Jr.)** - Full-Stack Python/Django Developer
+![About Page Screenshot](https://github.com/smartlegionlab/smartlegionlab.github.io/blob/master/data/images/about.png)
 
 ---
 
