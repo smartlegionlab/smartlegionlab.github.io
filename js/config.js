@@ -174,9 +174,9 @@ const CONFIG = {
         {
             type: "Game",
             title: "Tanks",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            owner: "aixandrolab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            owner: "smartlegionlab",
             description: "A retro <strong>Battle City</strong>-style tank game: <strong>35 levels</strong>, 4 enemy types, 4 power-ups, and 2-player co-op.",
             features: [
                 { icon: "bi-controller", label: "1-2 players" },
@@ -185,14 +185,14 @@ const CONFIG = {
                 { icon: "bi-stars", label: "4 power-ups" }
             ],
             tryLink: "/interactive/tanks.html",
-            repo: "https://github.com/smartlegionlab/smartlegionlab.github.io"
+            repo: "https://github.com/smartlegionlab/"
         },
         {
             type: "Game",
             title: "Tetris",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            owner: "aixandrolab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            owner: "smartlegionlab",
             description: "Classic block-stacking puzzle in pure JavaScript: <strong>7-bag randomizer</strong>, hold, ghost piece, levels and a local high score.",
             features: [
                 { icon: "bi-collection", label: "7-bag random" },
@@ -201,14 +201,14 @@ const CONFIG = {
                 { icon: "bi-trophy", label: "Local best" }
             ],
             tryLink: "/interactive/tetris.html",
-            repo: "https://github.com/smartlegionlab/smartlegionlab.github.io"
+            repo: "https://github.com/smartlegionlab/"
         },
         {
             type: "Game",
             title: "Linux Quest",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            owner: "aixandrolab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            owner: "smartlegionlab",
             description: "A terminal-based training quest: <strong>18 missions</strong> using real Linux commands, XP, ranks and 3 difficulty levels.",
             features: [
                 { icon: "bi-terminal", label: "Terminal" },
@@ -217,7 +217,7 @@ const CONFIG = {
                 { icon: "bi-trophy", label: "3 difficulties" }
             ],
             tryLink: "/interactive/linux-quest.html",
-            repo: "https://github.com/smartlegionlab/smartlegionlab.github.io"
+            repo: "https://github.com/smartlegionlab/"
         }
     ],
     ARTICLES: [
@@ -402,15 +402,6 @@ const CONFIG = {
             eco: 1,
             viewLink: "/ecosystems/neural-networks-ecosystem.html"
         },
-        {
-            title: "ToDO Ecosystem",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            owner: "aixandrolab",
-            description: "ToDO list apps - One Place == All Tasks - Cross-Platform",
-            apps: 4,
-            viewLink: "/ecosystems/todo-ecosystem.html"
-        }
     ],
     APPLICATIONS: [
         {
@@ -963,193 +954,6 @@ const CONFIG = {
             tags: ["todo-manager", "linux", "js"],
             viewLink: "/projects/smart-todo-app-local.html",
             github: "https://github.com/smartlegionlab/smart-todo-app-local"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Web",
-            title: "Simple Social Network",
-            description: "Simple Social Network is a Django-based web application that provides real-time messaging, friendship management, user profiles, and two-factor authentication. The platform is designed for secure communication and social interaction with a modern, dark-themed interface.",
-            tags: ["social-network", "communication", "python"],
-            viewLink: "/projects/simple-social-network.html",
-            github: "https://github.com/aixandrolab/simple-social-network"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Desktop",
-            title: "Smart Bug Tracker",
-            description: "Smart Bug Tracker is a comprehensive desktop application built with Python and PyQt5 that enables efficient bug tracking, test management, and project organization. It supports role-based workflows for both developers and testers within a version-controlled environment.",
-            tags: ["bug-tracking", "linux", "python"],
-            viewLink: "/projects/smart-bug-tracker.html",
-            github: "https://github.com/aixandrolab/smart-bug-tracker"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "CLI",
-            title: "GitHub Repos Downloader",
-            description: "A powerful command-line tool to clone and archive all public repositories from any GitHub user. Features beautiful console output, progress tracking, and automated archiving.",
-            tags: ["repository-downloader", "github", "python"],
-            viewLink: "/projects/github-repos-downloader.html",
-            github: "https://github.com/aixandrolab/github-repos-downloader"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Mobile",
-            title: "Smart Guitar Tuner Android",
-            description: "A professional guitar tuning application that allows you to create custom tunings and record your own string reference sounds. Perfect for guitarists using alternate tunings (Drop D, Open G, DADGAD, etc.) or wanting personalized practice tools.",
-            tags: ["guitar-tuner", "android", "kotlin"],
-            viewLink: "/projects/smart-guitar-tuner-android.html",
-            github: "https://github.com/aixandrolab/smart-guitar-tuner-android"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "CLI",
-            title: "CLI Files Manager",
-            description: "A comprehensive, powerful command-line file management tool with advanced features for Linux.",
-            tags: ["files-manager", "linux", "python"],
-            viewLink: "/projects/cli-files-manager.html",
-            github: "https://github.com/aixandrolab/cli-files-manager"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "CLI",
-            title: "CLI ToDo Manager",
-            description: "CLI ToDo Manager is a powerful command-line task management application with support for priorities, deadlines, system notifications, and a beautiful colorful interface.",
-            tags: ["todo-manager", "linux", "python"],
-            viewLink: "/projects/cli-todo-manager.html",
-            github: "https://github.com/aixandrolab/cli-todo-manager"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Web",
-            title: "ToDo app Web Version",
-            description: "TODO App web - simple, comfortable and affordable web-application for keeping and completing your tasks.",
-            tags: ["todo-manager", "web-app", "python"],
-            viewLink: "/projects/todo-app-web-version.html",
-            github: "https://github.com/aixandrolab/todo_app_web_version"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Mobile",
-            title: "Android Todo App",
-            description: "A simple yet powerful task management application with full CRUD operations, priority system, deadline reminders, and persistent local storage.",
-            tags: ["todo-manager", "mobile", "kotlin"],
-            viewLink: "/projects/android-todo-app.html",
-            github: "https://github.com/aixandrolab/android-todo-app"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Bot",
-            title: "Get SSH IP",
-            description: "Get SSH IP - Telegram Bot for get a command for connect to your SSH server",
-            tags: ["ssh", "telegram", "python"],
-            viewLink: "/projects/get-ssh-ip.html",
-            github: "https://github.com/aixandrolab/get_ssh_ip"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Mobile",
-            title: "Smart Notebook",
-            description: "A powerful, feature-rich note-taking application for Android built with Kotlin.",
-            tags: ["note-management", "android", "kotlin"],
-            viewLink: "/projects/smart-notebook.html",
-            github: "https://github.com/aixandrolab/smart-notebook"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Mobile",
-            title: "QR Code Scanner",
-            description: "A simple and fast QR code scanner application with orange-black theme, copy-to-clipboard functionality, and GitHub integration.",
-            tags: ["qr-scanner", "android", "kotlin"],
-            viewLink: "/projects/qr-code-scanner.html",
-            github: "https://github.com/aixandrolab/qr-code-scanner"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "CLI",
-            title: "GitHub Explorer",
-            description: "Discover GitHub developers and repositories with style",
-            tags: ["qithub", "linux", "python"],
-            viewLink: "/projects/github-explorer.html",
-            github: "https://github.com/aixandrolab/github-explorer"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "CLI",
-            title: "GitHub Open Repos Copy Manager",
-            description: "A powerful command-line tool to clone and archive all public repositories from any GitHub user. Features beautiful console output, progress tracking, and automated archiving.",
-            tags: ["github-repos", "linux", "python"],
-            viewLink: "/projects/github-open-repos-copy-manager.html",
-            github: "https://github.com/aixandrolab/github-open-repos-copy-manager"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Desktop",
-            title: "Modern Calculator",
-            description: "A beautiful and functional calculator built with PyQt6, featuring a modern dark theme, keyboard shortcuts, and scientific notation support.",
-            tags: ["math", "linux", "python"],
-            viewLink: "/projects/calculator.html",
-            github: "https://github.com/aixandrolab/calculator"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Desktop",
-            title: "Old Snake Game",
-            description: "A modern, visually enhanced remake of the classic Snake arcade game built with Python and Pygame. Features smooth controls, beautiful graphics, sound effects, and a persistent leaderboard system.",
-            tags: ["game", "linux", "python"],
-            viewLink: "/projects/snake.html",
-            github: "https://github.com/aixandrolab/snake"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "CLI",
-            title: "GitHub Informer",
-            description: "GitHub Informer is a simple yet effective tool that retrieves public repository information for any GitHub user. It provides an easy-to-use interface to access repository data including metadata, statistics, and other relevant information from GitHub's REST API.",
-            tags: ["github-api", "linux", "python"],
-            viewLink: "/projects/githubinformer.html",
-            github: "https://github.com/aixandrolab/githubinformer"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "CLI",
-            title: "QR Codes Generator",
-            description: "A simple command-line QR code generator for text and URLs.",
-            tags: ["qr-generator", "linux", "python"],
-            viewLink: "/projects/qr-codes-gen.html",
-            github: "https://github.com/aixandrolab/qr-codes-gen"
         }
     ],
     LIBRARIES: [
@@ -1574,18 +1378,6 @@ const CONFIG = {
             viewLink: "/projects/django-smart-dynamic-path.html",
             github: "https://github.com/smartlegionlab/django-smart-dynamic-path",
             links: [{ label: "PyPi", href: "https://pypi.org/project/django-smart-dynamic-path/" }]
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Python",
-            title: "outputdecorator",
-            description: "Output Decorator is a lightweight Python library designed to enhance CLI application output with professional text decoration. It automatically adapts to your terminal width and provides simple methods for creating visually appealing formatted output.",
-            tags: ["text-decorator", "pypi", "python"],
-            viewLink: "/projects/outputdecorator.html",
-            github: "https://github.com/aixandrolab/outputdecorator",
-            links: [{ label: "PyPi", href: "https://pypi.org/project/outputdecorator/" }]
         }
     ],
     PROJECTS: [
@@ -2845,306 +2637,6 @@ const CONFIG = {
             viewLink: "/projects/deterministic-game-engine-report.html",
             github: "https://github.com/smartlegionlab/deterministic-game-engine-report",
             links: [{ label: "DOI", href: "https://doi.org/10.5281/zenodo.17383447" }]
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "HTML",
-            langColor: "#6f42c1",
-            langDark: false,
-            title: "aixandrolab.github.io",
-            description: "Modern, self-updating technical portfolio showcasing expertise in Full-Stack Python/Django development, cross-platform ecosystems, and open-source contributions. This isn't just a static site it's a fully automated ecosystem that fetches live data and builds itself daily.",
-            tags: ["web-app", "portfolio", "tech-site"],
-            viewLink: "/projects/aixandrolab.github.io.html",
-            github: "https://github.com/aixandrolab/aixandrolab.github.io",
-            links: [{ label: "Website", href: "https://aixandrolab.ru" }]
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "HTML",
-            langColor: "#6f42c1",
-            langDark: false,
-            title: "simple-social-network",
-            description: "Simple Social Network is a Django-based web application that provides real-time messaging, friendship management, user profiles, and two-factor authentication. The platform is designed for secure communication and social interaction with a modern, dark-themed interface.",
-            tags: ["friends", "social-network", "social"],
-            viewLink: "/projects/simple-social-network.html",
-            github: "https://github.com/aixandrolab/simple-social-network"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Kotlin",
-            langColor: "#7F52FF",
-            langDark: false,
-            title: "qr-code-scanner",
-            description: "A simple and fast QR code scanner application with orange-black theme, copy-to-clipboard functionality, and GitHub integration.",
-            tags: ["qr-code-scanner", "scanner", "qr-code"],
-            viewLink: "/projects/qr-code-scanner.html",
-            github: "https://github.com/aixandrolab/qr-code-scanner"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Markdown",
-            langColor: "#6f42c1",
-            langDark: false,
-            title: "aixandrolab",
-            description: "Full-Stack Python/Django Developer",
-            tags: ["portfolio", "github", "tech-portfolio"],
-            viewLink: "/projects/aixandrolab.html",
-            github: "https://github.com/aixandrolab/aixandrolab"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Kotlin",
-            langColor: "#7F52FF",
-            langDark: false,
-            title: "android-todo-app",
-            description: "A simple yet powerful task management application with full CRUD operations, priority system, deadline reminders, and persistent local storage.",
-            tags: ["todo-app", "mobile", "task-manager"],
-            viewLink: "/projects/android-todo-app.html",
-            github: "https://github.com/aixandrolab/android-todo-app"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Python",
-            langColor: "#3572A5",
-            langDark: false,
-            title: "cli-todo-manager",
-            description: "CLI ToDo Manager is a powerful command-line task management application with support for priorities, deadlines, system notifications, and a beautiful colorful interface.",
-            tags: ["todo-manager", "console-app", "task-manager"],
-            viewLink: "/projects/cli-todo-manager.html",
-            github: "https://github.com/aixandrolab/cli-todo-manager"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Python",
-            langColor: "#3572A5",
-            langDark: false,
-            title: "github-explorer",
-            description: "GitHub Explorer is a powerful CLI tool that provides comprehensive information about GitHub users and their repositories with a beautiful, color-coded interface.",
-            tags: ["github-api", "github", "repositories"],
-            viewLink: "/projects/github-explorer.html",
-            github: "https://github.com/aixandrolab/github-explorer"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Python",
-            langColor: "#3572A5",
-            langDark: false,
-            title: "cli-files-manager",
-            description: "A comprehensive, powerful command-line file management tool with advanced features for Linux.",
-            tags: ["file-manager", "files", "console-app"],
-            viewLink: "/projects/cli-files-manager.html",
-            github: "https://github.com/aixandrolab/cli-files-manager"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Python",
-            langColor: "#3572A5",
-            langDark: false,
-            title: "github-open-repos-copy-manager",
-            description: "A powerful command-line tool to clone and archive all public repositories from any GitHub user. Features beautiful console output, progress tracking, and automated archiving.",
-            tags: ["github-api", "download", "console-app"],
-            viewLink: "/projects/github-open-repos-copy-manager.html",
-            github: "https://github.com/aixandrolab/github-open-repos-copy-manager"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Python",
-            langColor: "#3572A5",
-            langDark: false,
-            title: "calculator",
-            description: "A beautiful and functional calculator built with PyQt6, featuring a modern dark theme, keyboard shortcuts, and scientific notation support.",
-            tags: ["calculator", "math", "linux-app"],
-            viewLink: "/projects/calculator.html",
-            github: "https://github.com/aixandrolab/calculator"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Python",
-            langColor: "#3572A5",
-            langDark: false,
-            title: "web_app_tg_bot",
-            description: "A Telegram bot that provides local and public IP addresses with web access URLs.",
-            tags: ["web-app-telegram-bot", "telegram", "telegram_bot"],
-            viewLink: "/projects/web-app-tg-bot.html",
-            github: "https://github.com/aixandrolab/web_app_tg_bot"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Python",
-            langColor: "#3572A5",
-            langDark: false,
-            title: "snake",
-            description: "A modern, visually enhanced remake of the classic Snake arcade game built with Python and Pygame. Features smooth controls, beautiful graphics, sound effects, and a persistent leaderboard system.",
-            tags: ["game", "python-game", "pygame"],
-            viewLink: "/projects/snake.html",
-            github: "https://github.com/aixandrolab/snake"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Python",
-            langColor: "#3572A5",
-            langDark: false,
-            title: "githubinformer",
-            description: "GitHub Informer is a simple yet effective tool that retrieves public repository information for any GitHub user. It provides an easy-to-use interface to access repository data including metadata, statistics, and other relevant information from GitHub's REST API.",
-            tags: ["github", "github-api", "githubinformer"],
-            viewLink: "/projects/githubinformer.html",
-            github: "https://github.com/aixandrolab/githubinformer"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Python",
-            langColor: "#3572A5",
-            langDark: false,
-            title: "qr-codes-gen",
-            description: "A simple command-line QR code generator for text and URLs.",
-            tags: ["qr-code", "generator", "qr-code-generator"],
-            viewLink: "/projects/qr-codes-gen.html",
-            github: "https://github.com/aixandrolab/qr-codes-gen"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Python",
-            langColor: "#3572A5",
-            langDark: false,
-            title: "outputdecorator",
-            description: "Output Decorator is a lightweight Python library designed to enhance CLI application output with professional text decoration. It automatically adapts to your terminal width and provides simple methods for creating visually appealing formatted output.",
-            tags: ["python", "console", "console-decorator"],
-            viewLink: "/projects/outputdecorator.html",
-            github: "https://github.com/aixandrolab/outputdecorator"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Kotlin",
-            langColor: "#7F52FF",
-            langDark: false,
-            title: "smart-guitar-tuner-android",
-            description: "A professional guitar tuning application that allows you to create custom tunings and record your own string reference sounds. Perfect for guitarists using alternate tunings (Drop D, Open G, DADGAD, etc.) or wanting personalized practice tools.",
-            tags: ["guitar-tuner", "mobile", "guitar"],
-            viewLink: "/projects/smart-guitar-tuner-android.html",
-            github: "https://github.com/aixandrolab/smart-guitar-tuner-android"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Python",
-            langColor: "#3572A5",
-            langDark: false,
-            title: "smart-bug-tracker",
-            description: "Smart Bug Tracker is a comprehensive desktop application built with Python and PyQt5 that enables efficient bug tracking, test management, and project organization. It supports role-based workflows for both developers and testers within a version-controlled environment.",
-            tags: ["bug-tracking", "roles", "tracking"],
-            viewLink: "/projects/smart-bug-tracker.html",
-            github: "https://github.com/aixandrolab/smart-bug-tracker"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Python",
-            langColor: "#3572A5",
-            langDark: false,
-            title: "github-repos-downloader",
-            description: "A powerful Python utility for automating comprehensive backups of your GitHub repositories and gists. This tool downloads your code as .zip archives for safe keeping, with parallel processing for speed and detailed reporting for insight.",
-            tags: ["github-api", "download", "repositories"],
-            viewLink: "/projects/github-repos-downloader.html",
-            github: "https://github.com/aixandrolab/github-repos-downloader"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Python",
-            langColor: "#3572A5",
-            langDark: false,
-            title: "official_tg_bot",
-            description: "A sophisticated personal Telegram bot built with Python and aiogram that serves as an interactive portfolio and professional introduction for a Full-stack Python/Django Developer.",
-            tags: ["telegram-bot", "telegram", "bot"],
-            viewLink: "/projects/official-tg-bot.html",
-            github: "https://github.com/aixandrolab/official_tg_bot"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Python",
-            langColor: "#3572A5",
-            langDark: false,
-            title: "get_ssh_ip",
-            description: "Get SSH IP - Telegram Bot for get a command for connect to your SSH server",
-            tags: ["telegram-bot", "telegram", "ssh"],
-            viewLink: "/projects/get-ssh-ip.html",
-            github: "https://github.com/aixandrolab/get_ssh_ip"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Python",
-            langColor: "#3572A5",
-            langDark: false,
-            title: "todo_tg_bot",
-            description: "ToDo TG Bot - simple and comfortable Telegram bot for keep your tasks for a day :)",
-            tags: ["telegram-bot", "telegram", "todo-manager"],
-            viewLink: "/projects/todo-tg-bot.html",
-            github: "https://github.com/aixandrolab/todo_tg_bot"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "HTML",
-            langColor: "#6f42c1",
-            langDark: false,
-            title: "todo_app_web_version",
-            description: "TODO App web - simple, comfortable and affordable web-application for keeping and completing your tasks.",
-            tags: ["django-app", "task-manager", "todo-manager"],
-            viewLink: "/projects/todo-app-web-version.html",
-            github: "https://github.com/aixandrolab/todo_app_web_version"
-        },
-        {
-            owner: "aixandrolab",
-            author: "Alexander Suvorov Jr.",
-            authorLink: "/profiles/aixandrolab.html",
-            lang: "Kotlin",
-            langColor: "#6f42c1",
-            langDark: false,
-            title: "smart-notebook",
-            description: "A powerful, feature-rich note-taking application for Android built with Kotlin.",
-            tags: ["smart-notebook", "mobile-app", "android-app"],
-            viewLink: "/projects/smart-notebook.html",
-            github: "https://github.com/aixandrolab/smart-notebook"
         }
     ],
     PROFILES: [
@@ -3154,13 +2646,6 @@ const CONFIG = {
             github: "smartlegionlab",
             orcid: "0009-0006-3427-9611",
             career_start: 2011
-        },
-        {
-            id: "alexander-suvorov-jr",
-            name: "Alexander Suvorov Jr.",
-            github: "aixandrolab",
-            orcid: "0009-0006-3427-9611",
-            career_start: 2020
         }
     ],
     ZENODO_RECORDS: {
@@ -3197,5 +2682,5 @@ const CONFIG = {
             }
         }
     },
-    VERSION: "v7.7.8"
+    VERSION: "v7.8.0"
 };

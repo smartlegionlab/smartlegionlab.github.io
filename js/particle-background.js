@@ -44,7 +44,6 @@ class ParticleBackground {
             'SHA-256', 'TOTP', '2FA', 'Cryptography',
             'Smart Legion Lab',
             'Alexander Suvorov Sr.',
-            'Alexander Suvorov Jr.',
             'Independent Researcher',
             'Computer Science',
             'Open Source',

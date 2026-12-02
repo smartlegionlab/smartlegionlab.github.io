@@ -22,7 +22,7 @@
  *
  * Profile-scoped keys (profile id or github handle):
  *   <profileId>.projects ... <profileId>.experience
- *   smartlegionlab.libraries  aixandrolab.applications ...
+ *   smartlegionlab.libraries  ...
  *
  * Metric keys ("1.9K"/"12M"):
  *   <zenodoKey>.unique_views | total_views | unique_downloads |

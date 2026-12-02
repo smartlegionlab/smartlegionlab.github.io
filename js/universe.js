@@ -182,8 +182,7 @@
                 url: 'https://smartlegionlab.com/team.html',
                 description: 'People behind Smart Legion Lab.',
                 moons: [
-                    { label: 'Smart Legion Lab profile', url: 'https://smartlegionlab.com/profiles/smartlegionlab.html' },
-                    { label: 'Aixandrolab profile', url: 'https://smartlegionlab.com/profiles/aixandrolab.html' }
+                    { label: 'Smart Legion Lab profile', url: 'https://smartlegionlab.com/profiles/smartlegionlab.html' }
                 ]
             },
             {
@@ -267,14 +266,13 @@
     const modalGoBtn = document.getElementById('modalGoBtn');
     const modalBackBtn = document.getElementById('modalBackBtn');
 
-    const historyData = { 'Aixandrolab': [], 'SmartLegionLab': [], 'You': [] };
-    const userColors = { 'Aixandrolab': '#7aa2ff', 'SmartLegionLab': '#4d96ff', 'You': '#0d6efd' };
+    const historyData = { 'SmartLegionLab': [], 'You': [] };
+    const userColors = { 'SmartLegionLab': '#4d96ff', 'You': '#0d6efd' };
     const userInfo = {
-        'Aixandrolab': { name: 'Aixandrolab', url: 'https://github.com/aixandrolab', description: 'AI researcher and developer' },
         'SmartLegionLab': { name: 'Smart Legion Lab', url: 'https://github.com/smartlegionlab', description: 'Open source community' },
         'You': { name: 'You', url: '#', description: 'Space traveler' }
     };
-    let historyOpen = { 'You': true, 'Aixandrolab': false, 'SmartLegionLab': false };
+    let historyOpen = { 'You': true, 'SmartLegionLab': false };
 
     let historyEntryCounter = 0, clickTimer = null, clickTarget = null;
     document.getElementById('currentYear').textContent = new Date().getFullYear();
@@ -301,7 +299,7 @@
         const accordion = document.getElementById('historyAccordion');
         if (!accordion) return;
         let html = '';
-        const userNames = ['You', 'Aixandrolab', 'SmartLegionLab'];
+        const userNames = ['You', 'SmartLegionLab'];
         userNames.forEach(name => {
             const entries = historyData[name] || [];
             const color = userColors[name] || '#ffffff';
@@ -866,9 +864,6 @@
     }
 
     function createUsers() {
-        const u1 = createShuttle(0x7aa2ff, 'Aixandrolab');
-        u1.userData = { name: 'Aixandrolab', color: 0x7aa2ff, speed: 0.018, isPlayer: false, phase: 'fly', currentTarget: null, lastTarget: null, isUser: true, label: 'Aixandrolab', url: 'https://github.com/aixandrolab', description: 'AI researcher and developer' };
-        u1.position.copy(getRandomSectionPosition()); scene.add(u1); ships.push(u1); clickableObjects.push(u1);
 
         const u2 = createShuttle(0x4d96ff, 'SmartLegionLab');
         u2.userData = { name: 'SmartLegionLab', color: 0x4d96ff, speed: 0.016, isPlayer: false, phase: 'fly', currentTarget: null, lastTarget: null, isUser: true, label: 'SmartLegionLab', url: 'https://github.com/smartlegionlab', description: 'Open source community' };
