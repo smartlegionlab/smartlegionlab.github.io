@@ -179,7 +179,7 @@
             {
                 name: 'about',
                 label: 'About',
-                url: 'https://smartlegionlab.com/about.htm',
+                url: 'https://smartlegionlab.com/about.html',
                 description: 'People behind Smart Legion Lab.',
                 moons: [
                     { label: 'Smart Legion Lab profile', url: 'https://smartlegionlab.com/profiles/smartlegionlab.html' }
