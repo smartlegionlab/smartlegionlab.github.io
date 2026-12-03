@@ -355,6 +355,10 @@
         function typeText(span, text, speed, done) {
             var i = 0;
             function tick() {
+                if (stopped) {
+                    if (done) done();
+                    return;
+                }
                 if (i <= text.length) {
                     span.textContent = text.slice(0, i);
                     i++;
