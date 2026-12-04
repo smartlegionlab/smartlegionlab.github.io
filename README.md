@@ -1,4 +1,4 @@
-# Smart Legion Lab - Official Website <sup>v7.8.2</sup>
+# Smart Legion Lab - Official Website <sup>v7.8.3</sup>
 
 [![Live Site](https://img.shields.io/badge/Official%20Site-smartlegionlab.com-blue)](https://smartlegionlab.com)
 [![GitHub license](https://img.shields.io/github/license/smartlegionlab/smartlegionlab.github.io)](https://github.com/smartlegionlab/smartlegionlab.github.io/blob/master/LICENSE)
