@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About · Smart Legion Lab</title>
     <meta name="description" content="Smart Legion Lab designs and builds cross‑platform ecosystems - from web and desktop to mobile and CLI. Full‑stack development with 15+ years of expertise - delivering projects from concept to production.">
     <meta name="author" content="Alexander Suvorov Sr.">
@@ -19,7 +20,7 @@
     <meta name="twitter:title" content="About · Smart Legion Lab">
     <meta name="twitter:description" content="Smart Legion Lab designs and builds cross‑platform ecosystems - from web and desktop to mobile and CLI. Full‑stack development with 15+ years of expertise - delivering projects from concept to production.">
     <meta name="theme-color" content="#0d1117">
-    <link href="css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="uikit/css/uikit.min.css" rel="stylesheet">
     <link href="css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -33,16 +34,16 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
-            <a href="/" class="nav-logo">
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
+            <a href="/" class="nav-logo" aria-label="View Home page">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
 
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-light" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -61,34 +62,20 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">
-        <i class="bi bi-x-lg" aria-hidden="true"></i>
-    </button>
-
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item active"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li class="uk-active"><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -101,103 +88,78 @@
 </button>
 
 <main class="container custom-margin-top">
-        <h1 class="text-center text-primary"><img alt="logo" src="/android-chrome-192x192.png" style="width: 48px"> Smart Legion Lab</h1>
 
-        <p class="text-center small text-muted">
-            <strong>Smart Legion Lab</strong> designs and builds cross‑platform
-        <a href="/ecosystems.html" class="text-decoration-none">ecosystems</a> -
-        from <a href="/applications.html">web</a>
-        and <a href="/applications.html">desktop</a> to
-        <a href="/applications.html">mobile</a> and
-        <a href="/applications.html">CLI</a>.
-            Full‑stack <a href="/applications.html">development</a> with 15+ years of
-        <a href="/profiles/smartlegionlab.html">expertise</a> - delivering
-        <a href="/projects.html" class="text-decoration-none">projects</a> from concept to
-        <a href="/applications.html" class="text-decoration-none">production</a>.
+    <h1 class="uk-text-center text-primary"><img alt="logo" src="/android-chrome-192x192.png" style="width: 48px"> Smart Legion Lab</h1>
+
+    <p class="uk-text-center small text-muted">
+        <strong>Smart Legion Lab</strong> designs and builds cross‑platform
+        <a href="/ecosystems.html" class="text-primary">ecosystems</a> -
+        from <a href="/applications.html" class="text-primary">web</a>
+        and <a href="/applications.html" class="text-primary">desktop</a> to
+        <a href="/applications.html" class="text-primary">mobile</a> and
+        <a href="/applications.html" class="text-primary">CLI</a>.
+        Full‑stack <a href="/applications.html" class="text-primary">development</a> with 15+ years of
+        <a href="/profiles/smartlegionlab.html" class="text-primary">expertise</a> - delivering
+        <a href="/projects.html" class="text-primary">projects</a> from concept to
+        <a href="/applications.html" class="text-primary">production</a>.
     </p>
-    <p class="text-center small text-muted">
+
+    <p class="uk-text-center small text-muted">
         <strong>We conduct independent research</strong> in fundamental computer science,
-        information theory, and computational complexity. <a href="/profiles/smartlegionlab.html">Authors</a> of groundbreaking
-        <a href="/research.html">paradigms</a> including
-            <a href="/research/pointer-based-security-paradigm.html">Pointer‑Based Security</a>,
-        <a href="/research/local-data-regeneration-paradigm.html">Local Data Regeneration</a>, and
-            <a href="/research/position-candidate-hypothesis-paradigm.html">Position‑Candidate‑Hypothesis (PCH)</a> -
-        with <a href="https://doi.org/10.5281/zenodo.17204738">DOI publications</a> and a tech report
-        (<a href="/research/deterministic-game-engine-tech-report.html">Deterministic Game Engine</a>) featuring experimental validation.
+        information theory, and computational complexity. <a href="/profiles/smartlegionlab.html" class="text-primary">Authors</a> of groundbreaking
+        <a href="/research.html" class="text-primary">paradigms</a> including
+        <a href="/research/pointer-based-security-paradigm.html" class="text-primary">Pointer‑Based Security</a>,
+        <a href="/research/local-data-regeneration-paradigm.html" class="text-primary">Local Data Regeneration</a>, and
+        <a href="/research/position-candidate-hypothesis-paradigm.html" class="text-primary">Position‑Candidate‑Hypothesis (PCH)</a> -
+        with <a href="https://doi.org/10.5281/zenodo.17204738" class="text-primary">DOI publications</a> and a tech report
+        (<a href="/research/deterministic-game-engine-tech-report.html" class="text-primary">Deterministic Game Engine</a>) featuring experimental validation.
         Our work challenges conventional approaches: eliminating vulnerable data existence,
         redefining communication as synchronous state discovery,
         and transforming NP-complete problem-solving through structural-statistical analysis.
     </p>
-    <p class="text-center small text-muted">
-        <strong>Full-cycle delivery</strong>:
-        <a href="/research.html" class="text-decoration-none">research</a> →
-        <a href="/ecosystems.html">architecture</a> →
-        <a href="/projects.html" class="text-decoration-none">implementation</a> →
-        <a href="/applications.html" class="text-decoration-none">production</a>.
-        <a target="_blank" href="https://github.com/smartlegionlab">One lab</a> - complete coverage.
-    </p>
-    <p class="text-center small text-muted">Open to consulting, development, research collaborations</p>
 
-    <div class="text-center mt-4 d-flex justify-content-center gap-2 flex-wrap">
-        <a href="mailto:smartlegionlab@gmail.com" class="btn btn-sm btn-outline-warning">
-            Email <i class="bi bi-envelope ms-1"></i>
-        </a>
-        <a target="_blank" href="https://github.com/smartlegionlab" class="btn btn-sm btn-outline-primary">
-            GitHub
-        </a>
-        <a target="_blank" href="https://pypi.org/user/smartlegionlab/" class="btn btn-sm btn-outline-primary">
-            PyPi
-        </a>
-        <a target="_blank" href="https://crates.io/users/smartlegionlab" class="btn btn-sm btn-outline-primary">
-            Crates
-        </a>
-        <a target="_blank" href="https://orcid.org/0009-0006-3427-9611" class="btn btn-sm btn-outline-primary">
-            ORCID
-        </a>
-        <a target="_blank" href="https://zenodo.org/communities/smartlegionlab" class="btn btn-sm btn-outline-primary"><i class="bi bi-person-badge"></i> Zenodo</a>
+    <p class="uk-text-center small text-muted">
+        <strong>Full-cycle delivery</strong>:
+        <a href="/research.html" class="text-primary">research</a> →
+        <a href="/ecosystems.html" class="text-primary">architecture</a> →
+        <a href="/projects.html" class="text-primary">implementation</a> →
+        <a href="/applications.html" class="text-primary">production</a>.
+        <a target="_blank" rel="noopener" href="https://github.com/smartlegionlab" class="text-primary">One lab</a> - complete coverage.
+    </p>
+
+    <p class="uk-text-center small text-muted">Open to consulting, development, research collaborations</p>
+
+    <div class="uk-flex uk-flex-center uk-flex-wrap uk-child-width-auto uk-grid-small uk-margin" uk-grid>
+        <div><a href="mailto:smartlegionlab@gmail.com" class="uk-button uk-button-default uk-button-small">Email <i class="bi bi-envelope uk-margin-small-left"></i></a></div>
+        <div><a target="_blank" rel="noopener" href="https://github.com/smartlegionlab" class="uk-button uk-button-primary uk-button-small">GitHub</a></div>
+        <div><a target="_blank" rel="noopener" href="https://pypi.org/user/smartlegionlab/" class="uk-button uk-button-primary uk-button-small">PyPi</a></div>
+        <div><a target="_blank" rel="noopener" href="https://crates.io/users/smartlegionlab" class="uk-button uk-button-primary uk-button-small">Crates</a></div>
+        <div><a target="_blank" rel="noopener" href="https://orcid.org/0009-0006-3427-9611" class="uk-button uk-button-primary uk-button-small">ORCID</a></div>
+        <div><a target="_blank" rel="noopener" href="https://zenodo.org/communities/smartlegionlab" class="uk-button uk-button-primary uk-button-small">Zenodo</a></div>
     </div>
+
     <hr>
 
-        <div class="content-section">
-            <div class="container">
-                <div class="row text-center">
-
-                    <div class="col-lg-12 col-md-12 col-sm-12 col-12 mb-3 d-flex">
-                        <div class="p-3 card-custom position-relative explore-block-style w-100">
-                            <div data-smart-profile="alexander-suvorov">
-                                <span class="badge text-light rounded-pill position-absolute smart-badge" data-smart-profile-field="career_start">
-                                    15+ years
-                                </span>
-                            </div>
-
-                            <p class="text-center text-warning">Founder of <a href="https://github.com/smartlegionlab" target="_blank">Smart Legion Lab</a></p>
-
-                            <img src="/data/images/avatars/smartlegionlab.jpeg" alt="@smartlegionlab" class="img-fluid rounded mb-3" style="height: 300px; object-fit: cover;">
-
-                            <div class="fw-bold fs-4 mt-2 text-light">Alexander Suvorov <sup class="text-warning">Sr.</sup></div>
-                            <div class="text-muted mb-2">
-                                @smartlegionlab
-                            </div>
-                            <hr>
-                            <p>Chief Systems Architect & Full-Stack Developer · DevOps · Computer Science Researcher · Paradigm Creator · Founder SmartLegionLab</p>
-
-                            <div class="text-center mt-2 d-flex justify-content-center gap-2 flex-wrap">
-                                <a href="/profiles/smartlegionlab.html" class="btn btn-outline-primary btn-sm">
-                                    Profile <i class="bi bi-arrow-right"></i>
-                                </a>
-                                <a href="https://github.com/smartlegionlab" target="_blank" class="btn btn-outline-secondary btn-sm">
-                                    <i class="bi bi-github"></i> GitHub
-                                </a>
-                                <a href="mailto:smartlegionlab@gmail.com" target="_blank" class="btn btn-outline-secondary btn-sm">
-                                    <i class="bi bi-envelope-fill"></i> Email
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
+    <div class="uk-flex uk-flex-center">
+        <div class="uk-width-1-1 uk-width-3-4@s uk-width-1-2@m">
+            <div class="card-custom explore-block-style uk-padding uk-position-relative uk-text-center">
+                <div data-smart-profile="alexander-suvorov">
+                    <span class="smart-badge" data-smart-profile-field="career_start">15+ years</span>
+                </div>
+                <p class="uk-text-warning uk-margin-remove">Founder of <a href="https://github.com/smartlegionlab" target="_blank" rel="noopener">Smart Legion Lab</a></p>
+                <img src="/data/images/avatars/smartlegionlab.jpeg" alt="@smartlegionlab" class="uk-border-rounded uk-margin-bottom" style="height: 300px; object-fit: cover; max-width: 100%;">
+                <div class="uk-h3 uk-text-bold uk-margin-small-bottom uk-text-light">Alexander Suvorov <sup class="uk-text-warning">Sr.</sup></div>
+                <div class="uk-text-muted uk-margin-small-bottom">@smartlegionlab</div>
+                <hr>
+                <p>Chief Systems Architect &amp; Full-Stack Developer · DevOps · Computer Science Researcher · Paradigm Creator · Founder SmartLegionLab</p>
+                <div class="uk-flex uk-flex-center uk-flex-wrap uk-child-width-auto uk-grid-small" uk-grid>
+                    <div><a href="/profiles/smartlegionlab.html" class="uk-button uk-button-primary uk-button-small">Profile <i class="bi bi-arrow-right uk-margin-small-left"></i></a></div>
+                    <div><a href="https://github.com/smartlegionlab" target="_blank" rel="noopener" class="uk-button uk-button-default uk-button-small"><i class="bi bi-github"></i> GitHub</a></div>
+                    <div><a href="mailto:smartlegionlab@gmail.com" class="uk-button uk-button-default uk-button-small"><i class="bi bi-envelope-fill"></i> Email</a></div>
                 </div>
             </div>
         </div>
+    </div>
 
 </main>
 
@@ -238,43 +200,12 @@
 
 <div id="background-trigger" hidden></div>
 
-<script src="css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="uikit/js/uikit.min.js"></script>
 <script src="js/config.js"></script>
 <script src="js/stats-manager.js"></script>
 <script src="js/background-dispatcher.js"></script>
 <script src="js/scroll-manager.js"></script>
 <script src="js/console.js"></script>
-<script src="js/sidebar.js"></script>
-
-<script>
-(function () {
-    var btn = document.getElementById('langToggle');
-    var btnText = document.getElementById('langToggleText');
-    var label = document.getElementById('metaphorLabel');
-    var en = document.getElementById('metaphorEn');
-    var ru = document.getElementById('metaphorRu');
-    if (!btn || !en || !ru) return;
-
-    var lang = 'en';
-    var labels = {
-        en: { label: 'The Name Is a Metaphor', toggle: 'RU' },
-        ru: { label: 'Название - это метафора', toggle: 'EN' }
-    };
-
-    btn.addEventListener('click', function () {
-        lang = (lang === 'en') ? 'ru' : 'en';
-        if (lang === 'ru') {
-            en.style.display = 'none';
-            ru.style.display = 'block';
-        } else {
-            en.style.display = 'block';
-            ru.style.display = 'none';
-        }
-        label.textContent = labels[lang].label;
-        btnText.textContent = labels[lang].toggle;
-    });
-})();
-</script>
 
 </body>
 </html>
