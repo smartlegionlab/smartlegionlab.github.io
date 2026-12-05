@@ -135,25 +135,6 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
     gap: 20px;
 }
 .nav-left { display: flex; align-items: center; gap: 20px; }
-.sidebar-toggle-btn {
-    background: rgba(13, 110, 253, 0.15);
-    border: 1px solid var(--border);
-    color: var(--accent);
-    padding: 8px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 0.8rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.sidebar-toggle-btn:hover {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-    transform: scale(1.05);
-}
 .nav-logo {
     display: flex;
     align-items: center;
@@ -195,71 +176,7 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
     transition: left 0.05s linear, opacity 0.2s;
 }
 
-/* 6. Sidebar (mobile drawer) */
-.sidebar-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    z-index: 1041;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-.sidebar-overlay.active { opacity: 1; visibility: visible; }
-.boot-sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 280px;
-    height: 100%;
-    background: rgba(13, 17, 23, 0.98);
-    backdrop-filter: blur(15px);
-    border-right: 1px solid var(--border);
-    z-index: 1042;
-    transform: translateX(-100%);
-    transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-    display: flex;
-    flex-direction: column;
-    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.5);
-}
-.boot-sidebar.open { transform: translateX(0); }
-.sidebar-header { padding: 25px 20px; border-bottom: 1px solid var(--border); text-align: center; }
-.sidebar-menu { flex: 1; padding: 20px 0; overflow-y: auto; }
-.sidebar-menu .menu-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 20px;
-    color: var(--text-muted);
-    text-decoration: none;
-    transition: all 0.3s ease;
-    border-left: 3px solid transparent;
-}
-.sidebar-menu .menu-item i { font-size: 1.2rem; width: 24px; }
-@media (hover: hover) and (pointer: fine) {
-    .sidebar-menu .menu-item:not(.active):hover { background: rgba(13, 110, 253, 0.08); color: var(--accent); border-left-color: var(--accent); }
-}
-.sidebar-menu .menu-item.active { background: var(--accent); color: #fff; border-left-color: #fff; font-weight: 600; }
-.sidebar-menu .menu-item.active i { color: #fff; }
-.sidebar-menu .menu-item:active { background: rgba(13, 110, 253, 0.25); color: #fff; }
-.sidebar-footer { padding: 20px; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--text-muted); text-align: center; }
-.sidebar-close {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    background: transparent;
-    border: none;
-    color: var(--text-muted);
-    font-size: 1.5rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-.sidebar-close:hover { color: var(--accent); transform: rotate(90deg); }
-
-/* 7. Scroll progress & scroll to top */
+/* 6. Scroll progress & scroll to top */
 .scroll-progress { position: fixed; top: 0; left: 0; width: 0; height: 3px; background: var(--accent); z-index: 1050; transition: width 0.1s linear; }
 .scroll-progress-bar { width: 100%; height: 100%; }
 .scroll-to-top {
@@ -285,7 +202,7 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
 .scroll-to-top.show { opacity: 1; visibility: visible; }
 .scroll-to-top:hover { background: var(--accent-dark); transform: translateY(-3px); box-shadow: 0 0 10px rgba(13, 110, 253, 0.9); }
 
-/* 8. Cards & blocks */
+/* 7. Cards & blocks */
 .card-custom {
     position: relative;
     border-radius: 15px;
@@ -313,8 +230,9 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
 .author-link { color: #fff; }
 .author-link:hover { color: var(--accent); }
 .custom-margin-top { margin-top: 80px; }
+.sidebar-footer { padding: 20px; font-size: 0.75rem; color: var(--text-muted); text-align: center; }
 
-/* 9. Console */
+/* 8. Console */
 #devConsole { overflow: hidden; }
 #consoleInput::placeholder { color: #333; }
 #consoleOutput::-webkit-scrollbar { width: 3px; }
@@ -387,11 +305,11 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
     #consoleOutput { height: 120px !important; }
 }
 
-/* 10. Background canvases */
+/* 9. Background canvases */
 #console-bg, #particle-canvas, #tsp-canvas { opacity: 0.5 !important; }
 #console-bg { opacity: 0.12 !important; }
 
-/* 11. Animations */
+/* 10. Animations */
 @keyframes avatarMorph {
     0% { opacity: 0; transform: scale(0) rotate(-180deg); border-radius: 30%; }
     70% { opacity: 1; transform: scale(1.1) rotate(10deg); border-radius: 45%; }
@@ -407,9 +325,8 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
 .stagger-delay:nth-child(5) { transition-delay: 0.5s; }
 .stagger-delay:nth-child(6) { transition-delay: 0.6s; }
 
-/* 12. Responsive */
+/* 11. Responsive */
 @media (min-width: 992px) {
-    .sidebar-toggle-btn { display: none !important; }
     .boot-sidebar { display: none !important; }
     .sidebar-overlay { display: none !important; }
 }
@@ -419,19 +336,17 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
 }
 @media (max-width: 768px) {
     .scroll-to-top { right: 30px; bottom: 30px; width: 45px; height: 45px; font-size: 1.1rem; }
-    .boot-sidebar { width: 260px; }
     .fixed-top-nav { padding: 10px 15px; }
     .nav-logo .logo-text { font-size: 0.85rem; }
     #particle-canvas { display: none !important; }
 }
 @media (max-width: 480px) {
     .fixed-top-nav { padding: 8px 12px; }
-    .sidebar-toggle-btn { padding: 6px 10px; font-size: 1rem; }
     .name { font-size: 1.8rem; }
     .title { font-size: 1rem; }
 }
 
-/* 13. UIkit offcanvas */
+/* 12. UIkit offcanvas */
 .uk-offcanvas-bar { background: var(--primary); width: 280px; }
 .uk-offcanvas-close { color: var(--text-muted); }
 .uk-offcanvas-close:hover { color: var(--accent); }
@@ -445,6 +360,12 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
 .app-side-nav.uk-nav-default > li > a:hover { color: var(--accent); background: rgba(13, 110, 253, 0.07); }
 .app-side-nav.uk-nav-default > li.uk-active > a { color: var(--accent); background: rgba(13, 110, 253, 0.12); }
 .uk-nav-divider { border-top: 1px solid var(--border-soft); }
+
+/* 13. UIkit navbar toggle */
+.uk-navbar-toggle { color: var(--accent); min-height: 44px; }
+.uk-navbar-toggle:hover { color: var(--text-light); }
+.uk-navbar-toggle svg { color: var(--accent); }
+.app-burger { margin-right: 4px; }
 
 /* 14. Catalog search */
 .uk-form-icon { color: var(--accent); }
@@ -466,4 +387,3 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
 }
 .author { color: var(--text-light); }
 .author:hover { color: var(--accent); }
-
