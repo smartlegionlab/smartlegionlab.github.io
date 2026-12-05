@@ -2,8 +2,6 @@
     const GRID_ID = 'projectsGrid';
     const SEARCH_ID = 'searchInput';
     const CLEAR_ID = 'clearSearch';
-    const FILTER_MENU_ID = 'filterDropdownMenu';
-    const FILTER_TEXT_ID = 'selectedFilterText';
     const STATUS_TEXT_ID = 'projectsStatusText';
     const COUNT_BADGE_ID = 'projectsCountBadge';
 
@@ -13,12 +11,9 @@
 
     const searchInput = document.getElementById(SEARCH_ID);
     const clearBtn = document.getElementById(CLEAR_ID);
-    const filterMenu = document.getElementById(FILTER_MENU_ID);
-    const filterText = document.getElementById(FILTER_TEXT_ID);
     const statusText = document.getElementById(STATUS_TEXT_ID);
     const countBadge = document.getElementById(COUNT_BADGE_ID);
 
-    let currentFilter = 'all';
     let searchQuery = '';
 
     function esc(str) {
@@ -34,21 +29,8 @@
         return '<i class="bi ' + classes + '" aria-hidden="true"></i>';
     }
 
-    function matchesFilter(p, v) {
-        const w = v.replace(/^@/, '');
-        const owner = (p.owner || '').toLowerCase();
-        const author = (p.author || '').toLowerCase();
-        return owner === v || owner === w || author === v || author === w;
-    }
-
     function getFiltered() {
         let list = data.slice();
-        if (currentFilter !== 'all') {
-            const v = currentFilter.toLowerCase();
-            list = list.filter(function (p) {
-                return matchesFilter(p, v);
-            });
-        }
         if (searchQuery) {
             const q = searchQuery.toLowerCase();
             list = list.filter(function (p) {
@@ -64,33 +46,31 @@
 
     function buildCard(p, index, animate) {
         const typeClass = p.typeClass || 'text-light';
-        const badge = '<span class="badge ' + typeClass + ' rounded-pill position-absolute smart-badge">' + esc(p.type || 'Article') + '</span>';
+        const badge = '<span class="smart-badge ' + typeClass + '">' + esc(p.type || 'Article') + '</span>';
 
-        const title = '<h4 class="mt-2 text-light">' + esc(p.title) + '</h4>';
-        const author = '<div class="mt-1 mb-1">' +
-            icon('bi-person-circle text-secondary me-1') +
-            '<a href="' + p.authorLink + '" class="text-decoration-none small author">' + esc(p.author) + '</a>' +
-            '</div>';
+        const title = '<h4 class="uk-h4 uk-margin-small-top text-light">' + esc(p.title) + '</h4>';
+        const author = '<div class="uk-margin-small-top uk-margin-small-bottom">' +
+            icon('bi-person-circle text-secondary uk-margin-small-right') +
+            '<a href="' + p.authorLink + '" class="small author">' + esc(p.author) + '</a></div>';
 
-        const desc = '<div class="pdf-header d-flex justify-content-center align-items-center flex-wrap p-3 smart-text-block flex-grow-1">' +
-            '<p class="mb-0 text-center small">' + esc(p.description) + '</p></div>';
+        const desc = '<div class="smart-text-block uk-flex uk-flex-1 uk-flex-center uk-flex-middle uk-padding">' +
+            '<p class="uk-margin-remove uk-text-center small">' + esc(p.description) + '</p></div>';
 
         let tags = '';
         (p.tags || []).forEach(function (t) {
-            tags += '<span class="badge bg-primary custom-style">' + esc(t) + '</span> ';
+            tags += '<span class="smart-tag">' + esc(t) + '</span> ';
         });
-        const tagsBlock = '<div class="badges mb-3">' + tags + '</div>';
+        const tagsBlock = '<div class="uk-margin">' + tags + '</div>';
 
-        const buttons = '<a href="' + p.viewLink + '" class="btn btn-outline-primary">Read ' + icon('bi-arrow-right') + '</a>';
-        const btnBlock = '<div class="btn-group btn-group-sm text-center mt-auto">' + buttons + '</div>';
+        const buttons = '<a href="' + p.viewLink + '" class="uk-button uk-button-default uk-button-small">Read ' + icon('bi-arrow-right uk-margin-small-left') + '</a>';
+        const btnBlock = '<div class="uk-margin-top uk-margin-top-auto uk-text-center">' + buttons + '</div>';
 
-        const inner = '<div class="p-3 card-custom position-relative explore-block-style w-100 d-flex flex-column h-100 rounded">' +
-            badge + '<div class="mb-2">' + title + author + '</div>' + desc + tagsBlock + btnBlock + '</div>';
+        const inner = '<div class="card-custom explore-block-style uk-padding uk-position-relative uk-flex uk-flex-column uk-height-1-1">' +
+            badge + '<div class="uk-margin-bottom">' + title + author + '</div>' + desc + tagsBlock + btnBlock + '</div>';
 
         const col = document.createElement('div');
-        col.className = 'col-lg-6 col-md-12 col-sm-12 col-12 mb-4 d-flex';
         if (animate) {
-            col.classList.add('fade-in-up');
+            col.className = 'fade-in-up';
             col.style.transitionDelay = Math.min(index, 40) * 0.03 + 's';
         }
         col.innerHTML = inner;
@@ -99,19 +79,11 @@
 
     function buildStats(count) {
         const total = data.length;
-        if (searchQuery === '' && currentFilter === 'all') {
+        if (searchQuery === '') {
             return 'found ' + total + ' ' + (total === 1 ? 'item' : 'items');
         }
         const noun = count === 1 ? 'item' : 'items';
-        let text = 'found ' + count + ' of ' + total + ' ' + noun;
-        if (searchQuery !== '') {
-            text += ' --grep="' + searchQuery + '"';
-        }
-        if (currentFilter !== 'all') {
-            const label = filterText ? filterText.textContent.trim().toLowerCase() : currentFilter;
-            text += ' --type=' + label;
-        }
-        return text;
+        return 'found ' + count + ' of ' + total + ' ' + noun + ' --grep="' + searchQuery + '"';
     }
 
     function renderAll(animate) {
@@ -137,7 +109,7 @@
 
     function updateCount() {
         if (countBadge) {
-            countBadge.textContent = data.length + '';
+            countBadge.textContent = String(data.length);
         }
     }
 
@@ -157,27 +129,14 @@
         }
 
         if (clearBtn) {
-            clearBtn.addEventListener('click', function () {
+            clearBtn.addEventListener('click', function (e) {
+                e.preventDefault();
                 if (searchInput) {
                     searchInput.value = '';
                     searchQuery = '';
+                    searchInput.focus();
                     applyView();
                 }
-            });
-        }
-
-        if (filterMenu) {
-            filterMenu.addEventListener('click', function (event) {
-                const item = event.target.closest('.dropdown-item');
-                if (!item) return;
-                currentFilter = item.getAttribute('data-value') || 'all';
-                Array.prototype.forEach.call(filterMenu.querySelectorAll('.dropdown-item'), function (el) {
-                    el.classList.toggle('active', el === item);
-                });
-                if (filterText) {
-                    filterText.textContent = item.textContent.trim();
-                }
-                applyView();
             });
         }
     }
