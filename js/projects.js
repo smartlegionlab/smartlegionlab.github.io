@@ -168,10 +168,12 @@
         }
 
         if (clearBtn) {
-            clearBtn.addEventListener('click', function () {
+            clearBtn.addEventListener('click', function (e) {
+                e.preventDefault();
                 if (searchInput) {
                     searchInput.value = '';
                     searchQuery = '';
+                    searchInput.focus();
                     applyView();
                 }
             });
@@ -192,7 +194,9 @@
                 applyView();
                 const dd = UIkit.dropdown(filterMenu);
                 if (dd) {
-                    dd.hide();
+                    dd.hide(false);
+                } else {
+                    filterMenu.classList.remove('uk-open');
                 }
             });
         }

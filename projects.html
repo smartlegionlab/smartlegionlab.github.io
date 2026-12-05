@@ -102,20 +102,21 @@
 
     <hr>
 
-    <div class="uk-flex uk-flex-middle uk-flex-wrap uk-child-width-expand uk-grid-small uk-margin" uk-grid>
-        <div class="uk-width-expand@m">
+    <div class="uk-grid-small uk-flex-middle" uk-grid>
+        <div class="uk-width-expand">
             <div class="uk-inline uk-width-1-1">
                 <span class="uk-form-icon"><i class="bi bi-search" aria-hidden="true"></i></span>
                 <input class="uk-input smart-search-input" type="text" id="searchInput" placeholder="Search projects...">
+                <button type="button" class="uk-form-icon uk-form-icon-flip" id="clearSearch" aria-label="Clear search"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
             </div>
         </div>
-        <div class="uk-width-1-1 uk-width-auto@m">
-            <div class="uk-inline uk-width-1-1">
-                <button class="uk-button uk-button-default uk-width-1-1 uk-flex uk-flex-between uk-flex-middle" type="button">
+        <div class="uk-width-auto">
+            <div class="uk-inline">
+                <button class="uk-button uk-button-default uk-flex uk-flex-middle" type="button">
                     <span id="selectedFilterText">All Types</span>
-                    <span uk-icon="icon: triangle-down"></span>
+                    <span class="uk-margin-small-left" uk-icon="icon: triangle-down"></span>
                 </button>
-                <div id="filterDropdownMenu" uk-dropdown="mode: click; pos: bottom-justify">
+                <div id="filterDropdownMenu" uk-dropdown="mode: click; pos: bottom-right">
                     <ul class="uk-nav uk-dropdown-nav">
                         <li><a href="#" class="uk-active" data-value="all">All</a></li>
                         <li><a href="#" data-value="python">Python</a></li>
@@ -132,10 +133,9 @@
                 </div>
             </div>
         </div>
-        <div class="uk-width-auto">
-            <button class="uk-button uk-button-default" id="clearSearch" type="button" aria-label="Clear search"><i class="bi bi-x-lg"></i></button>
-        </div>
     </div>
+
+    <br>
 
     <div class="uk-margin-bottom">
         <div id="projectsStatusBar" class="font-monospace small">
