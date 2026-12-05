@@ -24,9 +24,9 @@
     <meta name="twitter:description" content="Interactive by Smart Legion Lab: browser-based demos and ready-to-run applications built with pure JavaScript — from-scratch neural networks, tools, and cross-platform utilities.">
     <meta name="twitter:image" content="https://raw.githubusercontent.com/smartlegionlab/digit-recognition-neural-network/master/data/images/digit-recognition-neural-network.png">
     <meta name="theme-color" content="#0d1117">
-    <link href="/css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-    <link href="/css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
-    <link rel="stylesheet" href="/css/styles.css">
+    <link href="uikit/css/uikit.min.css" rel="stylesheet">
+    <link href="css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=5">
@@ -53,117 +53,119 @@
     </script>
 </head>
 <body>
+
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
-            <a href="/" class="nav-logo">
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
+            <a href="/" class="nav-logo" aria-label="View Home page">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
-            <a href="/" class="small text-light">Home</a>
-            <a href="/projects.html" class="small text-light">Projects</a>
-            <a href="/research.html" class="small text-light">Research</a>
-            <a href="/ecosystems.html" class="small text-light">Ecosystems</a>
-            <a href="/applications.html" class="small text-light">Applications</a>
+
+        <div class="main-links uk-visible@m">
+            <a href="/" class="small text-light" aria-label="View Home">Home</a>
+            <a href="/projects.html" class="small text-light" aria-label="View Projects">Projects</a>
+            <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
+            <a href="/ecosystems.html" class="small text-light" aria-label="View Ecosystems">Ecosystems</a>
+            <a href="/applications.html" class="small text-light" aria-label="View Applications">Applications</a>
             <a href="/interactive.html" class="small text-primary">Interactive</a>
-            <a href="/libraries.html" class="small text-light">Libraries</a>
-            <a href="/articles.html" class="small text-light">Articles</a>
-            <a href="/about.html" class="small text-light">About</a>
+            <a href="/libraries.html" class="small text-light" aria-label="View Libraries">Libraries</a>
+            <a href="/articles.html" class="small text-light" aria-label="View Articles">Articles</a>
+            <a href="/about.html" class="small text-light" aria-label="View About">About</a>
         </div>
+
     </div>
     <div class="nav-progress">
         <div class="nav-progress-bar"></div>
         <div class="nav-progress-ball">0%</div>
     </div>
 </nav>
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">
-        <i class="bi bi-x-lg" aria-hidden="true"></i>
-    </button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/interactive.html" class="menu-item active"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li class="uk-active"><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
+
 <div class="scroll-progress">
     <div class="scroll-progress-bar"></div>
 </div>
+
 <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
     <i class="bi bi-chevron-up" aria-hidden="true"></i>
 </button>
+
 <main class="container custom-margin-top">
-    <h1 class="text-center text-primary">Interactive <sup class="text-warning"><span id="projectsCountBadge">12</span>+</sup></h1>
-    <p class="text-center">
+
+    <h1 class="uk-text-center text-primary">Interactive <sup class="text-warning"><span id="projectsCountBadge">12</span>+</sup></h1>
+
+    <p class="uk-text-center">
         <span class="text-primary">Smart Legion Lab</span> <span class="text-warning">Interactive</span> is a growing
         collection of interactive demos and ready-to-run applications that anyone can open
         <strong>directly in the browser</strong> — no installs, no servers, no build steps.
         Explore working samples built with pure JavaScript: from-scratch neural networks that learn live on screen,
         tools, and cross-platform utilities — each one fully self-contained and freely available.
     </p>
+
     <hr>
-    <div class="row g-2 mb-4 align-items-center">
-        <div class="col-12 col-md-7">
-            <div class="input-group smart-input-group">
-                <span class="input-group-text">
-                    <i class="bi bi-search"></i>
-                </span>
-                <input type="text" id="searchInput" class="form-control smart-search-input" placeholder="Search...">
-                <button class="btn smart-clear-btn" id="clearSearch" type="button">
-                    <i class="bi bi-x-lg"></i>
-                </button>
+
+    <div class="uk-grid-small uk-flex-middle" uk-grid>
+        <div class="uk-width-expand">
+            <div class="uk-inline uk-width-1-1">
+                <span class="uk-form-icon"><i class="bi bi-search" aria-hidden="true"></i></span>
+                <input class="uk-input smart-search-input" type="text" id="searchInput" placeholder="Search...">
+                <button type="button" class="uk-form-icon uk-form-icon-flip" id="clearSearch" aria-label="Clear search"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
             </div>
         </div>
-        <div class="col-12 col-md-5">
-            <div class="dropdown w-100" id="filterDropdownContainer">
-                <button class="btn smart-select dropdown-toggle text-start w-100" type="button" id="filterDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+        <div class="uk-width-auto">
+            <div class="uk-inline">
+                <button class="uk-button uk-button-default uk-flex uk-flex-middle" type="button">
                     <span id="selectedFilterText">All Types</span>
+                    <span class="uk-margin-small-left" uk-icon="icon: triangle-down"></span>
                 </button>
-                <ul class="dropdown-menu smart-dropdown-menu w-100" aria-labelledby="filterDropdown" id="filterDropdownMenu">
-                    <li><button class="dropdown-item active" type="button" data-value="all">All Types</button></li>
-                    <li><button class="dropdown-item" type="button" data-value="neural network">Neural Network</button></li>
-                    <li><button class="dropdown-item" type="button" data-value="application">Application</button></li>
-                    <li><button class="dropdown-item" type="button" data-value="game">Game</button></li>
-                </ul>
+                <div id="filterDropdownMenu" uk-dropdown="mode: click; pos: bottom-right">
+                    <ul class="uk-nav uk-dropdown-nav">
+                        <li><a href="#" class="uk-active" data-value="all">All Types</a></li>
+                        <li><a href="#" data-value="neural network">Neural Network</a></li>
+                        <li><a href="#" data-value="application">Application</a></li>
+                        <li><a href="#" data-value="game">Game</a></li>
+                    </ul>
+                </div>
             </div>
         </div>
     </div>
-    <div class="row mb-3">
-        <div class="col-12">
-            <div id="projectsStatusBar" class="font-monospace small">
-                <span class="text-success">$</span>
-                <span class="text-primary">smartlegion</span><span class="text-secondary">@</span><span class="text-primary">lab</span><span class="text-secondary">:</span><span class="text-info">~/interactive</span><span class="text-secondary">$</span>
-                <span id="projectsStatusText" class="text-light">loading…</span>
-                <span class="smart-cursor"></span>
-            </div>
+
+    <br>
+
+    <div class="uk-margin-bottom">
+        <div id="projectsStatusBar" class="font-monospace small">
+            <span class="text-success">$</span>
+            <span class="text-primary">smartlegion</span><span class="text-secondary">@</span><span class="text-primary">lab</span><span class="text-secondary">:</span><span class="text-info">~/interactive</span><span class="text-secondary">$</span>
+            <span id="projectsStatusText" class="text-light">loading…</span>
+            <span class="smart-cursor"></span>
         </div>
     </div>
-    <div class="container">
-        <div class="row text-center" id="projectsGrid" data-source="INTERACTIVE">
-        </div>
+
+    <div class="uk-child-width-1-2@s uk-child-width-1-2@l uk-grid-small uk-margin-top uk-text-center" uk-grid id="projectsGrid" data-source="INTERACTIVE">
     </div>
+
 </main>
+
 <div class="content-section">
     <div class="sidebar-footer">
         <p>©
@@ -174,9 +176,11 @@
         </p>
     </div>
 </div>
+
 <button id="consoleToggle" class="smart-console-toggle" aria-label="Toggle console">
     <i class="bi bi-terminal" aria-hidden="true"></i>
 </button>
+
 <div id="devConsole" class="smart-dev-console" style="display: none;">
     <div style="padding: 8px 12px; background: rgba(13,110,253,0.15); border-bottom: 1px solid #0d6efd;">
         <span style="color: #7ab3ff; font-size: 12px;">╭─[Smart Legion Lab Console]</span>
@@ -190,16 +194,16 @@
         <input type="text" id="consoleInput" placeholder="command" class="smart-console-input">
     </div>
 </div>
+
 <div id="background-trigger" hidden></div>
 
-<script src="/css/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="/js/config.js"></script>
-<script src="/js/stats-manager.js"></script>
-<script src="/js/background-dispatcher.js"></script>
-<script src="/js/scroll-manager.js"></script>
-<script src="/js/console.js"></script>
-<script src="/js/sidebar.js"></script>
-<script src="/js/interactive.js"></script>
+<script src="uikit/js/uikit.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/stats-manager.js"></script>
+<script src="js/background-dispatcher.js"></script>
+<script src="js/scroll-manager.js"></script>
+<script src="js/console.js"></script>
+<script src="js/interactive.js"></script>
 
 </body>
 </html>
