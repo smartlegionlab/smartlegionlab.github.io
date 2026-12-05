@@ -190,6 +190,10 @@
                     filterText.textContent = item.textContent.trim();
                 }
                 applyView();
+                const dd = UIkit.dropdown(filterMenu);
+                if (dd) {
+                    dd.hide();
+                }
             });
         }
     }
