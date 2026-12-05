@@ -1,19 +1,16 @@
 (function () {
-    const ACCORDION_ID = 'profileAccordion';
-    const GROUP_MAP = {
-        collapseEcosystems: 'ecosystems',
-        collapseApps: 'applications',
-        collapseProjects: 'projects',
-        collapseLibraries: 'libraries',
-        collapsePublications: 'publications',
-        collapseArticles: 'articles'
-    };
+    const SECTIONS = [
+        { id: 'collapseEcosystems', key: 'ecosystems' },
+        { id: 'collapseApps', key: 'applications' },
+        { id: 'collapseProjects', key: 'projects' },
+        { id: 'collapseLibraries', key: 'libraries' },
+        { id: 'collapsePublications', key: 'publications' },
+        { id: 'collapseArticles', key: 'articles' }
+    ];
 
-    const accordion = document.getElementById(ACCORDION_ID);
+    const accordion = document.getElementById('profileAccordion');
     const profileKey = accordion ? accordion.getAttribute('data-profile') : '';
-    const data = (typeof CONFIG !== 'undefined' && profileKey && CONFIG.PROFILES_DATA && CONFIG.PROFILES_DATA[profileKey])
-        ? CONFIG.PROFILES_DATA[profileKey]
-        : {};
+    let attempts = 0;
 
     function esc(str) {
         return String(str)
@@ -26,27 +23,42 @@
 
     function buildItem(item) {
         const col = document.createElement('div');
-        col.className = 'col-md-6 col-lg-6 mb-3';
-        col.innerHTML = '<div><a href="' + item.href + '" class="fw-bold text-primary text-decoration-none">' + esc(item.title) + '</a>' +
-            '<p class="small text-secondary mb-0">' + esc(item.desc || '') + '</p></div>';
+        col.innerHTML = '<div class="app-acc-item">' +
+            '<div><a href="' + item.href + '" class="app-acc-link">' + esc(item.title) + '</a>' +
+            '<p class="app-acc-desc">' + esc(item.desc || '') + '</p></div>' +
+            '<a class="uk-link-text" href="' + item.href + '" aria-label="Open"><i class="bi bi-chevron-right"></i></a>' +
+            '</div>';
         return col;
     }
 
-    function fillGroup(groupKey) {
-        const items = data[groupKey];
-        if (!items || !items.length) return;
-        const collapseId = Object.keys(GROUP_MAP).find(function (k) { return GROUP_MAP[k] === groupKey; });
-        if (!collapseId) return;
-        const collapse = document.getElementById(collapseId);
-        if (!collapse) return;
-        const row = collapse.querySelector('.accordion-body .row');
-        if (!row) return;
-        const frag = document.createDocumentFragment();
-        items.forEach(function (item) { frag.appendChild(buildItem(item)); });
-        row.appendChild(frag);
+    function doFill() {
+        const data = (typeof CONFIG !== 'undefined' && profileKey && CONFIG.PROFILES_DATA && CONFIG.PROFILES_DATA[profileKey])
+            ? CONFIG.PROFILES_DATA[profileKey] : {};
+        const ready = !!(data && Object.keys(data).length);
+        if (!ready && attempts < 6) {
+            attempts++;
+            setTimeout(doFill, 160);
+            return;
+        }
+        SECTIONS.forEach(function (section) {
+            const items = data[section.key];
+            if (!items || !items.length) return;
+            const container = document.getElementById(section.id);
+            if (!container) return;
+            const frag = document.createDocumentFragment();
+            items.forEach(function (item) { frag.appendChild(buildItem(item)); });
+            container.appendChild(frag);
+        });
+        setTimeout(function () {
+            if (window.ProfileCounts && typeof window.ProfileCounts.updateAll === 'function') {
+                window.ProfileCounts.updateAll();
+            }
+        }, 60);
     }
 
-    Object.keys(GROUP_MAP).forEach(function (collapseId) {
-        fillGroup(GROUP_MAP[collapseId]);
-    });
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', doFill);
+    } else {
+        doFill();
+    }
 })();

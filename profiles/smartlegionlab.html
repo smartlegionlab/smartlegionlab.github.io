@@ -24,9 +24,9 @@
     <meta name="twitter:description" content="Alexander Suvorov Sr. develops fundamental computer science paradigms and builds multi-language software cores and decentralized cross-platform ecosystems.">
     <meta name="twitter:image" content="https://smartlegionlab.com/data/images/avatars/smartlegionlab.jpeg">
     <meta name="theme-color" content="#0d1117">
-    <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-    <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
-    <link rel="stylesheet" href="../css/styles.css">
+    <link href="/uikit/css/uikit.min.css" rel="stylesheet">
+    <link href="/css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=5">
@@ -52,21 +52,6 @@
             "https://www.linkedin.com/in/smartlegionlab/",
             "https://gitlab.com/smartlegionlab"
         ],
-        "knowsAbout": [
-            "Computer Science Research",
-            "Systems Architecture",
-            "Cryptography",
-            "NP-Hard Problems",
-            "Paradigm Creation",
-            "Multi-Language Development",
-            "Deterministic Systems",
-            "Information Security",
-            "DevOps",
-            "Infrastructure",
-            "Software Testing",
-            "Machine Learning",
-            "Neural Networks"
-        ],
         "worksFor": {
             "@type": "Organization",
             "name": "Smart Legion Lab",
@@ -75,22 +60,20 @@
     }
     </script>
 </head>
-
 <body>
 
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
-            <a href="/" class="nav-logo">
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
+            <a href="/" class="nav-logo" aria-label="View Home page">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-light" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -99,9 +82,8 @@
             <a href="/interactive.html" class="small text-light">Interactive</a>
             <a href="/libraries.html" class="small text-light" aria-label="View Libraries">Libraries</a>
             <a href="/articles.html" class="small text-light" aria-label="View Articles">Articles</a>
-            <a href="/about.html" class="small text-primary" aria-label="View About and About">About</a>
+            <a href="/about.html" class="small text-primary" aria-label="View About">About</a>
         </div>
-
     </div>
     <div class="nav-progress">
         <div class="nav-progress-bar"></div>
@@ -109,34 +91,20 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">
-        <i class="bi bi-x-lg" aria-hidden="true"></i>
-    </button>
-
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item active"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li class="uk-active"><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -148,529 +116,300 @@
     <i class="bi bi-chevron-up" aria-hidden="true"></i>
 </button>
 
-<main class="container">
-    <div class="row" style="margin-top: 90px">
-        <div class="col-lg-4 col-md-12 mb-4">
-            <div class="p-3 card-custom position-relative explore-block-style w-100 mb-4">
-                <img src="/data/images/avatars/smartlegionlab.jpeg" alt="@smartlegionlab" class="img-fluid rounded mb-3" style="width: 100%;">
-                <div class="text-center">
-                    <div class="fw-bold fs-4 mt-2 text-light">Alexander Suvorov <sup class="text-warning">Sr.</sup></div>
-                    <div class="text-muted mb-2">
-                        <a target="_blank" href="https://github.com/smartlegionlab"><i class="bi bi-at">smartlegionlab</i></a>
-                    </div>
-                    <hr>
-                    <p class="text-center">
-                        Chief Systems Architect & Full-Stack Developer · DevOps · Computer Science Researcher · Paradigm Creator · Founder SmartLegionLab
-                    </p>
-                    <hr>
-                </div>
-            </div>
+<main class="container custom-margin-top">
 
-            <div class="btn-group-vertical mb-3" role="group" aria-label="Vertical button group" style="width: 100%">
-                <a target="_blank" href="https://github.com/smartlegionlab" class="btn btn-outline-primary">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="mailto:smartlegionlab@gmail.com" class="btn btn-outline-primary">Email <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://orcid.org/0009-0006-3427-9611" class="btn btn-outline-primary">ORCID <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://pypi.org/user/smartlegionlab/" class="btn btn-outline-primary">PyPI <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://gitlab.com/smartlegionlab" class="btn btn-outline-primary">GitLab <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://crates.io/users/smartlegionlab" class="btn btn-outline-primary">Crates <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://zenodo.org/communities/smartlegionlab" class="btn btn-outline-primary">Zenodo <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://www.linkedin.com/in/smartlegionlab/" class="btn btn-outline-primary">LinkedIn <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://dev.to/smartlegionlab" class="btn btn-outline-primary">Dev.to <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="/profiles/alexander-suvorov-sr-resume.html" class="btn btn-outline-primary">Resume PDF <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-            </div>
-
-            <div class="p-3 card-custom position-relative explore-block-style w-100">
-                <ul class="list-unstyled">
-                    <li class="mb-3">
-                        <i class="bi bi-diagram-3 text-primary fs-5 me-3"></i>
-                        <span class="text-light fw-semibold">Ecosystems</span>
-                    </li>
-                    <li class="mb-3">
-                        <i class="bi bi-grid-3x3-gap-fill text-primary fs-5 me-3"></i>
-                        <span class="text-light fw-semibold">Applications</span>
-                    </li>
-                    <li class="mb-3">
-                        <i class="bi bi-cpu text-primary fs-5 me-3"></i>
-                        <span class="text-light fw-semibold">Interactive / AI</span>
-                    </li>
-                    <li class="mb-3">
-                        <i class="bi bi-code-slash text-primary fs-5 me-3"></i>
-                        <span class="text-light fw-semibold">Projects</span>
-                    </li>
-                    <li class="mb-3">
-                        <i class="bi bi-box-seam text-primary fs-5 me-3"></i>
-                        <span class="text-light fw-semibold">Libraries</span>
-                    </li>
-                    <li class="mb-3">
-                        <i class="bi bi-mortarboard text-primary fs-5 me-3"></i>
-                        <span class="text-light fw-semibold">Research & Publications</span>
-                    </li>
-                    <li class="mb-3">
-                        <i class="bi bi-newspaper text-primary fs-5 me-3"></i>
-                        <span class="text-light fw-semibold">Articles</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="p-3 card-custom position-relative explore-block-style w-100 mb-4 mt-3">
-                <h5 class="text-primary mb-3 text-center"><i class="bi bi-bullseye me-2"></i>Core Focus Areas</h5>
-                <hr>
-                <div class="row g-2 small">
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-lightbulb me-2"></i><span class="text-light">Paradigm Creation</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-journal-text me-2"></i><span class="text-light">Computer Science Research</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-magic me-2"></i><span class="text-light">AI & Machine Learning</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-hdd-network me-2"></i><span class="text-light">Neural Networks</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-diagram-3 me-2"></i><span class="text-light">Systems Architecture</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-diagram-2 me-2"></i><span class="text-light">Ecosystem Engineering</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-cpu me-2"></i><span class="text-light">Deterministic Systems</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-shield-lock me-2"></i><span class="text-light">Security & Cryptography</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-fingerprint me-2"></i><span class="text-light">Zero-Storage Architecture</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-key me-2"></i><span class="text-light">Password & 2FA Systems</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-graph-up-arrow me-2"></i><span class="text-light">NP-Hard Optimization</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-calculator me-2"></i><span class="text-light">Algorithm Design</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-code-slash me-2"></i><span class="text-light">Full-Stack Development</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-terminal me-2"></i><span class="text-light">CLI & Console Tooling</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-window-desktop me-2"></i><span class="text-light">Desktop Applications</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-globe me-2"></i><span class="text-light">Web Platforms</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-phone me-2"></i><span class="text-light">Mobile & Android</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-robot me-2"></i><span class="text-light">Bots & Automation</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-gear me-2"></i><span class="text-light">DevOps & Infrastructure</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-penguin me-2"></i><span class="text-light">Linux & Server Administration</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-check2-square me-2"></i><span class="text-light">Testing & QA</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-git me-2"></i><span class="text-light">Repository Management</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-box-seam me-2"></i><span class="text-light">Open-Source Libraries</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-boxes me-2"></i><span class="text-light">Cross-Platform Porting</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-diagram-2-fill me-2"></i><span class="text-light">Decentralized Architectures</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-layers me-2"></i><span class="text-light">Modular Framework Design</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-cpu-fill me-2"></i><span class="text-light">High-Load & Performance</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-book me-2"></i><span class="text-light">Academic Publishing</span>
-                        </span>
-                    </div>
-                    <div class="col-12">
-                        <span class="badge bg-dark border border-secondary text-warning w-100 text-start p-2">
-                            <i class="bi bi-award me-2"></i><span class="text-light">R&D Leadership</span>
-                        </span>
+    <div class="app-sheet">
+        <div class="uk-card-body app-phero">
+            <div class="app-phero-info">
+                <img class="app-pavatar" src="/data/images/avatars/smartlegionlab.jpeg" alt="@smartlegionlab">
+                <div>
+                    <h1 class="uk-h2 app-profile-name">Alexander Suvorov <sup class="uk-text-warning">Sr.</sup></h1>
+                    <div class="uk-text-muted">@smartlegionlab</div>
+                    <div class="app-phero-roles">
+                        <span class="uk-label">Paradigm Creator</span>
+                        <span class="uk-label">Chief Systems Architect</span>
+                        <span class="uk-label">Full-Stack Developer</span>
+                        <span class="uk-label">DevOps</span>
+                        <span class="uk-label">Researcher</span>
+                        <span class="uk-label">Founder, Smart Legion Lab</span>
                     </div>
                 </div>
             </div>
+            <div class="app-phero-actions">
+                <a class="uk-button uk-button-primary" href="/profiles/alexander-suvorov-sr-resume.html"><i class="bi bi-file-earmark-text uk-margin-small-right"></i>Resume</a>
+                <a class="uk-button uk-button-default" href="/about.html"><i class="bi bi-arrow-left uk-margin-small-right"></i>About</a>
+            </div>
+        </div>
+    </div>
 
+    <div class="uk-child-width-1-2@s uk-child-width-1-5@l uk-grid-small uk-grid-match uk-margin-top" uk-grid>
+        <div><div class="app-stat"><span class="app-stat-value">8+</span><span class="app-stat-label">Ecosystems</span></div></div>
+        <div><div class="app-stat"><span class="app-stat-value">4+</span><span class="app-stat-label">Paradigms / DOI</span></div></div>
+        <div><div class="app-stat"><span class="app-stat-value">106+</span><span class="app-stat-label">Projects</span></div></div>
+        <div><div class="app-stat"><span class="app-stat-value">58+</span><span class="app-stat-label">Applications</span></div></div>
+        <div><div class="app-stat"><span class="app-stat-value">36+</span><span class="app-stat-label">Libraries</span></div></div>
+    </div>
+
+    <div class="app-sheet uk-margin-top">
+        <div class="uk-card-body">
+            <div class="uk-flex uk-flex-wrap uk-child-width-auto uk-grid-small uk-flex-center" uk-grid>
+                <div><a class="uk-button uk-button-default app-pill" target="_blank" rel="noopener" href="https://github.com/smartlegionlab"><i class="bi bi-github uk-margin-small-right"></i>GitHub</a></div>
+                <div><a class="uk-button uk-button-default app-pill" target="_blank" rel="noopener" href="mailto:smartlegionlab@gmail.com"><i class="bi bi-envelope uk-margin-small-right"></i>Email</a></div>
+                <div><a class="uk-button uk-button-default app-pill" target="_blank" rel="noopener" href="https://orcid.org/0009-0006-3427-9611">ORCID</a></div>
+                <div><a class="uk-button uk-button-default app-pill" target="_blank" rel="noopener" href="https://pypi.org/user/smartlegionlab/">PyPI</a></div>
+                <div><a class="uk-button uk-button-default app-pill" target="_blank" rel="noopener" href="https://gitlab.com/smartlegionlab">GitLab</a></div>
+                <div><a class="uk-button uk-button-default app-pill" target="_blank" rel="noopener" href="https://crates.io/users/smartlegionlab">Crates</a></div>
+                <div><a class="uk-button uk-button-default app-pill" target="_blank" rel="noopener" href="https://zenodo.org/communities/smartlegionlab">Zenodo</a></div>
+                <div><a class="uk-button uk-button-default app-pill" target="_blank" rel="noopener" href="https://www.linkedin.com/in/smartlegionlab/">LinkedIn</a></div>
+                <div><a class="uk-button uk-button-default app-pill" target="_blank" rel="noopener" href="https://dev.to/smartlegionlab">Dev.to</a></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="uk-grid uk-grid-large uk-margin-top" uk-grid>
+
+        <div class="uk-width-1-3@l">
+            <div class="app-sheet">
+                <div class="uk-card-header">
+                    <h3 class="uk-h5 uk-margin-remove-bottom"><i class="bi bi-collection uk-margin-small-right"></i>Sections</h3>
+                </div>
+                <div class="uk-card-body">
+                    <ul class="uk-list app-side-list">
+                        <li><i class="bi bi-diagram-3 text-primary uk-margin-small-right"></i><span class="uk-text-light uk-text-bold app-side-label">Ecosystems</span></li>
+                        <li><i class="bi bi-grid-3x3-gap-fill text-primary uk-margin-small-right"></i><span class="uk-text-light uk-text-bold app-side-label">Applications</span></li>
+                        <li><i class="bi bi-cpu text-primary uk-margin-small-right"></i><span class="uk-text-light uk-text-bold">Interactive / AI</span></li>
+                        <li><i class="bi bi-code-slash text-primary uk-margin-small-right"></i><span class="uk-text-light uk-text-bold app-side-label">Projects</span></li>
+                        <li><i class="bi bi-box-seam text-primary uk-margin-small-right"></i><span class="uk-text-light uk-text-bold app-side-label">Libraries</span></li>
+                        <li><i class="bi bi-mortarboard text-primary uk-margin-small-right"></i><span class="uk-text-light uk-text-bold app-side-label">Research &amp; Publications</span></li>
+                        <li><i class="bi bi-newspaper text-primary uk-margin-small-right"></i><span class="uk-text-light uk-text-bold app-side-label">Articles</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="app-sheet uk-margin-top">
+                <div class="uk-card-header">
+                    <h3 class="uk-h5 uk-margin-remove-bottom"><i class="bi bi-bullseye uk-margin-small-right"></i>Core Focus Areas</h3>
+                </div>
+                <div class="uk-card-body">
+                    <ul class="uk-list uk-list-divider">
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-lightbulb text-primary uk-margin-small-right"></i><span class="uk-text-light">Paradigm Creation</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-journal-text text-primary uk-margin-small-right"></i><span class="uk-text-light">Computer Science Research</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-magic text-primary uk-margin-small-right"></i><span class="uk-text-light">AI &amp; Machine Learning</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-hdd-network text-primary uk-margin-small-right"></i><span class="uk-text-light">Neural Networks</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-diagram-3 text-primary uk-margin-small-right"></i><span class="uk-text-light">Systems Architecture</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-diagram-2 text-primary uk-margin-small-right"></i><span class="uk-text-light">Ecosystem Engineering</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-cpu text-primary uk-margin-small-right"></i><span class="uk-text-light">Deterministic Systems</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-shield-lock text-primary uk-margin-small-right"></i><span class="uk-text-light">Security &amp; Cryptography</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-fingerprint text-primary uk-margin-small-right"></i><span class="uk-text-light">Zero-Storage Architecture</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-key text-primary uk-margin-small-right"></i><span class="uk-text-light">Password &amp; 2FA Systems</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-graph-up-arrow text-primary uk-margin-small-right"></i><span class="uk-text-light">NP-Hard Optimization</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-calculator text-primary uk-margin-small-right"></i><span class="uk-text-light">Algorithm Design</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-code-slash text-primary uk-margin-small-right"></i><span class="uk-text-light">Full-Stack Development</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-terminal text-primary uk-margin-small-right"></i><span class="uk-text-light">CLI &amp; Console Tooling</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-window-desktop text-primary uk-margin-small-right"></i><span class="uk-text-light">Desktop Applications</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-globe text-primary uk-margin-small-right"></i><span class="uk-text-light">Web Platforms</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-phone text-primary uk-margin-small-right"></i><span class="uk-text-light">Mobile &amp; Android</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-robot text-primary uk-margin-small-right"></i><span class="uk-text-light">Bots &amp; Automation</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-gear text-primary uk-margin-small-right"></i><span class="uk-text-light">DevOps &amp; Infrastructure</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-penguin text-primary uk-margin-small-right"></i><span class="uk-text-light">Linux &amp; Server Administration</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-check2-square text-primary uk-margin-small-right"></i><span class="uk-text-light">Testing &amp; QA</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-git text-primary uk-margin-small-right"></i><span class="uk-text-light">Repository Management</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-box-seam text-primary uk-margin-small-right"></i><span class="uk-text-light">Open-Source Libraries</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-boxes text-primary uk-margin-small-right"></i><span class="uk-text-light">Cross-Platform Porting</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-diagram-2-fill text-primary uk-margin-small-right"></i><span class="uk-text-light">Decentralized Architectures</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-layers text-primary uk-margin-small-right"></i><span class="uk-text-light">Modular Framework Design</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-cpu-fill text-primary uk-margin-small-right"></i><span class="uk-text-light">High-Load &amp; Performance</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-book text-primary uk-margin-small-right"></i><span class="uk-text-light">Academic Publishing</span></li>
+                        <li class="uk-flex uk-flex-middle"><i class="bi bi-award text-primary uk-margin-small-right"></i><span class="uk-text-light">R&amp;D Leadership</span></li>
+                    </ul>
+                </div>
+            </div>
         </div>
 
-        <div class="col-lg-8 col-md-12">
+        <div class="uk-width-2-3@l">
 
-            <h1 class="text-primary text-center">Alexander Suvorov <sup class="text-warning">Sr.</sup></h1>
-            <p class="text-center">
-                Chief Systems Architect & Full-Stack Developer · DevOps · Computer Science Researcher · Paradigm Creator · Founder SmartLegionLab
-            </p>
-
-            <div class="mb-3">
-                <div class="smart-small-card">
-                    <h3 class="text-primary">Who I Am</h3>
+            <div class="app-sheet uk-margin">
+                <div class="uk-card-body">
+                    <h3 class="uk-h4 text-primary uk-margin-remove-bottom">Who I Am</h3>
                     <hr>
-                    <p class="small">
-                        I am a <strong>systems architect</strong> and <strong>independent researcher</strong>. I design and build multi-layer, cross-platform software ecosystems, conduct scientific research and develop applied software - from foundational concepts to fully working systems.
-                    </p>
-                    <p class="small">
-                        As the founder of <strong>Smart Legion Lab</strong>, I am responsible for all areas of the lab's activity: scientific research, systems architecture, ecosystem design, development and publication of results.
-                    </p>
-                    <p class="small">
-                        <strong>Python</strong> is my primary development language. I also design and write in <strong>Go</strong>, <strong>C#</strong>, <strong>Kotlin</strong>, <strong>JavaScript</strong> and <strong>Rust</strong>. I implement and maintain consistent system logic across my entire multi-language stack, compiled and validated across 6 programming languages - demonstrating cross-environment reproducibility of the theoretical models.
-                    </p>
-                    <p class="small">
-                        In addition, I research and develop <strong>machine learning</strong>: from-scratch neural networks implemented in pure JavaScript that train live in the browser, with cross-language ports in Python and Rust.
-                    </p>
-                    <p class="small">
-                        My experience covers public and internal projects, open-source and closed-source development, products for individual users and solutions for businesses. My libraries and applications are used by developers worldwide, and my publications on Zenodo have a confirmed interest from the academic community.
-                    </p>
+                    <p class="small">I am a <strong>systems architect</strong> and <strong>independent researcher</strong>. I design and build multi-layer, cross-platform software ecosystems, conduct scientific research and develop applied software - from foundational concepts to fully working systems.</p>
+                    <p class="small">As the founder of <strong>Smart Legion Lab</strong>, I am responsible for all areas of the lab's activity: scientific research, systems architecture, ecosystem design, development and publication of results.</p>
+                    <p class="small"><strong>Python</strong> is my primary development language. I also design and write in <strong>Go</strong>, <strong>C#</strong>, <strong>Kotlin</strong>, <strong>JavaScript</strong> and <strong>Rust</strong>. I implement and maintain consistent system logic across my entire multi-language stack, compiled and validated across 6 programming languages.</p>
+                    <p class="small">In addition, I research and develop <strong>machine learning</strong>: from-scratch neural networks implemented in pure JavaScript that train live in the browser, with cross-language ports in Python and Rust.</p>
+                    <p class="small">My experience covers public and internal projects, open-source and closed-source development, products for individual users and solutions for businesses. My libraries and applications are used by developers worldwide, and my publications on Zenodo have a confirmed interest from the academic community.</p>
                 </div>
             </div>
 
-            <div class="mb-3">
-                <div class="smart-small-card">
-                    <h3 class="text-primary">What I Do</h3>
+            <div class="app-sheet uk-margin">
+                <div class="uk-card-body">
+                    <h3 class="uk-h4 text-primary uk-margin-remove-bottom">What I Do</h3>
                     <hr>
-                    <ul class="small mb-0">
-                        <li class="mb-2"><strong>Original Paradigms (R&D)</strong> - conceptual models in computer security, information theory, and computational complexity. Every paradigm is backed by a registered DOI, a publication on Zenodo, and a working reference implementation.</li>
-                        <li class="mb-2"><strong>Machine Learning & AI</strong> - from-scratch neural networks in pure JavaScript with live in-browser training, plus cross-language ports (Python, Rust).</li>
-                        <li class="mb-2"><strong>Cross-Platform Ecosystems</strong> - architectural stacks covering cryptography, passwords and 2FA, heuristic optimization, deterministic generators, repository management, and research tasks.</li>
-                        <li class="mb-2"><strong>Cores and Libraries</strong> - platform-agnostic cores, cross-language libraries, and internal frameworks implementing the core logic of systems.</li>
-                        <li class="mb-2"><strong>Applications and Services</strong> - desktop GUIs, mobile clients, web services, CLI tools, and bots. User-facing, corporate, and internal.</li>
-                        <li class="mb-2"><strong>Information Systems</strong> - CRM, internal platforms, business process automation.</li>
-                        <li class="mb-2"><strong>DevOps & Infrastructure</strong> - containerized deployment, CI/CD, server administration and automation.</li>
-                        <li class="mb-0"><strong>Open-Source Libraries</strong> - packages (BSD-3-Clause) in international PyPI and Crates registries, used by developers worldwide.</li>
+                    <ul class="uk-list small">
+                        <li class="uk-margin-small-bottom"><strong>Original Paradigms (R&amp;D)</strong> - conceptual models in computer security, information theory, and computational complexity. Every paradigm is backed by a registered DOI, a publication on Zenodo, and a working reference implementation.</li>
+                        <li class="uk-margin-small-bottom"><strong>Machine Learning &amp; AI</strong> - from-scratch neural networks in pure JavaScript with live in-browser training, plus cross-language ports (Python, Rust).</li>
+                        <li class="uk-margin-small-bottom"><strong>Cross-Platform Ecosystems</strong> - architectural stacks covering cryptography, passwords and 2FA, heuristic optimization, deterministic generators, repository management, and research tasks.</li>
+                        <li class="uk-margin-small-bottom"><strong>Cores and Libraries</strong> - platform-agnostic cores, cross-language libraries, and internal frameworks implementing the core logic of systems.</li>
+                        <li class="uk-margin-small-bottom"><strong>Applications and Services</strong> - desktop GUIs, mobile clients, web services, CLI tools, and bots. User-facing, corporate, and internal.</li>
+                        <li class="uk-margin-small-bottom"><strong>Information Systems</strong> - CRM, internal platforms, business process automation.</li>
+                        <li class="uk-margin-small-bottom"><strong>DevOps &amp; Infrastructure</strong> - containerized deployment, CI/CD, server administration and automation.</li>
+                        <li><strong>Open-Source Libraries</strong> - packages (BSD-3-Clause) in international PyPI and Crates registries, used by developers worldwide.</li>
                     </ul>
                 </div>
             </div>
 
-            <div class="mb-3">
-                <div class="smart-small-card">
-                    <h3 class="text-primary">Scientific Research & Author's Paradigms</h3>
+            <div class="app-sheet uk-margin">
+                <div class="uk-card-body">
+                    <h3 class="uk-h4 text-primary uk-margin-remove-bottom">Scientific Research &amp; Author's Paradigms</h3>
                     <hr>
-                    <p class="small">
-                        I develop novel conceptual models aimed at replacing traditional vulnerabilities of data transmission and storage with deterministic logic, structural-statistical analysis and algorithmic approaches.
-                    </p>
-                    <ul class="small mb-0">
-                        <li class="mb-2">
-                            <a href="/research/local-data-regeneration-paradigm.html" class="text-decoration-none fw-bold">Local Data Regeneration Paradigm</a>
-                            - data transmission → synchronous state discovery.
-                            <a href="https://doi.org/10.5281/zenodo.17264327" target="_blank" class="text-muted text-decoration-none">DOI: 10.5281/zenodo.17264327</a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="/research/pointer-based-security-paradigm.html" class="text-decoration-none fw-bold">Pointer-Based Security Paradigm</a>
-                            - data protection → data non-existence.
-                            <a href="https://doi.org/10.5281/zenodo.17204738" target="_blank" class="text-muted text-decoration-none">DOI: 10.5281/zenodo.17204738</a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="/research/position-candidate-hypothesis-paradigm.html" class="text-decoration-none fw-bold">Position-Candidate-Hypothesis (PCH) Paradigm</a>
-                            - structural-statistical approach to NP-complete problems.
-                            <a href="https://doi.org/10.5281/zenodo.17614888" target="_blank" class="text-muted text-decoration-none">DOI: 10.5281/zenodo.17614888</a>
-                        </li>
-                        <li class="mb-0">
-                            <a href="/research/deterministic-game-engine-tech-report.html" class="text-decoration-none fw-bold">Deterministic Game Engine</a>
-                            - practical validation of theoretical paradigms.
-                            <a href="https://doi.org/10.5281/zenodo.17383447" target="_blank" class="text-muted text-decoration-none">DOI: 10.5281/zenodo.17383447</a>
-                        </li>
+                    <p class="small">I develop novel conceptual models aimed at replacing traditional vulnerabilities of data transmission and storage with deterministic logic, structural-statistical analysis and algorithmic approaches.</p>
+                    <ul class="uk-list small">
+                        <li class="uk-margin-small-bottom"><a href="/research/local-data-regeneration-paradigm.html" class="uk-text-bold">Local Data Regeneration Paradigm</a> - data transmission → synchronous state discovery. <span class="uk-text-muted">DOI: 10.5281/zenodo.17264327</span></li>
+                        <li class="uk-margin-small-bottom"><a href="/research/pointer-based-security-paradigm.html" class="uk-text-bold">Pointer-Based Security Paradigm</a> - data protection → data non-existence. <span class="uk-text-muted">DOI: 10.5281/zenodo.17204738</span></li>
+                        <li class="uk-margin-small-bottom"><a href="/research/position-candidate-hypothesis-paradigm.html" class="uk-text-bold">Position-Candidate-Hypothesis (PCH) Paradigm</a> - structural-statistical approach to NP-complete problems. <span class="uk-text-muted">DOI: 10.5281/zenodo.17614888</span></li>
+                        <li><a href="/research/deterministic-game-engine-tech-report.html" class="uk-text-bold">Deterministic Game Engine</a> - practical validation of theoretical paradigms. <span class="uk-text-muted">DOI: 10.5281/zenodo.17383447</span></li>
                     </ul>
                 </div>
             </div>
 
-            <div class="mb-3">
-                <div class="smart-small-card">
-                    <h3 class="text-primary">AI & Machine Learning</h3>
+            <div class="app-sheet uk-margin">
+                <div class="uk-card-body">
+                    <h3 class="uk-h4 text-primary uk-margin-remove-bottom">AI &amp; Machine Learning</h3>
                     <hr>
-                    <p class="small">
-                        Smart Legion Lab researches and develops <strong>machine learning</strong> across the full cycle:
-                        from theoretical foundations and algorithm design to working, self-contained implementations
-                        that anyone can run directly in the browser - no installs, no servers, no build steps.
-                    </p>
-                    <p class="small mb-0">
-                        The lab maintains a growing collection of from-scratch neural networks covering classification,
-                        pattern and image recognition, sequence decoding, games and generative tasks.
-                        Every demo is fully self-contained, trains and runs live on screen, and is freely available.
-                    </p>
-                    <hr>
-                    <p class="small mb-0">
-                        <i class="bi bi-box-arrow-up-right"></i> Full collection on the
-                        <a href="/interactive.html" class="text-decoration-none">Interactive page</a> and in the
-                        <a href="https://github.com/smartlegionlab/from-scratch-neural-networks" target="_blank" class="text-decoration-none">from-scratch-neural-networks</a> repository.
-                    </p>
+                    <p class="small">Smart Legion Lab researches and develops <strong>machine learning</strong> across the full cycle: from theoretical foundations and algorithm design to working, self-contained implementations that anyone can run directly in the browser.</p>
+                    <p class="small">The lab maintains a growing collection of from-scratch neural networks covering classification, pattern and image recognition, sequence decoding, games and generative tasks. Every demo is fully self-contained, trains and runs live on screen, and is freely available.</p>
+                    <p class="small uk-margin-remove">Full collection on the <a href="/interactive.html">Interactive page</a> and in the <a href="https://github.com/smartlegionlab/from-scratch-neural-networks" target="_blank" rel="noopener">from-scratch-neural-networks</a> repository.</p>
                 </div>
             </div>
 
-            <div class="mb-3">
-                <div class="smart-small-card">
-                    <h3 class="text-primary">Ecosystems & Code Production</h3>
+            <div class="app-sheet uk-margin">
+                <div class="uk-card-body">
+                    <h3 class="uk-h4 text-primary uk-margin-remove-bottom">Ecosystems &amp; Code Production</h3>
                     <hr>
-                    <p class="small">
-                        I lead the full development cycle - from designing architectural components to implementing ready solutions.
-                    </p>
-                    <p class="small">
-                        I design and maintain <strong>multi-layer software ecosystems</strong> covering decentralized cryptography, NP-hard optimization, deterministic generators, 2FA security, repository automation and computer science research. Each ecosystem is built as a complete vertical stack that includes:
-                    </p>
-                    <ul class="small mb-0">
-                        <li class="mb-2"><strong>Theoretical Research</strong> - mathematical models, algorithmic proofs and scientific publications with registered DOIs.</li>
-                        <li class="mb-2"><strong>Cores and Libraries</strong> - platform-agnostic backends and cross-language libraries implementing the core logic of systems.</li>
-                        <li class="mb-0"><strong>Client Implementations</strong> - interfaces built on a unified business logic for different environments: CLI tools, desktop GUIs, mobile clients, web services, and automation bots.</li>
+                    <p class="small">I lead the full development cycle - from designing architectural components to implementing ready solutions.</p>
+                    <p class="small">I design and maintain <strong>multi-layer software ecosystems</strong> covering decentralized cryptography, NP-hard optimization, deterministic generators, 2FA security, repository automation and computer science research. Each ecosystem is built as a complete vertical stack that includes:</p>
+                    <ul class="uk-list small">
+                        <li class="uk-margin-small-bottom"><strong>Theoretical Research</strong> - mathematical models, algorithmic proofs and scientific publications with registered DOIs.</li>
+                        <li class="uk-margin-small-bottom"><strong>Cores and Libraries</strong> - platform-agnostic backends and cross-language libraries implementing the core logic of systems.</li>
+                        <li><strong>Client Implementations</strong> - interfaces built on a unified business logic for different environments: CLI tools, desktop GUIs, mobile clients, web services, and automation bots.</li>
                     </ul>
                     <hr>
-                    <p class="small mb-0">
-                        <strong>Infrastructure Scope</strong>
-                    </p>
-                    <ul class="small mb-0">
-                        <li class="mb-2"><strong>Project Base</strong> - a broad spectrum of active projects: from research testbeds and production systems to user-facing applications, utilities and automation tools, covering different domains and levels of the stack.</li>
-                        <li class="mb-2"><strong>Library Ecosystem</strong> - a set of distributed packages (BSD-3-Clause) present in international PyPI and Crates registries, with real usage in industrial development and open-source projects.</li>
-                        <li class="mb-0"><strong>Research Footprint</strong> - publications with registered DOIs on Zenodo, in demand in the academic community and referenced in related work.</li>
+                    <p class="small uk-margin-remove"><strong>Infrastructure Scope</strong></p>
+                    <ul class="uk-list small">
+                        <li class="uk-margin-small-bottom"><strong>Project Base</strong> - a broad spectrum of active projects: from research testbeds and production systems to user-facing applications, utilities and automation tools, covering different domains and levels of the stack.</li>
+                        <li class="uk-margin-small-bottom"><strong>Library Ecosystem</strong> - a set of distributed packages (BSD-3-Clause) present in international PyPI and Crates registries, with real usage in industrial development and open-source projects.</li>
+                        <li><strong>Research Footprint</strong> - publications with registered DOIs on Zenodo, in demand in the academic community and referenced in related work.</li>
                     </ul>
                 </div>
             </div>
 
-            <div class="mb-3">
-                <div class="smart-small-card">
-                    <h3 class="text-primary">DevOps & Infrastructure</h3>
+            <div class="app-sheet uk-margin">
+                <div class="uk-card-body">
+                    <h3 class="uk-h4 text-primary uk-margin-remove-bottom">DevOps &amp; Infrastructure</h3>
                     <hr>
-                    <ul class="small mb-0">
-                        <li class="mb-2"><strong>Containerized Deployment</strong> - Docker, Kubernetes, orchestration of multi-service stacks in production.</li>
-                        <li class="mb-2"><strong>Servers & Delivery</strong> - Linux (Arch), Nginx, Gunicorn, Uvicorn, systemd; full server lifecycle from installation to monitoring.</li>
-                        <li class="mb-2"><strong>CI/CD & Automation</strong> - GitHub Actions pipelines, Terraform, Ansible; reproducible builds and automated releases.</li>
-                        <li class="mb-0"><strong>Delivery Scope</strong> - end-to-end publication of research, libraries, applications and ecosystems into production environments.</li>
+                    <ul class="uk-list small">
+                        <li class="uk-margin-small-bottom"><strong>Containerized Deployment</strong> - Docker, Kubernetes, orchestration of multi-service stacks in production.</li>
+                        <li class="uk-margin-small-bottom"><strong>Servers &amp; Delivery</strong> - Linux (Arch), Nginx, Gunicorn, Uvicorn, systemd; full server lifecycle from installation to monitoring.</li>
+                        <li class="uk-margin-small-bottom"><strong>CI/CD &amp; Automation</strong> - GitHub Actions pipelines, Terraform, Ansible; reproducible builds and automated releases.</li>
+                        <li><strong>Delivery Scope</strong> - end-to-end publication of research, libraries, applications and ecosystems into production environments.</li>
                     </ul>
                 </div>
             </div>
 
-            <div class="mb-3">
-                <div class="smart-small-card">
-                    <h3 class="text-primary">Testing & QA</h3>
+            <div class="app-sheet uk-margin">
+                <div class="uk-card-body">
+                    <h3 class="uk-h4 text-primary uk-margin-remove-bottom">Testing &amp; QA</h3>
                     <hr>
-                    <ul class="small mb-0">
-                        <li class="mb-2"><strong>Automated Testing</strong> - pytest test suites and continuous quality gates for libraries and applications.</li>
-                        <li class="mb-2"><strong>Static Analysis & Tooling</strong> - mypy, flake8, black, ruff, pre-commit, Coverage.</li>
-                        <li class="mb-0"><strong>Cross-Platform Validation</strong> - verification of reproducible core logic and neural network training across 6 languages and multiple environments.</li>
+                    <ul class="uk-list small">
+                        <li class="uk-margin-small-bottom"><strong>Automated Testing</strong> - pytest test suites and continuous quality gates for libraries and applications.</li>
+                        <li class="uk-margin-small-bottom"><strong>Static Analysis &amp; Tooling</strong> - mypy, flake8, black, ruff, pre-commit, Coverage.</li>
+                        <li><strong>Cross-Platform Validation</strong> - verification of reproducible core logic and neural network training across 6 languages and multiple environments.</li>
                     </ul>
                 </div>
             </div>
 
-            <div class="mb-3">
-                <div class="smart-small-card">
-                    <h3 class="text-primary">Technical Stack</h3>
+            <div class="app-sheet uk-margin">
+                <div class="uk-card-body">
+                    <h3 class="uk-h4 text-primary uk-margin-remove-bottom">Technical Stack</h3>
                     <hr>
-                    <ul class="list-unstyled small mb-0">
-                        <li class="mb-1"><span class="text-primary fw-bold">Languages:</span> <span class="text-warning">Python</span> (primary) · Rust · C# · Go · JavaScript · Kotlin · Bash · LaTeX · HTML/CSS</li>
-                        <li class="mb-1"><span class="text-primary fw-bold">Backend &amp; API:</span> Django · DRF · FastAPI · Flask · ASP.NET Core · Celery · REST API · Async I/O · WebSockets / SSE</li>
-                        <li class="mb-1"><span class="text-primary fw-bold">Frontend:</span> HTML5 · CSS3 · Bootstrap · JavaScript · HTMX · Alpine.js</li>
-                        <li class="mb-1"><span class="text-primary fw-bold">Desktop:</span> PyQt5/6 · Flet · WinForms · WPF · Tkinter · Pygame</li>
-                        <li class="mb-1"><span class="text-primary fw-bold">Mobile:</span> Android SDK (Kotlin) · Jetpack Compose · XML Layouts · Material Design · Gradle</li>
-                        <li class="mb-1"><span class="text-primary fw-bold">Databases &amp; Caching:</span> PostgreSQL · Redis · MariaDB · SQLite · Django ORM · SQLAlchemy</li>
-                        <li class="mb-1"><span class="text-primary fw-bold">Data &amp; Imaging:</span> NumPy · Pillow (PIL) · Matplotlib · Pandas</li>
-                        <li class="mb-1"><span class="text-primary fw-bold">AI &amp; Machine Learning:</span> From-scratch Neural Networks (pure JavaScript) · MLP Architectures · Backpropagation · SGD / Adam · Cross-Entropy · Python &amp; Rust ports</li>
-                        <li class="mb-1"><span class="text-primary fw-bold">DevOps &amp; Infrastructure:</span> Docker · Kubernetes · Linux (Arch) · Nginx · Gunicorn · Uvicorn · GitHub Actions · Terraform · Ansible · systemd</li>
-                        <li class="mb-1"><span class="text-primary fw-bold">QA &amp; Tooling:</span> pytest · mypy · flake8 · black · ruff · pre-commit · Coverage</li>
-                        <li class="mb-1"><span class="text-primary fw-bold">Packaging:</span> PyPI · Cargo / Crates.io · NuGet · npm · Maven / Gradle · pyproject.toml · setuptools / hatchling</li>
-                        <li class="mb-1"><span class="text-primary fw-bold">Security &amp; Cryptography:</span> Zero-Knowledge &amp; Decentralized Architectures · Zero-Storage Cryptography · TOTP/HOTP · 2FA · SHA-256 · CSPRNG · AES-256-GCM · GPG · SSH</li>
-                        <li class="mb-1"><span class="text-primary fw-bold">Algorithms:</span> Heuristic Optimization · Deterministic Engines · Traveling Salesman Problem (TSP) · 2-opt/3-opt · Christofides · Branch &amp; Bound · Dynamic Gravity · Angular-Radial · PCH Improver</li>
-                        <li class="mb-1"><span class="text-primary fw-bold">CLI Frameworks:</span> Click · argparse · smartcliapp · climan · commandex · commandpack · commandman</li>
-                        <li class="mb-1"><span class="text-primary fw-bold">Bots &amp; Async:</span> aiogram · python-telegram-bot · asyncio · Celery workers · Telegram / VK automation</li>
-                        <li class="mb-1"><span class="text-primary fw-bold">Repositories &amp; Automation:</span> GitHub API · Forgejo API · Git sync &amp; backup · SSH key management</li>
-                        <li class="mb-0"><span class="text-primary fw-bold">Publishing &amp; Academic:</span> Zenodo · ORCID · DOI Registration · LaTeX / BibTeX · TikZ</li>
+                    <ul class="uk-list small">
+                        <li class="uk-margin-small-bottom"><span class="text-primary uk-text-bold">Languages:</span> <span class="uk-text-warning">Python</span> (primary) · Rust · C# · Go · JavaScript · Kotlin · Bash · LaTeX · HTML/CSS</li>
+                        <li class="uk-margin-small-bottom"><span class="text-primary uk-text-bold">Backend &amp; API:</span> Django · DRF · FastAPI · Flask · ASP.NET Core · Celery · REST API · Async I/O · WebSockets / SSE</li>
+                        <li class="uk-margin-small-bottom"><span class="text-primary uk-text-bold">Frontend:</span> HTML5 · CSS3 · Bootstrap · JavaScript · HTMX · Alpine.js</li>
+                        <li class="uk-margin-small-bottom"><span class="text-primary uk-text-bold">Desktop:</span> PyQt5/6 · Flet · WinForms · WPF · Tkinter · Pygame</li>
+                        <li class="uk-margin-small-bottom"><span class="text-primary uk-text-bold">Mobile:</span> Android SDK (Kotlin) · Jetpack Compose · Material Design · Gradle</li>
+                        <li class="uk-margin-small-bottom"><span class="text-primary uk-text-bold">Databases &amp; Caching:</span> PostgreSQL · Redis · MariaDB · SQLite · Django ORM · SQLAlchemy</li>
+                        <li class="uk-margin-small-bottom"><span class="text-primary uk-text-bold">Data &amp; Imaging:</span> NumPy · Pillow (PIL) · Matplotlib · Pandas</li>
+                        <li class="uk-margin-small-bottom"><span class="text-primary uk-text-bold">AI &amp; Machine Learning:</span> From-scratch Neural Networks (pure JavaScript) · MLP · Backpropagation · SGD / Adam · Cross-Entropy · Python &amp; Rust ports</li>
+                        <li class="uk-margin-small-bottom"><span class="text-primary uk-text-bold">DevOps &amp; Infrastructure:</span> Docker · Kubernetes · Linux (Arch) · Nginx · Gunicorn · Uvicorn · GitHub Actions · Terraform · Ansible · systemd</li>
+                        <li class="uk-margin-small-bottom"><span class="text-primary uk-text-bold">QA &amp; Tooling:</span> pytest · mypy · flake8 · black · ruff · pre-commit · Coverage</li>
+                        <li class="uk-margin-small-bottom"><span class="text-primary uk-text-bold">Packaging:</span> PyPI · Cargo / Crates.io · NuGet · npm · Maven / Gradle · pyproject.toml</li>
+                        <li class="uk-margin-small-bottom"><span class="text-primary uk-text-bold">Security &amp; Cryptography:</span> Zero-Knowledge &amp; Decentralized Architectures · Zero-Storage Cryptography · TOTP/HOTP · 2FA · SHA-256 · CSPRNG · AES-256-GCM · GPG · SSH</li>
+                        <li class="uk-margin-small-bottom"><span class="text-primary uk-text-bold">Algorithms:</span> Heuristic Optimization · Deterministic Engines · TSP · 2-opt/3-opt · Christofides · Branch &amp; Bound · Dynamic Gravity · Angular-Radial · PCH Improver</li>
+                        <li class="uk-margin-small-bottom"><span class="text-primary uk-text-bold">CLI Frameworks:</span> Click · argparse · smartcliapp · climan · commandex · commandpack · commandman</li>
+                        <li class="uk-margin-small-bottom"><span class="text-primary uk-text-bold">Bots &amp; Async:</span> aiogram · python-telegram-bot · asyncio · Celery workers · Telegram / VK automation</li>
+                        <li class="uk-margin-small-bottom"><span class="text-primary uk-text-bold">Repositories &amp; Automation:</span> GitHub API · Forgejo API · Git sync &amp; backup · SSH key management</li>
+                        <li><span class="text-primary uk-text-bold">Publishing &amp; Academic:</span> Zenodo · ORCID · DOI Registration · LaTeX / BibTeX · TikZ</li>
                     </ul>
-                    <hr>
-                    <p class="text-muted small mt-2 mb-0"><i class="bi bi-arrow-right"></i> Native Development Environment: <span class="text-danger">Arch Linux ❤️</span></p>
                 </div>
             </div>
 
-            <div class="mb-3">
-                <div class="smart-small-card">
-                    <h3 class="text-primary">Collaboration & Availability</h3>
+            <div class="app-sheet uk-margin">
+                <div class="uk-card-body">
+                    <h3 class="uk-h4 text-primary uk-margin-remove-bottom">Collaboration &amp; Availability</h3>
                     <hr>
-                    <p class="small mb-0">
-                        <strong>Open For:</strong> Architecture Consulting · Research Collaborations · Full-Cycle Software Development · Multi-Language Cores and Ecosystems · AI &amp; Machine Learning Projects · DevOps &amp; Infrastructure.<br>
-                        <strong>Location:</strong> Remote / Worldwide
-                    </p>
+                    <p class="small uk-margin-remove"><strong>Open For:</strong> Architecture Consulting · Research Collaborations · Full-Cycle Software Development · Multi-Language Cores and Ecosystems · AI &amp; Machine Learning Projects · DevOps &amp; Infrastructure.<br><strong>Location:</strong> Remote / Worldwide</p>
                 </div>
             </div>
 
-            <div class="accordion accordion-flush mt-4" id="profileAccordion" data-profile="smartlegionlab">
-
-                <div class="accordion-item bg-transparent">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed bg-transparent text-light" type="button"
-                                data-bs-toggle="collapse" data-bs-target="#collapseEcosystems"
-                                aria-expanded="false" aria-controls="collapseEcosystems">
-                            <i class="bi bi-diagram-3 me-2"></i>
-                            Ecosystems
-                        </button>
-                    </h2>
-                    <div id="collapseEcosystems" class="accordion-collapse collapse" data-bs-parent="#profileAccordion">
-                        <div class="accordion-body">
-                            <div class="row"></div>
-                            <p class="text-muted mt-2 small"><i class="bi bi-plus-circle"></i> Full list on <a href="/ecosystems.html" class="text-primary">Ecosystems page</a></p>
-                        </div>
+            <ul class="uk-accordion uk-margin-top" uk-accordion id="profileAccordion" data-profile="smartlegionlab">
+                <li>
+                    <a class="uk-accordion-title" href="#" data-target="collapseEcosystems"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a>
+                    <div class="uk-accordion-content uk-padding-remove-top">
+                        <div id="collapseEcosystems" class="uk-margin-top"></div>
+                        <p class="uk-text-muted uk-margin-top uk-text-small">Full list on <a href="/ecosystems.html" class="text-primary">Ecosystems page</a></p>
                     </div>
-                </div>
-
-                <div class="accordion-item bg-transparent">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed bg-transparent text-light" type="button"
-                                data-bs-toggle="collapse" data-bs-target="#collapseApps"
-                                aria-expanded="false" aria-controls="collapseApps">
-                            <i class="bi bi-grid-3x3-gap-fill me-2"></i>
-                            Applications
-                        </button>
-                    </h2>
-                    <div id="collapseApps" class="accordion-collapse collapse" data-bs-parent="#profileAccordion">
-                        <div class="accordion-body">
-                            <div class="row"></div>
-                            <p class="text-muted mt-2 small"><i class="bi bi-plus-circle"></i> Full list on <a href="/applications.html" class="text-primary">Applications page</a></p>
-                        </div>
+                </li>
+                <li>
+                    <a class="uk-accordion-title" href="#" data-target="collapseApps"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a>
+                    <div class="uk-accordion-content uk-padding-remove-top">
+                        <div id="collapseApps" class="uk-margin-top"></div>
+                        <p class="uk-text-muted uk-margin-top uk-text-small">Full list on <a href="/applications.html" class="text-primary">Applications page</a></p>
                     </div>
-                </div>
-
-                <div class="accordion-item bg-transparent">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed bg-transparent text-light" type="button"
-                                data-bs-toggle="collapse" data-bs-target="#collapseProjects"
-                                aria-expanded="false" aria-controls="collapseProjects">
-                            <i class="bi bi-code-slash me-2"></i>
-                            Projects
-                        </button>
-                    </h2>
-                    <div id="collapseProjects" class="accordion-collapse collapse" data-bs-parent="#profileAccordion">
-                        <div class="accordion-body">
-                            <div class="row"></div>
-                            <p class="text-muted mt-2 small"><i class="bi bi-plus-circle"></i> Full list on <a href="/projects.html" class="text-primary">Projects page</a></p>
-                        </div>
+                </li>
+                <li>
+                    <a class="uk-accordion-title" href="#" data-target="collapseProjects"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a>
+                    <div class="uk-accordion-content uk-padding-remove-top">
+                        <div id="collapseProjects" class="uk-margin-top"></div>
+                        <p class="uk-text-muted uk-margin-top uk-text-small">Full list on <a href="/projects.html" class="text-primary">Projects page</a></p>
                     </div>
-                </div>
-
-                <div class="accordion-item bg-transparent">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed bg-transparent text-light" type="button"
-                                data-bs-toggle="collapse" data-bs-target="#collapseLibraries"
-                                aria-expanded="false" aria-controls="collapseLibraries">
-                            <i class="bi bi-box-seam me-2"></i>
-                            Libraries
-                        </button>
-                    </h2>
-                    <div id="collapseLibraries" class="accordion-collapse collapse" data-bs-parent="#profileAccordion">
-                        <div class="accordion-body">
-                            <div class="row"></div>
-                            <p class="text-muted mt-2 small"><i class="bi bi-plus-circle"></i> Full list on <a href="/libraries.html" class="text-primary">Libraries page</a></p>
-                        </div>
+                </li>
+                <li>
+                    <a class="uk-accordion-title" href="#" data-target="collapseLibraries"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a>
+                    <div class="uk-accordion-content uk-padding-remove-top">
+                        <div id="collapseLibraries" class="uk-margin-top"></div>
+                        <p class="uk-text-muted uk-margin-top uk-text-small">Full list on <a href="/libraries.html" class="text-primary">Libraries page</a></p>
                     </div>
-                </div>
-
-                <div class="accordion-item bg-transparent">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed bg-transparent text-light" type="button"
-                                data-bs-toggle="collapse" data-bs-target="#collapsePublications"
-                                aria-expanded="false" aria-controls="collapsePublications">
-                            <i class="bi bi-mortarboard me-2"></i>
-                            Research & Publications
-                        </button>
-                    </h2>
-                    <div id="collapsePublications" class="accordion-collapse collapse" data-bs-parent="#profileAccordion">
-                        <div class="accordion-body">
-                            <div class="row"></div>
-                            <p class="text-muted mt-2 small"><i class="bi bi-plus-circle"></i> Full list on <a href="/research.html" class="text-primary">Research page</a></p>
-                        </div>
+                </li>
+                <li>
+                    <a class="uk-accordion-title" href="#" data-target="collapsePublications"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a>
+                    <div class="uk-accordion-content uk-padding-remove-top">
+                        <div id="collapsePublications" class="uk-margin-top"></div>
+                        <p class="uk-text-muted uk-margin-top uk-text-small">Full list on <a href="/research.html" class="text-primary">Research page</a></p>
                     </div>
-                </div>
-
-                <div class="accordion-item bg-transparent">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed bg-transparent text-light" type="button"
-                                data-bs-toggle="collapse" data-bs-target="#collapseArticles"
-                                aria-expanded="false" aria-controls="collapseArticles">
-                            <i class="bi bi-newspaper me-2"></i>
-                            Articles
-                        </button>
-                    </h2>
-                    <div id="collapseArticles" class="accordion-collapse collapse" data-bs-parent="#profileAccordion">
-                        <div class="accordion-body">
-                            <div class="row"></div>
-                            <p class="text-muted mt-2 small"><i class="bi bi-plus-circle"></i> Full list on <a href="/articles.html" class="text-primary">Articles page</a></p>
-                        </div>
+                </li>
+                <li>
+                    <a class="uk-accordion-title" href="#" data-target="collapseArticles"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a>
+                    <div class="uk-accordion-content uk-padding-remove-top">
+                        <div id="collapseArticles" class="uk-margin-top"></div>
+                        <p class="uk-text-muted uk-margin-top uk-text-small">Full list on <a href="/articles.html" class="text-primary">Articles page</a></p>
                     </div>
-                </div>
+                </li>
+            </ul>
+
+            <div class="uk-text-center uk-margin-top uk-margin-bottom">
+                <a href="/about.html" class="uk-button uk-button-default uk-button-small"><i class="bi bi-arrow-left"></i> Back to About</a>
             </div>
 
-        </div>
-
-        <hr>
-
-        <div class="text-center mt-4 mb-5">
-            <a href="/about.html" class="btn btn-outline-primary btn-sm px-4">
-                <i class="bi bi-arrow-left"></i> Back to About
-            </a>
         </div>
     </div>
 </main>
@@ -679,15 +418,9 @@
     <div class="sidebar-footer">
         <p>©
             <span id="currentYear">2026</span>
-            <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">
-                Smart Legion Lab
-            </a> |
-            <a href="https://github.com/smartlegionlab/smartlegionlab.github.io" target="_blank">
-                <span data-smart-version>v7.8.5</span>
-            </a> |
-            <a href="/smartlegionlab-map.html" target="_blank">
-                Site Map
-            </a>
+            <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a> |
+            <a href="https://github.com/smartlegionlab/smartlegionlab.github.io" target="_blank"><span data-smart-version>v7.8.5</span></a> |
+            <a href="/smartlegionlab-map.html" target="_blank">Site Map</a>
         </p>
     </div>
 </div>
@@ -712,15 +445,14 @@
 
 <div id="background-trigger" hidden></div>
 
-<script src="/css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/uikit/js/uikit.min.js"></script>
 <script src="/js/config.js"></script>
 <script src="/js/stats-manager.js"></script>
 <script src="/js/background-dispatcher.js"></script>
 <script src="/js/scroll-manager.js"></script>
-<script src="/js/profile-counts.js"></script>
 <script src="/js/profile.js"></script>
+<script src="/js/profile-counts.js"></script>
 <script src="/js/console.js"></script>
-<script src="/js/sidebar.js"></script>
 
 </body>
 </html>
