@@ -326,10 +326,6 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
 .stagger-delay:nth-child(6) { transition-delay: 0.6s; }
 
 /* 11. Responsive */
-@media (min-width: 992px) {
-    .boot-sidebar { display: none !important; }
-    .sidebar-overlay { display: none !important; }
-}
 @media (max-width: 992px) {
     .name { font-size: 2rem; }
     .title { font-size: 1.1rem; }
@@ -347,13 +343,9 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
 }
 
 /* 12. UIkit offcanvas */
-.uk-offcanvas-bar { background: var(--primary); width: 280px; }
-.uk-offcanvas-close { color: var(--text-muted); }
+.uk-offcanvas-bar { background: var(--primary); width: 280px; padding-top: 76px; }
+.uk-offcanvas-close { color: var(--text-muted); margin: 12px 12px 0 0; }
 .uk-offcanvas-close:hover { color: var(--accent); }
-.app-menu-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
-.app-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--text-light); text-decoration: none; font-weight: 600; }
-.app-logo:hover { color: var(--accent); }
-.app-logo-text { font-size: 1.1rem; font-weight: 700; }
 .app-side-nav.uk-nav-default { padding: 0; }
 .app-side-nav.uk-nav-default > li { margin-bottom: 4px; }
 .app-side-nav.uk-nav-default > li > a { color: var(--text-muted); border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; transition: color 0.15s ease, background 0.15s ease; }
