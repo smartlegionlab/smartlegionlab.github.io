@@ -66,9 +66,9 @@
         }
     </script>
     <meta name="theme-color" content="#0d1117">
-    <link href="css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="uikit/css/uikit.min.css" rel="stylesheet">
     <link href="css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=5">
@@ -89,7 +89,7 @@
             </a>
         </div>
 
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-primary" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-light" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -125,7 +125,7 @@
     <div class="sidebar-menu">
         <a href="/" class="menu-item active"><i class="bi bi-house"></i><span>Home</span></a>
         <a href="/projects.html" class="menu-item"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
+        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research &amp; Publications</span></a>
         <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
         <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
         <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
@@ -153,144 +153,119 @@
 
 <main class="container custom-margin-top">
 
-    <h1 class="text-center text-primary">Smart Legion <sup class="text-warning">Lab</sup></h1>
+    <h1 class="uk-text-center text-primary">Smart Legion <sup class="text-warning">Lab</sup></h1>
 
-
-    <p class="text-light text-center">
+    <p class="text-light uk-text-center">
         <span class="text-primary">Smart Legion</span> <sup class="text-warning">Lab</sup> is the official website of
         the laboratory specializing in comprehensive software engineering,
         system architecture, and fundamental paradigms.
-        <br/>
-        <br/>
-        The lab develops cross-platform <a class="text-decoration-none" href="ecosystems.html">ecosystems</a>,
-        core <a class="text-decoration-none" href="projects.html">software</a> components, end-user
-        <a class="text-decoration-none" href="applications.html">applications</a> and specialized
-        <a class="text-decoration-none" href="libraries.html">libraries</a>.
+        <br>
+        <br>
+        The lab develops cross-platform <a class="text-primary" href="ecosystems.html">ecosystems</a>,
+        core <a class="text-primary" href="projects.html">software</a> components, end-user
+        <a class="text-primary" href="applications.html">applications</a> and specialized
+        <a class="text-primary" href="libraries.html">libraries</a>.
         The foundation of SmartLegionLab's engineering focus lies in the
-        <a class="text-decoration-none" href="research.html">research</a>, design, and practical deployment of
+        <a class="text-primary" href="research.html">research</a>, design, and practical deployment of
         fundamental architectural paradigms.
     </p>
 
     <hr>
 
-    <div class="text-center mt-1 p-3 d-flex justify-content-center gap-2 flex-wrap">
-        <a href="/about.html" class="btn btn-sm btn-outline-warning">
-            About
-        </a>
-        <a target="_blank" href="https://github.com/smartlegionlab" class="btn btn-sm btn-outline-warning">
-            GitHub <i class="bi bi-box-arrow-in-up-right"></i>
-        </a>
-        <a target="_blank" href="https://zenodo.org/communities/smartlegionlab" class="btn btn-sm btn-outline-warning">
-            Zenodo <i class="bi bi-box-arrow-in-up-right"></i>
-        </a>
-        <a href="mailto:smartlegionlab@gmail.com" class="btn btn-sm btn-outline-warning">
-            Email <i class="bi bi-envelope ms-1"></i>
-        </a>
+    <div class="uk-flex uk-flex-center uk-flex-wrap uk-child-width-auto uk-grid-small uk-margin-top uk-padding" uk-grid>
+        <div><a href="/about.html" class="uk-button uk-button-default uk-button-small">About</a></div>
+        <div><a target="_blank" rel="noopener" href="https://github.com/smartlegionlab" class="uk-button uk-button-default uk-button-small">GitHub <i class="bi bi-box-arrow-in-up-right uk-margin-small-left"></i></a></div>
+        <div><a target="_blank" rel="noopener" href="https://zenodo.org/communities/smartlegionlab" class="uk-button uk-button-default uk-button-small">Zenodo <i class="bi bi-box-arrow-in-up-right uk-margin-small-left"></i></a></div>
+        <div><a href="mailto:smartlegionlab@gmail.com" class="uk-button uk-button-default uk-button-small">Email <i class="bi bi-envelope uk-margin-small-left"></i></a></div>
     </div>
 
-    <div class="container py-3">
-        <div class="row text-center">
-            <div class="col-lg-3 col-md-6 col-sm-12 col-12 mb-3">
-                <div class="p-3 card-custom position-relative explore-block-style rounded">
-                    <span class="badge text-light rounded-pill position-absolute smart-badge">
-                        <span data-smart-key="projects">93</span>+
-                    </span>
-                    <i class="bi bi-code-slash text-primary fs-1"></i>
-                    <div class="fw-bold mt-2 text-light">Projects</div>
+    <div class="uk-container">
+        <div class="uk-child-width-1-2@s uk-child-width-1-4@m uk-grid-small uk-grid-match uk-margin-top" uk-grid>
+            <div>
+                <div class="card-custom explore-block-style uk-padding uk-position-relative uk-height-1-1">
+                    <span class="smart-badge"><span data-smart-key="projects">93</span>+</span>
+                    <i class="bi bi-code-slash text-primary" style="font-size: 2rem;"></i>
+                    <div class="uk-text-bold uk-margin-small-top text-light">Projects</div>
                     <hr>
-                    <div class="text-center mt-4">
-                        <a href="/projects.html" class="btn btn-sm btn-outline-primary me-2">View Projects →</a>
+                    <div class="uk-margin-medium-top uk-text-center">
+                        <a href="/projects.html" class="uk-button uk-button-default uk-button-small">View Projects <span class="uk-margin-small-left">→</span></a>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6 col-sm-12 col-12 mb-3">
-                <div class="p-3 card-custom position-relative explore-block-style rounded">
-                    <span class="badge text-light rounded-pill position-absolute smart-badge">
-                        <span data-smart-key="research">4</span>+
-                    </span>
-                    <i class="bi bi-mortarboard text-primary fs-1"></i>
-                    <div class="fw-bold mt-2 text-light">Research & Publications</div>
+            <div>
+                <div class="card-custom explore-block-style uk-padding uk-position-relative uk-height-1-1">
+                    <span class="smart-badge"><span data-smart-key="research">4</span>+</span>
+                    <i class="bi bi-mortarboard text-primary" style="font-size: 2rem;"></i>
+                    <div class="uk-text-bold uk-margin-small-top text-light">Research &amp; Publications</div>
                     <hr>
-                    <div class="text-center mt-4">
-                        <a href="/research.html" class="btn btn-sm btn-outline-primary me-2">View Research →</a>
+                    <div class="uk-margin-medium-top uk-text-center">
+                        <a href="/research.html" class="uk-button uk-button-default uk-button-small">View Research <span class="uk-margin-small-left">→</span></a>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6 col-sm-12 col-12 mb-3">
-                <div class="p-3 card-custom position-relative explore-block-style rounded">
-                    <span class="badge text-light rounded-pill position-absolute smart-badge">
-                        <span data-smart-key="ecosystems">8</span>+
-                    </span>
-                    <i class="bi bi-diagram-3 text-primary fs-1"></i>
-                    <div class="fw-bold mt-2 text-light">Ecosystems</div>
+            <div>
+                <div class="card-custom explore-block-style uk-padding uk-position-relative uk-height-1-1">
+                    <span class="smart-badge"><span data-smart-key="ecosystems">8</span>+</span>
+                    <i class="bi bi-diagram-3 text-primary" style="font-size: 2rem;"></i>
+                    <div class="uk-text-bold uk-margin-small-top text-light">Ecosystems</div>
                     <hr>
-                    <div class="text-center mt-4">
-                        <a href="/ecosystems.html" class="btn btn-sm btn-outline-primary me-2">View Ecosystems →</a>
+                    <div class="uk-margin-medium-top uk-text-center">
+                        <a href="/ecosystems.html" class="uk-button uk-button-default uk-button-small">View Ecosystems <span class="uk-margin-small-left">→</span></a>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6 col-sm-12 col-12 mb-3">
-                <div class="p-3 card-custom position-relative explore-block-style rounded">
-                    <span class="badge text-light rounded-pill position-absolute smart-badge">
-                        <span data-smart-key="applications">50</span>+
-                    </span>
-                    <i class="bi bi-grid-3x3-gap text-primary fs-1"></i>
-                    <div class="fw-bold mt-2 text-light">Applications</div>
+            <div>
+                <div class="card-custom explore-block-style uk-padding uk-position-relative uk-height-1-1">
+                    <span class="smart-badge"><span data-smart-key="applications">50</span>+</span>
+                    <i class="bi bi-grid-3x3-gap text-primary" style="font-size: 2rem;"></i>
+                    <div class="uk-text-bold uk-margin-small-top text-light">Applications</div>
                     <hr>
-                    <div class="text-center mt-4">
-                        <a href="/applications.html" class="btn btn-sm btn-outline-primary me-2">View Applications →</a>
+                    <div class="uk-margin-medium-top uk-text-center">
+                        <a href="/applications.html" class="uk-button uk-button-default uk-button-small">View Applications <span class="uk-margin-small-left">→</span></a>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6 col-sm-12 col-12 mb-3">
-                <div class="p-3 card-custom position-relative explore-block-style rounded">
-                    <span class="badge text-light rounded-pill position-absolute smart-badge">
-                       <span data-smart-key="interactive">13</span>+
-                    </span>
-                    <i class="bi bi-joystick text-primary fs-1"></i>
-                    <div class="fw-bold mt-2 text-light">Interactive</div>
+            <div>
+                <div class="card-custom explore-block-style uk-padding uk-position-relative uk-height-1-1">
+                    <span class="smart-badge"><span data-smart-key="interactive">13</span>+</span>
+                    <i class="bi bi-joystick text-primary" style="font-size: 2rem;"></i>
+                    <div class="uk-text-bold uk-margin-small-top text-light">Interactive</div>
                     <hr>
-                    <div class="text-center mt-4">
-                        <a href="/interactive.html" class="btn btn-sm btn-outline-primary me-2">View Interactive →</a>
+                    <div class="uk-margin-medium-top uk-text-center">
+                        <a href="/interactive.html" class="uk-button uk-button-default uk-button-small">View Interactive <span class="uk-margin-small-left">→</span></a>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6 col-sm-12 col-12 mb-3">
-                <div class="p-3 card-custom position-relative explore-block-style rounded">
-                    <span class="badge text-light rounded-pill position-absolute smart-badge">
-                        <span data-smart-key="libraries">35</span>+
-                    </span>
-                    <i class="bi bi-box-seam text-primary fs-1"></i>
-                    <div class="fw-bold mt-2 text-light">Libraries</div>
+            <div>
+                <div class="card-custom explore-block-style uk-padding uk-position-relative uk-height-1-1">
+                    <span class="smart-badge"><span data-smart-key="libraries">35</span>+</span>
+                    <i class="bi bi-box-seam text-primary" style="font-size: 2rem;"></i>
+                    <div class="uk-text-bold uk-margin-small-top text-light">Libraries</div>
                     <hr>
-                    <div class="text-center mt-4">
-                        <a href="/libraries.html" class="btn btn-sm btn-outline-primary me-2">View Libraries →</a>
+                    <div class="uk-margin-medium-top uk-text-center">
+                        <a href="/libraries.html" class="uk-button uk-button-default uk-button-small">View Libraries <span class="uk-margin-small-left">→</span></a>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6 col-sm-12 col-12 mb-3">
-                <div class="p-3 card-custom position-relative explore-block-style rounded">
-                    <span class="badge text-light rounded-pill position-absolute smart-badge">
-                        <span data-smart-key="articles">4</span>+
-                    </span>
-                    <i class="bi bi-newspaper text-primary fs-1"></i>
-                    <div class="fw-bold mt-2 text-light">Articles</div>
+            <div>
+                <div class="card-custom explore-block-style uk-padding uk-position-relative uk-height-1-1">
+                    <span class="smart-badge"><span data-smart-key="articles">4</span>+</span>
+                    <i class="bi bi-newspaper text-primary" style="font-size: 2rem;"></i>
+                    <div class="uk-text-bold uk-margin-small-top text-light">Articles</div>
                     <hr>
-                    <div class="text-center mt-4">
-                        <a href="/articles.html" class="btn btn-sm btn-outline-primary me-2">View Articles →</a>
+                    <div class="uk-margin-medium-top uk-text-center">
+                        <a href="/articles.html" class="uk-button uk-button-default uk-button-small">View Articles <span class="uk-margin-small-left">→</span></a>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6 col-sm-12 col-12 mb-3">
-                <div class="p-3 card-custom position-relative explore-block-style rounded">
-                    <span class="badge text-light rounded-pill position-absolute smart-badge">
-                        15+ years
-                    </span>
-                    <i class="bi bi-person text-primary fs-1"></i>
-                    <div class="fw-bold mt-2 text-light">About</div>
+            <div>
+                <div class="card-custom explore-block-style uk-padding uk-position-relative uk-height-1-1">
+                    <span class="smart-badge">15+ years</span>
+                    <i class="bi bi-person text-primary" style="font-size: 2rem;"></i>
+                    <div class="uk-text-bold uk-margin-small-top text-light">About</div>
                     <hr>
-                    <div class="text-center mt-4">
-                        <a href="/about.html" class="btn btn-sm btn-outline-primary me-2">View About →</a>
+                    <div class="uk-margin-medium-top uk-text-center">
+                        <a href="/about.html" class="uk-button uk-button-default uk-button-small">View About <span class="uk-margin-small-left">→</span></a>
                     </div>
                 </div>
             </div>
@@ -336,7 +311,7 @@
 
 <div id="background-trigger" hidden></div>
 
-<script src="css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="uikit/js/uikit.min.js"></script>
 <script src="js/config.js"></script>
 <script src="js/stats-manager.js"></script>
 <script src="js/background-dispatcher.js"></script>
