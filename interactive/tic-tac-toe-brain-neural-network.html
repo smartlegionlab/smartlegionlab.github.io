@@ -15,7 +15,7 @@
     <meta property="og:url" content="https://smartlegionlab.com/interactive/tic-tac-toe-brain-neural-network.html">
     <meta property="og:site_name" content="Smart Legion Lab">
     <meta name="theme-color" content="#0d1117">
-    <link href="/css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/uikit/css/uikit.min.css" rel="stylesheet">
     <link href="/css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/tic-tac-toe-brain-neural-network.css">
@@ -37,14 +37,7 @@
         "author": {
             "@type": "Person",
             "name": "Alexander Suvorov Sr.",
-            "url": "https://github.com/smartlegionlab",
-            "sameAs": [
-                "https://orcid.org/0009-0006-3427-9611",
-                "https://github.com/smartlegionlab",
-                "https://pypi.org/user/smartlegionlab",
-                "https://crates.io/users/smartlegionlab",
-                "https://zenodo.org/communities/smartlegionlab"
-            ]
+            "url": "https://github.com/smartlegionlab"
         },
         "publisher": {
             "@type": "Organization",
@@ -60,18 +53,19 @@
     </script>
 </head>
 <body>
+
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
-            <a href="/" class="nav-logo">
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
+            <a href="/" class="nav-logo" aria-label="View Home page">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light">Home</a>
             <a href="/projects.html" class="small text-light">Projects</a>
             <a href="/research.html" class="small text-light">Research</a>
@@ -88,64 +82,48 @@
         <div class="nav-progress-ball">0%</div>
     </div>
 </nav>
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">
-        <i class="bi bi-x-lg" aria-hidden="true"></i>
-    </button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/interactive.html" class="menu-item active"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li class="uk-active"><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
+
 <div class="scroll-progress">
     <div class="scroll-progress-bar"></div>
 </div>
+
 <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
     <i class="bi bi-chevron-up" aria-hidden="true"></i>
 </button>
-<main class="container-fluid custom-margin-top px-lg-4">
-    <div class="container">
-        <h1 class="text-center text-primary mb-1">Tic-Tac-Toe <sup class="text-warning">Neural Network</sup></h1>
-        <p class="text-light text-center">
-            Interactive machine learning. A from-scratch MLP (27 -&gt; 48 -&gt; 32 -&gt; 9) in pure JavaScript
-            that learns a perfect Tic-Tac-Toe policy from every reachable board position - and never loses.
-        </p>
+
+<main class="container custom-margin-top app-shell">
+
+    <div class="uk-container">
+        <h1 class="uk-h1 uk-text-center text-primary uk-margin-small-bottom">Tic-Tac-Toe <sup class="uk-text-warning">Neural Network</sup></h1>
+        <p class="uk-text-light uk-text-center">Interactive machine learning. A from-scratch MLP (27 → 48 → 32 → 9) in pure JavaScript that learns a perfect Tic-Tac-Toe policy from every reachable board position - and never loses.</p>
         <hr>
     </div>
-    <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
-        <a href="/interactive.html" class="btn btn-sm btn-outline-primary">
-            <i class="bi bi-arrow-left me-1"></i> Back
-        </a>
-        <a href="https://github.com/smartlegionlab/tic-tac-toe-brain-neural-network" target="_blank" rel="noopener" class="btn btn-sm btn-outline-warning">
-            <i class="bi bi-github me-1"></i> Repo
-        </a>
-        <a href="/projects/from-scratch-neural-networks.html" target="_blank" rel="noopener" class="btn btn-sm btn-outline-warning">
-            <i class="bi bi-box-arrow-up-right me-1"></i> Projects
-        </a>
-        <button type="button" class="btn btn-sm btn-outline-primary" onclick="openModal('helpModal')">
-            <i class="bi bi-question-circle me-1"></i> Help
-        </button>
-        <button type="button" class="btn btn-sm btn-outline-primary" onclick="openModal('aboutModal')">
-            <i class="bi bi-info-circle me-1"></i> About
-        </button>
+
+    <div class="uk-flex uk-flex-wrap uk-child-width-auto uk-grid-small uk-flex-center uk-margin" uk-grid>
+        <div><a class="uk-button uk-button-default app-pill" href="/interactive.html"><i class="bi bi-arrow-left uk-margin-small-right"></i>Back</a></div>
+        <div><a class="uk-button uk-button-default app-pill" target="_blank" rel="noopener" href="https://github.com/smartlegionlab/tic-tac-toe-brain-neural-network"><i class="bi bi-github uk-margin-small-right"></i>Repo</a></div>
+        <div><a class="uk-button uk-button-default app-pill" target="_blank" rel="noopener" href="/projects/from-scratch-neural-networks.html"><i class="bi bi-box-arrow-up-right uk-margin-small-right"></i>Projects</a></div>
+        <div><button type="button" class="uk-button uk-button-default app-pill" onclick="UIkit.modal('#helpModal').show()"><i class="bi bi-question-circle uk-margin-small-right"></i>Help</button></div>
+        <div><button type="button" class="uk-button uk-button-default app-pill" onclick="UIkit.modal('#aboutModal').show()"><i class="bi bi-info-circle uk-margin-small-right"></i>About</button></div>
     </div>
+
     <div class="app-scope" id="tttApp">
         <div class="workspace">
             <div class="panel">
@@ -199,53 +177,41 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="helpModalLabel">How to Use</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <ol>
-                        <li>Pick your side: <b class="accent">X (first)</b> or <b class="accent">O (second)</b>.</li>
-                        <li>Click an empty cell - the brain answers once, then the turn returns to you.</li>
-                        <li>Before training the brain plays randomly; after <b class="accent">Fast Learn</b> it plays perfectly.</li>
-                        <li>The brain never loses once trained: it blocks forks and always takes the draw at worst.</li>
-                        <li>The right grid in panel 2 shows the network's rating of all 9 moves for the current board.</li>
-                        <li>The bottom-left console logs every move with its top-3 candidates - press <b class="accent">Copy</b> to share.</li>
-                        <li><b class="accent">Export / Import</b> saves and loads the trained brain as JSON.</li>
-                    </ol>
-                </div>
-            </div>
+
+    <div id="helpModal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h2 class="uk-modal-title">How to Use</h2>
+            <ol class="uk-list">
+                <li>Pick your side: <b class="uk-text-primary">X (first)</b> or <b class="uk-text-primary">O (second)</b>.</li>
+                <li>Click an empty cell - the brain answers once, then the turn returns to you.</li>
+                <li>Before training the brain plays randomly; after <b class="uk-text-primary">Fast Learn</b> it plays perfectly.</li>
+                <li>The brain never loses once trained: it blocks forks and always takes the draw at worst.</li>
+                <li>The right grid in panel 2 shows the network's rating of all 9 moves for the current board.</li>
+                <li>The bottom-left console logs every move with its top-3 candidates - press <b class="uk-text-primary">Copy</b> to share.</li>
+                <li><b class="uk-text-primary">Export / Import</b> saves and loads the trained brain as JSON.</li>
+            </ol>
         </div>
     </div>
-    <div class="modal fade" id="aboutModal" tabindex="-1" aria-labelledby="aboutModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="aboutModalLabel">About</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="ab-head">
-                        <div class="ab-name">Tic-Tac-Toe Brain Neural Network</div>
-                        <div class="ab-ver">version 1.5.0</div>
-                    </div>
-                    <p><b>Tic-Tac-Toe Brain Neural Network</b> is a real multilayer perceptron written from scratch in pure JavaScript: 27 inputs (9 cells, each encoded as X / O / empty) -&gt; 48 sigmoid hidden neurons -&gt; 32 sigmoid hidden neurons -&gt; 9 softmax outputs, one per move.</p>
-                    <p><b>Teacher:</b> every reachable board position (~4,400 non-terminal) is labeled by a minimax solver, and each position learns a uniform distribution over all its optimal moves. Training uses a low learning rate (0.02) with gradient clipping and per-epoch weight clipping for stability.</p>
-                    <p><b>Result:</b> once trained, the brain responds optimally from any position on either side - you can beat it only by drawing, exactly as in a perfect game of Tic-Tac-Toe.</p>
-                    <p>The bottom-left console logs training diagnostics and every move with its top-3 candidates - copy it to debug any issue.</p>
-                    <div class="ab-meta">
-                        <div><b>Author:</b> Alexander Suvorov</div>
-                        <div><b>License:</b> BSD 3-Clause</div>
-                        <div><b>Repository:</b> <a href="https://github.com/smartlegionlab/tic-tac-toe-brain-neural-network" target="_blank" rel="noopener">github.com/smartlegionlab/tic-tac-toe-brain-neural-network</a></div>
-                    </div>
-                </div>
-            </div>
+
+    <div id="aboutModal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <h2 class="uk-modal-title">About</h2>
+            <p class="uk-text-bold uk-margin-remove">Tic-Tac-Toe Brain Neural Network <span class="uk-text-muted">version 1.5.0</span></p>
+            <p><b>Tic-Tac-Toe Brain Neural Network</b> is a real multilayer perceptron written from scratch in pure JavaScript: 27 inputs (9 cells, each encoded as X / O / empty) → 48 sigmoid hidden neurons → 32 sigmoid hidden neurons → 9 softmax outputs, one per move.</p>
+            <p><b>Teacher:</b> every reachable board position (~4,400 non-terminal) is labeled by a minimax solver, and each position learns a uniform distribution over all its optimal moves. Training uses a low learning rate (0.02) with gradient clipping and per-epoch weight clipping for stability.</p>
+            <p><b>Result:</b> once trained, the brain responds optimally from any position on either side - you can beat it only by drawing, exactly as in a perfect game of Tic-Tac-Toe.</p>
+            <p>The bottom-left console logs training diagnostics and every move with its top-3 candidates - copy it to debug any issue.</p>
+            <hr class="uk-divider">
+            <p class="uk-margin-remove"><b>Author:</b> Alexander Suvorov</p>
+            <p class="uk-margin-remove"><b>License:</b> BSD 3-Clause</p>
+            <p class="uk-margin-remove"><b>Repository:</b> <a href="https://github.com/smartlegionlab/tic-tac-toe-brain-neural-network" target="_blank" rel="noopener">github.com/smartlegionlab/tic-tac-toe-brain-neural-network</a></p>
         </div>
     </div>
+
 </main>
+
 <div class="content-section">
     <div class="sidebar-footer">
         <p>©
@@ -256,9 +222,11 @@
         </p>
     </div>
 </div>
+
 <button id="consoleToggle" class="smart-console-toggle" aria-label="Toggle console">
     <i class="bi bi-terminal" aria-hidden="true"></i>
 </button>
+
 <div id="devConsole" class="smart-dev-console" style="display: none;">
     <div style="padding: 8px 12px; background: rgba(13,110,253,0.15); border-bottom: 1px solid #0d6efd;">
         <span style="color: #7ab3ff; font-size: 12px;">╭─[Smart Legion Lab Console]</span>
@@ -272,14 +240,16 @@
         <input type="text" id="consoleInput" placeholder="command" class="smart-console-input">
     </div>
 </div>
+
 <div id="background-trigger" hidden></div>
-<script src="/css/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<script src="/uikit/js/uikit.min.js"></script>
 <script src="/js/config.js"></script>
 <script src="/js/stats-manager.js"></script>
 <script src="/js/background-dispatcher.js"></script>
 <script src="/js/scroll-manager.js"></script>
 <script src="/js/console.js"></script>
-<script src="/js/sidebar.js"></script>
 <script src="/js/tic-tac-toe-brain-neural-network.js"></script>
+
 </body>
 </html>
