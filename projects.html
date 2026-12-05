@@ -20,7 +20,7 @@
     <meta name="twitter:title" content="Projects · Smart Legion Lab">
     <meta name="twitter:description" content="Smart Legion Lab open-source projects with libraries, applications, CLI tools, web platforms, Android apps, focused on security, algorithms, automation, and research.">
     <meta name="theme-color" content="#0d1117">
-    <link href="css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="uikit/css/uikit.min.css" rel="stylesheet">
     <link href="css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -34,16 +34,16 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
-            <a href="/" class="nav-logo">
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
+            <a href="/" class="nav-logo" aria-label="View Home page">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
 
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -62,34 +62,20 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">
-        <i class="bi bi-x-lg" aria-hidden="true"></i>
-    </button>
-
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item active"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -103,66 +89,64 @@
 
 <main class="container custom-margin-top">
 
-    <h1 class="text-center text-primary">Projects <sup class="text-warning"><span  id="projectsCountBadge">115</span>+</sup></h1>
+    <h1 class="uk-text-center text-primary">Projects <sup class="text-warning"><span id="projectsCountBadge">115</span>+</sup></h1>
 
-    <p class="text-center">
+    <p class="uk-text-center">
         <span class="text-primary">Smart Legion Lab</span> <span class="text-warning">Projects</span> is the complete collection of all
         public repositories - from libraries and CLI utilities to desktop applications,
         web platforms, Android apps, and Telegram bots.
         Built with <span class="text-primary">Python, Go, C#, Kotlin, JavaScript, Rust, Shell, and TeX</span>,
-        covering a wide range of domains: security, password & 2FA management, TSP algorithms,
+        covering a wide range of domains: security, password &amp; 2FA management, TSP algorithms,
         repository management, todo apps, social networks, and research publications with DOI.
     </p>
 
     <hr>
 
-    <div class="row g-2 mb-4 align-items-center">
-        <div class="col-12 col-md-7">
-            <div class="input-group smart-input-group">
-                <span class="input-group-text">
-                    <i class="bi bi-search"></i>
-                </span>
-                <input type="text" id="searchInput" class="form-control smart-search-input" placeholder="Search projects...">
-                <button class="btn smart-clear-btn" id="clearSearch" type="button">
-                    <i class="bi bi-x-lg"></i>
-                </button>
+    <div class="uk-flex uk-flex-middle uk-flex-wrap uk-child-width-expand uk-grid-small uk-margin" uk-grid>
+        <div class="uk-width-expand@m">
+            <div class="uk-inline uk-width-1-1">
+                <span class="uk-form-icon"><i class="bi bi-search" aria-hidden="true"></i></span>
+                <input class="uk-input smart-search-input" type="text" id="searchInput" placeholder="Search projects...">
             </div>
         </div>
-        <div class="col-12 col-md-5">
-            <div class="dropdown w-100" id="filterDropdownContainer">
-                <button class="btn smart-select dropdown-toggle text-start w-100" type="button" id="filterDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+        <div class="uk-width-1-1 uk-width-auto@m">
+            <div class="uk-inline uk-width-1-1">
+                <button class="uk-button uk-button-default uk-width-1-1 uk-flex uk-flex-between uk-flex-middle" type="button">
                     <span id="selectedFilterText">All Types</span>
+                    <span uk-icon="icon: triangle-down"></span>
                 </button>
-                <ul class="dropdown-menu smart-dropdown-menu w-100" aria-labelledby="filterDropdown" id="filterDropdownMenu">
-                    <li><button class="dropdown-item active" type="button" data-value="all">All</button></li>
-                    <li><button class="dropdown-item" type="button" data-value="python">Python</button></li>
-                    <li><button class="dropdown-item" type="button" data-value="rust">Rust</button></li>
-                    <li><button class="dropdown-item" type="button" data-value="javascript">JavaScript</button></li>
-                    <li><button class="dropdown-item" type="button" data-value="kotlin">Kotlin</button></li>
-                    <li><button class="dropdown-item" type="button" data-value="go">Go</button></li>
-                    <li><button class="dropdown-item" type="button" data-value="c#">C#</button></li>
-                    <li><button class="dropdown-item" type="button" data-value="html">HTML</button></li>
-                    <li><button class="dropdown-item" type="button" data-value="tex">TeX</button></li>
-                    <li><button class="dropdown-item" type="button" data-value="shell">Shell</button></li>
-                    <li><button class="dropdown-item" type="button" data-value="markdown">Markdown</button></li>
-                </ul>
+                <div id="filterDropdownMenu" uk-dropdown="mode: click; pos: bottom-justify">
+                    <ul class="uk-nav uk-dropdown-nav">
+                        <li><a href="#" class="uk-active" data-value="all">All</a></li>
+                        <li><a href="#" data-value="python">Python</a></li>
+                        <li><a href="#" data-value="rust">Rust</a></li>
+                        <li><a href="#" data-value="javascript">JavaScript</a></li>
+                        <li><a href="#" data-value="kotlin">Kotlin</a></li>
+                        <li><a href="#" data-value="go">Go</a></li>
+                        <li><a href="#" data-value="c#">C#</a></li>
+                        <li><a href="#" data-value="html">HTML</a></li>
+                        <li><a href="#" data-value="tex">TeX</a></li>
+                        <li><a href="#" data-value="shell">Shell</a></li>
+                        <li><a href="#" data-value="markdown">Markdown</a></li>
+                    </ul>
+                </div>
             </div>
+        </div>
+        <div class="uk-width-auto">
+            <button class="uk-button uk-button-default" id="clearSearch" type="button" aria-label="Clear search"><i class="bi bi-x-lg"></i></button>
         </div>
     </div>
 
-    <div class="row mb-3">
-        <div class="col-12">
-            <div id="projectsStatusBar" class="font-monospace small">
-                <span class="text-success">$</span>
-                <span class="text-primary">smartlegion</span><span class="text-secondary">@</span><span class="text-primary">lab</span><span class="text-secondary">:</span><span class="text-info">~/projects</span><span class="text-secondary">$</span>
-                <span id="projectsStatusText" class="text-light">loading…</span>
-                <span class="smart-cursor"></span>
-            </div>
+    <div class="uk-margin-bottom">
+        <div id="projectsStatusBar" class="font-monospace small">
+            <span class="text-success">$</span>
+            <span class="text-primary">smartlegion</span><span class="text-secondary">@</span><span class="text-primary">lab</span><span class="text-secondary">:</span><span class="text-info">~/projects</span><span class="text-secondary">$</span>
+            <span id="projectsStatusText" class="text-light">loading…</span>
+            <span class="smart-cursor"></span>
         </div>
     </div>
 
-    <div class="container">
-        <div class="row text-center" id="projectsGrid"></div>
+    <div class="uk-child-width-1-2@s uk-child-width-1-2@l uk-grid-small uk-margin-top uk-text-center" uk-grid id="projectsGrid" data-source="PROJECTS">
     </div>
 
 </main>
@@ -204,13 +188,12 @@
 
 <div id="background-trigger" hidden></div>
 
-<script src="css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="uikit/js/uikit.min.js"></script>
 <script src="js/config.js"></script>
 <script src="js/stats-manager.js"></script>
 <script src="js/background-dispatcher.js"></script>
 <script src="js/scroll-manager.js"></script>
 <script src="js/console.js"></script>
-<script src="js/sidebar.js"></script>
 <script src="js/projects.js"></script>
 
 </body>

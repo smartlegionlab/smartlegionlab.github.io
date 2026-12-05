@@ -66,43 +66,42 @@
     function buildCard(p, index, animate) {
         const langCls = p.langDark ? 'text-dark' : 'text-light';
         const langColor = p.langColor || 'rgba(13,110,253,0.3)';
-        const badge = '<span class="badge ' + langCls + ' rounded-pill position-absolute smart-badge" style="background: ' + langColor + ';">' + esc(p.lang) + '</span>';
+        const badge = '<span class="smart-badge ' + langCls + '" style="background: ' + langColor + ';">' + esc(p.lang) + '</span>';
 
         const titleTag = p.plainTitle ? 'p' : 'h4';
-        const title = '<' + titleTag + ' class="mt-2 text-light">' + esc(p.title) + '</' + titleTag + '>';
+        const title = '<' + titleTag + ' class="uk-h4 uk-margin-small-top text-light">' + esc(p.title) + '</' + titleTag + '>';
 
-        let authorInner = icon('bi-person-circle text-secondary me-1') +
-            '<a href="' + p.authorLink + '" class="text-decoration-none text-warning small author">' + esc(p.author) + '</a>';
+        let authorInner = icon('bi-person-circle text-secondary uk-margin-small-right') +
+            '<a href="' + p.authorLink + '" class="small author">' + esc(p.author) + '</a>';
         if (p.version) {
-            authorInner += ' <span class="text-warning me-1">' + icon('bi-git') + ' ' + esc(p.version) + '</span>';
+            authorInner += ' <span class="text-warning uk-margin-small-left">' + icon('bi-git') + ' ' + esc(p.version) + '</span>';
         }
-        const author = '<div class="mt-1 mb-1">' + authorInner + '</div>';
+        const author = '<div class="uk-margin-small-top uk-margin-small-bottom">' + authorInner + '</div>';
 
-        const desc = '<div class="pdf-header d-flex justify-content-center align-items-center flex-wrap p-3 smart-text-block flex-grow-1">' +
-            '<p class="mb-0 text-center small">' + esc(p.description) + '</p></div>';
+        const desc = '<div class="smart-text-block uk-flex uk-flex-1 uk-flex-center uk-flex-middle uk-padding">' +
+            '<p class="uk-margin-remove uk-text-center small">' + esc(p.description) + '</p></div>';
 
         let tags = '';
         (p.tags || []).forEach(function (t) {
-            tags += '<span class="badge bg-primary custom-style">' + esc(t) + '</span> ';
+            tags += '<span class="smart-tag">' + esc(t) + '</span> ';
         });
-        const tagsBlock = '<div class="badges mb-3">' + tags + '</div>';
+        const tagsBlock = '<div class="uk-margin">' + tags + '</div>';
 
-        let buttons = '<a href="' + p.viewLink + '" class="btn btn-outline-primary">View</a>';
+        let buttons = '<a href="' + p.viewLink + '" class="uk-button uk-button-default uk-button-small">View</a>';
         if (p.github) {
-            buttons += '<a target="_blank" href="' + p.github + '" class="btn btn-outline-primary">GitHub ' + icon('bi-box-arrow-in-up-right') + '</a>';
+            buttons += '<a target="_blank" rel="noopener" href="' + p.github + '" class="uk-button uk-button-default uk-button-small">GitHub ' + icon('bi-box-arrow-in-up-right uk-margin-small-left') + '</a>';
         }
         (p.links || []).forEach(function (l) {
-            buttons += '<a target="_blank" href="' + l.href + '" class="btn btn-outline-info">' + esc(l.label) + ' ' + icon('bi-box-arrow-in-up-right') + '</a>';
+            buttons += '<a target="_blank" rel="noopener" href="' + l.href + '" class="uk-button uk-button-default uk-button-small">' + esc(l.label) + ' ' + icon('bi-box-arrow-in-up-right uk-margin-small-left') + '</a>';
         });
-        const btnBlock = '<div class="btn-group btn-group-sm text-center mt-auto">' + buttons + '</div>';
+        const btnBlock = '<div class="uk-margin-top uk-margin-top-auto uk-grid-small uk-child-width-auto uk-flex-center" uk-grid>' + buttons + '</div>';
 
-        const inner = '<div class="p-3 card-custom position-relative explore-block-style w-100 d-flex flex-column h-100 rounded">' +
-            badge + '<div class="mb-2">' + title + author + '</div>' + desc + tagsBlock + btnBlock + '</div>';
+        const inner = '<div class="card-custom explore-block-style uk-padding uk-position-relative uk-flex uk-flex-column uk-height-1-1">' +
+            badge + '<div class="uk-margin-bottom">' + title + author + '</div>' + desc + tagsBlock + btnBlock + '</div>';
 
         const col = document.createElement('div');
-        col.className = 'col-lg-6 col-md-12 col-sm-12 col-12 mb-4 d-flex';
         if (animate) {
-            col.classList.add('fade-in-up');
+            col.className = 'fade-in-up';
             col.style.transitionDelay = Math.min(index, 40) * 0.03 + 's';
         }
         col.innerHTML = inner;
@@ -180,11 +179,12 @@
 
         if (filterMenu) {
             filterMenu.addEventListener('click', function (event) {
-                const item = event.target.closest('.dropdown-item');
+                const item = event.target.closest('a[data-value]');
                 if (!item) return;
+                event.preventDefault();
                 currentFilter = item.getAttribute('data-value') || 'all';
-                Array.prototype.forEach.call(filterMenu.querySelectorAll('.dropdown-item'), function (el) {
-                    el.classList.toggle('active', el === item);
+                Array.prototype.forEach.call(filterMenu.querySelectorAll('a[data-value]'), function (el) {
+                    el.classList.toggle('uk-active', el === item);
                 });
                 if (filterText) {
                     filterText.textContent = item.textContent.trim();
