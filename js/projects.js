@@ -98,7 +98,7 @@
         (p.tags || []).forEach(function (t) {
             tags += '<span class="smart-tag">' + esc(t) + '</span> ';
         });
-        const tagsBlock = '<div class="uk-margin-small-top">' + tags + '</div>';
+        const tagsBlock = '<div class="app-card-tags">' + tags + '</div>';
 
         let buttons = '<a href="' + p.viewLink + '" class="uk-button uk-button-default uk-button-small">View</a>';
         if (p.github) {
@@ -107,10 +107,11 @@
         (p.links || []).forEach(function (l) {
             buttons += '<a target="_blank" rel="noopener" href="' + l.href + '" class="uk-button uk-button-default uk-button-small">' + esc(l.label) + ' ' + icon('bi-box-arrow-in-up-right uk-margin-small-left') + '</a>';
         });
-        const btnBlock = '<div class="uk-margin-top uk-margin-auto-top app-btn-row">' + buttons + '</div>';
+        const btnBlock = '<div class="app-btn-row">' + buttons + '</div>';
 
-        const inner = '<div class="card-custom explore-block-style uk-position-relative uk-flex uk-flex-column uk-height-1-1">' +
-            badge + '<div>' + title + author + '</div>' + desc + tagsBlock + btnBlock + '</div>';
+        const inner = '<div class="card-custom explore-block-style app-card uk-position-relative uk-flex uk-flex-column uk-height-1-1">' +
+            '<div class="app-card-main">' + title + author + desc + tagsBlock + '</div>' +
+            '<div class="app-card-footer">' + badge + btnBlock + '</div></div>';
 
         const col = document.createElement('div');
         if (animate) {

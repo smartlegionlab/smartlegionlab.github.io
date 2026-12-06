@@ -48,7 +48,7 @@
         const typeClass = p.typeClass || 'text-light';
         const badge = '<span class="smart-badge ' + typeClass + '">' + esc(p.type || 'Research') + '</span>';
 
-        const title = '<h4 class="uk-h4 uk-margin-small-top text-light">' + esc(p.title) + '</h4>';
+        const title = '<h4 class="uk-h4 text-light">' + esc(p.title) + '</h4>';
         const author = '<div class="uk-margin-small-top uk-margin-small-bottom">' +
             icon('bi-person-circle text-secondary uk-margin-small-right') +
             '<a href="' + p.authorLink + '" class="small author">' + esc(p.author) + '</a></div>';
@@ -60,13 +60,14 @@
         (p.tags || []).forEach(function (t) {
             tags += '<span class="smart-tag">' + esc(t) + '</span> ';
         });
-        const tagsBlock = '<div class="uk-margin-small-top">' + tags + '</div>';
+        const tagsBlock = '<div class="app-card-tags">' + tags + '</div>';
 
         const buttons = '<a href="' + p.viewLink + '" class="uk-button uk-button-default uk-button-small">View ' + icon('bi-arrow-right uk-margin-small-left') + '</a>';
-        const btnBlock = '<div class="uk-margin-top uk-margin-auto-top app-btn-row">' + buttons + '</div>';
+        const btnBlock = '<div class="app-btn-row">' + buttons + '</div>';
 
-        const inner = '<div class="card-custom explore-block-style uk-position-relative uk-flex uk-flex-column uk-height-1-1">' +
-            badge + '<div>' + title + author + '</div>' + desc + tagsBlock + btnBlock + '</div>';
+        const inner = '<div class="card-custom explore-block-style app-card uk-position-relative uk-flex uk-flex-column uk-height-1-1">' +
+            '<div class="app-card-main">' + title + author + desc + tagsBlock + '</div>' +
+            '<div class="app-card-footer">' + badge + btnBlock + '</div></div>';
 
         const col = document.createElement('div');
         if (animate) {
