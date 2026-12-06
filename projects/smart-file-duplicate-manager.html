@@ -24,7 +24,7 @@
     <meta name="twitter:description" content="App for finding and managing duplicate files. Written in Python using PyQt5. Multi-threaded scanning, duplicate management, move, restore, and dark theme.">
     <meta name="twitter:image" content="https://raw.githubusercontent.com/smartlegionlab/smart-file-duplicate-manager/master/data/images/smart-file-duplicate-manager.png">
     <meta name="theme-color" content="#0d1117">
-    <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -38,15 +38,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -63,28 +63,20 @@
         <div class="nav-progress-ball">0%</div>
     </div>
 </nav>
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item active"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 <div class="scroll-progress"><div class="scroll-progress-bar"></div></div>
@@ -92,20 +84,20 @@
 
 <main class="container custom-margin-top">
 
-        <div class="text-center mb-4">
+        <div class="uk-text-center uk-margin-bottom">
             <h1 class="text-primary">Smart File Duplicate Manager</h1>
             <p class="text-light">App for finding and managing duplicate files</p>
             <p class="text-light">Written in Python using <span class="text-primary">PyQt5</span>. Multi-stage duplicate detection, move, restore, and <span class="text-primary">dark theme</span>.</p>
             <hr>
-            <div class="d-flex flex-wrap justify-content-center gap-2">
-                <a target="_blank" href="https://github.com/smartlegionlab/smart-file-duplicate-manager" class="btn btn-outline-primary btn-sm">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://github.com/smartlegionlab/smart-file-duplicate-manager/blob/master/LICENSE" class="btn btn-outline-success btn-sm">License <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://github.com/smartlegionlab/smart-file-duplicate-manager/blob/master/DISCLAIMER.md" class="btn btn-outline-warning btn-sm">Disclaimer <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+            <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-file-duplicate-manager" class="uk-button uk-button-default app-pill">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-file-duplicate-manager/blob/master/LICENSE" class="uk-button uk-button-default app-pill">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-file-duplicate-manager/blob/master/DISCLAIMER.md" class="uk-button uk-button-default app-pill">Disclaimer <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
             </div>
         </div>
 
-        <div class="mb-4">
-            <div class="smart-small-card">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
                 <p class="text-light">
                     <strong>Smart File Duplicate Manager</strong> - app for finding and managing duplicate files. Written in Python using PyQt5.
                 </p>
@@ -115,79 +107,67 @@
             </div>
         </div>
 
-        <div class="mb-4">
-            <div class="smart-small-card">
-                <div class="row g-2 justify-content-center">
-                    <div class="col-12 col-md-12 text-center">
-                        <a href="https://raw.githubusercontent.com/smartlegionlab/smart-file-duplicate-manager/master/data/images/smart-file-duplicate-manager.png" target="_blank" class="d-block">
-                            <img src="https://raw.githubusercontent.com/smartlegionlab/smart-file-duplicate-manager/master/data/images/smart-file-duplicate-manager.png" class="img-fluid rounded mx-auto d-block" alt="smart-file-duplicate-manager" referrerpolicy="no-referrer">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-grid-small uk-flex-center" uk-grid>
+                    <div class="uk-width-1-1 uk-text-center">
+                        <a href="https://raw.githubusercontent.com/smartlegionlab/smart-file-duplicate-manager/master/data/images/smart-file-duplicate-manager.png" target="_blank">
+                            <img src="https://raw.githubusercontent.com/smartlegionlab/smart-file-duplicate-manager/master/data/images/smart-file-duplicate-manager.png" class="uk-width-1-1 uk-margin-auto" alt="smart-file-duplicate-manager" referrerpolicy="no-referrer">
                         </a>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="accordion accordion-flush mb-4" id="featuresAccordion">
+        <ul class="uk-accordion" uk-accordion>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-list-check uk-margin-small-right text-primary"></i> Features</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Duplicate Search</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Multi-stage pipeline: scan, group by size, prefix hash (4 KB), full hash, byte-by-byte confirmation</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Fast directory walk (os.scandir) and multi-threaded scanning</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Byte-level accuracy: duplicates confirmed byte by byte, not only by a hash</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Filters by file size and extension</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Path exclusion and hidden files (excluded by default)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Reversible by design: files are only moved, never deleted</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Duplicate Management</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Automatically determines the primary file in each group (Oldest/Newest, Smallest/Largest, Shortest/Longest Path)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Manually select files in each group (checkboxes)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Ability to change the primary file in a group</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Globally select all duplicates / deselect all</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>File Actions</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Move</strong> - duplicates moved to a timestamped subfolder with a JSON log</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Test Mode</strong> - simulates actions without actually moving</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>No permanent deletion: every action is reversible via restore</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Restore</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>View all previously moved files from JSON logs</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Selective file restore to their original folders</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Automatic log update and deletion of empty folders</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Interface</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Three resizable panels with headers and inner scrollbars</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Search by file name</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Progress bar and status bar</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Confirmation of all important actions</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Hotkeys for basic operations</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Dark theme</li>
+                </ul>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFeatures" aria-expanded="false">
-                        <i class="bi bi-list-check me-2 text-primary"></i> Features
-                    </button>
-                </h2>
-                <div id="collapseFeatures" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Duplicate Search</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Multi-stage pipeline: scan, group by size, prefix hash (4 KB), full hash, byte-by-byte confirmation</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Fast directory walk (os.scandir) and multi-threaded scanning</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Byte-level accuracy: duplicates confirmed byte by byte, not only by a hash</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Filters by file size and extension</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Path exclusion and hidden files (excluded by default)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Reversible by design: files are only moved, never deleted</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Duplicate Management</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Automatically determines the primary file in each group (Oldest/Newest, Smallest/Largest, Shortest/Longest Path)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Manually select files in each group (checkboxes)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Ability to change the primary file in a group</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Globally select all duplicates / deselect all</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>File Actions</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Move</strong> - duplicates moved to a timestamped subfolder with a JSON log</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Test Mode</strong> - simulates actions without actually moving</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>No permanent deletion: every action is reversible via restore</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Restore</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>View all previously moved files from JSON logs</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Selective file restore to their original folders</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Automatic log update and deletion of empty folders</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Interface</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Three resizable panels with headers and inner scrollbars</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Search by file name</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Progress bar and status bar</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Confirmation of all important actions</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Hotkeys for basic operations</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Dark theme</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstall" aria-expanded="false">
-                        <i class="bi bi-gear me-2 text-primary"></i> Installation & Run
-                    </button>
-                </h2>
-                <div id="collapseInstall" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>System Requirements:</strong> Python 3.8+, Windows / Linux / macOS</p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation & Run</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>System Requirements:</strong> Python 3.8+, Windows / Linux / macOS</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 # Cloning the repository
 git clone https://github.com/smartlegionlab/smart-file-duplicate-manager.git
 cd smart-file-duplicate-manager
@@ -197,96 +177,78 @@ source venv/bin/activate
 pip install -r requirements.txt
 # Running
 python app.py</pre>
-                        <p class="text-light small mt-2"><strong>Dependencies:</strong> PyQt5 - GUI · xxhash - fast hashing (optional)</p>
-                    </div>
-                </div>
-            </div>
+                <p class="text-light small uk-margin-top"><strong>Dependencies:</strong> PyQt5 - GUI · xxhash - fast hashing (optional)</p>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseUsage" aria-expanded="false">
-                        <i class="bi bi-play me-2 text-primary"></i> Usage
-                    </button>
-                </h2>
-                <div id="collapseUsage" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <ol class="text-light">
-                            <li class="mb-2">In the left panel, specify the scan folder and the duplicates folder</li>
-                            <li class="mb-2">If necessary, adjust filters and select a strategy</li>
-                            <li class="mb-2">Click <strong>"Start Scan"</strong></li>
-                            <li class="mb-2">After scanning is complete, select the desired files (or use <strong>"Select All"</strong>)</li>
-                            <li class="mb-2">To restore previously moved files, use the <strong>"Tools" → "Restore Files"</strong> menu</li>
-                        </ol>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Usage</a>
+                <div class="uk-accordion-content">
+                <ol class="text-light">
+                    <li class="uk-margin-bottom">In the left panel, specify the scan folder and the duplicates folder</li>
+                    <li class="uk-margin-bottom">If necessary, adjust filters and select a strategy</li>
+                    <li class="uk-margin-bottom">Click <strong>"Start Scan"</strong></li>
+                    <li class="uk-margin-bottom">After scanning is complete, select the desired files (or use <strong>"Select All"</strong>)</li>
+                    <li class="uk-margin-bottom">To restore previously moved files, use the <strong>"Tools" → "Restore Files"</strong> menu</li>
+                </ol>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHotkeys" aria-expanded="false">
-                        <i class="bi bi-keyboard me-2 text-primary"></i> Hotkeys
-                    </button>
-                </h2>
-                <div id="collapseHotkeys" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Action</th><th>Keys</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td>Select Scan Folder</td><td><code>Ctrl+Shift+O</code></td></tr>
-                                    <tr><td>Select Duplicates Folder</td><td><code>Ctrl+Shift+D</code></td></tr>
-                                    <tr><td>Start scan</td><td><code>Ctrl+R</code></td></tr>
-                                    <tr><td>Cancel scan</td><td><code>Ctrl+Shift+C</code></td></tr>
-                                    <tr><td>Reset</td><td><code>Ctrl+X</code></td></tr>
-                                    <tr><td>Exit</td><td><code>Ctrl+Q</code></td></tr>
-                                    <tr><td>Select all duplicates</td><td><code>Ctrl+A</code></td></tr>
-                                    <tr><td>Deselect all</td><td><code>Ctrl+Shift+A</code></td></tr>
-                                    <tr><td>Test mode</td><td><code>Ctrl+T</code></td></tr>
-                                    <tr><td>Show statistics</td><td><code>Ctrl+I</code></td></tr>
-                                    <tr><td>Clear search</td><td><code>Ctrl+L</code></td></tr>
-                                    <tr><td>Move selected files</td><td><code>Ctrl+M</code></td></tr>
-                                    <tr><td>Restore files</td><td><code>Ctrl+Shift+R</code></td></tr>
-                                    <tr><td>Open duplicates folder</td><td><code>Ctrl+Shift+F</code></td></tr>
-                                    <tr><td>Keyboard Shortcuts</td><td><code>Ctrl+/</code></td></tr>
-                                    <tr><td>About</td><td><code>Ctrl+H</code></td></tr>
-                                    <tr><td>Documentation</td><td><code>F1</code></td></tr>
-                                    <tr><td>Report Issue</td><td><code>Ctrl+Shift+I</code></td></tr>
-                                    <tr><td>License</td><td><code>Ctrl+Alt+L</code></td></tr>
-                                    <tr><td>Disclaimer</td><td><code>Ctrl+D</code></td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
                 </div>
-            </div>
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDisclaimer" aria-expanded="false">
-                        <i class="bi bi-exclamation-triangle me-2 text-primary"></i> Disclaimer
-                    </button>
-                </h2>
-                <div id="collapseDisclaimer" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
-                        <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
-                        <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/smart-file-duplicate-manager/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
-                        <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/smart-file-duplicate-manager/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
-                    </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-keyboard uk-margin-small-right text-primary"></i> Hotkeys</a>
+                <div class="uk-accordion-content">
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Action</th><th>Keys</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Select Scan Folder</td><td><code>Ctrl+Shift+O</code></td></tr>
+                            <tr><td>Select Duplicates Folder</td><td><code>Ctrl+Shift+D</code></td></tr>
+                            <tr><td>Start scan</td><td><code>Ctrl+R</code></td></tr>
+                            <tr><td>Cancel scan</td><td><code>Ctrl+Shift+C</code></td></tr>
+                            <tr><td>Reset</td><td><code>Ctrl+X</code></td></tr>
+                            <tr><td>Exit</td><td><code>Ctrl+Q</code></td></tr>
+                            <tr><td>Select all duplicates</td><td><code>Ctrl+A</code></td></tr>
+                            <tr><td>Deselect all</td><td><code>Ctrl+Shift+A</code></td></tr>
+                            <tr><td>Test mode</td><td><code>Ctrl+T</code></td></tr>
+                            <tr><td>Show statistics</td><td><code>Ctrl+I</code></td></tr>
+                            <tr><td>Clear search</td><td><code>Ctrl+L</code></td></tr>
+                            <tr><td>Move selected files</td><td><code>Ctrl+M</code></td></tr>
+                            <tr><td>Restore files</td><td><code>Ctrl+Shift+R</code></td></tr>
+                            <tr><td>Open duplicates folder</td><td><code>Ctrl+Shift+F</code></td></tr>
+                            <tr><td>Keyboard Shortcuts</td><td><code>Ctrl+/</code></td></tr>
+                            <tr><td>About</td><td><code>Ctrl+H</code></td></tr>
+                            <tr><td>Documentation</td><td><code>F1</code></td></tr>
+                            <tr><td>Report Issue</td><td><code>Ctrl+Shift+I</code></td></tr>
+                            <tr><td>License</td><td><code>Ctrl+Alt+L</code></td></tr>
+                            <tr><td>Disclaimer</td><td><code>Ctrl+D</code></td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
-        </div>
 
-        <div class="mb-4">
-            <div class="smart-small-card">
-                <div class="text-center">
-                    <h5 class="text-primary"><i class="bi bi-link-45deg me-2"></i>Author</h5>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Disclaimer</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
+                <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
+                <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/smart-file-duplicate-manager/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
+                <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/smart-file-duplicate-manager/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
+
+                </div>
+            </li>
+        </ul>
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-text-center">
+                    <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
                     <hr>
                     <p class="text-light">
                         <i class="bi bi-person-circle text-primary"></i> Created by
-                        <a href="/profiles/smartlegionlab.html" class="text-primary text-decoration-none">Alexander Suvorov Sr.</a>
+                        <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
                     </p>
                 </div>
             </div>
@@ -326,12 +288,12 @@ python app.py</pre>
     </div>
 </div>
 <div id="background-trigger" hidden></div>
-<script src="../css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
 <script src="../js/config.js"></script>
 <script src="../js/stats-manager.js"></script>
 <script src="../js/background-dispatcher.js"></script>
 <script src="../js/scroll-manager.js"></script>
 <script src="../js/console.js"></script>
-<script src="../js/sidebar.js"></script>
 </body>
 </html>

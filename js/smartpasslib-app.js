@@ -175,7 +175,7 @@
     });
   }
   function openModal(id) {
-    bootstrap.Modal.getOrCreateInstance(document.getElementById(id)).show();
+    UIkit.modal(document.getElementById(id)).show();
   }
   window.genSmart = genSmart;
   window.genPrivate = genPrivate;

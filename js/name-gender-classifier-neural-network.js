@@ -298,7 +298,7 @@ var lastGuessTime = 0;
 var lastCommittedName = '';
 var toastTimer = 0;
 function openModal(id) {
-  bootstrap.Modal.getOrCreateInstance(document.getElementById(id)).show();
+  UIkit.modal(document.getElementById(id)).show();
 }
 var nameInput = document.getElementById('nameInput');
 var meterF = document.getElementById('meterF');

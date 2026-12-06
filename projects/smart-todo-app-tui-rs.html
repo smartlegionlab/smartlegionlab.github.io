@@ -24,7 +24,7 @@
     <meta name="twitter:description" content="A terminal user interface todo application written in Rust. Manage tasks with keyboard shortcuts, store them locally as JSON. No cloud, no accounts, no telemetry.">
     <meta name="twitter:image" content="https://raw.githubusercontent.com/smartlegionlab/smart-todo-app-tui-rs/master/data/images/screenshot-main.png">
     <meta name="theme-color" content="#0d1117">
-    <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -39,15 +39,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -65,28 +65,20 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item active"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -97,21 +89,21 @@
 <main class="container custom-margin-top">
 
 
-        <div class="text-center mb-4">
+        <div class="uk-text-center uk-margin-bottom">
             <h1 class="text-primary">Smart TODO TUI</h1>
             <p class="text-light">A terminal user interface todo application written in Rust</p>
             <p class="text-light">Manage tasks with keyboard shortcuts, store them locally as JSON. <span class="text-primary">No cloud, no accounts, no telemetry.</span></p>
             <hr>
-            <div class="d-flex flex-wrap justify-content-center gap-2">
-                <a target="_blank" href="https://github.com/smartlegionlab/smart-todo-app-tui-rs" class="btn btn-outline-primary btn-sm">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://crates.io/crates/smart-todo-app-tui" class="btn btn-outline-info btn-sm">crates.io <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://github.com/smartlegionlab/smart-todo-app-tui-rs/blob/master/LICENSE" class="btn btn-outline-success btn-sm">License <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+            <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-todo-app-tui-rs" class="uk-button uk-button-default app-pill">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://crates.io/crates/smart-todo-app-tui" class="uk-button uk-button-default app-pill">crates.io <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-todo-app-tui-rs/blob/master/LICENSE" class="uk-button uk-button-default app-pill">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
             </div>
         </div>
 
 
-        <div class="mb-4">
-            <div class="smart-small-card">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
                 <p class="text-light">
                     <strong>smart-todo-app-tui-rs</strong> is a self-contained terminal application. It renders a full interface in your terminal using <code>ratatui</code>, handles input via <code>crossterm</code>, and persists tasks to a JSON file in the standard user data directory for your operating system.
                 </p>
@@ -122,12 +114,12 @@
         </div>
 
 
-        <div class="mb-4">
-            <div class="smart-small-card">
-                <div class="row g-2 justify-content-center">
-                    <div class="col-12 col-md-12 text-center">
-                        <a href="https://raw.githubusercontent.com/smartlegionlab/smart-todo-app-tui-rs/master/data/images/screenshot-main.png" target="_blank" class="d-block">
-                            <img src="https://raw.githubusercontent.com/smartlegionlab/smart-todo-app-tui-rs/master/data/images/screenshot-main.png" class="img-fluid rounded mx-auto d-block" alt="smart-todo-app-tui-rs" referrerpolicy="no-referrer">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-grid-small uk-flex-center" uk-grid>
+                    <div class="uk-width-1-1 uk-text-center">
+                        <a href="https://raw.githubusercontent.com/smartlegionlab/smart-todo-app-tui-rs/master/data/images/screenshot-main.png" target="_blank">
+                            <img src="https://raw.githubusercontent.com/smartlegionlab/smart-todo-app-tui-rs/master/data/images/screenshot-main.png" class="uk-width-1-1 uk-margin-auto" alt="smart-todo-app-tui-rs" referrerpolicy="no-referrer">
                         </a>
                     </div>
                 </div>
@@ -135,118 +127,97 @@
         </div>
 
 
-        <div class="mb-4">
-            <div class="smart-small-card">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
                 <p class="text-light"><strong>Features</strong></p>
-                <ul class="list-unstyled">
-                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Full-screen terminal interface with borders, colors, and highlighted selection</li>
-                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Add, edit, toggle, and delete tasks with single-key shortcuts</li>
-                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Two-press delete confirmation to prevent accidental removal</li>
-                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Modal input for adding and editing task titles</li>
-                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Task titles limited to 200 characters, with a live counter in the input modal that turns yellow near the limit and red once it is reached</li>
-                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Long titles truncated with an ellipsis in the list, input modal scrolls horizontally so the cursor is always visible</li>
-                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>About screen with version, author, license, and project links</li>
-                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Automatic persistence to a JSON file after every change</li>
-                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Cross-platform user data directory handling (Linux, macOS, Windows)</li>
-                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>No external dependencies at runtime, no network access</li>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Full-screen terminal interface with borders, colors, and highlighted selection</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Add, edit, toggle, and delete tasks with single-key shortcuts</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Two-press delete confirmation to prevent accidental removal</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Modal input for adding and editing task titles</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Task titles limited to 200 characters, with a live counter in the input modal that turns yellow near the limit and red once it is reached</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Long titles truncated with an ellipsis in the list, input modal scrolls horizontally so the cursor is always visible</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>About screen with version, author, license, and project links</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Automatic persistence to a JSON file after every change</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Cross-platform user data directory handling (Linux, macOS, Windows)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>No external dependencies at runtime, no network access</li>
                 </ul>
             </div>
         </div>
 
 
-        <div class="accordion accordion-flush mb-4" id="featuresAccordion">
-
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseKeys" aria-expanded="false">
-                        <i class="bi bi-keyboard me-2 text-primary"></i> Key Bindings
-                    </button>
-                </h2>
-                <div id="collapseKeys" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead><tr><th>Key</th><th>Action</th></tr></thead>
-                                <tbody>
-                                    <tr><td><code>Up</code> / <code>k</code></td><td>Move selection up</td></tr>
-                                    <tr><td><code>Down</code> / <code>j</code></td><td>Move selection down</td></tr>
-                                    <tr><td><code>Space</code></td><td>Toggle done state of the selected task</td></tr>
-                                    <tr><td><code>Enter</code></td><td>Toggle done state of the selected task</td></tr>
-                                    <tr><td><code>a</code></td><td>Add a new task</td></tr>
-                                    <tr><td><code>e</code></td><td>Edit the selected task</td></tr>
-                                    <tr><td><code>d</code></td><td>Delete the selected task (press twice)</td></tr>
-                                    <tr><td><code>i</code></td><td>Open the About screen</td></tr>
-                                    <tr><td><code>q</code> / <code>Esc</code></td><td>Quit the application</td></tr>
-                                    <tr><td><code>Ctrl+C</code></td><td>Quit immediately</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="text-light fw-bold mt-2">Inside the input modal</p>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead><tr><th>Key</th><th>Action</th></tr></thead>
-                                <tbody>
-                                    <tr><td><code>Enter</code></td><td>Save and close</td></tr>
-                                    <tr><td><code>Esc</code></td><td>Cancel and close</td></tr>
-                                    <tr><td><code>Backspace</code></td><td>Delete previous char</td></tr>
-                                    <tr><td><code>Left</code></td><td>Move cursor left</td></tr>
-                                    <tr><td><code>Right</code></td><td>Move cursor right</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="text-light fw-bold mt-2">Inside the About screen</p>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead><tr><th>Key</th><th>Action</th></tr></thead>
-                                <tbody>
-                                    <tr><td><code>Esc</code> / <code>q</code> / <code>i</code> / <code>Enter</code></td><td>Close</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+        <ul class="uk-accordion" uk-accordion>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-keyboard uk-margin-small-right text-primary"></i> Key Bindings</a>
+                <div class="uk-accordion-content">
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Key</th><th>Action</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>Up</code> / <code>k</code></td><td>Move selection up</td></tr>
+                            <tr><td><code>Down</code> / <code>j</code></td><td>Move selection down</td></tr>
+                            <tr><td><code>Space</code></td><td>Toggle done state of the selected task</td></tr>
+                            <tr><td><code>Enter</code></td><td>Toggle done state of the selected task</td></tr>
+                            <tr><td><code>a</code></td><td>Add a new task</td></tr>
+                            <tr><td><code>e</code></td><td>Edit the selected task</td></tr>
+                            <tr><td><code>d</code></td><td>Delete the selected task (press twice)</td></tr>
+                            <tr><td><code>i</code></td><td>Open the About screen</td></tr>
+                            <tr><td><code>q</code> / <code>Esc</code></td><td>Quit the application</td></tr>
+                            <tr><td><code>Ctrl+C</code></td><td>Quit immediately</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
+                <p class="text-light fw-bold uk-margin-top">Inside the input modal</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Key</th><th>Action</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>Enter</code></td><td>Save and close</td></tr>
+                            <tr><td><code>Esc</code></td><td>Cancel and close</td></tr>
+                            <tr><td><code>Backspace</code></td><td>Delete previous char</td></tr>
+                            <tr><td><code>Left</code></td><td>Move cursor left</td></tr>
+                            <tr><td><code>Right</code></td><td>Move cursor right</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light fw-bold uk-margin-top">Inside the About screen</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Key</th><th>Action</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>Esc</code> / <code>q</code> / <code>i</code> / <code>Enter</code></td><td>Close</td></tr>
+                        </tbody>
+                    </table>
+                </div>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCli" aria-expanded="false">
-                        <i class="bi bi-terminal me-2 text-primary"></i> Command Line
-                    </button>
-                </h2>
-                <div id="collapseCli" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-terminal uk-margin-small-right text-primary"></i> Command Line</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 smart-todo-app-tui --help
 smart-todo-app-tui --version</pre>
-                        <p class="text-light small mt-2">With no arguments the application starts in interactive mode.</p>
-                    </div>
+                <p class="text-light small uk-margin-top">With no arguments the application starts in interactive mode.</p>
+
                 </div>
-            </div>
-
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseData" aria-expanded="false">
-                        <i class="bi bi-database me-2 text-primary"></i> Data Storage
-                    </button>
-                </h2>
-                <div id="collapseData" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">Tasks are stored as JSON. The file location depends on your operating system and follows the standard user data directory convention:</p>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead><tr><th>Platform</th><th>Path</th></tr></thead>
-                                <tbody>
-                                    <tr><td>Linux</td><td><code>~/.local/share/smart-todo-app-tui/todos.json</code></td></tr>
-                                    <tr><td>macOS</td><td><code>~/Library/Application Support/com.smartlegionlab.smart-todo-app-tui/todos.json</code></td></tr>
-                                    <tr><td>Windows</td><td><code>%APPDATA%\smartlegionlab\smart-todo-app-tui\data\todos.json</code></td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="text-light mt-2"><strong>Format:</strong></p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-database uk-margin-small-right text-primary"></i> Data Storage</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">Tasks are stored as JSON. The file location depends on your operating system and follows the standard user data directory convention:</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Platform</th><th>Path</th></tr></thead>
+                        <tbody>
+                            <tr><td>Linux</td><td><code>~/.local/share/smart-todo-app-tui/todos.json</code></td></tr>
+                            <tr><td>macOS</td><td><code>~/Library/Application Support/com.smartlegionlab.smart-todo-app-tui/todos.json</code></td></tr>
+                            <tr><td>Windows</td><td><code>%APPDATA%\smartlegionlab\smart-todo-app-tui\data\todos.json</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light uk-margin-top"><strong>Format:</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 [
   {
     "title": "Write documentation",
@@ -257,67 +228,53 @@ smart-todo-app-tui --version</pre>
     "done": true
   }
 ]</pre>
-                        <p class="text-light small mt-2">The file is created automatically on first save. If it does not exist at startup, the application begins with an empty task list.</p>
-                        <p class="text-light small">Task titles are limited to 200 characters. Longer titles are truncated on save, so the stored JSON never contains a title beyond that limit.</p>
-                    </div>
+                <p class="text-light small uk-margin-top">The file is created automatically on first save. If it does not exist at startup, the application begins with an empty task list.</p>
+                <p class="text-light small">Task titles are limited to 200 characters. Longer titles are truncated on save, so the stored JSON never contains a title beyond that limit.</p>
+
                 </div>
-            </div>
-
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstall" aria-expanded="false">
-                        <i class="bi bi-gear me-2 text-primary"></i> Installation
-                    </button>
-                </h2>
-                <div id="collapseInstall" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light fw-bold">From crates.io</p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
+                <div class="uk-accordion-content">
+                <p class="text-light fw-bold">From crates.io</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 cargo install smart-todo-app-tui</pre>
-                        <p class="text-light fw-bold mt-3">Prebuilt binary (Linux, static musl)</p>
-                        <p class="text-light small">Download from the Releases page:</p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light fw-bold uk-margin-top">Prebuilt binary (Linux, static musl)</p>
+                <p class="text-light small">Download from the Releases page:</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 chmod +x smart-todo-app-tui-&lt;version&gt;-linux-x86_64-musl
 ./smart-todo-app-tui-&lt;version&gt;-linux-x86_64-musl</pre>
-                        <p class="text-light small mt-2">Statically linked, runs on any modern Linux distribution without additional dependencies.</p>
-                        <p class="text-light fw-bold mt-3">From source</p>
-                        <p class="text-light small">Requires Rust 1.88 or newer (edition 2024).</p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light small uk-margin-top">Statically linked, runs on any modern Linux distribution without additional dependencies.</p>
+                <p class="text-light fw-bold uk-margin-top">From source</p>
+                <p class="text-light small">Requires Rust 1.88 or newer (edition 2024).</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 git clone https://github.com/smartlegionlab/smart-todo-app-tui-rs.git
 cd smart-todo-app-tui-rs
 cargo build --release
 ./target/release/smart-todo-app-tui</pre>
-                        <p class="text-light fw-bold mt-3">Build and install to your home directory</p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light fw-bold uk-margin-top">Build and install to your home directory</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 cargo build --release
 install -Dm755 target/release/smart-todo-app-tui ~/.local/bin/smart-todo-app-tui</pre>
-                        <p class="text-light small mt-2">Ensure <code>~/.local/bin</code> is in your <code>PATH</code>, then run:</p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light small uk-margin-top">Ensure <code>~/.local/bin</code> is in your <code>PATH</code>, then run:</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 smart-todo-app-tui</pre>
-                        <p class="text-light fw-bold mt-3">One-command install</p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light fw-bold uk-margin-top">One-command install</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-todo-app-tui-rs/master/install.sh | bash</pre>
-                        <p class="text-light small mt-2">Installs the binary to <code>~/.local/bin/</code> and registers the application in your desktop menu.</p>
-                        <p class="text-light fw-bold mt-3">Uninstall</p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light small uk-margin-top">Installs the binary to <code>~/.local/bin/</code> and registers the application in your desktop menu.</p>
+                <p class="text-light fw-bold uk-margin-top">Uninstall</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 rm -f ~/.local/bin/smart-todo-app-tui
 rm -rf ~/.local/share/smart-todo-app-tui</pre>
-                        <p class="text-light small mt-2">The second command removes your task file. Skip it if you want to keep your tasks.</p>
-                    </div>
+                <p class="text-light small uk-margin-top">The second command removes your task file. Skip it if you want to keep your tasks.</p>
+
                 </div>
-            </div>
-
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLayout" aria-expanded="false">
-                        <i class="bi bi-folder me-2 text-primary"></i> Project Layout
-                    </button>
-                </h2>
-                <div id="collapseLayout" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-folder uk-margin-small-right text-primary"></i> Project Layout</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 smart-todo-app-tui-rs/
 ├── Cargo.toml
 ├── LICENSE
@@ -330,58 +287,43 @@ smart-todo-app-tui-rs/
     ├── events.rs     Keyboard event handling per mode
     ├── ui.rs         Rendering of header, list, footer, modals
     └── storage.rs    JSON persistence and user data directory</pre>
-                    </div>
+
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-code-slash uk-margin-small-right text-primary"></i> Tech Stack</a>
+                <div class="uk-accordion-content">
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><span class="text-primary fw-bold">Language:</span> Rust 1.88+ (edition 2024)</li>
+                    <li class="uk-margin-bottom"><span class="text-primary fw-bold">Terminal UI:</span> <code>ratatui</code></li>
+                    <li class="uk-margin-bottom"><span class="text-primary fw-bold">Input:</span> <code>crossterm</code></li>
+                    <li class="uk-margin-bottom"><span class="text-primary fw-bold">Storage:</span> JSON in user data directory</li>
+                    <li class="uk-margin-bottom"><span class="text-primary fw-bold">Platform:</span> Linux / macOS / Windows</li>
+                    <li class="uk-margin-bottom"><span class="text-primary fw-bold">License:</span> BSD 3-Clause</li>
+                </ul>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTechStack" aria-expanded="false">
-                        <i class="bi bi-code-slash me-2 text-primary"></i> Tech Stack
-                    </button>
-                </h2>
-                <div id="collapseTechStack" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><span class="text-primary fw-bold">Language:</span> Rust 1.88+ (edition 2024)</li>
-                            <li class="mb-1"><span class="text-primary fw-bold">Terminal UI:</span> <code>ratatui</code></li>
-                            <li class="mb-1"><span class="text-primary fw-bold">Input:</span> <code>crossterm</code></li>
-                            <li class="mb-1"><span class="text-primary fw-bold">Storage:</span> JSON in user data directory</li>
-                            <li class="mb-1"><span class="text-primary fw-bold">Platform:</span> Linux / macOS / Windows</li>
-                            <li class="mb-1"><span class="text-primary fw-bold">License:</span> BSD 3-Clause</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Disclaimer</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
+                <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
+                <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/smart-todo-app-tui-rs/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDisclaimer" aria-expanded="false">
-                        <i class="bi bi-exclamation-triangle me-2 text-primary"></i> Disclaimer
-                    </button>
-                </h2>
-                <div id="collapseDisclaimer" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
-                        <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
-                        <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/smart-todo-app-tui-rs/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
-                    </div>
                 </div>
-            </div>
+            </li>
+        </ul>
 
-        </div>
 
-
-        <div class="mb-4">
-            <div class="smart-small-card">
-                <div class="text-center">
-                    <h5 class="text-primary"><i class="bi bi-link-45deg me-2"></i>Author</h5>
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-text-center">
+                    <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
                     <hr>
                     <p class="text-light">
                         <i class="bi bi-person-circle text-primary"></i> Created by
-                        <a href="/profiles/smartlegionlab.html" class="text-primary text-decoration-none">Alexander Suvorov Sr.</a>
+                        <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
                     </p>
                 </div>
             </div>
@@ -428,14 +370,14 @@ smart-todo-app-tui-rs/
 
 <div id="background-trigger" hidden></div>
 
-<script src="../css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
 <script src="../js/config.js"></script>
 <script src="../js/stats-manager.js"></script>
 <script src="../js/background-dispatcher.js"></script>
 <script src="../js/scroll-manager.js"></script>
 
 <script src="../js/console.js"></script>
-<script src="../js/sidebar.js"></script>
 
 </body>
 </html>

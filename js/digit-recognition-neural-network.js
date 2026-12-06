@@ -729,7 +729,7 @@ function updateStatsBar() {
     'Current: ' + (smoothedLoss === null ? '-' : smoothedLoss.toFixed(3)) + ' | Best: ' + (bestLoss === Infinity ? '-' : bestLoss.toFixed(4));
 }
 function openModal(id) {
-  bootstrap.Modal.getOrCreateInstance(document.getElementById(id)).show();
+  UIkit.modal(document.getElementById(id)).show();
 }
 window.addEventListener('keydown', e => {
   const k = (e.key || '').toLowerCase();

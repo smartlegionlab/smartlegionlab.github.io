@@ -20,7 +20,7 @@
     <meta name="twitter:title" content="smart-repository-manager-core · Alexander Suvorov Sr.">
     <meta name="twitter:description" content="A Python library for managing Git repositories with intelligent synchronization and GitHub integration.">
     <meta name="theme-color" content="#0d1117">
-    <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -35,15 +35,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -61,28 +61,20 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item active"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -93,24 +85,24 @@
 <main class="container custom-margin-top">
 
 
-        <div class="text-center mb-4">
+        <div class="uk-text-center uk-margin-bottom">
             <h1 class="text-primary">smart-repository-manager-core</h1>
             <p class="text-light">A Python library for managing Git repositories with intelligent synchronization and GitHub integration</p>
             <p class="text-light">Clone, pull, parallel download and sync GitHub repositories with <span class="text-primary">smart health checks</span>.</p>
             <hr>
-            <div class="d-flex flex-wrap justify-content-center gap-2">
-                <a target="_blank" href="https://github.com/smartlegionlab/smart-repository-manager-core" class="btn btn-outline-primary btn-sm">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://pypi.org/project/smart-repository-manager-core/" class="btn btn-outline-info btn-sm">PyPI <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://github.com/smartlegionlab/smart-repository-manager-core/blob/master/LICENSE" class="btn btn-outline-success btn-sm">License <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://github.com/smartlegionlab/smart-repository-manager-core/blob/master/DISCLAIMER.md" class="btn btn-outline-warning btn-sm">Disclaimer <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a href="/projects/smart-repository-manager-cli.html" class="btn btn-outline-secondary btn-sm">CLI Version</a>
-                <a href="/projects/smart-repository-manager-gui.html" class="btn btn-outline-secondary btn-sm">GUI Version</a>
+            <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-repository-manager-core" class="uk-button uk-button-default app-pill">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://pypi.org/project/smart-repository-manager-core/" class="uk-button uk-button-default app-pill">PyPI <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-repository-manager-core/blob/master/LICENSE" class="uk-button uk-button-default app-pill">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-repository-manager-core/blob/master/DISCLAIMER.md" class="uk-button uk-button-default app-pill">Disclaimer <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a href="/projects/smart-repository-manager-cli.html" class="uk-button uk-button-default app-pill">CLI Version</a>
+                <a href="/projects/smart-repository-manager-gui.html" class="uk-button uk-button-default app-pill">GUI Version</a>
             </div>
         </div>
 
 
-        <div class="mb-4">
-            <div class="smart-small-card">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
                 <p class="text-light">
                     <strong>smart-repository-manager-core</strong> - a Python library for managing Git repositories with intelligent synchronization and GitHub integration.
                 </p>
@@ -125,163 +117,122 @@
         </div>
 
 
-        <div class="accordion accordion-flush mb-4" id="featuresAccordion">
+        <ul class="uk-accordion" uk-accordion>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-list-check uk-margin-small-right text-primary"></i> Features</a>
+                <div class="uk-accordion-content">
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Repository Management</strong> - clone, pull, parallel download and sync with health checks</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>GitHub Integration</strong> - token authentication, repository listing, metadata retrieval</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>User Management</strong> - multiple user profiles with GitHub token authentication</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Network Diagnostics</strong> - comprehensive connectivity checks and validation</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Smart Synchronization</strong> - intelligent sync with auto-repair for broken repositories</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Configuration Persistence</strong> - user settings and repository state storage</li>
+                </ul>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFeatures" aria-expanded="false">
-                        <i class="bi bi-list-check me-2 text-primary"></i> Features
-                    </button>
-                </h2>
-                <div id="collapseFeatures" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Repository Management</strong> - clone, pull, parallel download and sync with health checks</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>GitHub Integration</strong> - token authentication, repository listing, metadata retrieval</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>User Management</strong> - multiple user profiles with GitHub token authentication</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Network Diagnostics</strong> - comprehensive connectivity checks and validation</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Smart Synchronization</strong> - intelligent sync with auto-repair for broken repositories</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Configuration Persistence</strong> - user settings and repository state storage</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-server uk-margin-small-right text-primary"></i> Core Services</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Repository Management</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Clone repositories via HTTPS</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Pull updates with health verification</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Automatic repair of broken repositories</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Repository health diagnostics</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Create repository archives</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Parallel repository downloading</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>GitHub Integration</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Token authentication and validation</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Repository listing and metadata</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Rate limit monitoring</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>User profile management</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>HTTPS-based operations</strong> (SSH no longer used)</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Network Services</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Connectivity checks for GitHub and Git services</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>DNS resolution testing</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Network diagnostics</li>
+                </ul>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseServices" aria-expanded="false">
-                        <i class="bi bi-server me-2 text-primary"></i> Core Services
-                    </button>
-                </h2>
-                <div id="collapseServices" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Repository Management</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Clone repositories via HTTPS</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Pull updates with health verification</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Automatic repair of broken repositories</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Repository health diagnostics</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Create repository archives</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Parallel repository downloading</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>GitHub Integration</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Token authentication and validation</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Repository listing and metadata</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Rate limit monitoring</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>User profile management</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>HTTPS-based operations</strong> (SSH no longer used)</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Network Services</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Connectivity checks for GitHub and Git services</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>DNS resolution testing</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Network diagnostics</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
-
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstall" aria-expanded="false">
-                        <i class="bi bi-gear me-2 text-primary"></i> Installation
-                    </button>
-                </h2>
-                <div id="collapseInstall" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 pip install smart-repository-manager-core</pre>
-                        <p class="text-light small mt-2"><strong>Requirements:</strong> Python 3.6+, Git installed and available in PATH, GitHub token for authentication</p>
-                    </div>
+                <p class="text-light small uk-margin-top"><strong>Requirements:</strong> Python 3.6+, Git installed and available in PATH, GitHub token for authentication</p>
+
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-arrow-right uk-margin-small-right text-primary"></i> Migration Notes (v0.3.2+)</a>
+                <div class="uk-accordion-content">
+                <p class="text-warning"><strong>Important Change: HTTP Migration</strong></p>
+                <p class="text-light">As of version 0.3.2, repository synchronization now uses HTTPS instead of SSH.</p>
+                <p class="text-light"><strong>This change was made to:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Simplify authentication (uses GitHub tokens instead of SSH keys)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Improve compatibility across different network environments</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Reduce configuration complexity for users</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>If upgrading from version prior to 0.3.2:</strong></p>
+                <ol class="text-light">
+                    <li class="uk-margin-bottom">Obtain a <strong>GitHub token</strong> from your GitHub account settings</li>
+                    <li class="uk-margin-bottom">Update your user profile with the new token</li>
+                    <li class="uk-margin-bottom">Existing repositories will automatically use HTTPS for future operations</li>
+                    <li class="uk-margin-bottom">SSH configurations are preserved but will be ignored for sync operations</li>
+                </ol>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMigration" aria-expanded="false">
-                        <i class="bi bi-arrow-right me-2 text-primary"></i> Migration Notes (v0.3.2+)
-                    </button>
-                </h2>
-                <div id="collapseMigration" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-warning"><strong>Important Change: HTTP Migration</strong></p>
-                        <p class="text-light">As of version 0.3.2, repository synchronization now uses HTTPS instead of SSH.</p>
-                        <p class="text-light"><strong>This change was made to:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Simplify authentication (uses GitHub tokens instead of SSH keys)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Improve compatibility across different network environments</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Reduce configuration complexity for users</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>If upgrading from version prior to 0.3.2:</strong></p>
-                        <ol class="text-light">
-                            <li class="mb-1">Obtain a <strong>GitHub token</strong> from your GitHub account settings</li>
-                            <li class="mb-1">Update your user profile with the new token</li>
-                            <li class="mb-1">Existing repositories will automatically use HTTPS for future operations</li>
-                            <li class="mb-1">SSH configurations are preserved but will be ignored for sync operations</li>
-                        </ol>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Related Projects</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">This core library powers two complete implementations:</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom">
+                        <i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>
+                        <strong><a href="https://github.com/smartlegionlab/smart-repository-manager-cli" class="text-primary" target="_blank">CLI Version</a></strong>
+                        - full-featured command-line interface with terminal-based repository management
+                    </li>
+                    <li class="uk-margin-bottom">
+                        <i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>
+                        <strong><a href="https://github.com/smartlegionlab/smart-repository-manager-gui" class="text-primary" target="_blank">GUI Version</a></strong>
+                        - desktop graphical user interface for visual management
+                    </li>
+                </ul>
+                <p class="text-light small">Both implementations use this core library as their engine, ensuring consistent behavior and feature parity.</p>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRelated" aria-expanded="false">
-                        <i class="bi bi-diagram-3 me-2 text-primary"></i> Related Projects
-                    </button>
-                </h2>
-                <div id="collapseRelated" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">This core library powers two complete implementations:</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-2">
-                                <i class="bi bi-check-circle-fill text-primary me-2"></i>
-                                <strong><a href="https://github.com/smartlegionlab/smart-repository-manager-cli" class="text-primary" target="_blank">CLI Version</a></strong>
-                                - full-featured command-line interface with terminal-based repository management
-                            </li>
-                            <li class="mb-2">
-                                <i class="bi bi-check-circle-fill text-primary me-2"></i>
-                                <strong><a href="https://github.com/smartlegionlab/smart-repository-manager-gui" class="text-primary" target="_blank">GUI Version</a></strong>
-                                - desktop graphical user interface for visual management
-                            </li>
-                        </ul>
-                        <p class="text-light small">Both implementations use this core library as their engine, ensuring consistent behavior and feature parity.</p>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Disclaimer & Development Status</a>
+                <div class="uk-accordion-content">
+                <p class="text-warning"><strong>Active Development</strong> - This project is under active development. Features may change, and stability is not guaranteed. Not recommended for production use without thorough testing.</p>
+                <p class="text-light small uk-margin-top"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
+                <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
+                <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/smart-repository-manager-core/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
+                <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/smart-repository-manager-core/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDisclaimer" aria-expanded="false">
-                        <i class="bi bi-exclamation-triangle me-2 text-primary"></i> Disclaimer & Development Status
-                    </button>
-                </h2>
-                <div id="collapseDisclaimer" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-warning"><strong>Active Development</strong> - This project is under active development. Features may change, and stability is not guaranteed. Not recommended for production use without thorough testing.</p>
-                        <p class="text-light small mt-2"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
-                        <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
-                        <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/smart-repository-manager-core/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
-                        <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/smart-repository-manager-core/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
-                    </div>
                 </div>
-            </div>
+            </li>
+        </ul>
 
-        </div>
 
-
-        <div class="mb-4">
-            <div class="smart-small-card">
-                <div class="text-center">
-                    <h5 class="text-primary"><i class="bi bi-link-45deg me-2"></i>Author</h5>
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-text-center">
+                    <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
                     <hr>
                     <p class="text-light">
                         <i class="bi bi-person-circle text-primary"></i> Created by
-                        <a href="/profiles/smartlegionlab.html" class="text-primary text-decoration-none">Alexander Suvorov Sr.</a>
+                        <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
                     </p>
                 </div>
             </div>
@@ -328,14 +279,14 @@ pip install smart-repository-manager-core</pre>
 
 <div id="background-trigger" hidden></div>
 
-<script src="../css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
 <script src="../js/config.js"></script>
 <script src="../js/stats-manager.js"></script>
 <script src="../js/background-dispatcher.js"></script>
 <script src="../js/scroll-manager.js"></script>
 
 <script src="../js/console.js"></script>
-<script src="../js/sidebar.js"></script>
 
 </body>
 </html>

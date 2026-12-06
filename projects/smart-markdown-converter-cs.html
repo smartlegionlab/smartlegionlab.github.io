@@ -24,7 +24,7 @@
     <meta name="twitter:description" content="Desktop application for bidirectional conversion between Markdown and HTML.">
     <meta name="twitter:image" content="https://github.com/smartlegionlab/SmartMarkdownConverterCSharp/raw/master/data/images/smart-markdown-converter-cs.png">
     <meta name="theme-color" content="#0d1117">
-    <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -39,15 +39,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -65,28 +65,20 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item active"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -97,20 +89,20 @@
 <main class="container custom-margin-top">
 
 
-    <div class="text-center mb-4">
+    <div class="uk-text-center uk-margin-bottom">
         <h1 class="text-primary">Smart Markdown Converter C#</h1>
         <p class="text-light">Desktop application for bidirectional conversion between Markdown and HTML.</p>
         <hr>
-        <div class="d-flex flex-wrap justify-content-center gap-2">
-            <a target="_blank" href="https://github.com/smartlegionlab/SmartMarkdownConverterCSharp" class="btn btn-outline-primary btn-sm">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-            <a target="_blank" href="https://github.com/smartlegionlab/SmartMarkdownConverterCSharp/blob/master/LICENSE" class="btn btn-outline-success btn-sm">License <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-            <a target="_blank" href="https://github.com/smartlegionlab/SmartMarkdownConverterCSharp/blob/master/DISCLAIMER.md" class="btn btn-outline-warning btn-sm">Disclaimer <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+        <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+            <a target="_blank" href="https://github.com/smartlegionlab/SmartMarkdownConverterCSharp" class="uk-button uk-button-default app-pill">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+            <a target="_blank" href="https://github.com/smartlegionlab/SmartMarkdownConverterCSharp/blob/master/LICENSE" class="uk-button uk-button-default app-pill">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+            <a target="_blank" href="https://github.com/smartlegionlab/SmartMarkdownConverterCSharp/blob/master/DISCLAIMER.md" class="uk-button uk-button-default app-pill">Disclaimer <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
         </div>
     </div>
 
 
-    <div class="mb-4">
-        <div class="smart-small-card">
+    <div class="uk-margin-bottom">
+        <div class="app-sheet app-sheet-pad">
             <p class="text-light">
                 <strong>Smart Markdown Converter C#</strong> is a lightweight desktop tool that allows you to convert text between Markdown and HTML formats in both directions.
             </p>
@@ -122,12 +114,12 @@
     </div>
 
 
-    <div class="mb-4">
-        <div class="smart-small-card">
-            <div class="row g-2 justify-content-center">
-                <div class="col-12 col-md-10">
+    <div class="uk-margin-bottom">
+        <div class="app-sheet app-sheet-pad">
+            <div class="uk-grid-small uk-flex-center" uk-grid>
+                <div class="uk-width-1-1 uk-width-5-6@m">
                     <a href="https://github.com/smartlegionlab/SmartMarkdownConverterCSharp/raw/master/data/images/smart-markdown-converter-cs.png" target="_blank">
-                        <img src="https://github.com/smartlegionlab/SmartMarkdownConverterCSharp/raw/master/data/images/smart-markdown-converter-cs.png" class="img-fluid rounded" alt="Smart Markdown Converter Interface" referrerpolicy="no-referrer">
+                        <img src="https://github.com/smartlegionlab/SmartMarkdownConverterCSharp/raw/master/data/images/smart-markdown-converter-cs.png" class="uk-width-1-1" alt="Smart Markdown Converter Interface" referrerpolicy="no-referrer">
                     </a>
                 </div>
             </div>
@@ -135,187 +127,136 @@
     </div>
 
 
-    <div class="accordion accordion-flush mb-4" id="featuresAccordion">
+    <ul class="uk-accordion" uk-accordion>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-list-check uk-margin-small-right text-primary"></i> Key Features</a>
+            <div class="uk-accordion-content">
+            <ul class="uk-list">
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Bidirectional conversion:</strong> Markdown to HTML and HTML to Markdown</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Rich Markdown support:</strong> headings, bold, italic, links, code, code blocks, tables, and lists</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Dark theme interface:</strong> easy on the eyes during extended use</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Two-panel layout:</strong> input on the left, result on the right</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Copy to clipboard:</strong> one-click result copying</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>File support:</strong> open and save <code>.md</code>, <code>.markdown</code>, <code>.html</code>, <code>.htm</code>, <code>.txt</code> files</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Keyboard shortcuts:</strong> full keyboard navigation</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Desktop shortcut:</strong> create a shortcut directly from the app</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Character counter:</strong> live input length tracking</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Custom dark themed dialogs:</strong> consistent look and feel</li>
+            </ul>
 
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFeatures" aria-expanded="false">
-                    <i class="bi bi-list-check me-2 text-primary"></i> Key Features
-                </button>
-            </h2>
-            <div id="collapseFeatures" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <ul class="list-unstyled">
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Bidirectional conversion:</strong> Markdown to HTML and HTML to Markdown</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Rich Markdown support:</strong> headings, bold, italic, links, code, code blocks, tables, and lists</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Dark theme interface:</strong> easy on the eyes during extended use</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Two-panel layout:</strong> input on the left, result on the right</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Copy to clipboard:</strong> one-click result copying</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>File support:</strong> open and save <code>.md</code>, <code>.markdown</code>, <code>.html</code>, <code>.htm</code>, <code>.txt</code> files</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Keyboard shortcuts:</strong> full keyboard navigation</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Desktop shortcut:</strong> create a shortcut directly from the app</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Character counter:</strong> live input length tracking</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Custom dark themed dialogs:</strong> consistent look and feel</li>
-                    </ul>
-                </div>
             </div>
-        </div>
-
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseShortcuts" aria-expanded="false">
-                    <i class="bi bi-keyboard me-2 text-primary"></i> Keyboard Shortcuts
-                </button>
-            </h2>
-            <div id="collapseShortcuts" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <div class="table-responsive">
-                        <table class="table table-dark table-sm">
-                            <thead>
-                                <tr><th>Shortcut</th><th>Action</th></tr>
-                            </thead>
-                            <tbody>
-                                <tr><td><code>Ctrl + Enter</code></td><td>Convert</td></tr>
-                                <tr><td><code>Ctrl + Shift + C</code></td><td>Copy result</td></tr>
-                                <tr><td><code>Ctrl + N</code></td><td>Clear all fields</td></tr>
-                                <tr><td><code>Ctrl + O</code></td><td>Open file</td></tr>
-                                <tr><td><code>Ctrl + S</code></td><td>Save file</td></tr>
-                                <tr><td><code>Ctrl + H</code></td><td>Show hotkeys</td></tr>
-                                <tr><td><code>Ctrl + Shift + S</code></td><td>Create desktop shortcut</td></tr>
-                                <tr><td><code>Alt + F4</code></td><td>Exit application</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-keyboard uk-margin-small-right text-primary"></i> Keyboard Shortcuts</a>
+            <div class="uk-accordion-content">
+            <div class="uk-overflow-auto">
+                <table class="uk-table uk-table-small">
+                    <thead>
+                        <tr><th>Shortcut</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>Ctrl + Enter</code></td><td>Convert</td></tr>
+                        <tr><td><code>Ctrl + Shift + C</code></td><td>Copy result</td></tr>
+                        <tr><td><code>Ctrl + N</code></td><td>Clear all fields</td></tr>
+                        <tr><td><code>Ctrl + O</code></td><td>Open file</td></tr>
+                        <tr><td><code>Ctrl + S</code></td><td>Save file</td></tr>
+                        <tr><td><code>Ctrl + H</code></td><td>Show hotkeys</td></tr>
+                        <tr><td><code>Ctrl + Shift + S</code></td><td>Create desktop shortcut</td></tr>
+                        <tr><td><code>Alt + F4</code></td><td>Exit application</td></tr>
+                    </tbody>
+                </table>
             </div>
-        </div>
 
-
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDownload" aria-expanded="false">
-                    <i class="bi bi-download me-2 text-primary"></i> Download & Quick Start
-                </button>
-            </h2>
-            <div id="collapseDownload" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <p class="text-light"><strong>Pre-built Binary:</strong></p>
-                    <div class="table-responsive">
-                        <table class="table table-dark table-sm">
-                            <thead><tr><th>Platform</th><th>Download</th></tr></thead>
-                            <tbody>
-                                <tr><td>Windows x64</td><td><a href="https://github.com/smartlegionlab/SmartMarkdownConverterCSharp/releases/latest" class="text-primary" target="_blank">smart-markdown-converter-windows-x64.exe</a></td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p class="text-light small">Just download, run, and start using. No .NET installation required.</p>
-                    <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-download uk-margin-small-right text-primary"></i> Download & Quick Start</a>
+            <div class="uk-accordion-content">
+            <p class="text-light"><strong>Pre-built Binary:</strong></p>
+            <div class="uk-overflow-auto">
+                <table class="uk-table uk-table-small">
+                    <thead><tr><th>Platform</th><th>Download</th></tr></thead>
+                    <tbody>
+                        <tr><td>Windows x64</td><td><a href="https://github.com/smartlegionlab/SmartMarkdownConverterCSharp/releases/latest" class="text-primary" target="_blank">smart-markdown-converter-windows-x64.exe</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-light small">Just download, run, and start using. No .NET installation required.</p>
+            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 smart-markdown-converter-windows-x64.exe</pre>
 
-                    <p class="text-light mt-3"><strong>Usage:</strong></p>
-                    <ol class="text-light small">
-                        <li>Select direction in the <strong>Direction</strong> dropdown: <code>Markdown -> HTML</code> or <code>HTML -> Markdown</code></li>
-                        <li>Paste or type your text in the <strong>Input</strong> panel</li>
-                        <li>Click <strong>Convert</strong> or press <code>Ctrl + Enter</code></li>
-                        <li>Result appears in the <strong>Result</strong> panel</li>
-                        <li>Click <strong>Copy</strong> or press <code>Ctrl + Shift + C</code> to copy the result</li>
-                    </ol>
-                </div>
-            </div>
-        </div>
+            <p class="text-light uk-margin-top"><strong>Usage:</strong></p>
+            <ol class="text-light small">
+                <li>Select direction in the <strong>Direction</strong> dropdown: <code>Markdown -> HTML</code> or <code>HTML -> Markdown</code></li>
+                <li>Paste or type your text in the <strong>Input</strong> panel</li>
+                <li>Click <strong>Convert</strong> or press <code>Ctrl + Enter</code></li>
+                <li>Result appears in the <strong>Result</strong> panel</li>
+                <li>Click <strong>Copy</strong> or press <code>Ctrl + Shift + C</code> to copy the result</li>
+            </ol>
 
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFiles" aria-expanded="false">
-                    <i class="bi bi-file-earmark-code me-2 text-primary"></i> File Support
-                </button>
-            </h2>
-            <div id="collapseFiles" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <ul class="list-unstyled">
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Open</strong> (<code>Ctrl + O</code>): load <code>.md</code>, <code>.markdown</code>, <code>.html</code>, <code>.htm</code>, <code>.txt</code> files</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Save</strong> (<code>Ctrl + S</code>): save result as <code>.md</code>, <code>.html</code>, <code>.txt</code></li>
-                    </ul>
-                </div>
             </div>
-        </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-file-earmark-code uk-margin-small-right text-primary"></i> File Support</a>
+            <div class="uk-accordion-content">
+            <ul class="uk-list">
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Open</strong> (<code>Ctrl + O</code>): load <code>.md</code>, <code>.markdown</code>, <code>.html</code>, <code>.htm</code>, <code>.txt</code> files</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Save</strong> (<code>Ctrl + S</code>): save result as <code>.md</code>, <code>.html</code>, <code>.txt</code></li>
+            </ul>
 
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseShortcut" aria-expanded="false">
-                    <i class="bi bi-window-desktop me-2 text-primary"></i> Desktop Shortcut
-                </button>
-            </h2>
-            <div id="collapseShortcut" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <p class="text-light">Use <strong>Tools -> Create Desktop Shortcut</strong> or press <code>Ctrl + Shift + S</code> to place a shortcut on your desktop.</p>
-                </div>
             </div>
-        </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-window-desktop uk-margin-small-right text-primary"></i> Desktop Shortcut</a>
+            <div class="uk-accordion-content">
+            <p class="text-light">Use <strong>Tools -> Create Desktop Shortcut</strong> or press <code>Ctrl + Shift + S</code> to place a shortcut on your desktop.</p>
 
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSystem" aria-expanded="false">
-                    <i class="bi bi-pc-display me-2 text-primary"></i> System Requirements
-                </button>
-            </h2>
-            <div id="collapseSystem" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <ul class="list-unstyled">
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Operating System:</strong> Windows 10 / 11 (x64)</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Dependencies:</strong> No .NET installation required (self-contained build)</li>
-                    </ul>
-                </div>
             </div>
-        </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-pc-display uk-margin-small-right text-primary"></i> System Requirements</a>
+            <div class="uk-accordion-content">
+            <ul class="uk-list">
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Operating System:</strong> Windows 10 / 11 (x64)</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Dependencies:</strong> No .NET installation required (self-contained build)</li>
+            </ul>
 
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBuild" aria-expanded="false">
-                    <i class="bi bi-code-square me-2 text-primary"></i> Build from Source
-                </button>
-            </h2>
-            <div id="collapseBuild" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-code-square uk-margin-small-right text-primary"></i> Build from Source</a>
+            <div class="uk-accordion-content">
+            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 git clone https://github.com/smartlegionlab/SmartMarkdownConverterCSharp.git
 cd SmartMarkdownConverterCSharp
 dotnet build</pre>
-                    <p class="text-light small mt-2">For release build:</p>
-                    <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <p class="text-light small uk-margin-top">For release build:</p>
+            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish</pre>
-                </div>
+
             </div>
-        </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Disclaimer</a>
+            <div class="uk-accordion-content">
+            <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
+            <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
+            <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/SmartMarkdownConverterCSharp/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
+            <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/SmartMarkdownConverterCSharp/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
 
-
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDisclaimer" aria-expanded="false">
-                    <i class="bi bi-exclamation-triangle me-2 text-primary"></i> Disclaimer
-                </button>
-            </h2>
-            <div id="collapseDisclaimer" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
-                    <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
-                    <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/SmartMarkdownConverterCSharp/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
-                    <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/SmartMarkdownConverterCSharp/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
-                </div>
             </div>
-        </div>
+        </li>
+    </ul>
 
-    </div>
 
-
-    <div class="mb-4">
-        <div class="smart-small-card">
-            <div class="text-center">
-                <h5 class="text-primary"><i class="bi bi-link-45deg me-2"></i>Author</h5>
+    <div class="uk-margin-bottom">
+        <div class="app-sheet app-sheet-pad">
+            <div class="uk-text-center">
+                <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
                 <hr>
                 <p class="text-light">
                     <i class="bi bi-person-circle text-primary"></i> Created by
-                    <a href="/profiles/smartlegionlab.html" class="text-primary text-decoration-none">Alexander Suvorov Sr.</a>
+                    <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
                 </p>
             </div>
         </div>
@@ -362,14 +303,14 @@ dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=
 
 <div id="background-trigger" hidden></div>
 
-<script src="../css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
 <script src="../js/config.js"></script>
 <script src="../js/stats-manager.js"></script>
 <script src="../js/background-dispatcher.js"></script>
 <script src="../js/scroll-manager.js"></script>
 
 <script src="../js/console.js"></script>
-<script src="../js/sidebar.js"></script>
 
 </body>
 </html>

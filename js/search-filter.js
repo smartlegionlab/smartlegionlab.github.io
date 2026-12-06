@@ -18,12 +18,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function updateDropdownText(value) {
         if (!selectedFilterText) return;
-        var items = filterDropdownMenu.querySelectorAll('.dropdown-item');
+        var items = filterDropdownMenu.querySelectorAll('[data-value]');
         for (var i = 0; i < items.length; i++) {
-            items[i].classList.remove('active');
+            items[i].classList.remove('active', 'uk-active');
             if (items[i].getAttribute('data-value') === value) {
                 selectedFilterText.textContent = items[i].textContent;
-                items[i].classList.add('active');
+                items[i].classList.add('uk-active');
             }
         }
     }
@@ -89,18 +89,15 @@ document.addEventListener('DOMContentLoaded', function() {
     searchInput.addEventListener('input', filterItems);
 
     filterDropdownMenu.addEventListener('click', function(e) {
-        var target = e.target.closest('.dropdown-item');
+        var target = e.target.closest('[data-value]');
         if (!target) return;
         var value = target.getAttribute('data-value');
-        if (value !== null) {
-            currentFilter = value;
-            updateDropdownText(value);
-            filterItems();
-            var dropdownToggle = document.getElementById('filterDropdown');
-            if (dropdownToggle && typeof bootstrap !== 'undefined') {
-                var dropdown = bootstrap.Dropdown.getInstance(dropdownToggle);
-                if (dropdown) dropdown.hide();
-            }
+        if (value === null) return;
+        currentFilter = value;
+        updateDropdownText(value);
+        filterItems();
+        if (typeof UIkit !== 'undefined') {
+            UIkit.dropdown(filterDropdownMenu).hide();
         }
     });
 

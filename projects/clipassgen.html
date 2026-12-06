@@ -24,7 +24,7 @@
     <meta name="twitter:description" content="Terminal-based smart password generator with deterministic password generation. Generate passwords from secret phrases - same secret always produces the same password, no storage required.">
     <meta name="twitter:image" content="https://raw.githubusercontent.com/smartlegionlab/clipassgen/master/data/images/clipassgen.png">
     <meta name="theme-color" content="#0d1117">
-    <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -39,15 +39,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -65,28 +65,20 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item active"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -97,22 +89,22 @@
 <main class="container custom-margin-top">
 
 
-    <div class="text-center mb-4">
+    <div class="uk-text-center uk-margin-bottom">
         <h1 class="text-primary">CliPassGen</h1>
         <p class="text-light">Console Smart Password Generator</p>
         <p class="text-light">Terminal-based smart password generator with deterministic password generation. Generate passwords from secret phrases - <span class="text-primary">same secret always produces the same password</span>, no storage required.</p>
         <hr>
-        <div class="d-flex flex-wrap justify-content-center gap-2">
-            <a target="_blank" href="https://github.com/smartlegionlab/clipassgen" class="btn btn-outline-primary btn-sm">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-            <a target="_blank" href="https://pypi.org/project/clipassgen/" class="btn btn-outline-info btn-sm">PyPI <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-            <a target="_blank" href="https://github.com/smartlegionlab/clipassgen/blob/master/LICENSE" class="btn btn-outline-success btn-sm">License <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-            <a target="_blank" href="https://github.com/smartlegionlab/clipassgen/blob/master/DISCLAIMER.md" class="btn btn-outline-warning btn-sm">Disclaimer <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+        <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+            <a target="_blank" href="https://github.com/smartlegionlab/clipassgen" class="uk-button uk-button-default app-pill">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+            <a target="_blank" href="https://pypi.org/project/clipassgen/" class="uk-button uk-button-default app-pill">PyPI <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+            <a target="_blank" href="https://github.com/smartlegionlab/clipassgen/blob/master/LICENSE" class="uk-button uk-button-default app-pill">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+            <a target="_blank" href="https://github.com/smartlegionlab/clipassgen/blob/master/DISCLAIMER.md" class="uk-button uk-button-default app-pill">Disclaimer <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
         </div>
     </div>
 
 
-    <div class="mb-4">
-        <div class="smart-small-card">
+    <div class="uk-margin-bottom">
+        <div class="app-sheet app-sheet-pad">
             <p class="text-light">
                 <strong>clipassgen</strong> - Console Smart Password Generator. Terminal-based smart password generator with deterministic password generation. Generate passwords from secret phrases - <span class="text-primary">same secret always produces the same password</span>, no storage required.
             </p>
@@ -124,12 +116,12 @@
     </div>
 
 
-    <div class="mb-4">
-        <div class="smart-small-card">
-            <div class="row g-2 justify-content-center">
-                <div class="col-12 col-md-12 text-center">
-                    <a href="https://raw.githubusercontent.com/smartlegionlab/clipassgen/master/data/images/clipassgen.png" target="_blank" class="d-block">
-                        <img src="https://raw.githubusercontent.com/smartlegionlab/clipassgen/master/data/images/clipassgen.png" class="img-fluid rounded mx-auto d-block" alt="clipassgen" referrerpolicy="no-referrer">
+    <div class="uk-margin-bottom">
+        <div class="app-sheet app-sheet-pad">
+            <div class="uk-grid-small uk-flex-center" uk-grid>
+                <div class="uk-width-1-1 uk-text-center">
+                    <a href="https://raw.githubusercontent.com/smartlegionlab/clipassgen/master/data/images/clipassgen.png" target="_blank">
+                        <img src="https://raw.githubusercontent.com/smartlegionlab/clipassgen/master/data/images/clipassgen.png" class="uk-width-1-1 uk-margin-auto" alt="clipassgen" referrerpolicy="no-referrer">
                     </a>
                 </div>
             </div>
@@ -138,145 +130,103 @@
 
 
 
-    <div class="accordion accordion-flush mb-4" id="featuresAccordion">
+    <ul class="uk-accordion" uk-accordion>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-shield-check uk-margin-small-right text-primary"></i> Core Principles</a>
+            <div class="uk-accordion-content">
+            <ul class="uk-list">
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Zero-Storage Security</strong> - no passwords or secret phrases are ever stored or transmitted</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Decentralized Architecture</strong> - no central servers, no cloud dependency</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Deterministic Generation</strong> - same secret + same length = same password, every time</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Memory-Based Security</strong> - your brain is the only password database</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Terminal-First</strong> - optimized for CLI workflows and scripting</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Multi-Mode Generation</strong> - smart passwords, strong random, base passwords, auth codes, public keys, verification</li>
+            </ul>
 
-
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePrinciples" aria-expanded="false">
-                    <i class="bi bi-shield-check me-2 text-primary"></i> Core Principles
-                </button>
-            </h2>
-            <div id="collapsePrinciples" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <ul class="list-unstyled">
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Zero-Storage Security</strong> - no passwords or secret phrases are ever stored or transmitted</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Decentralized Architecture</strong> - no central servers, no cloud dependency</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Deterministic Generation</strong> - same secret + same length = same password, every time</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Memory-Based Security</strong> - your brain is the only password database</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Terminal-First</strong> - optimized for CLI workflows and scripting</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Multi-Mode Generation</strong> - smart passwords, strong random, base passwords, auth codes, public keys, verification</li>
-                    </ul>
-                </div>
             </div>
-        </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-list-check uk-margin-small-right text-primary"></i> Key Features</a>
+            <div class="uk-accordion-content">
+            <ul class="uk-list">
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Decentralized & Serverless</strong> - no central database, no cloud lock-in</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Deterministic Security</strong> - identical input -> identical output, always</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Six Generation Modes</strong> - Smart, Strong, Base, Code, Public Key, Verify</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Public Key Verification</strong> - generate and verify keys to prove secret knowledge</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Interactive & CLI Modes</strong> - both menu-driven and command-line interfaces</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Hidden Input</strong> - secret phrase entry via getpass (hidden typing)</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Length Flexibility</strong> - 12-100 characters for passwords, 4-100 for codes</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>No Internet Required</strong> - all cryptographic operations local</li>
+            </ul>
 
-
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFeatures" aria-expanded="false">
-                    <i class="bi bi-list-check me-2 text-primary"></i> Key Features
-                </button>
-            </h2>
-            <div id="collapseFeatures" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <ul class="list-unstyled">
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Decentralized & Serverless</strong> - no central database, no cloud lock-in</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Deterministic Security</strong> - identical input -> identical output, always</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Six Generation Modes</strong> - Smart, Strong, Base, Code, Public Key, Verify</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Public Key Verification</strong> - generate and verify keys to prove secret knowledge</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Interactive & CLI Modes</strong> - both menu-driven and command-line interfaces</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Hidden Input</strong> - secret phrase entry via getpass (hidden typing)</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Length Flexibility</strong> - 12-100 characters for passwords, 4-100 for codes</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>No Internet Required</strong> - all cryptographic operations local</li>
-                    </ul>
-                </div>
             </div>
-        </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-shield-lock uk-margin-small-right text-primary"></i> Security Model</a>
+            <div class="uk-accordion-content">
+            <ul class="uk-list">
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Proof of Knowledge</strong> - public keys verify secrets without exposing them</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Decentralized Trust</strong> - no third party needed</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Deterministic Certainty</strong> - mathematical certainty in password regeneration</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Ephemeral Passwords</strong> - passwords exist only in memory during generation</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Local Computation</strong> - no data leaves your terminal</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>No Recovery Backdoors</strong> - lost secret = permanently lost passwords</li>
+            </ul>
 
-
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSecurity" aria-expanded="false">
-                    <i class="bi bi-shield-lock me-2 text-primary"></i> Security Model
-                </button>
-            </h2>
-            <div id="collapseSecurity" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <ul class="list-unstyled">
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Proof of Knowledge</strong> - public keys verify secrets without exposing them</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Decentralized Trust</strong> - no third party needed</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Deterministic Certainty</strong> - mathematical certainty in password regeneration</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Ephemeral Passwords</strong> - passwords exist only in memory during generation</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Local Computation</strong> - no data leaves your terminal</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>No Recovery Backdoors</strong> - lost secret = permanently lost passwords</li>
-                    </ul>
-                </div>
             </div>
-        </div>
-
-
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTechFoundation" aria-expanded="false">
-                    <i class="bi bi-cpu me-2 text-primary"></i> Technical Foundation
-                </button>
-            </h2>
-            <div id="collapseTechFoundation" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <p class="text-light">Powered by <a href="https://github.com/smartlegionlab/smartpasslib" class="text-primary" target="_blank">smartpasslib</a> v4.0.1+ - The core library for deterministic password generation.</p>
-                    <p class="text-light"><strong>Key derivation (same as Python/JS/Kotlin/Go/C#/Rust versions v4.0.1):</strong></p>
-                    <div class="table-responsive">
-                        <table class="table table-dark table-sm">
-                            <thead>
-                                <tr><th>Key Type</th><th>Iterations</th><th>Purpose</th></tr>
-                            </thead>
-                            <tbody>
-                                <tr><td>Private Key</td><td>15-30 (dynamic)</td><td>Password generation (never stored, never transmitted)</td></tr>
-                                <tr><td>Public Key</td><td>45-60 (dynamic)</td><td>Verification (stored locally)</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p class="text-light"><strong>Character Set:</strong></p>
-                    <p class="text-light small">!@#$%^&*()_+-=[]{};:,.<>?/ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz</p>
-                    <p class="text-light small mt-2"><strong>Validation Rules:</strong> Secret phrase: min 12 chars · Password length: 12-100 chars · Code: 4-100 chars</p>
-                    <p class="text-light mt-2"><strong>Generation Modes:</strong></p>
-                    <ul class="list-unstyled">
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Smart Password</strong> - deterministic from secret phrase</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Strong Password</strong> - cryptographically secure random</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Base Password</strong> - simple random password</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Authentication Code</strong> - secure code for 2FA/MFA (4-100 chars)</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Public Key</strong> - generate verification key from secret phrase</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Verify</strong> - check secret against stored public key</li>
-                    </ul>
-                </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-cpu uk-margin-small-right text-primary"></i> Technical Foundation</a>
+            <div class="uk-accordion-content">
+            <p class="text-light">Powered by <a href="https://github.com/smartlegionlab/smartpasslib" class="text-primary" target="_blank">smartpasslib</a> v4.0.1+ - The core library for deterministic password generation.</p>
+            <p class="text-light"><strong>Key derivation (same as Python/JS/Kotlin/Go/C#/Rust versions v4.0.1):</strong></p>
+            <div class="uk-overflow-auto">
+                <table class="uk-table uk-table-small">
+                    <thead>
+                        <tr><th>Key Type</th><th>Iterations</th><th>Purpose</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Private Key</td><td>15-30 (dynamic)</td><td>Password generation (never stored, never transmitted)</td></tr>
+                        <tr><td>Public Key</td><td>45-60 (dynamic)</td><td>Verification (stored locally)</td></tr>
+                    </tbody>
+                </table>
             </div>
-        </div>
+            <p class="text-light"><strong>Character Set:</strong></p>
+            <p class="text-light small">!@#$%^&*()_+-=[]{};:,.<>?/ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz</p>
+            <p class="text-light small uk-margin-top"><strong>Validation Rules:</strong> Secret phrase: min 12 chars · Password length: 12-100 chars · Code: 4-100 chars</p>
+            <p class="text-light uk-margin-top"><strong>Generation Modes:</strong></p>
+            <ul class="uk-list">
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Smart Password</strong> - deterministic from secret phrase</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Strong Password</strong> - cryptographically secure random</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Base Password</strong> - simple random password</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Authentication Code</strong> - secure code for 2FA/MFA (4-100 chars)</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Public Key</strong> - generate verification key from secret phrase</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Verify</strong> - check secret against stored public key</li>
+            </ul>
 
-
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstall" aria-expanded="false">
-                    <i class="bi bi-gear me-2 text-primary"></i> Installation
-                </button>
-            </h2>
-            <div id="collapseInstall" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
+            <div class="uk-accordion-content">
+            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 git clone https://github.com/smartlegionlab/clipassgen
 cd clipassgen
 python app.py</pre>
-                    <p class="text-light mt-2"><strong>Via PyPI:</strong></p>
-                    <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <p class="text-light uk-margin-top"><strong>Via PyPI:</strong></p>
+            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 pip install clipassgen==4.0.1</pre>
-                </div>
+
             </div>
-        </div>
-
-
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseQuickUsage" aria-expanded="false">
-                    <i class="bi bi-play me-2 text-primary"></i> Quick Usage
-                </button>
-            </h2>
-            <div id="collapseQuickUsage" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <p class="text-light"><strong>Interactive Mode:</strong></p>
-                    <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Quick Usage</a>
+            <div class="uk-accordion-content">
+            <p class="text-light"><strong>Interactive Mode:</strong></p>
+            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 clipassgen</pre>
-                    <p class="text-light mt-2"><strong>Command-Line Mode:</strong></p>
-                    <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <p class="text-light uk-margin-top"><strong>Command-Line Mode:</strong></p>
+            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 # Smart password (deterministic, CROSS-PLATFORM!)
 clipassgen --smart -s "MyStrongSecretPhrase2026!" -l 16
 
@@ -294,132 +244,103 @@ clipassgen --public -s "MyStrongSecretPhrase2026!"
 
 # Verify secret against public key
 clipassgen --verify -s "MyStrongSecretPhrase2026!" -k "public_key_here"</pre>
-                </div>
+
             </div>
-        </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-mortarboard uk-margin-small-right text-primary"></i> Research Paradigms & Publications</a>
+            <div class="uk-accordion-content">
+            <ul class="uk-list">
+                <li class="uk-margin-bottom">
+                    <i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>
+                    <strong>Pointer-Based Security Paradigm</strong>
+                    - <a href="https://doi.org/10.5281/zenodo.17204738" class="text-primary" target="_blank">10.5281/zenodo.17204738</a>
+                    <br><span class="small">Architectural Shift from Data Protection to Data Non-Existence</span>
+                </li>
+                <li class="uk-margin-bottom">
+                    <i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>
+                    <strong>Local Data Regeneration Paradigm</strong>
+                    - <a href="https://doi.org/10.5281/zenodo.17264327" class="text-primary" target="_blank">10.5281/zenodo.17264327</a>
+                    <br><span class="small">Ontological Shift from Data Transmission to Synchronous State Discovery</span>
+                </li>
+            </ul>
 
-
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseResearch" aria-expanded="false">
-                    <i class="bi bi-mortarboard me-2 text-primary"></i> Research Paradigms & Publications
-                </button>
-            </h2>
-            <div id="collapseResearch" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <ul class="list-unstyled">
-                        <li class="mb-2">
-                            <i class="bi bi-check-circle-fill text-primary me-2"></i>
-                            <strong>Pointer-Based Security Paradigm</strong>
-                            - <a href="https://doi.org/10.5281/zenodo.17204738" class="text-primary" target="_blank">10.5281/zenodo.17204738</a>
-                            <br><span class="small">Architectural Shift from Data Protection to Data Non-Existence</span>
-                        </li>
-                        <li class="mb-2">
-                            <i class="bi bi-check-circle-fill text-primary me-2"></i>
-                            <strong>Local Data Regeneration Paradigm</strong>
-                            - <a href="https://doi.org/10.5281/zenodo.17264327" class="text-primary" target="_blank">10.5281/zenodo.17264327</a>
-                            <br><span class="small">Ontological Shift from Data Transmission to Synchronous State Discovery</span>
-                        </li>
-                    </ul>
-                </div>
             </div>
-        </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-arrow-left-right uk-margin-small-right text-primary"></i> Cross-Platform Compatibility</a>
+            <div class="uk-accordion-content">
+            <p class="text-light">clipassgen produces <strong>identical passwords</strong> to:</p>
+            <ul class="uk-list">
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/clipassman" class="text-primary" target="_blank">CLI PassMan (Python)</a></li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smart-password-manager-desktop" class="text-primary" target="_blank">Desktop Manager (Python)</a></li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/SmartPasswordManagerCsharpDesktop" class="text-primary" target="_blank">Desktop Manager (C#)</a></li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/SmartPasswordManagerCsharpCli" class="text-primary" target="_blank">CLI Manager (C#)</a></li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smart-password-manager-cli-rs" class="text-primary" target="_blank">CLI Manager (Rust)</a></li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smart-password-manager-gui-rs" class="text-primary" target="_blank">Desktop Manager (Rust, GUI)</a></li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smart-password-manager-tui-rs" class="text-primary" target="_blank">Desktop Manager (Rust, TUI)</a></li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smart-password-manager-web" class="text-primary" target="_blank">Web Manager</a></li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smart-password-manager-android" class="text-primary" target="_blank">Android Manager</a></li>
+            </ul>
 
-
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCrossPlatform" aria-expanded="false">
-                    <i class="bi bi-arrow-left-right me-2 text-primary"></i> Cross-Platform Compatibility
-                </button>
-            </h2>
-            <div id="collapseCrossPlatform" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <p class="text-light">clipassgen produces <strong>identical passwords</strong> to:</p>
-                    <ul class="list-unstyled">
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/clipassman" class="text-primary" target="_blank">CLI PassMan (Python)</a></li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smart-password-manager-desktop" class="text-primary" target="_blank">Desktop Manager (Python)</a></li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/SmartPasswordManagerCsharpDesktop" class="text-primary" target="_blank">Desktop Manager (C#)</a></li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/SmartPasswordManagerCsharpCli" class="text-primary" target="_blank">CLI Manager (C#)</a></li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smart-password-manager-cli-rs" class="text-primary" target="_blank">CLI Manager (Rust)</a></li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smart-password-manager-gui-rs" class="text-primary" target="_blank">Desktop Manager (Rust, GUI)</a></li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smart-password-manager-tui-rs" class="text-primary" target="_blank">Desktop Manager (Rust, TUI)</a></li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smart-password-manager-web" class="text-primary" target="_blank">Web Manager</a></li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smart-password-manager-android" class="text-primary" target="_blank">Android Manager</a></li>
-                    </ul>
-                </div>
             </div>
-        </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Ecosystem</a>
+            <div class="uk-accordion-content">
+            <p class="text-light"><strong>Core Libraries:</strong></p>
+            <ul class="uk-list">
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smartpasslib" class="text-primary" target="_blank">smartpasslib</a> - Python</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smartpasslib-js" class="text-primary" target="_blank">smartpasslib-js</a> - JavaScript</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smartpasslib-kotlin" class="text-primary" target="_blank">smartpasslib-kotlin</a> - Kotlin</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smartpasslib-go" class="text-primary" target="_blank">smartpasslib-go</a> - Go</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smartpasslib-csharp" class="text-primary" target="_blank">smartpasslib-csharp</a> - C#</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smartpasslib-rs" class="text-primary" target="_blank">smartpasslib-rs</a> - Rust</li>
+            </ul>
+            <p class="text-light uk-margin-top"><strong>CLI Applications:</strong></p>
+            <ul class="uk-list">
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/clipassman" class="text-primary" target="_blank">CLI Smart Password Manager (Python)</a></li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/clipassgen" class="text-primary" target="_blank">CLI Smart Password Generator (Python)</a> (this)</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/SmartPasswordManagerCsharpCli" class="text-primary" target="_blank">CLI Smart Password Manager (C#)</a></li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/SmartPasswordGeneratorCsharpCli" class="text-primary" target="_blank">CLI Smart Password Generator (C#)</a></li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smart-password-manager-cli-rs" class="text-primary" target="_blank">CLI Smart Password Manager (Rust)</a></li>
+            </ul>
+            <p class="text-light uk-margin-top"><strong>Desktop Applications:</strong></p>
+            <ul class="uk-list">
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smart-password-manager-desktop" class="text-primary" target="_blank">Desktop Smart Password Manager (Python)</a></li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/SmartPasswordManagerCsharpDesktop" class="text-primary" target="_blank">Desktop Smart Password Manager (C#)</a></li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smart-password-manager-gui-rs" class="text-primary" target="_blank">Desktop Smart Password Manager (Rust, GUI)</a></li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smart-password-manager-tui-rs" class="text-primary" target="_blank">Desktop Smart Password Manager (Rust, TUI)</a></li>
+            </ul>
+            <p class="text-light uk-margin-top"><strong>Other:</strong></p>
+            <ul class="uk-list">
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smart-password-manager-web" class="text-primary" target="_blank">Web Smart Password Manager</a></li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smart-password-manager-android" class="text-primary" target="_blank">Android Smart Password Manager</a></li>
+            </ul>
 
-
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEcosystem" aria-expanded="false">
-                    <i class="bi bi-diagram-3 me-2 text-primary"></i> Ecosystem
-                </button>
-            </h2>
-            <div id="collapseEcosystem" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <p class="text-light"><strong>Core Libraries:</strong></p>
-                    <ul class="list-unstyled">
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smartpasslib" class="text-primary" target="_blank">smartpasslib</a> - Python</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smartpasslib-js" class="text-primary" target="_blank">smartpasslib-js</a> - JavaScript</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smartpasslib-kotlin" class="text-primary" target="_blank">smartpasslib-kotlin</a> - Kotlin</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smartpasslib-go" class="text-primary" target="_blank">smartpasslib-go</a> - Go</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smartpasslib-csharp" class="text-primary" target="_blank">smartpasslib-csharp</a> - C#</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smartpasslib-rs" class="text-primary" target="_blank">smartpasslib-rs</a> - Rust</li>
-                    </ul>
-                    <p class="text-light mt-2"><strong>CLI Applications:</strong></p>
-                    <ul class="list-unstyled">
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/clipassman" class="text-primary" target="_blank">CLI Smart Password Manager (Python)</a></li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/clipassgen" class="text-primary" target="_blank">CLI Smart Password Generator (Python)</a> (this)</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/SmartPasswordManagerCsharpCli" class="text-primary" target="_blank">CLI Smart Password Manager (C#)</a></li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/SmartPasswordGeneratorCsharpCli" class="text-primary" target="_blank">CLI Smart Password Generator (C#)</a></li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smart-password-manager-cli-rs" class="text-primary" target="_blank">CLI Smart Password Manager (Rust)</a></li>
-                    </ul>
-                    <p class="text-light mt-2"><strong>Desktop Applications:</strong></p>
-                    <ul class="list-unstyled">
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smart-password-manager-desktop" class="text-primary" target="_blank">Desktop Smart Password Manager (Python)</a></li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/SmartPasswordManagerCsharpDesktop" class="text-primary" target="_blank">Desktop Smart Password Manager (C#)</a></li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smart-password-manager-gui-rs" class="text-primary" target="_blank">Desktop Smart Password Manager (Rust, GUI)</a></li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smart-password-manager-tui-rs" class="text-primary" target="_blank">Desktop Smart Password Manager (Rust, TUI)</a></li>
-                    </ul>
-                    <p class="text-light mt-2"><strong>Other:</strong></p>
-                    <ul class="list-unstyled">
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smart-password-manager-web" class="text-primary" target="_blank">Web Smart Password Manager</a></li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smart-password-manager-android" class="text-primary" target="_blank">Android Smart Password Manager</a></li>
-                    </ul>
-                </div>
             </div>
-        </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Disclaimer</a>
+            <div class="uk-accordion-content">
+            <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
+            <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
+            <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/clipassgen/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
+            <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/clipassgen/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
 
-
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDisclaimer" aria-expanded="false">
-                    <i class="bi bi-exclamation-triangle me-2 text-primary"></i> Disclaimer
-                </button>
-            </h2>
-            <div id="collapseDisclaimer" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
-                    <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
-                    <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/clipassgen/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
-                    <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/clipassgen/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
-                </div>
             </div>
-        </div>
+        </li>
+    </ul>
 
-    </div>
 
-
-    <div class="mb-4">
-        <div class="smart-small-card">
-            <div class="text-center">
-                <h5 class="text-primary"><i class="bi bi-link-45deg me-2"></i>Author</h5>
+    <div class="uk-margin-bottom">
+        <div class="app-sheet app-sheet-pad">
+            <div class="uk-text-center">
+                <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
                 <hr>
                 <p class="text-light">
                     <i class="bi bi-person-circle text-primary"></i> Created by
-                    <a href="/profiles/smartlegionlab.html" class="text-primary text-decoration-none">Alexander Suvorov Sr.</a>
+                    <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
                 </p>
             </div>
         </div>
@@ -466,14 +387,14 @@ clipassgen --verify -s "MyStrongSecretPhrase2026!" -k "public_key_here"</pre>
 
 <div id="background-trigger" hidden></div>
 
-<script src="../css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
 <script src="../js/config.js"></script>
 <script src="../js/stats-manager.js"></script>
 <script src="../js/background-dispatcher.js"></script>
 <script src="../js/scroll-manager.js"></script>
 
 <script src="../js/console.js"></script>
-<script src="../js/sidebar.js"></script>
 
 </body>
 </html>

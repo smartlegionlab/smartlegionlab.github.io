@@ -20,7 +20,7 @@
     <meta name="twitter:title" content="Forgejo Sync Manager CLI · Alexander Suvorov Sr.">
     <meta name="twitter:description" content="CLI tool for batch synchronization of Forgejo repositories to local machine. Automatic authentication, progress tracking, and update detection.">
     <meta name="theme-color" content="#0d1117">
-    <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -35,15 +35,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -61,28 +61,20 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item active"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -93,23 +85,23 @@
 <main class="container custom-margin-top">
 
 
-        <div class="text-center mb-4">
+        <div class="uk-text-center uk-margin-bottom">
             <h1 class="text-primary">Forgejo Sync Manager CLI</h1>
             <p class="text-light">CLI tool for batch synchronization of Forgejo repositories</p>
             <p class="text-light">Command-line tool for batch synchronization of Forgejo repositories to local machine. Token authentication, update detection, progress tracking.</p>
             <hr>
-            <div class="d-flex flex-wrap justify-content-center gap-2">
-                <a target="_blank" href="https://github.com/smartlegionlab/forgejo-sync-manager-cli" class="btn btn-outline-primary btn-sm">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://github.com/smartlegionlab/forgejo-sync-manager-cli/blob/master/LICENSE" class="btn btn-outline-success btn-sm">License <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://github.com/smartlegionlab/forgejo-sync-manager-cli/blob/master/DISCLAIMER.md" class="btn btn-outline-warning btn-sm">Disclaimer <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a href="/projects/forgejo-sync-manager-gui.html" class="btn btn-outline-primary btn-sm">GUI Version</a>
-                <a href="/projects/forgejo-sync-manager-core.html" class="btn btn-outline-primary btn-sm">Core Library</a>
+            <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+                <a target="_blank" href="https://github.com/smartlegionlab/forgejo-sync-manager-cli" class="uk-button uk-button-default app-pill">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/forgejo-sync-manager-cli/blob/master/LICENSE" class="uk-button uk-button-default app-pill">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/forgejo-sync-manager-cli/blob/master/DISCLAIMER.md" class="uk-button uk-button-default app-pill">Disclaimer <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a href="/projects/forgejo-sync-manager-gui.html" class="uk-button uk-button-default app-pill">GUI Version</a>
+                <a href="/projects/forgejo-sync-manager-core.html" class="uk-button uk-button-default app-pill">Core Library</a>
             </div>
         </div>
 
 
-        <div class="mb-4">
-            <div class="smart-small-card">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
                 <p class="text-light">
                     <strong>forgejo-sync-manager-cli</strong> - CLI tool for batch synchronization of Forgejo repositories to local machine.
                 </p>
@@ -120,204 +112,149 @@
         </div>
 
 
-        <div class="accordion accordion-flush mb-4" id="featuresAccordion">
+        <ul class="uk-accordion" uk-accordion>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-list-check uk-margin-small-right text-primary"></i> Features</a>
+                <div class="uk-accordion-content">
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Automatic Authentication</strong> - via personal access token</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Repository Cloning & Updating</strong> - with progress tracking</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Update Detection</strong> - via commit hash comparison</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Full Recloning</strong> - option to delete and fresh clone</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Parallel Progress Display</strong> - for large repository sets</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Persistent Configuration</strong> - stored locally</li>
+                </ul>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFeatures" aria-expanded="false">
-                        <i class="bi bi-list-check me-2 text-primary"></i> Features
-                    </button>
-                </h2>
-                <div id="collapseFeatures" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Automatic Authentication</strong> - via personal access token</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Repository Cloning & Updating</strong> - with progress tracking</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Update Detection</strong> - via commit hash comparison</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Full Recloning</strong> - option to delete and fresh clone</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Parallel Progress Display</strong> - for large repository sets</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Persistent Configuration</strong> - stored locally</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
-
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstall" aria-expanded="false">
-                        <i class="bi bi-gear me-2 text-primary"></i> Requirements & Installation
-                    </button>
-                </h2>
-                <div id="collapseInstall" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Requirements:</strong> Python 3.8+, Git, Forgejo server with API access</p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Requirements & Installation</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Requirements:</strong> Python 3.8+, Git, Forgejo server with API access</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 git clone https://github.com/smartlegionlab/forgejo-sync-manager-cli.git
 cd forgejo-sync-manager-cli
 python -m venv venv
 source venv/bin/activate
 python app.py</pre>
-                    </div>
+
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-sliders2 uk-margin-small-right text-primary"></i> Configuration</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">On first run, the tool will guide you through:</p>
+                <ol class="text-light">
+                    <li class="uk-margin-bottom">Server URL (e.g., <code>http://localhost:3000</code>)</li>
+                    <li class="uk-margin-bottom">Personal access token with <code>read:repository</code> and <code>read:user</code> scopes</li>
+                </ol>
+                <p class="text-light small uk-margin-top">Configuration is stored in <code>~/forgejo-sync-manager/config.json</code></p>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseConfig" aria-expanded="false">
-                        <i class="bi bi-sliders2 me-2 text-primary"></i> Configuration
-                    </button>
-                </h2>
-                <div id="collapseConfig" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">On first run, the tool will guide you through:</p>
-                        <ol class="text-light">
-                            <li class="mb-1">Server URL (e.g., <code>http://localhost:3000</code>)</li>
-                            <li class="mb-1">Personal access token with <code>read:repository</code> and <code>read:user</code> scopes</li>
-                        </ol>
-                        <p class="text-light small mt-2">Configuration is stored in <code>~/forgejo-sync-manager/config.json</code></p>
-                    </div>
                 </div>
-            </div>
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMenus" aria-expanded="false">
-                        <i class="bi bi-list-ul me-2 text-primary"></i> Main Menu & Repository Menu
-                    </button>
-                </h2>
-                <div id="collapseMenus" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Main Menu:</strong></p>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead><tr><th>Option</th><th>Description</th></tr></thead>
-                                <tbody>
-                                    <tr><td><code>1</code></td><td>Display user information</td></tr>
-                                    <tr><td><code>2</code></td><td>Repository operations</td></tr>
-                                    <tr><td><code>3</code></td><td>Settings (full reset)</td></tr>
-                                    <tr><td><code>4</code></td><td>About (author, repository, license, disclaimer)</td></tr>
-                                    <tr><td><code>0</code></td><td>Exit</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="text-light mt-2"><strong>Repository Menu:</strong></p>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead><tr><th>Option</th><th>Description</th></tr></thead>
-                                <tbody>
-                                    <tr><td><code>1</code></td><td>Show statistics (total, public, private, forks)</td></tr>
-                                    <tr><td><code>2</code></td><td>List all repositories with names, types, and sizes</td></tr>
-                                    <tr><td><code>3</code></td><td>Check for updates (compares local and remote commit hashes)</td></tr>
-                                    <tr><td><code>4</code></td><td>Sync all repositories (clone missing, pull existing)</td></tr>
-                                    <tr><td><code>5</code></td><td>Reclone all repositories (delete and fresh clone)</td></tr>
-                                    <tr><td><code>0</code></td><td>Back to main menu</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-list-ul uk-margin-small-right text-primary"></i> Main Menu & Repository Menu</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Main Menu:</strong></p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Option</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>1</code></td><td>Display user information</td></tr>
+                            <tr><td><code>2</code></td><td>Repository operations</td></tr>
+                            <tr><td><code>3</code></td><td>Settings (full reset)</td></tr>
+                            <tr><td><code>4</code></td><td>About (author, repository, license, disclaimer)</td></tr>
+                            <tr><td><code>0</code></td><td>Exit</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
-
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHowItWorks" aria-expanded="false">
-                        <i class="bi bi-diagram-3 me-2 text-primary"></i> How It Works
-                    </button>
-                </h2>
-                <div id="collapseHowItWorks" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Authentication</strong> - Token-based authentication via Forgejo API</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Repository Discovery</strong> - Fetches complete repository list with pagination (50 per page)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Update Detection</strong> - Executes <code>git fetch</code> and compares <code>HEAD</code> with <code>FETCH_HEAD</code></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Sync Operations</strong> - Uses authenticated URLs with embedded token for Git operations</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Directory Structure</strong> - <code>~/forgejo-sync-manager/{username}/repositories/</code></li>
-                        </ul>
-                    </div>
+                <p class="text-light uk-margin-top"><strong>Repository Menu:</strong></p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Option</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>1</code></td><td>Show statistics (total, public, private, forks)</td></tr>
+                            <tr><td><code>2</code></td><td>List all repositories with names, types, and sizes</td></tr>
+                            <tr><td><code>3</code></td><td>Check for updates (compares local and remote commit hashes)</td></tr>
+                            <tr><td><code>4</code></td><td>Sync all repositories (clone missing, pull existing)</td></tr>
+                            <tr><td><code>5</code></td><td>Reclone all repositories (delete and fresh clone)</td></tr>
+                            <tr><td><code>0</code></td><td>Back to main menu</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePowered" aria-expanded="false">
-                        <i class="bi bi-diagram-3 me-2 text-primary"></i> Powered By & Related Projects
-                    </button>
-                </h2>
-                <div id="collapsePowered" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">This application is built on top of:</p>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Library</th><th>Description</th><th>Version</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><a href="https://github.com/smartlegionlab/forgejo-sync-manager-core" class="text-primary" target="_blank">forgejo-sync-manager-core</a></td><td>Universal core library for Forgejo repository synchronization</td><td>v1.0.0</td></tr>
-                                    <tr><td>requests</td><td>HTTP library for Python</td><td>≥2.31.0</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="text-light mt-2"><strong>Related Projects:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/forgejo-sync-manager-gui" class="text-primary" target="_blank">forgejo-sync-manager-gui</a> - Desktop GUI application with dark theme</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/forgejo-sync-manager-core" class="text-primary" target="_blank">forgejo-sync-manager-core</a> - Universal core library</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> How It Works</a>
+                <div class="uk-accordion-content">
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Authentication</strong> - Token-based authentication via Forgejo API</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Repository Discovery</strong> - Fetches complete repository list with pagination (50 per page)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Update Detection</strong> - Executes <code>git fetch</code> and compares <code>HEAD</code> with <code>FETCH_HEAD</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Sync Operations</strong> - Uses authenticated URLs with embedded token for Git operations</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Directory Structure</strong> - <code>~/forgejo-sync-manager/{username}/repositories/</code></li>
+                </ul>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTechStack" aria-expanded="false">
-                        <i class="bi bi-code-slash me-2 text-primary"></i> Tech Stack
-                    </button>
-                </h2>
-                <div id="collapseTechStack" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><span class="text-primary fw-bold">Language:</span> Python 3.8+</li>
-                            <li class="mb-1"><span class="text-primary fw-bold">Core Library:</span> <a href="https://github.com/smartlegionlab/forgejo-sync-manager-core" class="text-primary" target="_blank">forgejo-sync-manager-core</a></li>
-                            <li class="mb-1"><span class="text-primary fw-bold">HTTP:</span> requests</li>
-                            <li class="mb-1"><span class="text-primary fw-bold">Platform:</span> Linux / macOS / Windows</li>
-                            <li class="mb-1"><span class="text-primary fw-bold">License:</span> BSD 3-Clause</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
-
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDisclaimer" aria-expanded="false">
-                        <i class="bi bi-exclamation-triangle me-2 text-primary"></i> Disclaimer
-                    </button>
-                </h2>
-                <div id="collapseDisclaimer" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
-                        <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
-                        <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/forgejo-sync-manager-cli/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
-                        <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/forgejo-sync-manager-cli/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
-                    </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Powered By & Related Projects</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">This application is built on top of:</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Library</th><th>Description</th><th>Version</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><a href="https://github.com/smartlegionlab/forgejo-sync-manager-core" class="text-primary" target="_blank">forgejo-sync-manager-core</a></td><td>Universal core library for Forgejo repository synchronization</td><td>v1.0.0</td></tr>
+                            <tr><td>requests</td><td>HTTP library for Python</td><td>≥2.31.0</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
+                <p class="text-light uk-margin-top"><strong>Related Projects:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/forgejo-sync-manager-gui" class="text-primary" target="_blank">forgejo-sync-manager-gui</a> - Desktop GUI application with dark theme</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/forgejo-sync-manager-core" class="text-primary" target="_blank">forgejo-sync-manager-core</a> - Universal core library</li>
+                </ul>
 
-        </div>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-code-slash uk-margin-small-right text-primary"></i> Tech Stack</a>
+                <div class="uk-accordion-content">
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><span class="text-primary fw-bold">Language:</span> Python 3.8+</li>
+                    <li class="uk-margin-bottom"><span class="text-primary fw-bold">Core Library:</span> <a href="https://github.com/smartlegionlab/forgejo-sync-manager-core" class="text-primary" target="_blank">forgejo-sync-manager-core</a></li>
+                    <li class="uk-margin-bottom"><span class="text-primary fw-bold">HTTP:</span> requests</li>
+                    <li class="uk-margin-bottom"><span class="text-primary fw-bold">Platform:</span> Linux / macOS / Windows</li>
+                    <li class="uk-margin-bottom"><span class="text-primary fw-bold">License:</span> BSD 3-Clause</li>
+                </ul>
+
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Disclaimer</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
+                <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
+                <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/forgejo-sync-manager-cli/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
+                <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/forgejo-sync-manager-cli/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
+
+                </div>
+            </li>
+        </ul>
 
 
-        <div class="mb-4">
-            <div class="smart-small-card">
-                <div class="text-center">
-                    <h5 class="text-primary"><i class="bi bi-link-45deg me-2"></i>Author</h5>
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-text-center">
+                    <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
                     <hr>
                     <p class="text-light">
                         <i class="bi bi-person-circle text-primary"></i> Created by
-                        <a href="/profiles/smartlegionlab.html" class="text-primary text-decoration-none">Alexander Suvorov Sr.</a>
+                        <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
                     </p>
                 </div>
             </div>
@@ -364,14 +301,14 @@ python app.py</pre>
 
 <div id="background-trigger" hidden></div>
 
-<script src="../css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
 <script src="../js/config.js"></script>
 <script src="../js/stats-manager.js"></script>
 <script src="../js/background-dispatcher.js"></script>
 <script src="../js/scroll-manager.js"></script>
 
 <script src="../js/console.js"></script>
-<script src="../js/sidebar.js"></script>
 
 </body>
 </html>

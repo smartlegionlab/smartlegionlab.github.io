@@ -20,7 +20,7 @@
     <meta name="twitter:title" content="Deterministic Game Engine · Alexander Suvorov Sr.">
     <meta name="twitter:description" content="Practical Implementation of Pointer-Based Security and Local Data Regeneration Paradigms. Technical report presenting experimental validation of theoretical frameworks.">
     <meta name="theme-color" content="#0d1117">
-    <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -35,15 +35,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -61,28 +61,20 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item active"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -93,25 +85,25 @@
 <main class="container custom-margin-top">
 
 
-        <div class="text-center mb-4">
+        <div class="uk-text-center uk-margin-bottom">
             <h1 class="text-primary">Deterministic Game Engine <sup class="text-warning">Technical Report</sup></h1>
             <p class="text-light">Practical Implementation of Pointer-Based Security and Local Data Regeneration Paradigms</p>
             <hr>
-            <div class="d-flex flex-wrap justify-content-center gap-2">
-                <a target="_blank" href="https://github.com/smartlegionlab/deterministic-game-engine-report" class="btn btn-outline-primary btn-sm">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://doi.org/10.5281/zenodo.17383447" class="btn btn-outline-warning btn-sm">DOI <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://zenodo.org/records/17383447" class="btn btn-outline-warning btn-sm">Zenodo <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://dev.to/smartlegionlab/deterministic-game-engine-practical-validation-of-pointer-based-security-and-local-data-408l" class="btn btn-outline-secondary btn-sm">Article <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+            <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+                <a target="_blank" href="https://github.com/smartlegionlab/deterministic-game-engine-report" class="uk-button uk-button-default app-pill">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://doi.org/10.5281/zenodo.17383447" class="uk-button uk-button-default app-pill">DOI <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://zenodo.org/records/17383447" class="uk-button uk-button-default app-pill">Zenodo <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://dev.to/smartlegionlab/deterministic-game-engine-practical-validation-of-pointer-based-security-and-local-data-408l" class="uk-button uk-button-default app-pill">Article <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
             </div>
         </div>
 
-        <div class="mb-4">
-            <div class="smart-small-card">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
                 <p class="text-light"><strong>Abstract</strong></p>
                 <p class="text-light">
                     This technical report presents experimental validation of theoretical paradigms. A research prototype demonstrates architectural principles enabling infinite world generation, mass NPC simulation, and state verification without data transmission.
                 </p>
-                <p class="text-light small mt-2">
+                <p class="text-light small uk-margin-top">
                     <strong>Published:</strong> October 18, 2025<br>
                     <strong>Status:</strong> Technical Report - Experimental Validation
                 </p>
@@ -119,8 +111,8 @@
         </div>
 
 
-        <div class="mb-4">
-            <div class="smart-small-card border border-warning">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
                 <p class="text-warning"><strong>⚠️ Legal Disclaimer & Research Status</strong></p>
                 <p class="text-warning"><strong>ACADEMIC RESEARCH - NOT FOR PRACTICAL USE</strong></p>
                 <p class="text-light small">This is theoretical research, not production software.</p>
@@ -129,155 +121,122 @@
             </div>
         </div>
 
-        <div class="mb-4">
-            <div class="smart-small-card">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
                 <p class="text-light"><strong>Research Links</strong></p>
-                <ul class="list-unstyled">
-                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Paper:</strong> <a href="https://doi.org/10.5281/zenodo.17383447" class="text-primary" target="_blank">Zenodo</a></li>
-                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Code:</strong> <a href="https://github.com/smartlegionlab/deterministic-game-engine-report" class="text-primary" target="_blank">GitHub Repository</a></li>
-                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Article:</strong> <a href="https://dev.to/smartlegionlab/deterministic-game-engine-practical-validation-of-pointer-based-security-and-local-data-408l" class="text-primary" target="_blank">dev.to Technical Deep Dive</a></li>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Paper:</strong> <a href="https://doi.org/10.5281/zenodo.17383447" class="text-primary" target="_blank">Zenodo</a></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Code:</strong> <a href="https://github.com/smartlegionlab/deterministic-game-engine-report" class="text-primary" target="_blank">GitHub Repository</a></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Article:</strong> <a href="https://dev.to/smartlegionlab/deterministic-game-engine-practical-validation-of-pointer-based-security-and-local-data-408l" class="text-primary" target="_blank">dev.to Technical Deep Dive</a></li>
                 </ul>
             </div>
         </div>
 
 
-        <div class="accordion accordion-flush mb-4" id="featuresAccordion">
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseResults" aria-expanded="false">
-                        <i class="bi bi-bar-chart me-2 text-primary"></i> Experimental Results
-                    </button>
-                </h2>
-                <div id="collapseResults" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Metric</th><th>Performance</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><strong>World Generation</strong></td><td>2.8 million elements/second throughput</td></tr>
-                                    <tr><td><strong>State Access</strong></td><td>O(1) constant-time across all positions</td></tr>
-                                    <tr><td><strong>Entity Simulation</strong></td><td>Linear O(n) scaling characteristics</td></tr>
-                                    <tr><td><strong>Verification</strong></td><td>Cryptographic operation verification capabilities</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+        <ul class="uk-accordion" uk-accordion>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-bar-chart uk-margin-small-right text-primary"></i> Experimental Results</a>
+                <div class="uk-accordion-content">
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Metric</th><th>Performance</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>World Generation</strong></td><td>2.8 million elements/second throughput</td></tr>
+                            <tr><td><strong>State Access</strong></td><td>O(1) constant-time across all positions</td></tr>
+                            <tr><td><strong>Entity Simulation</strong></td><td>Linear O(n) scaling characteristics</td></tr>
+                            <tr><td><strong>Verification</strong></td><td>Cryptographic operation verification capabilities</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseConnected" aria-expanded="false">
-                        <i class="bi bi-diagram-3 me-2 text-primary"></i> Connected Research
-                    </button>
-                </h2>
-                <div id="collapseConnected" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>The Pointer-Based Security Paradigm</strong></p>
-                        <p class="text-light small">Theoretical Foundation for Data Non-Existence</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Paper:</strong> <a href="https://doi.org/10.5281/zenodo.17204738" class="text-primary" target="_blank">Zenodo</a></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Code:</strong> <a href="https://github.com/smartlegionlab/pointer-based-security-paradigm" class="text-primary" target="_blank">GitHub Repository</a></li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>The Local Data Regeneration Paradigm</strong></p>
-                        <p class="text-light small">Ontological Foundation for Synchronous Discovery</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Paper:</strong> <a href="https://doi.org/10.5281/zenodo.17264327" class="text-primary" target="_blank">Zenodo</a></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Code:</strong> <a href="https://github.com/smartlegionlab/local-data-regeneration-paradigm" class="text-primary" target="_blank">GitHub Repository</a></li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Connected Research</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>The Pointer-Based Security Paradigm</strong></p>
+                <p class="text-light small">Theoretical Foundation for Data Non-Existence</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Paper:</strong> <a href="https://doi.org/10.5281/zenodo.17204738" class="text-primary" target="_blank">Zenodo</a></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Code:</strong> <a href="https://github.com/smartlegionlab/pointer-based-security-paradigm" class="text-primary" target="_blank">GitHub Repository</a></li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>The Local Data Regeneration Paradigm</strong></p>
+                <p class="text-light small">Ontological Foundation for Synchronous Discovery</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Paper:</strong> <a href="https://doi.org/10.5281/zenodo.17264327" class="text-primary" target="_blank">Zenodo</a></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Code:</strong> <a href="https://github.com/smartlegionlab/local-data-regeneration-paradigm" class="text-primary" target="_blank">GitHub Repository</a></li>
+                </ul>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseIntegration" aria-expanded="false">
-                        <i class="bi bi-intersect me-2 text-primary"></i> Paradigm Integration
-                    </button>
-                </h2>
-                <div id="collapseIntegration" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Validates both theoretical frameworks:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Pointer-Based Security</strong> through reduced data transmission patterns</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Local Data Regeneration</strong> through implementation of core postulates</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-intersect uk-margin-small-right text-primary"></i> Paradigm Integration</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Validates both theoretical frameworks:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Pointer-Based Security</strong> through reduced data transmission patterns</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Local Data Regeneration</strong> through implementation of core postulates</li>
+                </ul>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePublication" aria-expanded="false">
-                        <i class="bi bi-info-circle me-2 text-primary"></i> Publication Details
-                    </button>
-                </h2>
-                <div id="collapsePublication" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Detail</th><th>Information</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><strong>DOI</strong></td><td><a href="https://doi.org/10.5281/zenodo.17383447" class="text-primary" target="_blank">10.5281/zenodo.17383447</a></td></tr>
-                                    <tr><td><strong>Published</strong></td><td>October 18, 2025</td></tr>
-                                    <tr><td><strong>License</strong></td><td>Creative Commons Attribution 4.0 International</td></tr>
-                                    <tr><td><strong>Author</strong></td><td>Alexander Suvorov</td></tr>
-                                    <tr><td><strong>ORCID</strong></td><td><a href="https://orcid.org/0009-0006-3427-9611" class="text-primary" target="_blank">0009-0006-3427-9611</a></td></tr>
-                                    <tr><td><strong>Status</strong></td><td>Technical Report - Experimental Validation</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
                 </div>
-            </div>
-
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDisclaimer" aria-expanded="false">
-                        <i class="bi bi-exclamation-triangle me-2 text-primary"></i> Disclaimer
-                    </button>
-                </h2>
-                <div id="collapseDisclaimer" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
-                        <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
-                        <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/deterministic-game-engine-report/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
-                        <p class="text-light small"><strong>License:</strong> <a href="https://creativecommons.org/licenses/by/4.0/" class="text-primary" target="_blank">Creative Commons Attribution 4.0 International</a></p>
-                    </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-info-circle uk-margin-small-right text-primary"></i> Publication Details</a>
+                <div class="uk-accordion-content">
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Detail</th><th>Information</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>DOI</strong></td><td><a href="https://doi.org/10.5281/zenodo.17383447" class="text-primary" target="_blank">10.5281/zenodo.17383447</a></td></tr>
+                            <tr><td><strong>Published</strong></td><td>October 18, 2025</td></tr>
+                            <tr><td><strong>License</strong></td><td>Creative Commons Attribution 4.0 International</td></tr>
+                            <tr><td><strong>Author</strong></td><td>Alexander Suvorov</td></tr>
+                            <tr><td><strong>ORCID</strong></td><td><a href="https://orcid.org/0009-0006-3427-9611" class="text-primary" target="_blank">0009-0006-3427-9611</a></td></tr>
+                            <tr><td><strong>Status</strong></td><td>Technical Report - Experimental Validation</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
 
-        </div>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Disclaimer</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
+                <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
+                <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/deterministic-game-engine-report/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
+                <p class="text-light small"><strong>License:</strong> <a href="https://creativecommons.org/licenses/by/4.0/" class="text-primary" target="_blank">Creative Commons Attribution 4.0 International</a></p>
 
-        <div class="mb-4">
-            <div class="smart-small-card">
-                <div class="text-center">
-                    <h4 class="text-primary"><i class="bi bi-link-45deg me-2"></i>Connect</h4>
-                    <div class="d-flex flex-wrap justify-content-center gap-2">
-                        <a target="_blank" href="https://smartlegionlab.com" class="btn btn-outline-primary btn-sm">Website</a>
-                        <a href="mailto:smartlegionlab@gmail.com" class="btn btn-outline-primary btn-sm">Email</a>
-                        <a target="_blank" href="https://orcid.org/0009-0006-3427-9611" class="btn btn-outline-primary btn-sm">ORCID</a>
+                </div>
+            </li>
+        </ul>
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-text-center">
+                    <h4 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Connect</h4>
+                    <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+                        <a target="_blank" href="https://smartlegionlab.com" class="uk-button uk-button-default app-pill">Website</a>
+                        <a href="mailto:smartlegionlab@gmail.com" class="uk-button uk-button-default app-pill">Email</a>
+                        <a target="_blank" href="https://orcid.org/0009-0006-3427-9611" class="uk-button uk-button-default app-pill">ORCID</a>
                     </div>
                 </div>
             </div>
         </div>
 
 
-        <div class="mb-4">
-            <div class="smart-small-card">
-                <div class="text-center">
-                    <h5 class="text-primary"><i class="bi bi-link-45deg me-2"></i>Author</h5>
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-text-center">
+                    <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
                     <hr>
                     <p class="text-light">
                         <i class="bi bi-person-circle text-primary"></i> Created by
-                        <a href="/profiles/smartlegionlab.html" class="text-primary text-decoration-none">Alexander Suvorov Sr.</a>
+                        <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
                     </p>
                 </div>
             </div>
@@ -324,14 +283,14 @@
 
 <div id="background-trigger" hidden></div>
 
-<script src="../css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
 <script src="../js/config.js"></script>
 <script src="../js/stats-manager.js"></script>
 <script src="../js/background-dispatcher.js"></script>
 <script src="../js/scroll-manager.js"></script>
 
 <script src="../js/console.js"></script>
-<script src="../js/sidebar.js"></script>
 
 </body>
 </html>

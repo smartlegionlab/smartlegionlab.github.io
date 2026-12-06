@@ -20,7 +20,7 @@
     <meta name="twitter:title" content="GitHub Repositories Backup Tools · Alexander Suvorov Sr.">
     <meta name="twitter:description" content="A professional solution for automatic cloning and backup of all your GitHub repositories. Full backup of public and private repositories, smart updates, automatic retries, and detailed reports.">
     <meta name="theme-color" content="#0d1117">
-    <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -35,15 +35,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -61,28 +61,20 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item active"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -93,21 +85,21 @@
 <main class="container custom-margin-top">
 
 
-        <div class="text-center mb-4">
+        <div class="uk-text-center uk-margin-bottom">
             <h1 class="text-primary">GitHub Repositories Backup Tools</h1>
             <p class="text-light">Professional solution for automatic cloning and backup of all your GitHub repositories</p>
             <p class="text-light">Full backup of <span class="text-primary">public and private</span> repositories, smart updates, automatic retries, and detailed reports.</p>
             <hr>
-            <div class="d-flex flex-wrap justify-content-center gap-2">
-                <a target="_blank" href="https://github.com/smartlegionlab/github-repos-backup-tools" class="btn btn-outline-primary btn-sm">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://github.com/smartlegionlab/github-repos-backup-tools/blob/master/LICENSE" class="btn btn-outline-success btn-sm">License <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://github.com/smartlegionlab/github-repos-backup-tools/blob/master/DISCLAIMER.md" class="btn btn-outline-warning btn-sm">Disclaimer <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+            <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+                <a target="_blank" href="https://github.com/smartlegionlab/github-repos-backup-tools" class="uk-button uk-button-default app-pill">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/github-repos-backup-tools/blob/master/LICENSE" class="uk-button uk-button-default app-pill">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/github-repos-backup-tools/blob/master/DISCLAIMER.md" class="uk-button uk-button-default app-pill">Disclaimer <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
             </div>
         </div>
 
 
-        <div class="mb-4">
-            <div class="smart-small-card">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
                 <p class="text-light">
                     <strong>github-repos-backup-tools</strong> - a professional solution for automatic cloning and backup of all your GitHub repositories. Full backup of public and private repositories, smart updates, automatic retries, and detailed reports.
                 </p>
@@ -115,83 +107,64 @@
         </div>
 
 
-        <div class="mb-4">
-            <div class="smart-small-card">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
                 <p class="text-light"><strong>You can also use my other projects to work with repositories:</strong></p>
-                <ul class="list-unstyled">
-                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smart-repository-manager-gui" class="text-primary" target="_blank">Smart Repository Manager GUI</a> - Desktop application for managing GitHub repositories with intelligent synchronization and visual management tools</li>
-                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smart-repository-manager-cli" class="text-primary" target="_blank">Smart Repository Manager CLI</a> - Comprehensive command-line tool for managing GitHub repositories</li>
-                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://github.com/smartlegionlab/smart-repository-manager-core" class="text-primary" target="_blank">Smart Repository Manager Core</a> - Python library for managing Git repositories with GitHub integration</li>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smart-repository-manager-gui" class="text-primary" target="_blank">Smart Repository Manager GUI</a> - Desktop application for managing GitHub repositories with intelligent synchronization and visual management tools</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smart-repository-manager-cli" class="text-primary" target="_blank">Smart Repository Manager CLI</a> - Comprehensive command-line tool for managing GitHub repositories</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smart-repository-manager-core" class="text-primary" target="_blank">Smart Repository Manager Core</a> - Python library for managing Git repositories with GitHub integration</li>
                 </ul>
             </div>
         </div>
 
 
-        <div class="accordion accordion-flush mb-4" id="featuresAccordion">
+        <ul class="uk-accordion" uk-accordion>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-list-check uk-margin-small-right text-primary"></i> Features</a>
+                <div class="uk-accordion-content">
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Full Backup</strong> - clones ALL repositories (public and private) from your account and organizations</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Smart Update</strong> - compares local commits with GitHub, updates only when needed</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Automatic Retries</strong> - up to 5 attempts with exponential backoff on failures</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Health Check</strong> - automatic integrity verification of each repository</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>No SSH Required</strong> - uses only HTTPS with token authentication</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Token Persistence</strong> - token is saved after first use and reused on subsequent runs</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Progress with Error Counter</strong> - visual progress bar showing current/total/errors</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Detailed Report</strong> - statistics on cloned/updated/synced/skipped/failed repositories</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>User Profile Export</strong> - saves GitHub user information to <code>user_info.json</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Branch Pruning</strong> - automatically removes local branches deleted on remote (Full Mode)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Organized Backups</strong> - all archives and reports stored in <code>backups/</code> folder</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Power Management</strong> - shutdown/reboot after completion (optional)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Fast Mode (Default)</strong> - clones only default branch for maximum speed</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Full Mode</strong> - <code>--all-branches</code> flag to enable synchronization of ALL branches</li>
+                </ul>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFeatures" aria-expanded="false">
-                        <i class="bi bi-list-check me-2 text-primary"></i> Features
-                    </button>
-                </h2>
-                <div id="collapseFeatures" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Full Backup</strong> - clones ALL repositories (public and private) from your account and organizations</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Smart Update</strong> - compares local commits with GitHub, updates only when needed</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Automatic Retries</strong> - up to 5 attempts with exponential backoff on failures</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Health Check</strong> - automatic integrity verification of each repository</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>No SSH Required</strong> - uses only HTTPS with token authentication</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Token Persistence</strong> - token is saved after first use and reused on subsequent runs</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Progress with Error Counter</strong> - visual progress bar showing current/total/errors</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Detailed Report</strong> - statistics on cloned/updated/synced/skipped/failed repositories</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>User Profile Export</strong> - saves GitHub user information to <code>user_info.json</code></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Branch Pruning</strong> - automatically removes local branches deleted on remote (Full Mode)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Organized Backups</strong> - all archives and reports stored in <code>backups/</code> folder</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Power Management</strong> - shutdown/reboot after completion (optional)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Fast Mode (Default)</strong> - clones only default branch for maximum speed</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Full Mode</strong> - <code>--all-branches</code> flag to enable synchronization of ALL branches</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-arrow-left-right uk-margin-small-right text-primary"></i> Operation Modes</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Fast Mode (Default)</strong> - <code>python app.py -r</code></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>CLONE</strong> - new repository, full clone (all branches on first clone)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>PULL</strong> - has changes, updates only code in current branch</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>SKIP</strong> - no changes, skips the repository</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Full Mode</strong> - <code>python app.py -r --all-branches</code></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>CLONE</strong> - new repository, full clone (all branches)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>PULL</strong> - has changes, updates code + all branches</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>SYNC</strong> - no changes, only syncs branches (fetch + create local branches)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>CLONE (recover)</strong> - fetch failed, re-clones the repository</li>
+                </ul>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseModes" aria-expanded="false">
-                        <i class="bi bi-arrow-left-right me-2 text-primary"></i> Operation Modes
-                    </button>
-                </h2>
-                <div id="collapseModes" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Fast Mode (Default)</strong> - <code>python app.py -r</code></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>CLONE</strong> - new repository, full clone (all branches on first clone)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>PULL</strong> - has changes, updates only code in current branch</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>SKIP</strong> - no changes, skips the repository</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Full Mode</strong> - <code>python app.py -r --all-branches</code></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>CLONE</strong> - new repository, full clone (all branches)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>PULL</strong> - has changes, updates code + all branches</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>SYNC</strong> - no changes, only syncs branches (fetch + create local branches)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>CLONE (recover)</strong> - fetch failed, re-clones the repository</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseStructure" aria-expanded="false">
-                        <i class="bi bi-folder2-open me-2 text-primary"></i> Structure
-                    </button>
-                </h2>
-                <div id="collapseStructure" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-folder2-open uk-margin-small-right text-primary"></i> Structure</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 ~/github_repos_backup_tools/              # Main application folder
 └── username/                              # Your GitHub username
     ├── repositories/                       # All cloned repositories
@@ -203,83 +176,62 @@
     │   └── username_github_backup_2026-02-28_15-30-45.zip
     ├── config.json                          # Token file (automatically created)
     └── user_info.json                       # Your GitHub profile information</pre>
-                    </div>
+
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> System Requirements</a>
+                <div class="uk-accordion-content">
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Python</strong>: 3.8+ (standard library only, no external dependencies)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Git</strong>: 2.20+</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Storage</strong>: depends on repository sizes</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Network</strong>: stable internet connection</li>
+                </ul>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRequirements" aria-expanded="false">
-                        <i class="bi bi-gear me-2 text-primary"></i> System Requirements
-                    </button>
-                </h2>
-                <div id="collapseRequirements" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Python</strong>: 3.8+ (standard library only, no external dependencies)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Git</strong>: 2.20+</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Storage</strong>: depends on repository sizes</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Network</strong>: stable internet connection</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
-
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseQuickStart" aria-expanded="false">
-                        <i class="bi bi-play me-2 text-primary"></i> Quick Start
-                    </button>
-                </h2>
-                <div id="collapseQuickStart" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>1. Installation:</strong></p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Quick Start</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>1. Installation:</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 git clone https://github.com/smartlegionlab/github-repos-backup-tools.git
 cd github-repos-backup-tools</pre>
-                        <p class="text-light mt-2"><strong>2. First Run:</strong></p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light uk-margin-top"><strong>2. First Run:</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 python app.py -r</pre>
-                        <p class="text-light small">On first run, the program will ask for your GitHub token and save it.</p>
-                        <p class="text-light mt-2"><strong>3. Get GitHub Token:</strong></p>
-                        <ol class="text-light small">
-                            <li>Go to <a href="https://github.com/settings/tokens/new" class="text-primary" target="_blank">GitHub Tokens</a></li>
-                            <li>Select permissions: <code>repo</code> (full repository access), <code>read:org</code> (access to organization repositories)</li>
-                            <li>Generate and copy the token</li>
-                        </ol>
-                    </div>
+                <p class="text-light small">On first run, the program will ask for your GitHub token and save it.</p>
+                <p class="text-light uk-margin-top"><strong>3. Get GitHub Token:</strong></p>
+                <ol class="text-light small">
+                    <li>Go to <a href="https://github.com/settings/tokens/new" class="text-primary" target="_blank">GitHub Tokens</a></li>
+                    <li>Select permissions: <code>repo</code> (full repository access), <code>read:org</code> (access to organization repositories)</li>
+                    <li>Generate and copy the token</li>
+                </ol>
+
                 </div>
-            </div>
-
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCommands" aria-expanded="false">
-                        <i class="bi bi-terminal me-2 text-primary"></i> Commands
-                    </button>
-                </h2>
-                <div id="collapseCommands" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Command</th><th>Description</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><code>-r</code></td><td>Clone/update repositories</td></tr>
-                                    <tr><td><code>-t</code></td><td>Update token (delete old and request new)</td></tr>
-                                    <tr><td><code>--no-archive</code></td><td>Disable archive creation (archive is created by default)</td></tr>
-                                    <tr><td><code>--timeout N</code></td><td>Timeout for Git operations in seconds (default: 30)</td></tr>
-                                    <tr><td><code>--all-branches</code></td><td>Enable full branch synchronization (slower, clones ALL branches)</td></tr>
-                                    <tr><td><code>--shutdown</code></td><td>Shutdown computer after completion</td></tr>
-                                    <tr><td><code>--reboot</code></td><td>Reboot computer after completion</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="text-light mt-2"><strong>Usage Examples:</strong></p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-terminal uk-margin-small-right text-primary"></i> Commands</a>
+                <div class="uk-accordion-content">
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Command</th><th>Description</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>-r</code></td><td>Clone/update repositories</td></tr>
+                            <tr><td><code>-t</code></td><td>Update token (delete old and request new)</td></tr>
+                            <tr><td><code>--no-archive</code></td><td>Disable archive creation (archive is created by default)</td></tr>
+                            <tr><td><code>--timeout N</code></td><td>Timeout for Git operations in seconds (default: 30)</td></tr>
+                            <tr><td><code>--all-branches</code></td><td>Enable full branch synchronization (slower, clones ALL branches)</td></tr>
+                            <tr><td><code>--shutdown</code></td><td>Shutdown computer after completion</td></tr>
+                            <tr><td><code>--reboot</code></td><td>Reboot computer after completion</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light uk-margin-top"><strong>Usage Examples:</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 # Fast mode - only default branch (DEFAULT)
 python app.py -r
 
@@ -297,159 +249,119 @@ python app.py -t
 
 # Backup with shutdown
 python app.py -r --shutdown</pre>
-                    </div>
+
                 </div>
-            </div>
-
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHowItWorks" aria-expanded="false">
-                        <i class="bi bi-diagram-3 me-2 text-primary"></i> How It Works
-                    </button>
-                </h2>
-                <div id="collapseHowItWorks" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Operation Modes:</strong></p>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Mode</th><th>Command</th><th>Behavior</th><th>Use Case</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><strong>Fast (Default)</strong></td><td><code>python app.py -r</code></td><td>Code only, default branch after clone</td><td>Quick daily sync</td></tr>
-                                    <tr><td><strong>Full</strong></td><td><code>python app.py -r --all-branches</code></td><td>Full backup with ALL branches + sync</td><td>Complete backup</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="text-light mt-2"><strong>Status Meanings in Logs:</strong></p>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Status</th><th>Mode</th><th>Meaning</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><strong>CLONE</strong></td><td>Both</td><td>New repository - full clone</td></tr>
-                                    <tr><td><strong>PULL</strong></td><td>Fast</td><td>Code update (current branch only)</td></tr>
-                                    <tr><td><strong>PULL</strong></td><td>Full</td><td>Code + all branches update</td></tr>
-                                    <tr><td><strong>SKIP</strong></td><td>Fast</td><td>Skipped - no changes</td></tr>
-                                    <tr><td><strong>SYNC</strong></td><td>Full</td><td>Branch sync only - code hasn't changed</td></tr>
-                                    <tr><td><strong>CLONE (recover)</strong></td><td>Full</td><td>Re-clone on error</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="text-light mt-2"><strong>Update Logic:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Quick check</strong>: compare local commit date with GitHub pushed_at</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>If difference > 5 minutes</strong>: compare actual commit hashes via <code>ls-remote</code></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>If hashes differ</strong>: perform <code>git pull</code></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>After pull</strong>: verify repository health with <code>git rev-parse HEAD</code></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>If corrupted</strong>: automatic re-clone with retries</li>
-                        </ul>
-                    </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> How It Works</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Operation Modes:</strong></p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Mode</th><th>Command</th><th>Behavior</th><th>Use Case</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Fast (Default)</strong></td><td><code>python app.py -r</code></td><td>Code only, default branch after clone</td><td>Quick daily sync</td></tr>
+                            <tr><td><strong>Full</strong></td><td><code>python app.py -r --all-branches</code></td><td>Full backup with ALL branches + sync</td><td>Complete backup</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSecurity" aria-expanded="false">
-                        <i class="bi bi-shield-lock me-2 text-primary"></i> Security
-                    </button>
-                </h2>
-                <div id="collapseSecurity" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Token stored in <code>~/github_repos_backup_tools/[username]/config.json</code></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Uses HTTPS with token in URL (not transmitted in plain text)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Path traversal attack protection</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>No telemetry or third-party data transmission</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Token can be updated with <code>-t</code> command</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Archives contain ONLY repositories, no tokens or configs</li>
-                        </ul>
-                    </div>
+                <p class="text-light uk-margin-top"><strong>Status Meanings in Logs:</strong></p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Status</th><th>Mode</th><th>Meaning</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>CLONE</strong></td><td>Both</td><td>New repository - full clone</td></tr>
+                            <tr><td><strong>PULL</strong></td><td>Fast</td><td>Code update (current branch only)</td></tr>
+                            <tr><td><strong>PULL</strong></td><td>Full</td><td>Code + all branches update</td></tr>
+                            <tr><td><strong>SKIP</strong></td><td>Fast</td><td>Skipped - no changes</td></tr>
+                            <tr><td><strong>SYNC</strong></td><td>Full</td><td>Branch sync only - code hasn't changed</td></tr>
+                            <tr><td><strong>CLONE (recover)</strong></td><td>Full</td><td>Re-clone on error</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
+                <p class="text-light uk-margin-top"><strong>Update Logic:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Quick check</strong>: compare local commit date with GitHub pushed_at</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>If difference > 5 minutes</strong>: compare actual commit hashes via <code>ls-remote</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>If hashes differ</strong>: perform <code>git pull</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>After pull</strong>: verify repository health with <code>git rev-parse HEAD</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>If corrupted</strong>: automatic re-clone with retries</li>
+                </ul>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLimitations" aria-expanded="false">
-                        <i class="bi bi-exclamation-triangle me-2 text-primary"></i> Known Limitations
-                    </button>
-                </h2>
-                <div id="collapseLimitations" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Gists not supported</strong> - utility works with repositories only</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Git required</strong> - must be installed on the system</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Token permissions</strong> - requires <code>repo</code> and <code>read:org</code></li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-shield-lock uk-margin-small-right text-primary"></i> Security</a>
+                <div class="uk-accordion-content">
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Token stored in <code>~/github_repos_backup_tools/[username]/config.json</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Uses HTTPS with token in URL (not transmitted in plain text)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Path traversal attack protection</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>No telemetry or third-party data transmission</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Token can be updated with <code>-t</code> command</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Archives contain ONLY repositories, no tokens or configs</li>
+                </ul>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTroubleshooting" aria-expanded="false">
-                        <i class="bi bi-wrench me-2 text-primary"></i> Troubleshooting
-                    </button>
-                </h2>
-                <div id="collapseTroubleshooting" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <dl class="text-light small">
-                            <dt><strong>Q: Authentication fails?</strong></dt>
-                            <dd>Verify token has <code>repo</code> and <code>read:org</code> permissions. Use <code>-t</code> to update.</dd>
-                            <dt class="mt-2"><strong>Q: Clone timeout?</strong></dt>
-                            <dd>Increase timeout: <code>--timeout 60</code></dd>
-                            <dt class="mt-2"><strong>Q: Where is token stored?</strong></dt>
-                            <dd>In <code>~/github_repos_backup_tools/[username]/config.json</code></dd>
-                            <dt class="mt-2"><strong>Q: Where are backups stored?</strong></dt>
-                            <dd>All archives and reports are in <code>~/github_repos_backup_tools/[username]/backups/</code></dd>
-                            <dt class="mt-2"><strong>Q: What's in user_info.json?</strong></dt>
-                            <dd>Your GitHub profile information - login, name, email, repo counts, followers, etc.</dd>
-                            <dt class="mt-2"><strong>Q: How to cancel scheduled shutdown?</strong></dt>
-                            <dd><code>shutdown -c</code> (Linux/macOS) or <code>shutdown /a</code> (Windows)</dd>
-                        </dl>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Known Limitations</a>
+                <div class="uk-accordion-content">
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Gists not supported</strong> - utility works with repositories only</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Git required</strong> - must be installed on the system</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Token permissions</strong> - requires <code>repo</code> and <code>read:org</code></li>
+                </ul>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseWhatsNew" aria-expanded="false">
-                        <i class="bi bi-stars me-2 text-primary"></i> What's New in v1.6.1
-                    </button>
-                </h2>
-                <div id="collapseWhatsNew" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>User profile export</strong> - saves GitHub user info to <code>user_info.json</code></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Organized backups</strong> - all archives and reports in <code>backups/</code> folder</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Cleaner archives</strong> - ZIP contains only repositories, no configs or tokens</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Improved structure</strong> - <code>~/github_repos_backup_tools/[username]/backups/</code></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Branch pruning</strong> - automatically removes local branches deleted on remote</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>No SSH required</strong> - uses only HTTPS with token authentication</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Smart update</strong> - two-stage verification (date + hash) before pull</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Health checks</strong> - verifies repository integrity after each operation</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Automatic recovery</strong> - re-clones corrupted repositories</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Exponential backoff</strong> - up to 5 retries with increasing delays</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Two operation modes</strong> - Fast (default) and Full (<code>--all-branches</code>)</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-wrench uk-margin-small-right text-primary"></i> Troubleshooting</a>
+                <div class="uk-accordion-content">
+                <dl class="text-light small">
+                    <dt><strong>Q: Authentication fails?</strong></dt>
+                    <dd>Verify token has <code>repo</code> and <code>read:org</code> permissions. Use <code>-t</code> to update.</dd>
+                    <dt class="uk-margin-top"><strong>Q: Clone timeout?</strong></dt>
+                    <dd>Increase timeout: <code>--timeout 60</code></dd>
+                    <dt class="uk-margin-top"><strong>Q: Where is token stored?</strong></dt>
+                    <dd>In <code>~/github_repos_backup_tools/[username]/config.json</code></dd>
+                    <dt class="uk-margin-top"><strong>Q: Where are backups stored?</strong></dt>
+                    <dd>All archives and reports are in <code>~/github_repos_backup_tools/[username]/backups/</code></dd>
+                    <dt class="uk-margin-top"><strong>Q: What's in user_info.json?</strong></dt>
+                    <dd>Your GitHub profile information - login, name, email, repo counts, followers, etc.</dd>
+                    <dt class="uk-margin-top"><strong>Q: How to cancel scheduled shutdown?</strong></dt>
+                    <dd><code>shutdown -c</code> (Linux/macOS) or <code>shutdown /a</code> (Windows)</dd>
+                </dl>
 
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-stars uk-margin-small-right text-primary"></i> What's New in v1.6.1</a>
+                <div class="uk-accordion-content">
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>User profile export</strong> - saves GitHub user info to <code>user_info.json</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Organized backups</strong> - all archives and reports in <code>backups/</code> folder</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Cleaner archives</strong> - ZIP contains only repositories, no configs or tokens</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Improved structure</strong> - <code>~/github_repos_backup_tools/[username]/backups/</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Branch pruning</strong> - automatically removes local branches deleted on remote</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>No SSH required</strong> - uses only HTTPS with token authentication</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Smart update</strong> - two-stage verification (date + hash) before pull</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Health checks</strong> - verifies repository integrity after each operation</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Automatic recovery</strong> - re-clones corrupted repositories</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Exponential backoff</strong> - up to 5 retries with increasing delays</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Two operation modes</strong> - Fast (default) and Full (<code>--all-branches</code>)</li>
+                </ul>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOutput" aria-expanded="false">
-                        <i class="bi bi-file-text me-2 text-primary"></i> Example Output
-                    </button>
-                </h2>
-                <div id="collapseOutput" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-file-text uk-margin-small-right text-primary"></i> Example Output</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 ********************************************************************************
 ----------------------- GitHub Repositories Backup Tools -----------------------
 
@@ -488,38 +400,30 @@ python app.py -r --shutdown</pre>
 ------------------------------------------------------------------------------------
 ----------------------- Copyright © 2026, Alexander Suvorov ------------------------
 ************************************************************************************</pre>
-                    </div>
+
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Disclaimer</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
+                <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
+                <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/github-repos-backup-tools/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
+                <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/github-repos-backup-tools/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDisclaimer" aria-expanded="false">
-                        <i class="bi bi-exclamation-triangle me-2 text-primary"></i> Disclaimer
-                    </button>
-                </h2>
-                <div id="collapseDisclaimer" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
-                        <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
-                        <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/github-repos-backup-tools/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
-                        <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/github-repos-backup-tools/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
-                    </div>
                 </div>
-            </div>
+            </li>
+        </ul>
 
-        </div>
 
-
-        <div class="mb-4">
-            <div class="smart-small-card">
-                <div class="text-center">
-                    <h5 class="text-primary"><i class="bi bi-link-45deg me-2"></i>Author</h5>
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-text-center">
+                    <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
                     <hr>
                     <p class="text-light">
                         <i class="bi bi-person-circle text-primary"></i> Created by
-                        <a href="/profiles/smartlegionlab.html" class="text-primary text-decoration-none">Alexander Suvorov Sr.</a>
+                        <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
                     </p>
                 </div>
             </div>
@@ -566,14 +470,14 @@ python app.py -r --shutdown</pre>
 
 <div id="background-trigger" hidden></div>
 
-<script src="../css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
 <script src="../js/config.js"></script>
 <script src="../js/stats-manager.js"></script>
 <script src="../js/background-dispatcher.js"></script>
 <script src="../js/scroll-manager.js"></script>
 
 <script src="../js/console.js"></script>
-<script src="../js/sidebar.js"></script>
 
 </body>
 </html>

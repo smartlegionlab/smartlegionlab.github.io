@@ -20,7 +20,7 @@
     <meta name="twitter:title" content="Position-Candidate-Hypothesis (PCH) Paradigm · Alexander Suvorov Sr.">
     <meta name="twitter:description" content="A theoretical paradigm for structural-statistical analysis of NP-complete problems. Shifting focus from combinatorial search to structural decomposition.">
     <meta name="theme-color" content="#0d1117">
-    <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -35,15 +35,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -61,28 +61,20 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item active"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -93,22 +85,22 @@
 <main class="container custom-margin-top">
 
 
-        <div class="text-center mb-4">
+        <div class="uk-text-center uk-margin-bottom">
             <h1 class="text-primary">Position-Candidate-Hypothesis (PCH) Paradigm</h1>
             <p class="text-light">A theoretical paradigm for structural-statistical analysis of NP-complete problems</p>
             <p class="text-light"><span class="text-primary">Shifting focus from combinatorial search to structural decomposition.</span></p>
             <hr>
-            <div class="d-flex flex-wrap justify-content-center gap-2">
-                <a target="_blank" href="https://github.com/smartlegionlab/position-candidate-hypothesis-paradigm" class="btn btn-outline-primary btn-sm">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://doi.org/10.5281/zenodo.17614888" class="btn btn-outline-success btn-sm">DOI <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://zenodo.org/records/17614888/files/suvorov_position_candidate_hypothesis_en.pdf?download=1" class="btn btn-outline-warning btn-sm">PDF Download <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://dev.to/smartlegionlab/position-candidate-hypothesis-pch-paradigm-a-new-research-direction-for-np-complete-problems-2b00" class="btn btn-outline-secondary btn-sm">Article <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+            <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+                <a target="_blank" href="https://github.com/smartlegionlab/position-candidate-hypothesis-paradigm" class="uk-button uk-button-default app-pill">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://doi.org/10.5281/zenodo.17614888" class="uk-button uk-button-default app-pill">DOI <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://zenodo.org/records/17614888/files/suvorov_position_candidate_hypothesis_en.pdf?download=1" class="uk-button uk-button-default app-pill">PDF Download <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://dev.to/smartlegionlab/position-candidate-hypothesis-pch-paradigm-a-new-research-direction-for-np-complete-problems-2b00" class="uk-button uk-button-default app-pill">Article <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
             </div>
         </div>
 
 
-        <div class="mb-4">
-            <div class="smart-small-card">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
                 <p class="text-light">
                     <strong>Abstract</strong> - This research paper introduces the Position-Candidate-Hypothesis (PCH) paradigm as a novel theoretical approach to NP-complete problems. This work proposes a fundamental shift from traditional combinatorial search to structural-statistical analysis. The research explores the decomposition of problems into three interconnected components: positions, candidates, and hypotheses, followed by statistical integration.
                 </p>
@@ -119,419 +111,332 @@
         </div>
 
 
-        <div class="accordion accordion-flush mb-4" id="featuresAccordion">
-
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePublication" aria-expanded="false">
-                        <i class="bi bi-book me-2 text-primary"></i> Publication Details
-                    </button>
-                </h2>
-                <div id="collapsePublication" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Detail</th><th>Information</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><strong>Title</strong></td><td>Position-Candidate-Hypothesis (PCH) Paradigm</td></tr>
-                                    <tr><td><strong>DOI</strong></td><td><a href="https://doi.org/10.5281/zenodo.17614888" class="text-primary" target="_blank">10.5281/zenodo.17614888</a></td></tr>
-                                    <tr><td><strong>Published</strong></td><td>November 2025</td></tr>
-                                    <tr><td><strong>License</strong></td><td>Creative Commons Attribution 4.0 International</td></tr>
-                                    <tr><td><strong>Author</strong></td><td>Alexander Suvorov</td></tr>
-                                    <tr><td><strong>ORCID</strong></td><td><a href="https://orcid.org/0009-0006-3427-9611" class="text-primary" target="_blank">0009-0006-3427-9611</a></td></tr>
-                                    <tr><td><strong>Type</strong></td><td>Theoretical Research</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+        <ul class="uk-accordion" uk-accordion>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-book uk-margin-small-right text-primary"></i> Publication Details</a>
+                <div class="uk-accordion-content">
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Detail</th><th>Information</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Title</strong></td><td>Position-Candidate-Hypothesis (PCH) Paradigm</td></tr>
+                            <tr><td><strong>DOI</strong></td><td><a href="https://doi.org/10.5281/zenodo.17614888" class="text-primary" target="_blank">10.5281/zenodo.17614888</a></td></tr>
+                            <tr><td><strong>Published</strong></td><td>November 2025</td></tr>
+                            <tr><td><strong>License</strong></td><td>Creative Commons Attribution 4.0 International</td></tr>
+                            <tr><td><strong>Author</strong></td><td>Alexander Suvorov</td></tr>
+                            <tr><td><strong>ORCID</strong></td><td><a href="https://orcid.org/0009-0006-3427-9611" class="text-primary" target="_blank">0009-0006-3427-9611</a></td></tr>
+                            <tr><td><strong>Type</strong></td><td>Theoretical Research</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDownload" aria-expanded="false">
-                        <i class="bi bi-download me-2 text-primary"></i> Download &amp; Access
-                    </button>
-                </h2>
-                <div id="collapseDownload" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Format</th><th>Link</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><strong>Site</strong></td><td><a href="https://smartlegionlab.github.io" class="text-primary" target="_blank">smartlegionlab.github.io</a></td></tr>
-                                    <tr><td><strong>PDF Download</strong></td><td><a href="https://zenodo.org/records/17614888/files/suvorov_position_candidate_hypothesis_en.pdf?download=1" class="text-primary" target="_blank">Download from Zenodo</a></td></tr>
-                                    <tr><td><strong>Read Online</strong></td><td><a href="https://doi.org/10.5281/zenodo.17614888" class="text-primary" target="_blank">Zenodo Record</a></td></tr>
-                                    <tr><td><strong>Source Code</strong></td><td><a href="https://github.com/smartlegionlab/position-candidate-hypothesis-paradigm" class="text-primary" target="_blank">GitHub Repository</a></td></tr>
-                                    <tr><td><strong>Article</strong></td><td><a href="https://dev.to/smartlegionlab/position-candidate-hypothesis-pch-paradigm-a-new-research-direction-for-np-complete-problems-2b00" class="text-primary" target="_blank">dev.to Technical Deep Dive</a></td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
                 </div>
-            </div>
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAuthorInfo" aria-expanded="false">
-                        <i class="bi bi-person-badge me-2 text-primary"></i> Author Information
-                    </button>
-                </h2>
-                <div id="collapseAuthorInfo" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Contact</th><th>Information</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><strong>Name</strong></td><td>Alexander Suvorov</td></tr>
-                                    <tr><td><strong>Website</strong></td><td><a href="https://smartlegionlab.github.io" class="text-primary" target="_blank">smartlegionlab.github.io</a></td></tr>
-                                    <tr><td><strong>GitHub</strong></td><td><a href="https://github.com/smartlegionlab" class="text-primary" target="_blank">smartlegionlab</a></td></tr>
-                                    <tr><td><strong>Email</strong></td><td>smartlegionlab@gmail.com</td></tr>
-                                    <tr><td><strong>ORCID</strong></td><td><a href="https://orcid.org/0009-0006-3427-9611" class="text-primary" target="_blank">0009-0006-3427-9611</a></td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-download uk-margin-small-right text-primary"></i> Download &amp; Access</a>
+                <div class="uk-accordion-content">
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Format</th><th>Link</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Site</strong></td><td><a href="https://smartlegionlab.github.io" class="text-primary" target="_blank">smartlegionlab.github.io</a></td></tr>
+                            <tr><td><strong>PDF Download</strong></td><td><a href="https://zenodo.org/records/17614888/files/suvorov_position_candidate_hypothesis_en.pdf?download=1" class="text-primary" target="_blank">Download from Zenodo</a></td></tr>
+                            <tr><td><strong>Read Online</strong></td><td><a href="https://doi.org/10.5281/zenodo.17614888" class="text-primary" target="_blank">Zenodo Record</a></td></tr>
+                            <tr><td><strong>Source Code</strong></td><td><a href="https://github.com/smartlegionlab/position-candidate-hypothesis-paradigm" class="text-primary" target="_blank">GitHub Repository</a></td></tr>
+                            <tr><td><strong>Article</strong></td><td><a href="https://dev.to/smartlegionlab/position-candidate-hypothesis-pch-paradigm-a-new-research-direction-for-np-complete-problems-2b00" class="text-primary" target="_blank">dev.to Technical Deep Dive</a></td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCoreConcept" aria-expanded="false">
-                        <i class="bi bi-lightbulb me-2 text-primary"></i> Core Concept
-                    </button>
-                </h2>
-                <div id="collapseCoreConcept" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">PCH paradigm operates through structural decomposition:</p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-person-badge uk-margin-small-right text-primary"></i> Author Information</a>
+                <div class="uk-accordion-content">
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Contact</th><th>Information</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Name</strong></td><td>Alexander Suvorov</td></tr>
+                            <tr><td><strong>Website</strong></td><td><a href="https://smartlegionlab.github.io" class="text-primary" target="_blank">smartlegionlab.github.io</a></td></tr>
+                            <tr><td><strong>GitHub</strong></td><td><a href="https://github.com/smartlegionlab" class="text-primary" target="_blank">smartlegionlab</a></td></tr>
+                            <tr><td><strong>Email</strong></td><td>smartlegionlab@gmail.com</td></tr>
+                            <tr><td><strong>ORCID</strong></td><td><a href="https://orcid.org/0009-0006-3427-9611" class="text-primary" target="_blank">0009-0006-3427-9611</a></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-lightbulb uk-margin-small-right text-primary"></i> Core Concept</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">PCH paradigm operates through structural decomposition:</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 Problem Analysis → Structural Decomposition → Parallel Investigation → Statistical Synthesis</pre>
-                    </div>
+
                 </div>
-            </div>
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseComponents" aria-expanded="false">
-                        <i class="bi bi-puzzle me-2 text-primary"></i> Fundamental Components
-                    </button>
-                </h2>
-                <div id="collapseComponents" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Component</th><th>Description</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><strong>Positions (n)</strong></td><td>Structural elements in solution space. For problem size n, there are n positions.</td></tr>
-                                    <tr><td><strong>Candidates (n)</strong></td><td>Entities for position assignments. Each position considers n candidates.</td></tr>
-                                    <tr><td><strong>Hypotheses (n)</strong></td><td>Independent research processes. n hypotheses provide complete problem coverage.</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="text-light small mt-2"><strong>Research Proposition:</strong> PCH uses n hypotheses, n positions, and n candidates per position for problems of size n.</p>
-                    </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-puzzle uk-margin-small-right text-primary"></i> Fundamental Components</a>
+                <div class="uk-accordion-content">
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Component</th><th>Description</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Positions (n)</strong></td><td>Structural elements in solution space. For problem size n, there are n positions.</td></tr>
+                            <tr><td><strong>Candidates (n)</strong></td><td>Entities for position assignments. Each position considers n candidates.</td></tr>
+                            <tr><td><strong>Hypotheses (n)</strong></td><td>Independent research processes. n hypotheses provide complete problem coverage.</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
+                <p class="text-light small uk-margin-top"><strong>Research Proposition:</strong> PCH uses n hypotheses, n positions, and n candidates per position for problems of size n.</p>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMethodology" aria-expanded="false">
-                        <i class="bi bi-diagram-3 me-2 text-primary"></i> Methodological Approach
-                    </button>
-                </h2>
-                <div id="collapseMethodology" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Hypothesis Investigation:</strong></p>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Hypothesis</th><th>Starting Candidate</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td>h₁</td><td>candidate c₁</td></tr>
-                                    <tr><td>h₂</td><td>candidate c₂</td></tr>
-                                    <tr><td>...</td><td>...</td></tr>
-                                    <tr><td>hₙ</td><td>candidate cₙ</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="text-light mt-2"><strong>Research Phases:</strong></p>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Phase</th><th>Description</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><strong>Hypothesis Launch</strong></td><td>n independent hypotheses start</td></tr>
-                                    <tr><td><strong>Position Research</strong></td><td>All n positions examined</td></tr>
-                                    <tr><td><strong>Candidate Evaluation</strong></td><td>Potential assignments analyzed</td></tr>
-                                    <tr><td><strong>Statistical Integration</strong></td><td>Findings synthesized across hypotheses</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
                 </div>
-            </div>
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseScalability" aria-expanded="false">
-                        <i class="bi bi-arrow-up me-2 text-primary"></i> Scalability
-                    </button>
-                </h2>
-                <div id="collapseScalability" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Parallelism:</strong></p>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Level</th><th>Description</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><strong>Hypothesis-level</strong></td><td>All n hypotheses run concurrently</td></tr>
-                                    <tr><td><strong>Position-level</strong></td><td>Position research parallelized</td></tr>
-                                    <tr><td><strong>Distributed</strong></td><td>Hypotheses run on multiple nodes</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="text-light mt-2"><strong>Investigation:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Independent research trajectories</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Minimal cross-hypothesis contamination</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Simultaneous diverse solution exploration</li>
-                        </ul>
-                    </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Methodological Approach</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Hypothesis Investigation:</strong></p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Hypothesis</th><th>Starting Candidate</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>h₁</td><td>candidate c₁</td></tr>
+                            <tr><td>h₂</td><td>candidate c₂</td></tr>
+                            <tr><td>...</td><td>...</td></tr>
+                            <tr><td>hₙ</td><td>candidate cₙ</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTheoretical" aria-expanded="false">
-                        <i class="bi bi-mortarboard me-2 text-primary"></i> Theoretical Foundation
-                    </button>
-                </h2>
-                <div id="collapseTheoretical" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">PCH shifts problem-solving perspective:</p>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>From</th><th>To</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td>Search</td><td>Structure</td></tr>
-                                    <tr><td>Sequential</td><td>Parallel</td></tr>
-                                    <tr><td>Deterministic</td><td>Statistical</td></tr>
-                                    <tr><td>Black-box</td><td>Interpretable</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="text-light mt-2"><strong>Detailed Transformations:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Search → Structure</strong> - Architectural analysis focus</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Sequential → Parallel</strong> - Simultaneous investigation</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Deterministic → Statistical</strong> - Probabilistic synthesis</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Black-box → Interpretable</strong> - Transparent solution derivation</li>
-                        </ul>
-                    </div>
+                <p class="text-light uk-margin-top"><strong>Research Phases:</strong></p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Phase</th><th>Description</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Hypothesis Launch</strong></td><td>n independent hypotheses start</td></tr>
+                            <tr><td><strong>Position Research</strong></td><td>All n positions examined</td></tr>
+                            <tr><td><strong>Candidate Evaluation</strong></td><td>Potential assignments analyzed</td></tr>
+                            <tr><td><strong>Statistical Integration</strong></td><td>Findings synthesized across hypotheses</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDomains" aria-expanded="false">
-                        <i class="bi bi-globe2 me-2 text-primary"></i> Application Domains
-                    </button>
-                </h2>
-                <div id="collapseDomains" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">PCH applies to NP-complete problems:</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>TSP</strong> - Traveling Salesman Problem</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>SAT</strong> - Boolean Satisfiability Problem</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Knapsack</strong> - Knapsack Problem</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Graph Coloring</strong> - Graph Coloring Problem</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Vertex Cover</strong> - Vertex Cover Problem</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Hamiltonian Path</strong> - Hamiltonian Path Problem</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseConnected" aria-expanded="false">
-                        <i class="bi bi-link-45deg me-2 text-primary"></i> Connected Research
-                    </button>
-                </h2>
-                <div id="collapseConnected" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Pointer-Based Security Paradigm</strong></p>
-                        <p class="text-light small">Architectural Application of Regeneration Principles</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Paper:</strong> <a href="https://doi.org/10.5281/zenodo.17204738" class="text-primary" target="_blank">10.5281/zenodo.17204738</a></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Code:</strong> <a href="https://github.com/smartlegionlab/pointer-based-security-paradigm" class="text-primary" target="_blank">GitHub Repository</a></li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Local Data Regeneration Paradigm</strong></p>
-                        <p class="text-light small">Ontological Foundation for Synchronous Discovery</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Paper:</strong> <a href="https://doi.org/10.5281/zenodo.17264327" class="text-primary" target="_blank">10.5281/zenodo.17264327</a></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Code:</strong> <a href="https://github.com/smartlegionlab/local-data-regeneration-paradigm" class="text-primary" target="_blank">GitHub Repository</a></li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Deterministic Game Engine</strong></p>
-                        <p class="text-light small">Experimental Validation of Theoretical Framework</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Paper:</strong> <a href="https://doi.org/10.5281/zenodo.17383447" class="text-primary" target="_blank">10.5281/zenodo.17383447</a></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Code:</strong> <a href="https://github.com/smartlegionlab/deterministic-game-engine-report" class="text-primary" target="_blank">GitHub Repository</a></li>
-                        </ul>
-                    </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-arrow-up uk-margin-small-right text-primary"></i> Scalability</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Parallelism:</strong></p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Level</th><th>Description</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Hypothesis-level</strong></td><td>All n hypotheses run concurrently</td></tr>
+                            <tr><td><strong>Position-level</strong></td><td>Position research parallelized</td></tr>
+                            <tr><td><strong>Distributed</strong></td><td>Hypotheses run on multiple nodes</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
+                <p class="text-light uk-margin-top"><strong>Investigation:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Independent research trajectories</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Minimal cross-hypothesis contamination</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Simultaneous diverse solution exploration</li>
+                </ul>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseContributions" aria-expanded="false">
-                        <i class="bi bi-award me-2 text-primary"></i> Research Contributions
-                    </button>
-                </h2>
-                <div id="collapseContributions" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Contribution</th><th>Description</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><strong>New problem decomposition method</strong></td><td>Structural approach to NP-complete problems</td></tr>
-                                    <tr><td><strong>Structural-statistical synthesis</strong></td><td>Combined analysis methodology</td></tr>
-                                    <tr><td><strong>Parallel investigation paradigm</strong></td><td>Concurrent hypothesis exploration</td></tr>
-                                    <tr><td><strong>Unified NP-complete analysis</strong></td><td>Cross-problem methodology</td></tr>
-                                    <tr><td><strong>Interpretable solution derivation</strong></td><td>Transparent process</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
                 </div>
-            </div>
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFuture" aria-expanded="false">
-                        <i class="bi bi-rocket-takeoff me-2 text-primary"></i> Future Research
-                    </button>
-                </h2>
-                <div id="collapseFuture" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Mathematical foundation development</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Empirical validation across problems</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Hybrid approaches with existing methods</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Parallel architecture implementations</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Quantum computing applications</li>
-                        </ul>
-                    </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-mortarboard uk-margin-small-right text-primary"></i> Theoretical Foundation</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">PCH shifts problem-solving perspective:</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>From</th><th>To</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Search</td><td>Structure</td></tr>
+                            <tr><td>Sequential</td><td>Parallel</td></tr>
+                            <tr><td>Deterministic</td><td>Statistical</td></tr>
+                            <tr><td>Black-box</td><td>Interpretable</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
+                <p class="text-light uk-margin-top"><strong>Detailed Transformations:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Search → Structure</strong> - Architectural analysis focus</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Sequential → Parallel</strong> - Simultaneous investigation</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Deterministic → Statistical</strong> - Probabilistic synthesis</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Black-box → Interpretable</strong> - Transparent solution derivation</li>
+                </ul>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEcosystem" aria-expanded="false">
-                        <i class="bi bi-diagram-3 me-2 text-primary"></i> Ecosystem
-                    </button>
-                </h2>
-                <div id="collapseEcosystem" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">
-                            <strong>Position-Candidate-Hypothesis Paradigm</strong> is part of the
-                            <a href="https://smartlegionlab.com/ecosystems/np-problem-ecosystem.html" class="text-primary" target="_blank">NP Problem Ecosystem</a>
-                            - a family of exact and heuristic solvers for NP-complete problems such as the Traveling Salesman Problem, from provably optimal solutions to large-scale heuristics, with a professional benchmark framework, grounded in the Position-Candidate-Hypothesis (PCH) paradigm.
-                        </p>
-                        <div class="table-responsive mt-3">
-                            <table class="table table-dark table-sm align-middle">
-                                <thead>
-                                    <tr>
-                                        <th>Project</th>
-                                        <th>Description</th>
-                                        <th>Site</th>
-                                        <th>Repository</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>Exact TSP Solver (Rust)</td>
-                                        <td>Dual-mode TSP solver in Rust: exact Branch &amp; Bound with proven optimality, plus heuristic threshold search with reference gap.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/exact-tsp-solver-rs.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/exact-tsp-solver-rs" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Exact TSP Solver</td>
-                                        <td>A dual-mode solver for the Traveling Salesman Problem written in Go, featuring exact Branch &amp; Bound with proven optimality and heuristic threshold search with reference gap.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/exact-tsp-solver.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/exact-tsp-solver" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Smart TSP Oracle</td>
-                                        <td>A high-performance, exact solver for the Traveling Salesman Problem (TSP) implemented in Python. Utilizes an intelligent Branch and Bound algorithm with adaptive thresholding to find the globally optimal solution for small to medium-sized TSP instances.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/smart-tsp-oracle.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/smart-tsp-oracle" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Smart TSP Benchmark</td>
-                                        <td>Professional algorithm testing infrastructure with customizable scenarios and detailed metrics.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/smart-tsp-benchmark.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/smart-tsp-benchmark" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Smart TSP Solver</td>
-                                        <td>A high-performance Python library for solving the Traveling Salesman Problem (TSP) using novel heuristic approaches. Features advanced algorithms that outperform classical methods by 25% on real-world clustered data while maintaining practical computational efficiency.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/smart-tsp-solver.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/smart-tsp-solver" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>smart-pch-tsp-rs</td>
-                                        <td>Universal TSP path improver using the PCH (Position-Candidate-Hypothesis) paradigm. PCH takes ANY TSP path (from ANY algorithm), statistically analyzes it, and synthesizes a shorter path.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/smart-pch-tsp-rs.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/smart-pch-tsp-rs" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>smart-dynamic-gravity-tsp-rs</td>
-                                        <td>A high-performance Rust library for solving the Traveling Salesman Problem (TSP) using the novel Dynamic Gravity algorithm.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/smart-dynamic-gravity-tsp-rs.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/smart-dynamic-gravity-tsp-rs" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Position-Candidate-Hypothesis Paradigm</td>
-                                        <td>A theoretical paradigm for structural-statistical analysis of NP-complete problems. Shifting focus from combinatorial search to structural decomposition.</td>
-                                        <td><a href="https://smartlegionlab.github.io/research/position-candidate-hypothesis-paradigm.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/position-candidate-hypothesis-paradigm" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-globe2 uk-margin-small-right text-primary"></i> Application Domains</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">PCH applies to NP-complete problems:</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>TSP</strong> - Traveling Salesman Problem</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>SAT</strong> - Boolean Satisfiability Problem</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Knapsack</strong> - Knapsack Problem</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Graph Coloring</strong> - Graph Coloring Problem</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Vertex Cover</strong> - Vertex Cover Problem</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Hamiltonian Path</strong> - Hamiltonian Path Problem</li>
+                </ul>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCitation" aria-expanded="false">
-                        <i class="bi bi-quote me-2 text-primary"></i> Citation
-                    </button>
-                </h2>
-                <div id="collapseCitation" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-link-45deg uk-margin-small-right text-primary"></i> Connected Research</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Pointer-Based Security Paradigm</strong></p>
+                <p class="text-light small">Architectural Application of Regeneration Principles</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Paper:</strong> <a href="https://doi.org/10.5281/zenodo.17204738" class="text-primary" target="_blank">10.5281/zenodo.17204738</a></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Code:</strong> <a href="https://github.com/smartlegionlab/pointer-based-security-paradigm" class="text-primary" target="_blank">GitHub Repository</a></li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Local Data Regeneration Paradigm</strong></p>
+                <p class="text-light small">Ontological Foundation for Synchronous Discovery</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Paper:</strong> <a href="https://doi.org/10.5281/zenodo.17264327" class="text-primary" target="_blank">10.5281/zenodo.17264327</a></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Code:</strong> <a href="https://github.com/smartlegionlab/local-data-regeneration-paradigm" class="text-primary" target="_blank">GitHub Repository</a></li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Deterministic Game Engine</strong></p>
+                <p class="text-light small">Experimental Validation of Theoretical Framework</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Paper:</strong> <a href="https://doi.org/10.5281/zenodo.17383447" class="text-primary" target="_blank">10.5281/zenodo.17383447</a></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Code:</strong> <a href="https://github.com/smartlegionlab/deterministic-game-engine-report" class="text-primary" target="_blank">GitHub Repository</a></li>
+                </ul>
+
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-award uk-margin-small-right text-primary"></i> Research Contributions</a>
+                <div class="uk-accordion-content">
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Contribution</th><th>Description</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>New problem decomposition method</strong></td><td>Structural approach to NP-complete problems</td></tr>
+                            <tr><td><strong>Structural-statistical synthesis</strong></td><td>Combined analysis methodology</td></tr>
+                            <tr><td><strong>Parallel investigation paradigm</strong></td><td>Concurrent hypothesis exploration</td></tr>
+                            <tr><td><strong>Unified NP-complete analysis</strong></td><td>Cross-problem methodology</td></tr>
+                            <tr><td><strong>Interpretable solution derivation</strong></td><td>Transparent process</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-rocket-takeoff uk-margin-small-right text-primary"></i> Future Research</a>
+                <div class="uk-accordion-content">
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Mathematical foundation development</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Empirical validation across problems</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Hybrid approaches with existing methods</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Parallel architecture implementations</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Quantum computing applications</li>
+                </ul>
+
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Ecosystem</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">
+                    <strong>Position-Candidate-Hypothesis Paradigm</strong> is part of the
+                    <a href="https://smartlegionlab.com/ecosystems/np-problem-ecosystem.html" class="text-primary" target="_blank">NP Problem Ecosystem</a>
+                    - a family of exact and heuristic solvers for NP-complete problems such as the Traveling Salesman Problem, from provably optimal solutions to large-scale heuristics, with a professional benchmark framework, grounded in the Position-Candidate-Hypothesis (PCH) paradigm.
+                </p>
+                <div class="uk-overflow-auto uk-margin-top">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>Description</th>
+                                <th>Site</th>
+                                <th>Repository</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Exact TSP Solver (Rust)</td>
+                                <td>Dual-mode TSP solver in Rust: exact Branch &amp; Bound with proven optimality, plus heuristic threshold search with reference gap.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/exact-tsp-solver-rs.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/exact-tsp-solver-rs" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>Exact TSP Solver</td>
+                                <td>A dual-mode solver for the Traveling Salesman Problem written in Go, featuring exact Branch &amp; Bound with proven optimality and heuristic threshold search with reference gap.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/exact-tsp-solver.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/exact-tsp-solver" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>Smart TSP Oracle</td>
+                                <td>A high-performance, exact solver for the Traveling Salesman Problem (TSP) implemented in Python. Utilizes an intelligent Branch and Bound algorithm with adaptive thresholding to find the globally optimal solution for small to medium-sized TSP instances.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/smart-tsp-oracle.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/smart-tsp-oracle" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>Smart TSP Benchmark</td>
+                                <td>Professional algorithm testing infrastructure with customizable scenarios and detailed metrics.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/smart-tsp-benchmark.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/smart-tsp-benchmark" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>Smart TSP Solver</td>
+                                <td>A high-performance Python library for solving the Traveling Salesman Problem (TSP) using novel heuristic approaches. Features advanced algorithms that outperform classical methods by 25% on real-world clustered data while maintaining practical computational efficiency.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/smart-tsp-solver.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/smart-tsp-solver" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>smart-pch-tsp-rs</td>
+                                <td>Universal TSP path improver using the PCH (Position-Candidate-Hypothesis) paradigm. PCH takes ANY TSP path (from ANY algorithm), statistically analyzes it, and synthesizes a shorter path.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/smart-pch-tsp-rs.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/smart-pch-tsp-rs" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>smart-dynamic-gravity-tsp-rs</td>
+                                <td>A high-performance Rust library for solving the Traveling Salesman Problem (TSP) using the novel Dynamic Gravity algorithm.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/smart-dynamic-gravity-tsp-rs.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/smart-dynamic-gravity-tsp-rs" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>Position-Candidate-Hypothesis Paradigm</td>
+                                <td>A theoretical paradigm for structural-statistical analysis of NP-complete problems. Shifting focus from combinatorial search to structural decomposition.</td>
+                                <td><a href="https://smartlegionlab.github.io/research/position-candidate-hypothesis-paradigm.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/position-candidate-hypothesis-paradigm" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-quote uk-margin-small-right text-primary"></i> Citation</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 @misc{suvorov_2025_17614888,
   author       = {Suvorov, Alexander},
   title        = {Position-Candidate-Hypothesis (PCH) Paradigm: A
@@ -543,66 +448,44 @@ Problem Analysis → Structural Decomposition → Parallel Investigation → Sta
   doi          = {10.5281/zenodo.17614888},
   url          = {https://doi.org/10.5281/zenodo.17614888},
 }</pre>
-                    </div>
+
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-award uk-margin-small-right text-primary"></i> License</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">This research paper and all accompanying documents are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" class="text-primary" target="_blank">Creative Commons Attribution 4.0 International</a>.</p>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLicense" aria-expanded="false">
-                        <i class="bi bi-award me-2 text-primary"></i> License
-                    </button>
-                </h2>
-                <div id="collapseLicense" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">This research paper and all accompanying documents are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" class="text-primary" target="_blank">Creative Commons Attribution 4.0 International</a>.</p>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-c-circle uk-margin-small-right text-primary"></i> Copyright</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">Copyright © 2025 Alexander Suvorov. Licensed under Creative Commons Attribution 4.0 International.</p>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCopyright" aria-expanded="false">
-                        <i class="bi bi-c-circle me-2 text-primary"></i> Copyright
-                    </button>
-                </h2>
-                <div id="collapseCopyright" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">Copyright © 2025 Alexander Suvorov. Licensed under Creative Commons Attribution 4.0 International.</p>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Legal Disclaimer &amp; Research Status</a>
+                <div class="uk-accordion-content">
+                <p class="text-warning"><strong>ACADEMIC RESEARCH - NOT FOR PRACTICAL USE</strong></p>
+                <p class="text-light small">This is theoretical research, not production software.</p>
+                <p class="text-light small"><strong>Warning:</strong> This work is for academic discussion only. Do not use in production systems.</p>
+                <p class="text-light small"><strong>Full academic disclaimer:</strong> See <a href="https://github.com/smartlegionlab/position-candidate-hypothesis-paradigm/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDisclaimer" aria-expanded="false">
-                        <i class="bi bi-exclamation-triangle me-2 text-primary"></i> Legal Disclaimer &amp; Research Status
-                    </button>
-                </h2>
-                <div id="collapseDisclaimer" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-warning"><strong>ACADEMIC RESEARCH - NOT FOR PRACTICAL USE</strong></p>
-                        <p class="text-light small">This is theoretical research, not production software.</p>
-                        <p class="text-light small"><strong>Warning:</strong> This work is for academic discussion only. Do not use in production systems.</p>
-                        <p class="text-light small"><strong>Full academic disclaimer:</strong> See <a href="https://github.com/smartlegionlab/position-candidate-hypothesis-paradigm/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
-                    </div>
                 </div>
-            </div>
+            </li>
+        </ul>
 
-        </div>
 
-
-        <div class="mb-4">
-            <div class="smart-small-card">
-                <div class="text-center">
-                    <h5 class="text-primary"><i class="bi bi-link-45deg me-2"></i>Author</h5>
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-text-center">
+                    <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
                     <hr>
                     <p class="text-light">
                         <i class="bi bi-person-circle text-primary"></i> Created by
-                        <a href="/profiles/smartlegionlab.html" class="text-primary text-decoration-none">Alexander Suvorov Sr.</a>
+                        <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
                     </p>
                 </div>
             </div>
@@ -649,14 +532,14 @@ Problem Analysis → Structural Decomposition → Parallel Investigation → Sta
 
 <div id="background-trigger" hidden></div>
 
-<script src="../css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
 <script src="../js/config.js"></script>
 <script src="../js/stats-manager.js"></script>
 <script src="../js/background-dispatcher.js"></script>
 <script src="../js/scroll-manager.js"></script>
 
 <script src="../js/console.js"></script>
-<script src="../js/sidebar.js"></script>
 
 </body>
 </html>

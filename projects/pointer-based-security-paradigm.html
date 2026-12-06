@@ -20,7 +20,7 @@
     <meta name="twitter:title" content="The Pointer-Based Security Paradigm · Alexander Suvorov Sr.">
     <meta name="twitter:description" content="Architectural Shift from Data Protection to Data Non-Existence. A fundamental rethinking of digital security architecture that eliminates vulnerable data existence.">
     <meta name="theme-color" content="#0d1117">
-    <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -35,15 +35,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -61,28 +61,20 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item active"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li class="uk-active"><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -93,22 +85,22 @@
 <main class="container custom-margin-top">
 
 
-        <div class="text-center mb-4">
+        <div class="uk-text-center uk-margin-bottom">
             <h1 class="text-primary">The Pointer-Based Security Paradigm</h1>
             <p class="text-light">Architectural Shift from Data Protection to Data Non-Existence</p>
             <p class="text-light">A fundamental rethinking of digital security architecture that eliminates vulnerable data existence rather than protecting it through conventional encryption and access control mechanisms.</p>
             <hr>
-            <div class="d-flex flex-wrap justify-content-center gap-2">
-                <a target="_blank" href="https://github.com/smartlegionlab/pointer-based-security-paradigm" class="btn btn-outline-primary btn-sm">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://doi.org/10.5281/zenodo.17204738" class="btn btn-outline-success btn-sm">DOI <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://zenodo.org/records/17204738/files/suvorov_pointer_based_security_paradigm.pdf?download=1" class="btn btn-outline-warning btn-sm">PDF Download <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://dev.to/smartlegionlab/the-pointer-based-security-paradigm-a-practical-shift-from-data-protection-to-data-non-existence-h82" class="btn btn-outline-secondary btn-sm">Article <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+            <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+                <a target="_blank" href="https://github.com/smartlegionlab/pointer-based-security-paradigm" class="uk-button uk-button-default app-pill">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://doi.org/10.5281/zenodo.17204738" class="uk-button uk-button-default app-pill">DOI <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://zenodo.org/records/17204738/files/suvorov_pointer_based_security_paradigm.pdf?download=1" class="uk-button uk-button-default app-pill">PDF Download <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://dev.to/smartlegionlab/the-pointer-based-security-paradigm-a-practical-shift-from-data-protection-to-data-non-existence-h82" class="uk-button uk-button-default app-pill">Article <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
             </div>
         </div>
 
 
-        <div class="mb-4">
-            <div class="smart-small-card">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
                 <p class="text-light">
                     <strong>Abstract</strong> - This paper introduces the Pointer-Based Security Paradigm, which transforms digital security from protecting data during transmission and storage to architecting systems where sensitive data never exists as a vulnerable entity. The paradigm is characterized by three core transformations: (1) from data transmission to pointer-based synchronous discovery, (2) from secret storage to deterministic regeneration, and (3) from attack surface protection to architectural elimination.
                 </p>
@@ -119,10 +111,10 @@
         </div>
 
 
-        <div class="mb-4">
-            <div class="smart-small-card">
-                <div class="table-responsive">
-                    <table class="table table-dark table-sm">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
                         <thead>
                             <tr><th>Detail</th><th>Information</th></tr>
                         </thead>
@@ -141,153 +133,123 @@
         </div>
 
 
-        <div class="accordion accordion-flush mb-4" id="featuresAccordion">
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTransformations" aria-expanded="false">
-                        <i class="bi bi-arrow-left-right me-2 text-primary"></i> Core Transformations
-                    </button>
-                </h2>
-                <div id="collapseTransformations" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>From</th><th>To</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td>Data Transmission</td><td>Synchronous Discovery</td></tr>
-                                    <tr><td>Secret Storage</td><td>Deterministic Regeneration</td></tr>
-                                    <tr><td>Attack Surface Protection</td><td>Architectural Elimination</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="text-light mt-2"><strong>Detailed Transformations:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-2">
-                                <i class="bi bi-check-circle-fill text-primary me-2"></i>
-                                <strong>1. From Data Transmission to Synchronous Discovery</strong><br>
-                                <span class="small">Information emerges through pointer-based coordination rather than being transmitted and stored</span>
-                            </li>
-                            <li class="mb-2">
-                                <i class="bi bi-check-circle-fill text-primary me-2"></i>
-                                <strong>2. From Secret Storage to Deterministic Regeneration</strong><br>
-                                <span class="small">Authentication via proof of knowledge rather than stored credentials</span>
-                            </li>
-                            <li class="mb-2">
-                                <i class="bi bi-check-circle-fill text-primary me-2"></i>
-                                <strong>3. From Attack Surface Protection to Architectural Elimination</strong><br>
-                                <span class="small">Security through removal of vulnerable data existence</span>
-                            </li>
-                        </ul>
-                    </div>
+        <ul class="uk-accordion" uk-accordion>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-arrow-left-right uk-margin-small-right text-primary"></i> Core Transformations</a>
+                <div class="uk-accordion-content">
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>From</th><th>To</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Data Transmission</td><td>Synchronous Discovery</td></tr>
+                            <tr><td>Secret Storage</td><td>Deterministic Regeneration</td></tr>
+                            <tr><td>Attack Surface Protection</td><td>Architectural Elimination</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
+                <p class="text-light uk-margin-top"><strong>Detailed Transformations:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom">
+                        <i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>
+                        <strong>1. From Data Transmission to Synchronous Discovery</strong><br>
+                        <span class="small">Information emerges through pointer-based coordination rather than being transmitted and stored</span>
+                    </li>
+                    <li class="uk-margin-bottom">
+                        <i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>
+                        <strong>2. From Secret Storage to Deterministic Regeneration</strong><br>
+                        <span class="small">Authentication via proof of knowledge rather than stored credentials</span>
+                    </li>
+                    <li class="uk-margin-bottom">
+                        <i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>
+                        <strong>3. From Attack Surface Protection to Architectural Elimination</strong><br>
+                        <span class="small">Security through removal of vulnerable data existence</span>
+                    </li>
+                </ul>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseImplementation" aria-expanded="false">
-                        <i class="bi bi-code-slash me-2 text-primary"></i> Practical Implementation
-                    </button>
-                </h2>
-                <div id="collapseImplementation" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">The Pointer-Based Security Paradigm has been implemented in the <strong>Smart Password Ecosystem</strong>:</p>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Component</th><th>Description</th><th>Platform</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><a href="https://github.com/smartlegionlab/smartpasslib" class="text-primary" target="_blank">smartpasslib</a></td><td>Core Python library</td><td>Python</td></tr>
-                                    <tr><td><a href="https://github.com/smartlegionlab/smartpasslib-js" class="text-primary" target="_blank">smartpasslib-js</a></td><td>JavaScript implementation</td><td>JS</td></tr>
-                                    <tr><td><a href="https://github.com/smartlegionlab/smartpasslib-kotlin" class="text-primary" target="_blank">smartpasslib-kotlin</a></td><td>Kotlin implementation</td><td>Kotlin</td></tr>
-                                    <tr><td><a href="https://github.com/smartlegionlab/smartpasslib-go" class="text-primary" target="_blank">smartpasslib-go</a></td><td>Go implementation</td><td>Go</td></tr>
-                                    <tr><td><a href="https://github.com/smartlegionlab/smartpasslib-csharp" class="text-primary" target="_blank">smartpasslib-csharp</a></td><td>C# implementation</td><td>C#</td></tr>
-                                    <tr><td><a href="https://github.com/smartlegionlab/smart-password-manager-desktop" class="text-primary" target="_blank">Desktop Manager</a></td><td>Desktop application</td><td>Linux</td></tr>
-                                    <tr><td><a href="https://github.com/smartlegionlab/SmartPasswordManagerCsharpDesktop" class="text-primary" target="_blank">Desktop Manager (C#)</a></td><td>Desktop application</td><td>Windows</td></tr>
-                                    <tr><td><a href="https://github.com/smartlegionlab/clipassman" class="text-primary" target="_blank">CLI PassMan</a></td><td>Console password manager</td><td>Cross-platform</td></tr>
-                                    <tr><td><a href="https://github.com/smartlegionlab/clipassgen" class="text-primary" target="_blank">CLI PassGen</a></td><td>Console password generator</td><td>Cross-platform</td></tr>
-                                    <tr><td><a href="https://github.com/smartlegionlab/smart-password-manager-web" class="text-primary" target="_blank">Web Manager</a></td><td>Web interface</td><td>Any browser</td></tr>
-                                    <tr><td><a href="https://github.com/smartlegionlab/smart-password-manager-android" class="text-primary" target="_blank">Android Manager</a></td><td>Mobile application</td><td>Android</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
                 </div>
-            </div>
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCrossPlatform" aria-expanded="false">
-                        <i class="bi bi-arrow-left-right me-2 text-primary"></i> Cross-Platform Compatibility
-                    </button>
-                </h2>
-                <div id="collapseCrossPlatform" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">The paradigm's practical implementation produces <strong>identical passwords</strong> across all platforms:</p>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Platform</th><th>Implementation</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td>Python</td><td><a href="https://github.com/smartlegionlab/smartpasslib" class="text-primary" target="_blank">smartpasslib</a></td></tr>
-                                    <tr><td>JavaScript</td><td><a href="https://github.com/smartlegionlab/smartpasslib-js" class="text-primary" target="_blank">smartpasslib-js</a></td></tr>
-                                    <tr><td>Kotlin</td><td><a href="https://github.com/smartlegionlab/smartpasslib-kotlin" class="text-primary" target="_blank">smartpasslib-kotlin</a></td></tr>
-                                    <tr><td>Go</td><td><a href="https://github.com/smartlegionlab/smartpasslib-go" class="text-primary" target="_blank">smartpasslib-go</a></td></tr>
-                                    <tr><td>C#</td><td><a href="https://github.com/smartlegionlab/smartpasslib-csharp" class="text-primary" target="_blank">smartpasslib-csharp</a></td></tr>
-                                    <tr><td>Web</td><td><a href="https://github.com/smartlegionlab/smart-password-manager-web" class="text-primary" target="_blank">Web Manager</a></td></tr>
-                                    <tr><td>Android</td><td><a href="https://github.com/smartlegionlab/smart-password-manager-android" class="text-primary" target="_blank">Android Manager</a></td></tr>
-                                    <tr><td>Desktop</td><td><a href="https://github.com/smartlegionlab/smart-password-manager-desktop" class="text-primary" target="_blank">Desktop Manager</a></td></tr>
-                                    <tr><td>CLI</td><td><a href="https://github.com/smartlegionlab/clipassman" class="text-primary" target="_blank">CLI PassMan</a> / <a href="https://github.com/smartlegionlab/clipassgen" class="text-primary" target="_blank">CLI PassGen</a></td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-code-slash uk-margin-small-right text-primary"></i> Practical Implementation</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">The Pointer-Based Security Paradigm has been implemented in the <strong>Smart Password Ecosystem</strong>:</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Component</th><th>Description</th><th>Platform</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><a href="https://github.com/smartlegionlab/smartpasslib" class="text-primary" target="_blank">smartpasslib</a></td><td>Core Python library</td><td>Python</td></tr>
+                            <tr><td><a href="https://github.com/smartlegionlab/smartpasslib-js" class="text-primary" target="_blank">smartpasslib-js</a></td><td>JavaScript implementation</td><td>JS</td></tr>
+                            <tr><td><a href="https://github.com/smartlegionlab/smartpasslib-kotlin" class="text-primary" target="_blank">smartpasslib-kotlin</a></td><td>Kotlin implementation</td><td>Kotlin</td></tr>
+                            <tr><td><a href="https://github.com/smartlegionlab/smartpasslib-go" class="text-primary" target="_blank">smartpasslib-go</a></td><td>Go implementation</td><td>Go</td></tr>
+                            <tr><td><a href="https://github.com/smartlegionlab/smartpasslib-csharp" class="text-primary" target="_blank">smartpasslib-csharp</a></td><td>C# implementation</td><td>C#</td></tr>
+                            <tr><td><a href="https://github.com/smartlegionlab/smart-password-manager-desktop" class="text-primary" target="_blank">Desktop Manager</a></td><td>Desktop application</td><td>Linux</td></tr>
+                            <tr><td><a href="https://github.com/smartlegionlab/SmartPasswordManagerCsharpDesktop" class="text-primary" target="_blank">Desktop Manager (C#)</a></td><td>Desktop application</td><td>Windows</td></tr>
+                            <tr><td><a href="https://github.com/smartlegionlab/clipassman" class="text-primary" target="_blank">CLI PassMan</a></td><td>Console password manager</td><td>Cross-platform</td></tr>
+                            <tr><td><a href="https://github.com/smartlegionlab/clipassgen" class="text-primary" target="_blank">CLI PassGen</a></td><td>Console password generator</td><td>Cross-platform</td></tr>
+                            <tr><td><a href="https://github.com/smartlegionlab/smart-password-manager-web" class="text-primary" target="_blank">Web Manager</a></td><td>Web interface</td><td>Any browser</td></tr>
+                            <tr><td><a href="https://github.com/smartlegionlab/smart-password-manager-android" class="text-primary" target="_blank">Android Manager</a></td><td>Mobile application</td><td>Android</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseConnected" aria-expanded="false">
-                        <i class="bi bi-link-45deg me-2 text-primary"></i> Connected Research
-                    </button>
-                </h2>
-                <div id="collapseConnected" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>The Local Data Regeneration Paradigm</strong></p>
-                        <p class="text-light small">Ontological Foundation for Synchronous Discovery</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Paper:</strong> <a href="https://doi.org/10.5281/zenodo.17264327" class="text-primary" target="_blank">10.5281/zenodo.17264327</a></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Code:</strong> <a href="https://github.com/smartlegionlab/local-data-regeneration-paradigm" class="text-primary" target="_blank">GitHub Repository</a></li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Position-Candidate-Hypothesis (PCH) Paradigm</strong></p>
-                        <p class="text-light small">A theoretical paradigm for structural-statistical analysis of NP-complete problems</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Paper:</strong> <a href="https://doi.org/10.5281/zenodo.17614888" class="text-primary" target="_blank">10.5281/zenodo.17614888</a></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Code:</strong> <a href="https://github.com/smartlegionlab/position-candidate-hypothesis-paradigm" class="text-primary" target="_blank">GitHub Repository</a></li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Deterministic Game Engine</strong></p>
-                        <p class="text-light small">Practical Implementation and Experimental Validation</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Paper:</strong> <a href="https://doi.org/10.5281/zenodo.17383447" class="text-primary" target="_blank">10.5281/zenodo.17383447</a></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Code:</strong> <a href="https://github.com/smartlegionlab/deterministic-game-engine-report" class="text-primary" target="_blank">GitHub Repository</a></li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-arrow-left-right uk-margin-small-right text-primary"></i> Cross-Platform Compatibility</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">The paradigm's practical implementation produces <strong>identical passwords</strong> across all platforms:</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Platform</th><th>Implementation</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Python</td><td><a href="https://github.com/smartlegionlab/smartpasslib" class="text-primary" target="_blank">smartpasslib</a></td></tr>
+                            <tr><td>JavaScript</td><td><a href="https://github.com/smartlegionlab/smartpasslib-js" class="text-primary" target="_blank">smartpasslib-js</a></td></tr>
+                            <tr><td>Kotlin</td><td><a href="https://github.com/smartlegionlab/smartpasslib-kotlin" class="text-primary" target="_blank">smartpasslib-kotlin</a></td></tr>
+                            <tr><td>Go</td><td><a href="https://github.com/smartlegionlab/smartpasslib-go" class="text-primary" target="_blank">smartpasslib-go</a></td></tr>
+                            <tr><td>C#</td><td><a href="https://github.com/smartlegionlab/smartpasslib-csharp" class="text-primary" target="_blank">smartpasslib-csharp</a></td></tr>
+                            <tr><td>Web</td><td><a href="https://github.com/smartlegionlab/smart-password-manager-web" class="text-primary" target="_blank">Web Manager</a></td></tr>
+                            <tr><td>Android</td><td><a href="https://github.com/smartlegionlab/smart-password-manager-android" class="text-primary" target="_blank">Android Manager</a></td></tr>
+                            <tr><td>Desktop</td><td><a href="https://github.com/smartlegionlab/smart-password-manager-desktop" class="text-primary" target="_blank">Desktop Manager</a></td></tr>
+                            <tr><td>CLI</td><td><a href="https://github.com/smartlegionlab/clipassman" class="text-primary" target="_blank">CLI PassMan</a> / <a href="https://github.com/smartlegionlab/clipassgen" class="text-primary" target="_blank">CLI PassGen</a></td></tr>
+                        </tbody>
+                    </table>
+                </div>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCitation" aria-expanded="false">
-                        <i class="bi bi-quote me-2 text-primary"></i> Citation
-                    </button>
-                </h2>
-                <div id="collapseCitation" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-link-45deg uk-margin-small-right text-primary"></i> Connected Research</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>The Local Data Regeneration Paradigm</strong></p>
+                <p class="text-light small">Ontological Foundation for Synchronous Discovery</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Paper:</strong> <a href="https://doi.org/10.5281/zenodo.17264327" class="text-primary" target="_blank">10.5281/zenodo.17264327</a></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Code:</strong> <a href="https://github.com/smartlegionlab/local-data-regeneration-paradigm" class="text-primary" target="_blank">GitHub Repository</a></li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Position-Candidate-Hypothesis (PCH) Paradigm</strong></p>
+                <p class="text-light small">A theoretical paradigm for structural-statistical analysis of NP-complete problems</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Paper:</strong> <a href="https://doi.org/10.5281/zenodo.17614888" class="text-primary" target="_blank">10.5281/zenodo.17614888</a></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Code:</strong> <a href="https://github.com/smartlegionlab/position-candidate-hypothesis-paradigm" class="text-primary" target="_blank">GitHub Repository</a></li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Deterministic Game Engine</strong></p>
+                <p class="text-light small">Practical Implementation and Experimental Validation</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Paper:</strong> <a href="https://doi.org/10.5281/zenodo.17383447" class="text-primary" target="_blank">10.5281/zenodo.17383447</a></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Code:</strong> <a href="https://github.com/smartlegionlab/deterministic-game-engine-report" class="text-primary" target="_blank">GitHub Repository</a></li>
+                </ul>
+
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-quote uk-margin-small-right text-primary"></i> Citation</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 @misc{suvorov_2025_17204738,
   author       = {Suvorov, Alexander},
   title        = {The Pointer-Based Security Paradigm: Architectural
@@ -298,39 +260,31 @@
   doi          = {10.5281/zenodo.17204738},
   url          = {https://doi.org/10.5281/zenodo.17204738},
 }</pre>
-                    </div>
+
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Disclaimer & Research Status</a>
+                <div class="uk-accordion-content">
+                <p class="text-warning"><strong>ACADEMIC RESEARCH - NOT FOR PRACTICAL USE</strong></p>
+                <p class="text-light small">This is theoretical research, not production software.</p>
+                <p class="text-light small"><strong>Warning:</strong> This work is for academic discussion only. Do not use in production systems.</p>
+                <p class="text-light small"><strong>Full academic disclaimer:</strong> See <a href="https://github.com/smartlegionlab/pointer-based-security-paradigm/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
+                <p class="text-light small"><strong>License:</strong> <a href="https://creativecommons.org/licenses/by/4.0/" class="text-primary" target="_blank">Creative Commons Attribution 4.0 International</a></p>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDisclaimer" aria-expanded="false">
-                        <i class="bi bi-exclamation-triangle me-2 text-primary"></i> Disclaimer & Research Status
-                    </button>
-                </h2>
-                <div id="collapseDisclaimer" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-warning"><strong>ACADEMIC RESEARCH - NOT FOR PRACTICAL USE</strong></p>
-                        <p class="text-light small">This is theoretical research, not production software.</p>
-                        <p class="text-light small"><strong>Warning:</strong> This work is for academic discussion only. Do not use in production systems.</p>
-                        <p class="text-light small"><strong>Full academic disclaimer:</strong> See <a href="https://github.com/smartlegionlab/pointer-based-security-paradigm/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
-                        <p class="text-light small"><strong>License:</strong> <a href="https://creativecommons.org/licenses/by/4.0/" class="text-primary" target="_blank">Creative Commons Attribution 4.0 International</a></p>
-                    </div>
                 </div>
-            </div>
+            </li>
+        </ul>
 
-        </div>
 
-
-        <div class="mb-4">
-            <div class="smart-small-card">
-                <div class="text-center">
-                    <h5 class="text-primary"><i class="bi bi-link-45deg me-2"></i>Author</h5>
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-text-center">
+                    <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
                     <hr>
                     <p class="text-light">
                         <i class="bi bi-person-circle text-primary"></i> Created by
-                        <a href="/profiles/smartlegionlab.html" class="text-primary text-decoration-none">Alexander Suvorov Sr.</a>
+                        <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
                     </p>
                 </div>
             </div>
@@ -376,14 +330,14 @@
 
 <div id="background-trigger" hidden></div>
 
-<script src="../css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
 <script src="../js/config.js"></script>
 <script src="../js/stats-manager.js"></script>
 <script src="../js/background-dispatcher.js"></script>
 <script src="../js/scroll-manager.js"></script>
 
 <script src="../js/console.js"></script>
-<script src="../js/sidebar.js"></script>
 
 </body>
 </html>

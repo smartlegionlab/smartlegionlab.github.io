@@ -6,7 +6,7 @@ const cellSize = drawCanvas.width / GRID_SIZE;
 let grid = Array(GRID_SIZE * GRID_SIZE).fill(0);
 let isDrawing = false;
 function openModal(id) {
-  bootstrap.Modal.getOrCreateInstance(document.getElementById(id)).show();
+  UIkit.modal(document.getElementById(id)).show();
 }
 function renderGrid() {
   dCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);

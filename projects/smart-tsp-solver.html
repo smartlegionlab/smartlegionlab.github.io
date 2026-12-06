@@ -24,7 +24,7 @@
     <meta name="twitter:description" content="A high-performance Python library for solving the Traveling Salesman Problem (TSP) using novel heuristic approaches. Outperforms classical methods by 25%.">
     <meta name="twitter:image" content="https://raw.githubusercontent.com/smartlegionlab/smart-tsp-solver/master/data/images/tsp100.png">
     <meta name="theme-color" content="#0d1117">
-    <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -39,15 +39,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -65,28 +65,20 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item active"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -97,22 +89,22 @@
 <main class="container custom-margin-top">
 
 
-        <div class="text-center mb-4">
+        <div class="uk-text-center uk-margin-bottom">
             <h1 class="text-primary">smart-tsp-solver</h1>
             <p class="text-light">High-performance Python library for solving the Traveling Salesman Problem</p>
             <p class="text-light">Features advanced algorithms that outperform classical methods by <span class="text-success">25%</span> on real-world clustered data while maintaining practical computational efficiency.</p>
             <hr>
-            <div class="d-flex flex-wrap justify-content-center gap-2">
-                <a target="_blank" href="https://github.com/smartlegionlab/smart-tsp-solver" class="btn btn-outline-primary btn-sm">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://pypi.org/project/smart-tsp-solver/" class="btn btn-outline-info btn-sm">PyPI <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://github.com/smartlegionlab/smart-tsp-solver/blob/master/LICENSE" class="btn btn-outline-success btn-sm">License <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://github.com/smartlegionlab/smart-tsp-solver/blob/master/DISCLAIMER.md" class="btn btn-outline-warning btn-sm">Disclaimer <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+            <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-tsp-solver" class="uk-button uk-button-default app-pill">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://pypi.org/project/smart-tsp-solver/" class="uk-button uk-button-default app-pill">PyPI <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-tsp-solver/blob/master/LICENSE" class="uk-button uk-button-default app-pill">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-tsp-solver/blob/master/DISCLAIMER.md" class="uk-button uk-button-default app-pill">Disclaimer <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
             </div>
         </div>
 
 
-        <div class="mb-4">
-            <div class="smart-small-card">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
                 <p class="text-light">
                     <strong>smart-tsp-solver</strong> - a high-performance Python library for solving the Traveling Salesman Problem (TSP) using novel heuristic approaches. Features advanced algorithms that outperform classical methods by <strong>25%</strong> on real-world clustered data while maintaining practical computational efficiency.
                 </p>
@@ -123,245 +115,198 @@
         </div>
 
 
-        <div class="accordion accordion-flush mb-4" id="featuresAccordion">
-
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEcosystem" aria-expanded="false">
-                        <i class="bi bi-diagram-3 me-2 text-primary"></i> Ecosystem
-                    </button>
-                </h2>
-                <div id="collapseEcosystem" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">
-                            <strong>Smart TSP Solver</strong> is part of the
-                            <a href="https://smartlegionlab.com/ecosystems/np-problem-ecosystem.html" class="text-primary" target="_blank">NP Problem Ecosystem</a>
-                            - a family of exact and heuristic solvers for NP-complete problems such as the Traveling Salesman Problem, from provably optimal solutions to large-scale heuristics, with a professional benchmark framework, grounded in the Position-Candidate-Hypothesis (PCH) paradigm.
-                        </p>
-                        <div class="table-responsive mt-3">
-                            <table class="table table-dark table-sm align-middle">
-                                <thead>
-                                    <tr>
-                                        <th>Project</th>
-                                        <th>Description</th>
-                                        <th>Site</th>
-                                        <th>Repository</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>Exact TSP Solver (Rust)</td>
-                                        <td>Dual-mode TSP solver in Rust: exact Branch &amp; Bound with proven optimality, plus heuristic threshold search with reference gap.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/exact-tsp-solver-rs.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/exact-tsp-solver-rs" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Exact TSP Solver</td>
-                                        <td>A dual-mode solver for the Traveling Salesman Problem written in Go, featuring exact Branch &amp; Bound with proven optimality and heuristic threshold search with reference gap.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/exact-tsp-solver.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/exact-tsp-solver" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Smart TSP Oracle</td>
-                                        <td>A high-performance, exact solver for the Traveling Salesman Problem (TSP) implemented in Python. Utilizes an intelligent Branch and Bound algorithm with adaptive thresholding to find the globally optimal solution for small to medium-sized TSP instances.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/smart-tsp-oracle.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/smart-tsp-oracle" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Smart TSP Benchmark</td>
-                                        <td>Professional algorithm testing infrastructure with customizable scenarios and detailed metrics.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/smart-tsp-benchmark.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/smart-tsp-benchmark" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Smart TSP Solver</td>
-                                        <td>A high-performance Python library for solving the Traveling Salesman Problem (TSP) using novel heuristic approaches. Features advanced algorithms that outperform classical methods by 25% on real-world clustered data while maintaining practical computational efficiency.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/smart-tsp-solver.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/smart-tsp-solver" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>smart-pch-tsp-rs</td>
-                                        <td>Universal TSP path improver using the PCH (Position-Candidate-Hypothesis) paradigm. PCH takes ANY TSP path (from ANY algorithm), statistically analyzes it, and synthesizes a shorter path.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/smart-pch-tsp-rs.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/smart-pch-tsp-rs" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>smart-dynamic-gravity-tsp-rs</td>
-                                        <td>A high-performance Rust library for solving the Traveling Salesman Problem (TSP) using the novel Dynamic Gravity algorithm.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/smart-dynamic-gravity-tsp-rs.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/smart-dynamic-gravity-tsp-rs" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Position-Candidate-Hypothesis Paradigm</td>
-                                        <td>A theoretical paradigm for structural-statistical analysis of NP-complete problems. Shifting focus from combinatorial search to structural decomposition.</td>
-                                        <td><a href="https://smartlegionlab.github.io/research/position-candidate-hypothesis-paradigm.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/position-candidate-hypothesis-paradigm" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+        <ul class="uk-accordion" uk-accordion>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Ecosystem</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">
+                    <strong>Smart TSP Solver</strong> is part of the
+                    <a href="https://smartlegionlab.com/ecosystems/np-problem-ecosystem.html" class="text-primary" target="_blank">NP Problem Ecosystem</a>
+                    - a family of exact and heuristic solvers for NP-complete problems such as the Traveling Salesman Problem, from provably optimal solutions to large-scale heuristics, with a professional benchmark framework, grounded in the Position-Candidate-Hypothesis (PCH) paradigm.
+                </p>
+                <div class="uk-overflow-auto uk-margin-top">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>Description</th>
+                                <th>Site</th>
+                                <th>Repository</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Exact TSP Solver (Rust)</td>
+                                <td>Dual-mode TSP solver in Rust: exact Branch &amp; Bound with proven optimality, plus heuristic threshold search with reference gap.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/exact-tsp-solver-rs.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/exact-tsp-solver-rs" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>Exact TSP Solver</td>
+                                <td>A dual-mode solver for the Traveling Salesman Problem written in Go, featuring exact Branch &amp; Bound with proven optimality and heuristic threshold search with reference gap.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/exact-tsp-solver.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/exact-tsp-solver" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>Smart TSP Oracle</td>
+                                <td>A high-performance, exact solver for the Traveling Salesman Problem (TSP) implemented in Python. Utilizes an intelligent Branch and Bound algorithm with adaptive thresholding to find the globally optimal solution for small to medium-sized TSP instances.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/smart-tsp-oracle.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/smart-tsp-oracle" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>Smart TSP Benchmark</td>
+                                <td>Professional algorithm testing infrastructure with customizable scenarios and detailed metrics.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/smart-tsp-benchmark.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/smart-tsp-benchmark" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>Smart TSP Solver</td>
+                                <td>A high-performance Python library for solving the Traveling Salesman Problem (TSP) using novel heuristic approaches. Features advanced algorithms that outperform classical methods by 25% on real-world clustered data while maintaining practical computational efficiency.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/smart-tsp-solver.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/smart-tsp-solver" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>smart-pch-tsp-rs</td>
+                                <td>Universal TSP path improver using the PCH (Position-Candidate-Hypothesis) paradigm. PCH takes ANY TSP path (from ANY algorithm), statistically analyzes it, and synthesizes a shorter path.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/smart-pch-tsp-rs.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/smart-pch-tsp-rs" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>smart-dynamic-gravity-tsp-rs</td>
+                                <td>A high-performance Rust library for solving the Traveling Salesman Problem (TSP) using the novel Dynamic Gravity algorithm.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/smart-dynamic-gravity-tsp-rs.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/smart-dynamic-gravity-tsp-rs" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>Position-Candidate-Hypothesis Paradigm</td>
+                                <td>A theoretical paradigm for structural-statistical analysis of NP-complete problems. Shifting focus from combinatorial search to structural decomposition.</td>
+                                <td><a href="https://smartlegionlab.github.io/research/position-candidate-hypothesis-paradigm.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/position-candidate-hypothesis-paradigm" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFeatures" aria-expanded="false">
-                        <i class="bi bi-list-check me-2 text-primary"></i> Features
-                    </button>
-                </h2>
-                <div id="collapseFeatures" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Dynamic Gravity Algorithms</strong> - Physics-inspired approach simulating momentum and gravitational attraction for natural, efficient routing</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Angular-Radial Methods</strong> - Space-partitioning heuristics with adaptive look-ahead for superior performance on geographical data</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Benchmarking Framework</strong> - Professional-grade testing infrastructure with configurable scenarios and detailed metrics</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>High-Performance Core</strong> - Numba JIT compilation with cache optimization for near-native execution speed</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-list-check uk-margin-small-right text-primary"></i> Features</a>
+                <div class="uk-accordion-content">
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Dynamic Gravity Algorithms</strong> - Physics-inspired approach simulating momentum and gravitational attraction for natural, efficient routing</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Angular-Radial Methods</strong> - Space-partitioning heuristics with adaptive look-ahead for superior performance on geographical data</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Benchmarking Framework</strong> - Professional-grade testing infrastructure with configurable scenarios and detailed metrics</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>High-Performance Core</strong> - Numba JIT compilation with cache optimization for near-native execution speed</li>
+                </ul>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAlgorithms" aria-expanded="false">
-                        <i class="bi bi-diagram-3 me-2 text-primary"></i> Algorithmic Innovations
-                    </button>
-                </h2>
-                <div id="collapseAlgorithms" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Dynamic Gravity Approach</strong> - <code>O(n²)</code></p>
-                        <p class="text-light small">This algorithm models a physical process of attraction, where the next point is selected based on a combination of proximity and current direction of movement. The <code>delta</code> parameter acts as an "inertia coefficient," preventing sharp turns and creating smooth, natural-looking routes.</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Strengths:</strong> Predictable execution time, consistently high solution quality, efficient cluster traversal</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Ideal Use Case:</strong> The balance of speed and quality, processing medium-sized datasets</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Angular-Radial Method</strong> - <code>O(n²)</code> <em>with near O(n·log n) practical performance</em></p>
-                        <p class="text-light small">A "smart look-ahead" strategy (<code>look_ahead</code>). Points are pre-sorted in a polar coordinate system, which drastically narrows the search space for each subsequent choice.</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Strengths:</strong> Best-in-class final route quality, near-linear practical performance, exceptional efficiency on clustered data</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Ideal Use Case:</strong> Offline calculations where route length is critical and tasks require scaling</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Hierarchical TSP Solver</strong></p>
-                        <p class="text-light small">A TSP solver using hierarchical decomposition and metaheuristics. Core philosophy: Divide-and-Conquer with Geometric Intelligence.</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Spatial Decomposition:</strong> Recursively partition the problem into manageable clusters</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Local Optimization:</strong> Solve subproblems optimally within each cluster</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Global Integration:</strong> Intelligently combine local solutions into a global route</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Refinement:</strong> Apply local search to polish the final solution</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Algorithmic Innovations</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Dynamic Gravity Approach</strong> - <code>O(n²)</code></p>
+                <p class="text-light small">This algorithm models a physical process of attraction, where the next point is selected based on a combination of proximity and current direction of movement. The <code>delta</code> parameter acts as an "inertia coefficient," preventing sharp turns and creating smooth, natural-looking routes.</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Strengths:</strong> Predictable execution time, consistently high solution quality, efficient cluster traversal</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Ideal Use Case:</strong> The balance of speed and quality, processing medium-sized datasets</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Angular-Radial Method</strong> - <code>O(n²)</code> <em>with near O(n·log n) practical performance</em></p>
+                <p class="text-light small">A "smart look-ahead" strategy (<code>look_ahead</code>). Points are pre-sorted in a polar coordinate system, which drastically narrows the search space for each subsequent choice.</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Strengths:</strong> Best-in-class final route quality, near-linear practical performance, exceptional efficiency on clustered data</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Ideal Use Case:</strong> Offline calculations where route length is critical and tasks require scaling</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Hierarchical TSP Solver</strong></p>
+                <p class="text-light small">A TSP solver using hierarchical decomposition and metaheuristics. Core philosophy: Divide-and-Conquer with Geometric Intelligence.</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Spatial Decomposition:</strong> Recursively partition the problem into manageable clusters</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Local Optimization:</strong> Solve subproblems optimally within each cluster</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Global Integration:</strong> Intelligently combine local solutions into a global route</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Refinement:</strong> Apply local search to polish the final solution</li>
+                </ul>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePerformance" aria-expanded="false">
-                        <i class="bi bi-speedometer2 me-2 text-primary"></i> Performance Comparison
-                    </button>
-                </h2>
-                <div id="collapsePerformance" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Algorithm</th><th>Complexity</th><th>Quality</th><th>Speed</th><th>Primary Use Case</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td>Greedy v2</td><td><code>O(n²)</code></td><td>███░░</td><td>█████</td><td>Real-time, microseconds</td></tr>
-                                    <tr><td>Dynamic-gravity v2</td><td><code>O(n²)</code></td><td>█████</td><td>████░</td><td>Balanced, milliseconds</td></tr>
-                                    <tr><td>Angular-radial v2</td><td><code>O(n²)</code>*</td><td>█████</td><td>███░░</td><td>Quality, offline</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="text-light small mt-2">*Practical performance approaches O(n·log n) due to spatial heuristics.</p>
-                    </div>
                 </div>
-            </div>
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAnalysis" aria-expanded="false">
-                        <i class="bi bi-bar-chart me-2 text-primary"></i> Comprehensive Performance Analysis
-                    </button>
-                </h2>
-                <div id="collapseAnalysis" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Dataset: 100 Points (Random Distribution)</strong></p>
-                        <p class="text-light small">For small-scale problems, the <strong>Dynamic-gravity v2</strong> algorithm demonstrates the best balance, achieving near-optimal path quality while maintaining near-real-time performance.</p>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Algorithm</th><th>Time (s)</th><th>Δ vs Best</th><th>Route Length</th><th>Δ vs Best</th><th>Parameters</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td>Greedy v2</td><td>0.0015</td><td>BASELINE</td><td>1026.37</td><td>+20.66%</td><td><code>start_point=0</code></td></tr>
-                                    <tr><td>Dynamic-gravity v1</td><td>0.0071</td><td>+367%</td><td>850.86</td><td>+0.03%</td><td><code>delta=0.5</code></td></tr>
-                                    <tr><td><strong>Dynamic-gravity v2</strong></td><td>0.0071</td><td>+367%</td><td>856.14</td><td>+0.65%</td><td><code>delta=0.5</code></td></tr>
-                                    <tr><td>Angular-radial v2</td><td>0.0086</td><td>+469%</td><td><strong>850.62</strong></td><td>BASELINE</td><td><code>look_ahead=100</code></td></tr>
-                                    <tr><td>Angular-radial v1</td><td>0.0812</td><td>+5243%</td><td><strong>850.62</strong></td><td>BASELINE</td><td><code>look_ahead=100</code></td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <p class="text-light mt-3"><strong>Dataset: 1001 Points (Large Random Distribution)</strong></p>
-                        <p class="text-light small">For large-scale problems, <strong>Angular-radial v2</strong> becomes the undisputed leader in solution quality (providing a <strong>17.3%</strong> shorter route than the Greedy algorithm).</p>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Algorithm</th><th>Time (s)</th><th>Δ vs Best</th><th>Route Length</th><th>Δ vs Best</th><th>Parameters</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td>Greedy v2</td><td>0.0023</td><td>BASELINE</td><td>2985.82</td><td>+17.31%</td><td><code>start_point=0</code></td></tr>
-                                    <tr><td>Dynamic-gravity v2</td><td>0.0186</td><td>+696%</td><td>2726.36</td><td>+7.12%</td><td><code>delta=0.5</code></td></tr>
-                                    <tr><td>Dynamic-gravity v1</td><td>0.0321</td><td>+1269%</td><td>2837.78</td><td>+11.50%</td><td><code>delta=0.5</code></td></tr>
-                                    <tr><td><strong>Angular-radial v2</strong></td><td>0.1346</td><td>+5647%</td><td><strong>2545.21</strong></td><td>BASELINE</td><td><code>look_ahead=1001</code></td></tr>
-                                    <tr><td>Angular-radial v1</td><td>0.2555</td><td>+10809%</td><td><strong>2545.21</strong></td><td>BASELINE</td><td><code>look_ahead=1001</code></td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <p class="text-primary mt-3"><strong>Key Insights &amp; Analysis</strong></p>
-                        <ul class="text-light small">
-                            <li class="mb-1"><strong>Algorithm Evolution (v1 vs. v2):</strong> Angular-radial v2 shows a ~2x speedup over v1 while delivering identical, best-in-class route quality. Dynamic-gravity v2 also demonstrates a significant speed improvement over v1, maintaining consistently high solution quality with better stability.</li>
-                            <li class="mb-1"><strong>Algorithm Characteristics:</strong> Greedy v2 is extremely fast <code>O(n²)</code>, ideal for real-time, but sacrifices solution quality. Dynamic-gravity offers significantly better quality with <code>O(n²)</code> complexity, optimal for medium-sized problems. Angular-radial is the quality leader; spatial partitioning <code>O(n log n)</code> lets it scale best on large datasets.</li>
-                            <li class="mb-1"><strong>Practical Recommendations:</strong> Microsecond response - Greedy v2. Millisecond response - Dynamic-gravity v2. Best quality - Angular-radial v2 for final calculations and offline processing.</li>
-                        </ul>
-                    </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-speedometer2 uk-margin-small-right text-primary"></i> Performance Comparison</a>
+                <div class="uk-accordion-content">
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Algorithm</th><th>Complexity</th><th>Quality</th><th>Speed</th><th>Primary Use Case</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Greedy v2</td><td><code>O(n²)</code></td><td>███░░</td><td>█████</td><td>Real-time, microseconds</td></tr>
+                            <tr><td>Dynamic-gravity v2</td><td><code>O(n²)</code></td><td>█████</td><td>████░</td><td>Balanced, milliseconds</td></tr>
+                            <tr><td>Angular-radial v2</td><td><code>O(n²)</code>*</td><td>█████</td><td>███░░</td><td>Quality, offline</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
+                <p class="text-light small uk-margin-top">*Practical performance approaches O(n·log n) due to spatial heuristics.</p>
 
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-bar-chart uk-margin-small-right text-primary"></i> Comprehensive Performance Analysis</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Dataset: 100 Points (Random Distribution)</strong></p>
+                <p class="text-light small">For small-scale problems, the <strong>Dynamic-gravity v2</strong> algorithm demonstrates the best balance, achieving near-optimal path quality while maintaining near-real-time performance.</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Algorithm</th><th>Time (s)</th><th>Δ vs Best</th><th>Route Length</th><th>Δ vs Best</th><th>Parameters</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Greedy v2</td><td>0.0015</td><td>BASELINE</td><td>1026.37</td><td>+20.66%</td><td><code>start_point=0</code></td></tr>
+                            <tr><td>Dynamic-gravity v1</td><td>0.0071</td><td>+367%</td><td>850.86</td><td>+0.03%</td><td><code>delta=0.5</code></td></tr>
+                            <tr><td><strong>Dynamic-gravity v2</strong></td><td>0.0071</td><td>+367%</td><td>856.14</td><td>+0.65%</td><td><code>delta=0.5</code></td></tr>
+                            <tr><td>Angular-radial v2</td><td>0.0086</td><td>+469%</td><td><strong>850.62</strong></td><td>BASELINE</td><td><code>look_ahead=100</code></td></tr>
+                            <tr><td>Angular-radial v1</td><td>0.0812</td><td>+5243%</td><td><strong>850.62</strong></td><td>BASELINE</td><td><code>look_ahead=100</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstall" aria-expanded="false">
-                        <i class="bi bi-gear me-2 text-primary"></i> Installation
-                    </button>
-                </h2>
-                <div id="collapseInstall" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light uk-margin-top"><strong>Dataset: 1001 Points (Large Random Distribution)</strong></p>
+                <p class="text-light small">For large-scale problems, <strong>Angular-radial v2</strong> becomes the undisputed leader in solution quality (providing a <strong>17.3%</strong> shorter route than the Greedy algorithm).</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Algorithm</th><th>Time (s)</th><th>Δ vs Best</th><th>Route Length</th><th>Δ vs Best</th><th>Parameters</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Greedy v2</td><td>0.0023</td><td>BASELINE</td><td>2985.82</td><td>+17.31%</td><td><code>start_point=0</code></td></tr>
+                            <tr><td>Dynamic-gravity v2</td><td>0.0186</td><td>+696%</td><td>2726.36</td><td>+7.12%</td><td><code>delta=0.5</code></td></tr>
+                            <tr><td>Dynamic-gravity v1</td><td>0.0321</td><td>+1269%</td><td>2837.78</td><td>+11.50%</td><td><code>delta=0.5</code></td></tr>
+                            <tr><td><strong>Angular-radial v2</strong></td><td>0.1346</td><td>+5647%</td><td><strong>2545.21</strong></td><td>BASELINE</td><td><code>look_ahead=1001</code></td></tr>
+                            <tr><td>Angular-radial v1</td><td>0.2555</td><td>+10809%</td><td><strong>2545.21</strong></td><td>BASELINE</td><td><code>look_ahead=1001</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="text-primary uk-margin-top"><strong>Key Insights &amp; Analysis</strong></p>
+                <ul class="text-light small">
+                    <li class="uk-margin-bottom"><strong>Algorithm Evolution (v1 vs. v2):</strong> Angular-radial v2 shows a ~2x speedup over v1 while delivering identical, best-in-class route quality. Dynamic-gravity v2 also demonstrates a significant speed improvement over v1, maintaining consistently high solution quality with better stability.</li>
+                    <li class="uk-margin-bottom"><strong>Algorithm Characteristics:</strong> Greedy v2 is extremely fast <code>O(n²)</code>, ideal for real-time, but sacrifices solution quality. Dynamic-gravity offers significantly better quality with <code>O(n²)</code> complexity, optimal for medium-sized problems. Angular-radial is the quality leader; spatial partitioning <code>O(n log n)</code> lets it scale best on large datasets.</li>
+                    <li class="uk-margin-bottom"><strong>Practical Recommendations:</strong> Microsecond response - Greedy v2. Millisecond response - Dynamic-gravity v2. Best quality - Angular-radial v2 for final calculations and offline processing.</li>
+                </ul>
+
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 pip install smart-tsp-solver</pre>
-                    </div>
-                </div>
-            </div>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false">
-                        <i class="bi bi-code-square me-2 text-primary"></i> Example
-                    </button>
-                </h2>
-                <div id="collapseExample" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Launch using <a href="https://github.com/smartlegionlab/smart-tsp-benchmark" class="text-primary" target="_blank">Smart TSP Benchmark</a>:</strong></p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-code-square uk-margin-small-right text-primary"></i> Example</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Launch using <a href="https://github.com/smartlegionlab/smart-tsp-benchmark" class="text-primary" target="_blank">Smart TSP Benchmark</a>:</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 pip install smart-tsp-benchmark</pre>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 from smart_tsp_benchmark.tsp_benchmark import TSPBenchmark, AlgorithmConfig
 
 from smart_tsp_solver import hierarchical_tsp_solver_v2
@@ -445,58 +390,46 @@ def main():
 
 if __name__ == '__main__':
     main()</pre>
-                        <p class="text-light mt-2"><strong>Local Development:</strong></p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light uk-margin-top"><strong>Local Development:</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 git clone https://github.com/smartlegionlab/smart-tsp-solver.git
 cd smart-tsp-solver
 python -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 python main.py</pre>
+
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-images uk-margin-small-right text-primary"></i> Advanced Visualization</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><em>Visual analysis showing Angular-radial's optimal sector-based routing, Dynamic-gravity's smooth trajectories, Greedy's suboptimal clustering</em></p>
+                <div class="uk-grid-small uk-flex-center" uk-grid>
+                    <div class="uk-width-1-1 uk-width-1-2@m uk-width-1-3@l">
+                        <a href="https://raw.githubusercontent.com/smartlegionlab/smart-tsp-solver/master/data/images/tsp100.png" target="_blank">
+                            <img src="https://raw.githubusercontent.com/smartlegionlab/smart-tsp-solver/master/data/images/tsp100.png" class="uk-width-1-1" alt="TSP 100 points" referrerpolicy="no-referrer">
+                        </a>
+                    </div>
+                    <div class="uk-width-1-1 uk-width-1-2@m uk-width-1-3@l">
+                        <a href="https://raw.githubusercontent.com/smartlegionlab/smart-tsp-solver/master/data/images/tsp1001.png" target="_blank">
+                            <img src="https://raw.githubusercontent.com/smartlegionlab/smart-tsp-solver/master/data/images/tsp1001.png" class="uk-width-1-1" alt="TSP 1001 points" referrerpolicy="no-referrer">
+                        </a>
+                    </div>
+                    <div class="uk-width-1-1 uk-width-1-2@m uk-width-1-3@l">
+                        <a href="https://raw.githubusercontent.com/smartlegionlab/smart-tsp-solver/master/data/images/tsp_25_08_25.png" target="_blank">
+                            <img src="https://raw.githubusercontent.com/smartlegionlab/smart-tsp-solver/master/data/images/tsp_25_08_25.png" class="uk-width-1-1" alt="TSP 25 points" referrerpolicy="no-referrer">
+                        </a>
                     </div>
                 </div>
-            </div>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseVisualization" aria-expanded="false">
-                        <i class="bi bi-images me-2 text-primary"></i> Advanced Visualization
-                    </button>
-                </h2>
-                <div id="collapseVisualization" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body">
-                        <p class="text-light"><em>Visual analysis showing Angular-radial's optimal sector-based routing, Dynamic-gravity's smooth trajectories, Greedy's suboptimal clustering</em></p>
-                        <div class="row g-2 justify-content-center">
-                            <div class="col-12 col-md-4">
-                                <a href="https://raw.githubusercontent.com/smartlegionlab/smart-tsp-solver/master/data/images/tsp100.png" target="_blank">
-                                    <img src="https://raw.githubusercontent.com/smartlegionlab/smart-tsp-solver/master/data/images/tsp100.png" class="img-fluid rounded" alt="TSP 100 points" referrerpolicy="no-referrer">
-                                </a>
-                            </div>
-                            <div class="col-12 col-md-4">
-                                <a href="https://raw.githubusercontent.com/smartlegionlab/smart-tsp-solver/master/data/images/tsp1001.png" target="_blank">
-                                    <img src="https://raw.githubusercontent.com/smartlegionlab/smart-tsp-solver/master/data/images/tsp1001.png" class="img-fluid rounded" alt="TSP 1001 points" referrerpolicy="no-referrer">
-                                </a>
-                            </div>
-                            <div class="col-12 col-md-4">
-                                <a href="https://raw.githubusercontent.com/smartlegionlab/smart-tsp-solver/master/data/images/tsp_25_08_25.png" target="_blank">
-                                    <img src="https://raw.githubusercontent.com/smartlegionlab/smart-tsp-solver/master/data/images/tsp_25_08_25.png" class="img-fluid rounded" alt="TSP 25 points" referrerpolicy="no-referrer">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
                 </div>
-            </div>
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOutput" aria-expanded="false">
-                        <i class="bi bi-file-text me-2 text-primary"></i> Sample Output
-                    </button>
-                </h2>
-                <div id="collapseOutput" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>100 points (cluster):</strong></p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-file-text uk-margin-small-right text-primary"></i> Sample Output</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>100 points (cluster):</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 ==================================================
           SMART TSP ALGORITHMS BENCHMARK
 ==================================================
@@ -536,103 +469,74 @@ Angular-radial v1    | 0.0848 | +5361.28% | 553.66 | +5.61%  | sort_by=angle_dis
 PERFORMANCE ANALYSIS:
 - Fastest algorithm(s): Greedy v2 (0.0016 sec)
 - Shortest route(s): Hierarchical TSP (524.25 units)</pre>
-                        <p class="text-light mt-2"><strong>50 points (random):</strong></p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light uk-margin-top"><strong>50 points (random):</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 Points: 50 | Generation: random
 Fastest: Greedy v2 (0.0016 sec)
 Shortest: Dynamic-gravity v2 (577.06 units)</pre>
-                        <p class="text-light mt-2"><strong>1001 points (random):</strong></p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light uk-margin-top"><strong>1001 points (random):</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 Points: 1001 | Generation: random
 Fastest: Greedy v2 (0.0023 sec)
 Shortest: Angular-radial v1, Angular-radial v2 (2545.21 units)</pre>
-                    </div>
+
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-cpu uk-margin-small-right text-primary"></i> Architecture &amp; Implementation</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Performance Optimization:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Numba JIT Compilation:</strong> Critical paths compiled to native code</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Memory Efficiency:</strong> Pre-allocated arrays and minimal copying</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Cache Optimization:</strong> Intelligent memoization and reuse</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Vectorized Operations:</strong> NumPy-based efficient computations</li>
+                </ul>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseArchitecture" aria-expanded="false">
-                        <i class="bi bi-cpu me-2 text-primary"></i> Architecture &amp; Implementation
-                    </button>
-                </h2>
-                <div id="collapseArchitecture" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Performance Optimization:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Numba JIT Compilation:</strong> Critical paths compiled to native code</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Memory Efficiency:</strong> Pre-allocated arrays and minimal copying</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Cache Optimization:</strong> Intelligent memoization and reuse</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Vectorized Operations:</strong> NumPy-based efficient computations</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-person-badge uk-margin-small-right text-primary"></i> Author</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Alexander Suvorov</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-dot text-primary"></i>Researcher specializing in computational optimization and high-performance algorithms</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dot text-primary"></i>Focused on bridging theoretical computer science with practical engineering applications</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dot text-primary"></i>This project represents extensive research into spatial optimization techniques</li>
+                </ul>
+                <p class="text-light small">Explore other projects on <a href="https://github.com/smartlegionlab" class="text-primary" target="_blank">GitHub</a>.</p>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAuthor" aria-expanded="false">
-                        <i class="bi bi-person-badge me-2 text-primary"></i> Author
-                    </button>
-                </h2>
-                <div id="collapseAuthor" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Alexander Suvorov</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-dot text-primary"></i>Researcher specializing in computational optimization and high-performance algorithms</li>
-                            <li class="mb-1"><i class="bi bi-dot text-primary"></i>Focused on bridging theoretical computer science with practical engineering applications</li>
-                            <li class="mb-1"><i class="bi bi-dot text-primary"></i>This project represents extensive research into spatial optimization techniques</li>
-                        </ul>
-                        <p class="text-light small">Explore other projects on <a href="https://github.com/smartlegionlab" class="text-primary" target="_blank">GitHub</a>.</p>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-award uk-margin-small-right text-primary"></i> License</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">BSD 3-Clause License: <a href="https://github.com/smartlegionlab/smart-tsp-solver/blob/master/LICENSE" class="text-primary" target="_blank">LICENSE</a>.</p>
+                <p class="text-light">Copyright © 2026, <a href="https://github.com/smartlegionlab" class="text-primary" target="_blank">Alexander Suvorov</a>.</p>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLicense" aria-expanded="false">
-                        <i class="bi bi-award me-2 text-primary"></i> License
-                    </button>
-                </h2>
-                <div id="collapseLicense" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">BSD 3-Clause License: <a href="https://github.com/smartlegionlab/smart-tsp-solver/blob/master/LICENSE" class="text-primary" target="_blank">LICENSE</a>.</p>
-                        <p class="text-light">Copyright © 2026, <a href="https://github.com/smartlegionlab" class="text-primary" target="_blank">Alexander Suvorov</a>.</p>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Disclaimer</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small">Performance results shown are for clustered/random distributions. Results may vary based on spatial characteristics. Always evaluate algorithms on your specific problem domains.</p>
+                <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
+                <p class="text-light small"><strong>Summary:</strong> Software provided "AS IS" without warranty. You assume all risks.</p>
+                <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/smart-tsp-solver/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDisclaimer" aria-expanded="false">
-                        <i class="bi bi-exclamation-triangle me-2 text-primary"></i> Disclaimer
-                    </button>
-                </h2>
-                <div id="collapseDisclaimer" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light small">Performance results shown are for clustered/random distributions. Results may vary based on spatial characteristics. Always evaluate algorithms on your specific problem domains.</p>
-                        <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
-                        <p class="text-light small"><strong>Summary:</strong> Software provided "AS IS" without warranty. You assume all risks.</p>
-                        <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/smart-tsp-solver/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
-                    </div>
                 </div>
-            </div>
+            </li>
+        </ul>
 
-        </div>
 
-
-        <div class="mb-4">
-            <div class="smart-small-card">
-                <div class="text-center">
-                    <h5 class="text-primary"><i class="bi bi-link-45deg me-2"></i>Author</h5>
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-text-center">
+                    <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
                     <hr>
                     <p class="text-light">
                         <i class="bi bi-person-circle text-primary"></i> Created by
-                        <a href="/profiles/smartlegionlab.html" class="text-primary text-decoration-none">Alexander Suvorov Sr.</a>
+                        <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
                     </p>
                 </div>
             </div>
@@ -679,14 +583,14 @@ Shortest: Angular-radial v1, Angular-radial v2 (2545.21 units)</pre>
 
 <div id="background-trigger" hidden></div>
 
-<script src="../css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
 <script src="../js/config.js"></script>
 <script src="../js/stats-manager.js"></script>
 <script src="../js/background-dispatcher.js"></script>
 <script src="../js/scroll-manager.js"></script>
 
 <script src="../js/console.js"></script>
-<script src="../js/sidebar.js"></script>
 
 </body>
 </html>

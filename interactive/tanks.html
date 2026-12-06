@@ -16,7 +16,7 @@
     <meta property="og:site_name" content="Smart Legion Lab">
     <meta property="og:image" content="/interactive/tanks.png">
     <meta name="theme-color" content="#0d1117">
-    <link href="/css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/uikit/css/uikit.min.css" rel="stylesheet">
     <link href="/css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/tanks.css">
@@ -57,15 +57,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light">Home</a>
             <a href="/projects.html" class="small text-light">Projects</a>
             <a href="/research.html" class="small text-light">Research</a>
@@ -82,30 +82,20 @@
         <div class="nav-progress-ball">0%</div>
     </div>
 </nav>
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">
-        <i class="bi bi-x-lg" aria-hidden="true"></i>
-    </button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/interactive.html" class="menu-item active"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li class="uk-active"><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 <div class="scroll-progress">
@@ -114,25 +104,25 @@
 <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
     <i class="bi bi-chevron-up" aria-hidden="true"></i>
 </button>
-<main class="container-fluid custom-margin-top px-lg-4">
-    <div class="container">
-        <h1 class="text-center text-primary mb-1">Tanks <sup class="text-warning">35 Levels</sup></h1>
-        <p class="text-light text-center">
+<main class="container custom-margin-top app-shell">
+    <div class="uk-container">
+        <h1 class="uk-text-center text-primary uk-margin-bottom">Tanks <sup class="text-warning">35 Levels</sup></h1>
+        <p class="text-light uk-text-center">
             A retro <strong>Battle City</strong>-style tank game: <strong>35 original levels</strong>,
             4 enemy types, 4 power-ups, single and two-player co-op.
             Protect your base and destroy every tank. Runs entirely in the browser.
         </p>
         <hr>
     </div>
-    <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
-        <a href="/interactive.html" class="btn btn-sm btn-outline-primary">
-            <i class="bi bi-arrow-left me-1"></i> Back
+    <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2 uk-margin-bottom">
+        <a href="/interactive.html" class="uk-button uk-button-default app-pill">
+            <i class="bi bi-arrow-left uk-margin-small-right"></i> Back
         </a>
-        <button type="button" class="btn btn-sm btn-outline-primary" onclick="openModal('helpModal')">
-            <i class="bi bi-question-circle me-1"></i> Help
+        <button type="button" class="uk-button uk-button-default app-pill" onclick="openModal('helpModal')">
+            <i class="bi bi-question-circle uk-margin-small-right"></i> Help
         </button>
-        <button type="button" class="btn btn-sm btn-outline-primary" onclick="openModal('aboutModal')">
-            <i class="bi bi-info-circle me-1"></i> About
+        <button type="button" class="uk-button uk-button-default app-pill" onclick="openModal('aboutModal')">
+            <i class="bi bi-info-circle uk-margin-small-right"></i> About
         </button>
     </div>
     <div class="tanks-app" id="tanksApp">
@@ -195,50 +185,40 @@
             <p>This game plays in portrait orientation.<br>Rotate the device to continue</p>
         </div>
     </div>
-    <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="helpModalLabel">How to Play</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <ol>
-                        <li>Choose a level and <b class="accent">1 or 2 players</b>.</li>
-                        <li>Destroy all enemy tanks before your <b class="accent">base</b> (the eagle) is destroyed.</li>
-                        <li><b class="accent">P1:</b> WASD + Space/F to fire · <b class="accent">P2:</b> arrows + L.</li>
-                        <li><b class="accent">P</b> - pause, <b class="accent">M</b> - sound, <b class="accent">Enter</b> - start.</li>
-                        <li>On your phone: <b class="accent">on-screen buttons</b> — move on the left, fire on the right.</li>
-                        <li>Bonuses: <b class="accent">★</b> power, <b class="accent">L</b> shield, <b class="accent">M</b> grenade, <b class="accent">O</b> extra life.</li>
-                    </ol>
-                </div>
-            </div>
+    <div id="helpModal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body app-sheet">
+            <button class="uk-modal-close-default" type="button" uk-close aria-label="Close"></button>
+            <h4 class="uk-modal-title text-primary">How to Play</h4>
+            <ol>
+                <li>Choose a level and <b class="accent">1 or 2 players</b>.</li>
+                <li>Destroy all enemy tanks before your <b class="accent">base</b> (the eagle) is destroyed.</li>
+                <li><b class="accent">P1:</b> WASD + Space/F to fire · <b class="accent">P2:</b> arrows + L.</li>
+                <li><b class="accent">P</b> - pause, <b class="accent">M</b> - sound, <b class="accent">Enter</b> - start.</li>
+                <li>On your phone: <b class="accent">on-screen buttons</b> — move on the left, fire on the right.</li>
+                <li>Bonuses: <b class="accent">★</b> power, <b class="accent">L</b> shield, <b class="accent">M</b> grenade, <b class="accent">O</b> extra life.</li>
+            </ol>
+
         </div>
     </div>
-    <div class="modal fade" id="aboutModal" tabindex="-1" aria-labelledby="aboutModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="aboutModalLabel">About</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="ab-head">
-                        <div class="ab-name">Tanks</div>
-                        <div class="ab-ver">version 1.0.0</div>
-                    </div>
-                    <p><b>Tanks</b> is a retro Battle City-style tank game with <b>35 original levels</b>, 4 enemy types (basic, fast, power, armor), 4 power-ups and 1–2 player co-op.</p>
-                    <p><b>Field:</b> 13×13 tile grid. Brick (breaks), steel (needs power shot), water (blocks tanks), forest (hides tanks).</p>
-                    <p><b>Goals:</b> clear every enemy on every level while defending your <b>base</b>. Survive all 35 levels to win.</p>
-                    <p><b>Controls:</b> P1 - WASD + Space/F, P2 - arrows + L. On touch devices use the on-screen pad.</p>
-                    <p><b>Everything is real:</b> movement, collision, bullets and particles are simulated in pure JavaScript on an HTML canvas.</p>
-                    <div class="ab-meta">
-                        <div><b>Author:</b> Alexander Suvorov</div>
-                        <div><b>License:</b> BSD 3-Clause</div>
-                        <div><b>Repository:</b> <a href="https://github.com/smartlegionlab/smartlegionlab.github.io" target="_blank" rel="noopener">github.com/smartlegionlab</a></div>
-                    </div>
-                </div>
+    <div id="aboutModal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body app-sheet">
+            <button class="uk-modal-close-default" type="button" uk-close aria-label="Close"></button>
+            <h4 class="uk-modal-title text-primary">About</h4>
+            <div class="ab-head">
+                <div class="ab-name">Tanks</div>
+                <div class="ab-ver">version 1.0.0</div>
             </div>
+            <p><b>Tanks</b> is a retro Battle City-style tank game with <b>35 original levels</b>, 4 enemy types (basic, fast, power, armor), 4 power-ups and 1–2 player co-op.</p>
+            <p><b>Field:</b> 13×13 tile grid. Brick (breaks), steel (needs power shot), water (blocks tanks), forest (hides tanks).</p>
+            <p><b>Goals:</b> clear every enemy on every level while defending your <b>base</b>. Survive all 35 levels to win.</p>
+            <p><b>Controls:</b> P1 - WASD + Space/F, P2 - arrows + L. On touch devices use the on-screen pad.</p>
+            <p><b>Everything is real:</b> movement, collision, bullets and particles are simulated in pure JavaScript on an HTML canvas.</p>
+            <div class="ab-meta">
+                <div><b>Author:</b> Alexander Suvorov</div>
+                <div><b>License:</b> BSD 3-Clause</div>
+                <div><b>Repository:</b> <a href="https://github.com/smartlegionlab/smartlegionlab.github.io" target="_blank" rel="noopener">github.com/smartlegionlab</a></div>
+            </div>
+
         </div>
     </div>
 </main>
@@ -269,13 +249,13 @@
     </div>
 </div>
 <div id="background-trigger" hidden></div>
-<script src="/css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/uikit/js/uikit.min.js"></script>
+<script src="/uikit/js/uikit-icons.min.js"></script>
 <script src="/js/config.js"></script>
 <script src="/js/stats-manager.js"></script>
 <script src="/js/background-dispatcher.js"></script>
 <script src="/js/scroll-manager.js"></script>
 <script src="/js/console.js"></script>
-<script src="/js/sidebar.js"></script>
 <script src="/js/tanks.js"></script>
 </body>
 </html>

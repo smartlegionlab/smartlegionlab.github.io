@@ -15,7 +15,7 @@
     <meta property="og:url" content="https://smartlegionlab.com/interactive/smartpasslib.html">
     <meta property="og:site_name" content="Smart Legion Lab">
     <meta name="theme-color" content="#0d1117">
-    <link href="/css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/uikit/css/uikit.min.css" rel="stylesheet">
     <link href="/css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/smartpasslib.css">
@@ -63,15 +63,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light">Home</a>
             <a href="/projects.html" class="small text-light">Projects</a>
             <a href="/research.html" class="small text-light">Research</a>
@@ -88,30 +88,20 @@
         <div class="nav-progress-ball">0%</div>
     </div>
 </nav>
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">
-        <i class="bi bi-x-lg" aria-hidden="true"></i>
-    </button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/interactive.html" class="menu-item active"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li class="uk-active"><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 <div class="scroll-progress">
@@ -120,31 +110,31 @@
 <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
     <i class="bi bi-chevron-up" aria-hidden="true"></i>
 </button>
-<main class="container-fluid custom-margin-top px-lg-4">
-    <div class="container">
-        <h1 class="text-center text-primary mb-1">SmartPassLib <sup class="text-warning">JS</sup> <span class="platform-badge">v<span class="lib-version">-</span></span></h1>
-        <p class="text-light text-center">
+<main class="container custom-margin-top app-shell">
+    <div class="uk-container">
+        <h1 class="uk-text-center text-primary uk-margin-bottom">SmartPassLib <sup class="text-warning">JS</sup> <span class="platform-badge">v<span class="lib-version">-</span></span></h1>
+        <p class="text-light uk-text-center">
             Cryptographic password generation without storage. Deterministic smart passwords,
             random generators, 2FA codes and secret verification. 100% client-side,
             nothing is stored or transmitted. Same secret + same length = same password everywhere.
         </p>
         <hr>
     </div>
-    <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
-        <a href="/interactive.html" class="btn btn-sm btn-outline-primary">
-            <i class="bi bi-arrow-left me-1"></i> Back
+    <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2 uk-margin-bottom">
+        <a href="/interactive.html" class="uk-button uk-button-default app-pill">
+            <i class="bi bi-arrow-left uk-margin-small-right"></i> Back
         </a>
-        <a href="https://github.com/smartlegionlab/smartpasslib-js" target="_blank" rel="noopener" class="btn btn-sm btn-outline-warning">
-            <i class="bi bi-github me-1"></i> Repo
+        <a href="https://github.com/smartlegionlab/smartpasslib-js" target="_blank" rel="noopener" class="uk-button uk-button-default app-pill">
+            <i class="bi bi-github uk-margin-small-right"></i> Repo
         </a>
-        <a href="/ecosystems.html" target="_blank" rel="noopener" class="btn btn-sm btn-outline-warning">
-            <i class="bi bi-diagram-3 me-1"></i> Ecosystem
+        <a href="/ecosystems.html" target="_blank" rel="noopener" class="uk-button uk-button-default app-pill">
+            <i class="bi bi-diagram-3 uk-margin-small-right"></i> Ecosystem
         </a>
-        <button type="button" class="btn btn-sm btn-outline-primary" onclick="openModal('helpModal')">
-            <i class="bi bi-question-circle me-1"></i> Help
+        <button type="button" class="uk-button uk-button-default app-pill" onclick="openModal('helpModal')">
+            <i class="bi bi-question-circle uk-margin-small-right"></i> Help
         </button>
-        <button type="button" class="btn btn-sm btn-outline-primary" onclick="openModal('aboutModal')">
-            <i class="bi bi-info-circle me-1"></i> About
+        <button type="button" class="uk-button uk-button-default app-pill" onclick="openModal('aboutModal')">
+            <i class="bi bi-info-circle uk-margin-small-right"></i> About
         </button>
     </div>
     <div class="app-scope" id="passApp">
@@ -157,7 +147,7 @@
                 </header>
                 <div class="sec-row">
                     <input type="password" id="secretInput" class="inp" placeholder="Secret phrase (min 12 chars)" autocomplete="new-password">
-                    <button type="button" class="btn btn-sm btn-outline-primary" id="secretToggle" onclick="toggleSecret()" aria-label="Show secret">
+                    <button type="button" class="btn btn-outline-primary" id="secretToggle" onclick="toggleSecret()" aria-label="Show secret">
                         <i class="bi bi-eye"></i>
                     </button>
                 </div>
@@ -165,8 +155,8 @@
                 <input type="number" id="smartLen" class="inp" value="32" min="12" max="100">
                 <div class="btns">
                     <button type="button" class="btn btn-primary" onclick="genSmart()">Generate</button>
-                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="copyOut('smartOut', this)">
-                        <i class="bi bi-clipboard me-1"></i>Copy
+                    <button type="button" class="btn btn-outline-primary" onclick="copyOut('smartOut', this)">
+                        <i class="bi bi-clipboard uk-margin-small-right"></i>Copy
                     </button>
                 </div>
                 <div class="result-label" id="smartLabel"><span class="dot"></span>Smart password</div>
@@ -175,8 +165,8 @@
                 <div class="btns">
                     <button type="button" id="privBtn" class="btn btn-outline-primary" onclick="genPrivate()">Private Key</button>
                     <button type="button" id="pubBtn" class="btn btn-outline-primary" onclick="genPublic()">Public Key</button>
-                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="copyOut('keyOut', this)">
-                        <i class="bi bi-clipboard me-1"></i>Copy
+                    <button type="button" class="btn btn-outline-primary" onclick="copyOut('keyOut', this)">
+                        <i class="bi bi-clipboard uk-margin-small-right"></i>Copy
                     </button>
                 </div>
                 <div class="result-label" id="keyLabel"><span class="dot"></span>Key</div>
@@ -193,8 +183,8 @@
                 <div class="btns">
                     <button type="button" id="strongBtn" class="btn btn-outline-primary active" onclick="genStrong()">Strong Random</button>
                     <button type="button" id="baseBtn" class="btn btn-outline-primary" onclick="genBase()">Base Random</button>
-                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="copyOut('randOut', this)">
-                        <i class="bi bi-clipboard me-1"></i>Copy
+                    <button type="button" class="btn btn-outline-primary" onclick="copyOut('randOut', this)">
+                        <i class="bi bi-clipboard uk-margin-small-right"></i>Copy
                     </button>
                 </div>
                 <div class="result-label" id="randLabel"><span class="dot"></span>Strong Random</div>
@@ -210,8 +200,8 @@
                 <input type="number" id="codeLen" class="inp" value="8" min="4" max="100">
                 <div class="btns">
                     <button type="button" class="btn btn-primary" onclick="genCode()">Generate Code</button>
-                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="copyOut('codeOut', this)">
-                        <i class="bi bi-clipboard me-1"></i>Copy
+                    <button type="button" class="btn btn-outline-primary" onclick="copyOut('codeOut', this)">
+                        <i class="bi bi-clipboard uk-margin-small-right"></i>Copy
                     </button>
                 </div>
                 <div class="result-label" id="codeLabel"><span class="dot"></span>2FA Code</div>
@@ -229,8 +219,8 @@
                 <input id="verifyPub" class="inp" placeholder="Paste a generated public key">
                 <div class="btns">
                     <button type="button" class="btn btn-primary" onclick="verify()">Verify</button>
-                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="copyOut('verifyOut', this)">
-                        <i class="bi bi-clipboard me-1"></i>Copy
+                    <button type="button" class="btn btn-outline-primary" onclick="copyOut('verifyOut', this)">
+                        <i class="bi bi-clipboard uk-margin-small-right"></i>Copy
                     </button>
                 </div>
                 <div class="result-label" id="verifyLabel"><span class="dot"></span>Verification</div>
@@ -239,45 +229,35 @@
             </section>
         </div>
     </div>
-    <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="helpModalLabel">How to Use</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <ol>
-                        <li><b class="accent">Smart Password:</b> enter a secret phrase (min 12 chars) and a length, press Generate. The same secret and length always give the same password.</li>
-                        <li><b class="accent">Private / Public Key:</b> the label above the output shows which key is displayed, and the pressed button lights up. The private key is regenerated on demand and never stored; the public key can be kept locally.</li>
-                        <li><b class="accent">Random:</b> Strong and Base create one-time cryptographically secure random passwords. The active mode is highlighted.</li>
-                        <li><b class="accent">2FA Code:</b> creates a short random code (4-100 chars).</li>
-                        <li><b class="accent">Verifier:</b> proves a secret matches a stored public key without exposing it - useful for restoring access.</li>
-                        <li>Press <b class="accent">Copy</b> on any result - it turns into a checkmark to confirm the copy, then reverts.</li>
-                    </ol>
-                </div>
-            </div>
+    <div id="helpModal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body app-sheet">
+            <button class="uk-modal-close-default" type="button" uk-close aria-label="Close"></button>
+            <h4 class="uk-modal-title text-primary">How to Use</h4>
+            <ol>
+                <li><b class="accent">Smart Password:</b> enter a secret phrase (min 12 chars) and a length, press Generate. The same secret and length always give the same password.</li>
+                <li><b class="accent">Private / Public Key:</b> the label above the output shows which key is displayed, and the pressed button lights up. The private key is regenerated on demand and never stored; the public key can be kept locally.</li>
+                <li><b class="accent">Random:</b> Strong and Base create one-time cryptographically secure random passwords. The active mode is highlighted.</li>
+                <li><b class="accent">2FA Code:</b> creates a short random code (4-100 chars).</li>
+                <li><b class="accent">Verifier:</b> proves a secret matches a stored public key without exposing it - useful for restoring access.</li>
+                <li>Press <b class="accent">Copy</b> on any result - it turns into a checkmark to confirm the copy, then reverts.</li>
+            </ol>
+
         </div>
     </div>
-    <div class="modal fade" id="aboutModal" tabindex="-1" aria-labelledby="aboutModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="aboutModalLabel">About</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="ab-head">
-                        <div class="ab-name">SmartPassLib</div>
-                        <div class="ab-ver">version <span class="lib-version">-</span></div>
-                    </div>
-                    <p><b>SmartPassLib</b> is a client-side, zero-storage smart password generator. It derives passwords deterministically from a secret phrase, so the same secret + same length produce identical passwords in JavaScript, C#, Python, Go, Kotlin, Rust and any language with SHA-256.</p>
-                    <p><b>Decentralized:</b> no central servers, no cloud, no database. Nothing is ever stored or transmitted; passwords are regenerated on demand.</p>
-                    <p><b>Key derivation:</b> private key uses 15-30 deterministic iterations, public key 45-60. Public keys verify secrets without exposing them (proof of knowledge).</p>
-                    <p><b>Core principles:</b> zero-storage security, on-demand regeneration, cryptographically secure via Web Crypto API, and deterministic across platforms.</p>
-                    <p><b>Author:</b> Alexander Suvorov<br><b>License:</b> BSD 3-Clause<br><b>Repository:</b> <a href="https://github.com/smartlegionlab/smartpasslib-js" target="_blank" rel="noopener">github.com/smartlegionlab/smartpasslib-js</a></p>
-                </div>
+    <div id="aboutModal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body app-sheet">
+            <button class="uk-modal-close-default" type="button" uk-close aria-label="Close"></button>
+            <h4 class="uk-modal-title text-primary">About</h4>
+            <div class="ab-head">
+                <div class="ab-name">SmartPassLib</div>
+                <div class="ab-ver">version <span class="lib-version">-</span></div>
             </div>
+            <p><b>SmartPassLib</b> is a client-side, zero-storage smart password generator. It derives passwords deterministically from a secret phrase, so the same secret + same length produce identical passwords in JavaScript, C#, Python, Go, Kotlin, Rust and any language with SHA-256.</p>
+            <p><b>Decentralized:</b> no central servers, no cloud, no database. Nothing is ever stored or transmitted; passwords are regenerated on demand.</p>
+            <p><b>Key derivation:</b> private key uses 15-30 deterministic iterations, public key 45-60. Public keys verify secrets without exposing them (proof of knowledge).</p>
+            <p><b>Core principles:</b> zero-storage security, on-demand regeneration, cryptographically secure via Web Crypto API, and deterministic across platforms.</p>
+            <p><b>Author:</b> Alexander Suvorov<br><b>License:</b> BSD 3-Clause<br><b>Repository:</b> <a href="https://github.com/smartlegionlab/smartpasslib-js" target="_blank" rel="noopener">github.com/smartlegionlab/smartpasslib-js</a></p>
+
         </div>
     </div>
 </main>
@@ -308,13 +288,13 @@
     </div>
 </div>
 <div id="background-trigger" hidden></div>
-<script src="/css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/uikit/js/uikit.min.js"></script>
+<script src="/uikit/js/uikit-icons.min.js"></script>
 <script src="/js/config.js"></script>
 <script src="/js/stats-manager.js"></script>
 <script src="/js/background-dispatcher.js"></script>
 <script src="/js/scroll-manager.js"></script>
 <script src="/js/console.js"></script>
-<script src="/js/sidebar.js"></script>
 <script src="/js/smartpasslib.js"></script>
 <script src="/js/smartpasslib-app.js"></script>
 </body>

@@ -20,7 +20,7 @@
     <meta name="twitter:title" content="Deterministic Ecosystem">
     <meta name="twitter:description" content="Deterministic Ecosystem: on-demand regeneration of passwords, text, and images from a small seed with zero storage.">
     <meta name="theme-color" content="#0d1117">
-    <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -34,16 +34,16 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
 
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-light" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -62,34 +62,21 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">
-        <i class="bi bi-x-lg" aria-hidden="true"></i>
-    </button>
-
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item active"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li class="uk-active"><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -104,17 +91,17 @@
 <main class="container custom-margin-top">
 
     <div class="custom-margin-top">
-        <h1 class="text-center text-primary">Deterministic Ecosystem</h1>
-        <div class="d-flex justify-content-center align-items-center gap-4 my-3 flex-wrap">
-            <div class="d-flex align-items-center gap-2">
+        <h1 class="uk-text-center text-primary">Deterministic Ecosystem</h1>
+        <div class="uk-flex uk-flex-center uk-flex-middle app-gap-4 uk-margin uk-flex-wrap">
+            <div class="uk-flex uk-flex-middle app-gap-2">
                 <i class="bi bi-person-circle text-primary" style="font-size: 1.2rem;"></i>
                 <span class="text-muted small">Author:</span>
-                <a href="/profiles/smartlegionlab.html" class="text-decoration-none">
+                <a href="/profiles/smartlegionlab.html">
                     Alexander Suvorov Sr.
                 </a>
             </div>
         </div>
-        <p class="text-center text-muted">
+        <p class="uk-text-center text-muted">
             The Deterministic Ecosystem is a family of libraries and applications built on a single principle:
             any data, from passwords to text and images, is regenerated from a small seed on demand instead of being stored.
             Every project derives the same output from the same input on any platform and in any language,
@@ -124,168 +111,129 @@
 
     <hr>
 
-    <div class="accordion accordion-flush mt-4" id="ecoAccordion">
-
-
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button"
-                        data-bs-toggle="collapse" data-bs-target="#collapseApps"
-                        aria-expanded="false" aria-controls="collapseApps">
-                    <i class="bi bi-grid-3x3-gap-fill me-2"></i>
-                    Applications <span class="badge bg-primary ms-2">8+</span>
-                </button>
-            </h2>
-            <div id="collapseApps" class="accordion-collapse collapse" data-bs-parent="#ecoAccordion">
-                <div class="accordion-body">
-                    <div class="row">
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/smart-password-manager-desktop.html" class="fw-bold text-primary text-decoration-none">Smart Password Manager Desktop</a>
-                            <p class="small text-secondary mb-0">Cross-platform desktop manager (PyQt5)</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/smart-password-manager-csharp-desktop.html" class="fw-bold text-primary text-decoration-none">Smart Password Manager (C# Desktop)</a>
-                            <p class="small text-secondary mb-0">Windows desktop manager with .NET</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/smart-password-manager-android.html" class="fw-bold text-primary text-decoration-none">Smart Password Manager (Android)</a>
-                            <p class="small text-secondary mb-0">Offline Android app with deterministic generation</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/smart-password-manager-web.html" class="fw-bold text-primary text-decoration-none">Smart Password Manager Web</a>
-                            <p class="small text-secondary mb-0">Web-based manager - secret never leaves browser</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/clipassman.html" class="fw-bold text-primary text-decoration-none">CliPassMan</a>
-                            <p class="small text-secondary mb-0">Console Smart Password Manager with deterministic password generation</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/clipassgen.html" class="fw-bold text-primary text-decoration-none">CliPassGen</a>
-                            <p class="small text-secondary mb-0">Terminal-based smart password generator</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/smart-password-manager-csharp-cli.html" class="fw-bold text-primary text-decoration-none">Smart Password Manager (C# CLI)</a>
-                            <p class="small text-secondary mb-0">Terminal-based manager - secret never leaves device</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/smart-password-generator-csharp-cli.html" class="fw-bold text-primary text-decoration-none">Smart Password Generator (C# CLI)</a>
-                            <p class="small text-secondary mb-0">Deterministic password generator from secret phrases</p></div>
-                        </div>
-                    </div>
-                    <p class="text-muted mt-2 small"><i class="bi bi-plus-circle"></i> Full list on <a href="/applications.html" class="text-primary">Applications page</a></p>
+    <ul class="uk-accordion" uk-accordion>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i> Applications <span class="uk-badge uk-margin-small-left">8+</span></a>
+            <div class="uk-accordion-content">
+            <div class="uk-grid-small" uk-grid>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/smart-password-manager-desktop.html" class="fw-bold text-primary">Smart Password Manager Desktop</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Cross-platform desktop manager (PyQt5)</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/smart-password-manager-csharp-desktop.html" class="fw-bold text-primary">Smart Password Manager (C# Desktop)</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Windows desktop manager with .NET</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/smart-password-manager-android.html" class="fw-bold text-primary">Smart Password Manager (Android)</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Offline Android app with deterministic generation</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/smart-password-manager-web.html" class="fw-bold text-primary">Smart Password Manager Web</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Web-based manager - secret never leaves browser</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/clipassman.html" class="fw-bold text-primary">CliPassMan</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Console Smart Password Manager with deterministic password generation</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/clipassgen.html" class="fw-bold text-primary">CliPassGen</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Terminal-based smart password generator</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/smart-password-manager-csharp-cli.html" class="fw-bold text-primary">Smart Password Manager (C# CLI)</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Terminal-based manager - secret never leaves device</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/smart-password-generator-csharp-cli.html" class="fw-bold text-primary">Smart Password Generator (C# CLI)</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Deterministic password generator from secret phrases</p></div>
                 </div>
             </div>
-        </div>
+            <p class="text-muted uk-margin-top small"><i class="bi bi-plus-circle"></i> Full list on <a href="/applications.html" class="text-primary">Applications page</a></p>
 
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button"
-                        data-bs-toggle="collapse" data-bs-target="#collapseLibs"
-                        aria-expanded="false" aria-controls="collapseLibs">
-                    <i class="bi bi-box-seam me-2"></i>
-                    Libraries <span class="badge bg-primary ms-2">8+</span>
-                </button>
-            </h2>
-            <div id="collapseLibs" class="accordion-collapse collapse" data-bs-parent="#ecoAccordion">
-                <div class="accordion-body">
-                    <div class="row">
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/smartpasslib.html" class="fw-bold text-primary text-decoration-none">smartpasslib (Python)</a>
-                            <p class="small text-secondary mb-0">Cryptographic password generation and management without storage</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/smartpasslib-go.html" class="fw-bold text-primary text-decoration-none">smartpasslib-go</a>
-                            <p class="small text-secondary mb-0">Go implementation - same secret = same password across all platforms</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/smartpasslib-rs.html" class="fw-bold text-primary text-decoration-none">smartpasslib-rs</a>
-                            <p class="small text-secondary mb-0">Smart Passwords Library for Rust: Cryptographic password generation and management without storage. Generate passwords from secrets, verify knowledge without exposure.</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/smartpasslib-csharp.html" class="fw-bold text-primary text-decoration-none">smartpasslib-csharp</a>
-                            <p class="small text-secondary mb-0">C# library for deterministic password generation</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/smartpasslib-kotlin.html" class="fw-bold text-primary text-decoration-none">smartpasslib-kotlin</a>
-                            <p class="small text-secondary mb-0">Kotlin library for Android and backend</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/smartpasslib-js.html" class="fw-bold text-primary text-decoration-none">smartpasslib-js</a>
-                            <p class="small text-secondary mb-0">JavaScript library for web-based password management</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/smart-babylon-library.html" class="fw-bold text-primary text-decoration-none">Smart Babylon Library</a>
-                            <p class="small text-secondary mb-0">Deterministic infinite library generator inspired by Borges' "The Library of Babel"</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/babylonian-image-library.html" class="fw-bold text-primary text-decoration-none">Babylonian Image Library</a>
-                            <p class="small text-secondary mb-0">Deterministic infinite image generator based on coordinate systems</p></div>
-                        </div>
-                    </div>
-                    <p class="text-muted mt-2 small"><i class="bi bi-plus-circle"></i> Full list on <a href="/libraries.html" class="text-primary">Libraries page</a></p>
+            </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-box-seam uk-margin-small-right"></i> Libraries <span class="uk-badge uk-margin-small-left">8+</span></a>
+            <div class="uk-accordion-content">
+            <div class="uk-grid-small" uk-grid>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/smartpasslib.html" class="fw-bold text-primary">smartpasslib (Python)</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Cryptographic password generation and management without storage</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/smartpasslib-go.html" class="fw-bold text-primary">smartpasslib-go</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Go implementation - same secret = same password across all platforms</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/smartpasslib-rs.html" class="fw-bold text-primary">smartpasslib-rs</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Smart Passwords Library for Rust: Cryptographic password generation and management without storage. Generate passwords from secrets, verify knowledge without exposure.</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/smartpasslib-csharp.html" class="fw-bold text-primary">smartpasslib-csharp</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">C# library for deterministic password generation</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/smartpasslib-kotlin.html" class="fw-bold text-primary">smartpasslib-kotlin</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Kotlin library for Android and backend</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/smartpasslib-js.html" class="fw-bold text-primary">smartpasslib-js</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">JavaScript library for web-based password management</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/smart-babylon-library.html" class="fw-bold text-primary">Smart Babylon Library</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Deterministic infinite library generator inspired by Borges' "The Library of Babel"</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/babylonian-image-library.html" class="fw-bold text-primary">Babylonian Image Library</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Deterministic infinite image generator based on coordinate systems</p></div>
                 </div>
             </div>
-        </div>
+            <p class="text-muted uk-margin-top small"><i class="bi bi-plus-circle"></i> Full list on <a href="/libraries.html" class="text-primary">Libraries page</a></p>
 
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button"
-                        data-bs-toggle="collapse" data-bs-target="#collapseResearch"
-                        aria-expanded="false" aria-controls="collapseResearch">
-                    <i class="bi bi-mortarboard-fill me-2"></i>
-                    Related Research <span class="badge bg-primary ms-2">2+</span>
-                </button>
-            </h2>
-            <div id="collapseResearch" class="accordion-collapse collapse" data-bs-parent="#ecoAccordion">
-                <div class="accordion-body">
-                    <div class="row">
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/research/pointer-based-security-paradigm.html" class="fw-bold text-primary text-decoration-none">Pointer‑Based Security Paradigm</a>
-                            <p class="small text-secondary mb-0">Architectural shift from data protection to data non‑existence</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/research/local-data-regeneration-paradigm.html" class="fw-bold text-primary text-decoration-none">Local Data Regeneration</a>
-                            <p class="small text-secondary mb-0">Synchronous state discovery - regenerate data locally</p></div>
-                        </div>
-                    </div>
-                    <p class="text-muted mt-2 small"><i class="bi bi-plus-circle"></i> Full list on <a href="/research.html" class="text-primary">Research page</a></p>
+            </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-mortarboard-fill uk-margin-small-right"></i> Related Research <span class="uk-badge uk-margin-small-left">2+</span></a>
+            <div class="uk-accordion-content">
+            <div class="uk-grid-small" uk-grid>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/research/pointer-based-security-paradigm.html" class="fw-bold text-primary">Pointer‑Based Security Paradigm</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Architectural shift from data protection to data non‑existence</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/research/local-data-regeneration-paradigm.html" class="fw-bold text-primary">Local Data Regeneration</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Synchronous state discovery - regenerate data locally</p></div>
                 </div>
             </div>
-        </div>
+            <p class="text-muted uk-margin-top small"><i class="bi bi-plus-circle"></i> Full list on <a href="/research.html" class="text-primary">Research page</a></p>
 
-
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button"
-                        data-bs-toggle="collapse" data-bs-target="#collapseEco"
-                        aria-expanded="false" aria-controls="collapseEco">
-                    <i class="bi bi-diagram-3 me-2"></i>
-                    Related Ecosystems <span class="badge bg-primary ms-2">2+</span>
-                </button>
-            </h2>
-            <div id="collapseEco" class="accordion-collapse collapse" data-bs-parent="#ecoAccordion">
-                <div class="accordion-body">
-                    <div class="row">
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/ecosystems/smart-passwords-ecosystem.html" class="fw-bold text-primary text-decoration-none">Smart Passwords Ecosystem</a>
-                            <p class="small text-secondary mb-0">Deterministic Smart Password Generators, Managers and Libraries</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/ecosystems/research-ecosystem.html" class="fw-bold text-primary text-decoration-none">Research Ecosystem</a>
-                            <p class="small text-secondary mb-0">4 paradigms with DOI and Ecosystems</p></div>
-                        </div>
-                    </div>
-                    <p class="text-muted mt-2 small"><i class="bi bi-plus-circle"></i> Full list on <a href="/ecosystems.html" class="text-primary">Ecosystems page</a></p>
+            </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right"></i> Related Ecosystems <span class="uk-badge uk-margin-small-left">2+</span></a>
+            <div class="uk-accordion-content">
+            <div class="uk-grid-small" uk-grid>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/ecosystems/smart-passwords-ecosystem.html" class="fw-bold text-primary">Smart Passwords Ecosystem</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Deterministic Smart Password Generators, Managers and Libraries</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/ecosystems/research-ecosystem.html" class="fw-bold text-primary">Research Ecosystem</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">4 paradigms with DOI and Ecosystems</p></div>
                 </div>
             </div>
-        </div>
+            <p class="text-muted uk-margin-top small"><i class="bi bi-plus-circle"></i> Full list on <a href="/ecosystems.html" class="text-primary">Ecosystems page</a></p>
 
-    </div>
+            </div>
+        </li>
+    </ul>
 
     <hr>
 
-    <div class="text-center mt-4 mb-5">
-        <a href="/ecosystems.html" class="btn btn-outline-primary btn-sm px-4">
+    <div class="uk-text-center uk-margin-top uk-margin-bottom">
+        <a href="/ecosystems.html" class="uk-button uk-button-default app-pill uk-padding-small-left uk-padding-small-right">
             <i class="bi bi-arrow-left"></i> Back to Ecosystems
         </a>
     </div>
@@ -330,13 +278,13 @@
 
 <div id="background-trigger" hidden></div>
 
-<script src="/css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/uikit/js/uikit.min.js"></script>
+<script src="/uikit/js/uikit-icons.min.js"></script>
 <script src="/js/config.js"></script>
 <script src="/js/stats-manager.js"></script>
 <script src="/js/background-dispatcher.js"></script>
 <script src="/js/scroll-manager.js"></script>
 <script src="/js/console.js"></script>
-<script src="/js/sidebar.js"></script>
 
 
 </body>

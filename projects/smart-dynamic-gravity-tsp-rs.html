@@ -20,7 +20,7 @@
     <meta name="twitter:title" content="smart-dynamic-gravity-tsp-rs · Alexander Suvorov Sr.">
     <meta name="twitter:description" content="High-performance Rust library for solving the Traveling Salesman Problem (TSP) using the novel Dynamic Gravity algorithm.">
     <meta name="theme-color" content="#0d1117">
-    <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -35,15 +35,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -61,28 +61,20 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item active"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -93,23 +85,23 @@
 <main class="container custom-margin-top">
 
 
-        <div class="text-center mb-4">
+        <div class="uk-text-center uk-margin-bottom">
             <h1 class="text-primary">smart-dynamic-gravity-tsp-rs</h1>
             <p class="text-light">High-performance Rust library for solving the Traveling Salesman Problem (TSP)</p>
             <p class="text-light">Physics-inspired heuristic with <span class="text-primary">inertia and angle penalty</span> for near-optimal solutions.</p>
             <hr>
-            <div class="d-flex flex-wrap justify-content-center gap-2">
-                <a target="_blank" href="https://github.com/smartlegionlab/smart-dynamic-gravity-tsp-rs" class="btn btn-outline-primary btn-sm">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://crates.io/crates/smart-dynamic-gravity-tsp" class="btn btn-outline-secondary btn-sm">Crates.io <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://docs.rs/smart-dynamic-gravity-tsp" class="btn btn-outline-secondary btn-sm">Docs <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://github.com/smartlegionlab/smart-dynamic-gravity-tsp-rs/blob/master/LICENSE" class="btn btn-outline-success btn-sm">License <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://github.com/smartlegionlab/smart-dynamic-gravity-tsp-rs/blob/master/DISCLAIMER.md" class="btn btn-outline-warning btn-sm">Disclaimer <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+            <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-dynamic-gravity-tsp-rs" class="uk-button uk-button-default app-pill">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://crates.io/crates/smart-dynamic-gravity-tsp" class="uk-button uk-button-default app-pill">Crates.io <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://docs.rs/smart-dynamic-gravity-tsp" class="uk-button uk-button-default app-pill">Docs <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-dynamic-gravity-tsp-rs/blob/master/LICENSE" class="uk-button uk-button-default app-pill">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-dynamic-gravity-tsp-rs/blob/master/DISCLAIMER.md" class="uk-button uk-button-default app-pill">Disclaimer <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
             </div>
         </div>
 
 
-        <div class="mb-4">
-            <div class="smart-small-card">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
                 <p class="text-light">
                     <strong>smart-dynamic-gravity-tsp-rs</strong> - high-performance Rust library for solving the Traveling Salesman Problem (TSP) using the novel <strong>Dynamic Gravity</strong> algorithm.
                 </p>
@@ -121,123 +113,88 @@
         </div>
 
 
-        <div class="accordion accordion-flush mb-4" id="featuresAccordion">
+        <ul class="uk-accordion" uk-accordion>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-list-check uk-margin-small-right text-primary"></i> Features</a>
+                <div class="uk-accordion-content">
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Dynamic Gravity Algorithm</strong> - Physics-inspired heuristic with inertia and angle penalty</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Near-optimal solutions</strong> - ~3.0% better than classical greedy on 1000 cities</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Fast execution</strong> - ~0.082s for 1000 cities (110x faster than greedy)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>2-opt optimization</strong> - Optional post-processing for improved solutions</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Simple API</strong> - Easy to integrate into your projects</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>No dependencies</strong> - Only uses Rust standard library</li>
+                </ul>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFeatures" aria-expanded="false">
-                        <i class="bi bi-list-check me-2 text-primary"></i> Features
-                    </button>
-                </h2>
-                <div id="collapseFeatures" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Dynamic Gravity Algorithm</strong> - Physics-inspired heuristic with inertia and angle penalty</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Near-optimal solutions</strong> - ~3.0% better than classical greedy on 1000 cities</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Fast execution</strong> - ~0.082s for 1000 cities (110x faster than greedy)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>2-opt optimization</strong> - Optional post-processing for improved solutions</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Simple API</strong> - Easy to integrate into your projects</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>No dependencies</strong> - Only uses Rust standard library</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
-
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAlgorithm" aria-expanded="false">
-                        <i class="bi bi-diagram-3 me-2 text-primary"></i> Algorithm Details
-                    </button>
-                </h2>
-                <div id="collapseAlgorithm" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Dynamic Gravity</strong> - A novel physics-inspired heuristic that simulates attraction and inertia:</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Inertia mechanism</strong> - Maintains directional memory for smoother routes</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Angle penalty</strong> - Penalizes sharp turns for more natural paths</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>2-opt optimization</strong> - Post-processing for improved solutions</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Parameters:</strong></p>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><code>delta</code></td><td>f64</td><td>0.9</td><td>Inertia coefficient (higher = more inertia)</td></tr>
-                                    <tr><td><code>post_optimize</code></td><td>bool</td><td>true</td><td>Enable 2-opt optimization</td></tr>
-                                    <tr><td><code>max_2opt_iter</code></td><td>usize</td><td>100</td><td>Maximum 2-opt iterations</td></tr>
-                                    <tr><td><code>angle_penalty_weight</code></td><td>f64</td><td>0.3</td><td>Penalty for sharp turns</td></tr>
-                                    <tr><td><code>use_angle_penalty</code></td><td>bool</td><td>true</td><td>Enable/disable angle penalty</td></tr>
-                                    <tr><td><code>_2opt_window</code></td><td>usize</td><td>50</td><td>Search window for 2-opt</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Algorithm Details</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Dynamic Gravity</strong> - A novel physics-inspired heuristic that simulates attraction and inertia:</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Inertia mechanism</strong> - Maintains directional memory for smoother routes</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Angle penalty</strong> - Penalizes sharp turns for more natural paths</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>2-opt optimization</strong> - Post-processing for improved solutions</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Parameters:</strong></p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>delta</code></td><td>f64</td><td>0.9</td><td>Inertia coefficient (higher = more inertia)</td></tr>
+                            <tr><td><code>post_optimize</code></td><td>bool</td><td>true</td><td>Enable 2-opt optimization</td></tr>
+                            <tr><td><code>max_2opt_iter</code></td><td>usize</td><td>100</td><td>Maximum 2-opt iterations</td></tr>
+                            <tr><td><code>angle_penalty_weight</code></td><td>f64</td><td>0.3</td><td>Penalty for sharp turns</td></tr>
+                            <tr><td><code>use_angle_penalty</code></td><td>bool</td><td>true</td><td>Enable/disable angle penalty</td></tr>
+                            <tr><td><code>_2opt_window</code></td><td>usize</td><td>50</td><td>Search window for 2-opt</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePerformance" aria-expanded="false">
-                        <i class="bi bi-bar-chart me-2 text-primary"></i> Performance
-                    </button>
-                </h2>
-                <div id="collapsePerformance" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Benchmark: 1000 Cities (Random Distribution)</strong></p>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm">
-                                <thead>
-                                    <tr><th>Algorithm</th><th>Distance</th><th>Time (1000 cities)</th><th>Speedup vs Greedy</th><th>Complexity</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><span class="text-primary">Dynamic Gravity</span></td><td><span class="text-primary">13,291.14</span></td><td><span class="text-primary">0.082s</span></td><td><span class="text-primary">110x faster 🚀</span></td><td>O(n²)</td></tr>
-                                    <tr><td>Greedy (baseline)</td><td>13,695.34</td><td>9.107s</td><td>1x (baseline)</td><td>O(n²)</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="text-light small mt-2"><strong>Key insight:</strong> Both algorithms have O(n²) complexity, but Dynamic Gravity is <strong>110x faster</strong> while also producing <strong>better quality solutions</strong> (3.0% improvement).</p>
-                        <p class="text-light small">This is achieved through:</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Avoiding expensive <code>sqrt()</code> operations in the main loop</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Smarter heuristics that build better routes from the start</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Efficient 2-opt optimization with limited search window</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-bar-chart uk-margin-small-right text-primary"></i> Performance</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Benchmark: 1000 Cities (Random Distribution)</strong></p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr><th>Algorithm</th><th>Distance</th><th>Time (1000 cities)</th><th>Speedup vs Greedy</th><th>Complexity</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><span class="text-primary">Dynamic Gravity</span></td><td><span class="text-primary">13,291.14</span></td><td><span class="text-primary">0.082s</span></td><td><span class="text-primary">110x faster 🚀</span></td><td>O(n²)</td></tr>
+                            <tr><td>Greedy (baseline)</td><td>13,695.34</td><td>9.107s</td><td>1x (baseline)</td><td>O(n²)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-top"><strong>Key insight:</strong> Both algorithms have O(n²) complexity, but Dynamic Gravity is <strong>110x faster</strong> while also producing <strong>better quality solutions</strong> (3.0% improvement).</p>
+                <p class="text-light small">This is achieved through:</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Avoiding expensive <code>sqrt()</code> operations in the main loop</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Smarter heuristics that build better routes from the start</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Efficient 2-opt optimization with limited search window</li>
+                </ul>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstall" aria-expanded="false">
-                        <i class="bi bi-gear me-2 text-primary"></i> Installation
-                    </button>
-                </h2>
-                <div id="collapseInstall" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">Add to your <code>Cargo.toml</code>:</p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">Add to your <code>Cargo.toml</code>:</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 [dependencies]
 smart-dynamic-gravity-tsp = "0.1"</pre>
-                    </div>
+
                 </div>
-            </div>
-
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseQuickStart" aria-expanded="false">
-                        <i class="bi bi-play me-2 text-primary"></i> Quick Start
-                    </button>
-                </h2>
-                <div id="collapseQuickStart" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Quick Start</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 use smart_dynamic_gravity_tsp::{City, dynamic_gravity_solve};
 
 let cities = vec![
@@ -259,100 +216,86 @@ let (distance, path) = dynamic_gravity_solve(
 
 println!("Distance: {:.2}", distance);
 println!("Path: {:?}", path);</pre>
-                    </div>
+
                 </div>
-            </div>
-
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEcosystem" aria-expanded="false">
-                        <i class="bi bi-diagram-3 me-2 text-primary"></i> Ecosystem
-                    </button>
-                </h2>
-                <div id="collapseEcosystem" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">
-                            <strong>smart-dynamic-gravity-tsp-rs</strong> is part of the
-                            <a href="https://smartlegionlab.com/ecosystems/np-problem-ecosystem.html" class="text-primary" target="_blank">NP Problem Ecosystem</a>
-                            - a family of exact and heuristic solvers for NP-complete problems such as the Traveling Salesman Problem, from provably optimal solutions to large-scale heuristics, with a professional benchmark framework, grounded in the Position-Candidate-Hypothesis (PCH) paradigm.
-                        </p>
-                        <div class="table-responsive mt-3">
-                            <table class="table table-dark table-sm align-middle">
-                                <thead>
-                                    <tr>
-                                        <th>Project</th>
-                                        <th>Description</th>
-                                        <th>Site</th>
-                                        <th>Repository</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>Exact TSP Solver (Rust)</td>
-                                        <td>Dual-mode TSP solver in Rust: exact Branch &amp; Bound with proven optimality, plus heuristic threshold search with reference gap.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/exact-tsp-solver-rs.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/exact-tsp-solver-rs" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Exact TSP Solver</td>
-                                        <td>A dual-mode solver for the Traveling Salesman Problem written in Go, featuring exact Branch &amp; Bound with proven optimality and heuristic threshold search with reference gap.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/exact-tsp-solver.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/exact-tsp-solver" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Smart TSP Oracle</td>
-                                        <td>A high-performance, exact solver for the Traveling Salesman Problem (TSP) implemented in Python. Utilizes an intelligent Branch and Bound algorithm with adaptive thresholding to find the globally optimal solution for small to medium-sized TSP instances.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/smart-tsp-oracle.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/smart-tsp-oracle" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Smart TSP Benchmark</td>
-                                        <td>Professional algorithm testing infrastructure with customizable scenarios and detailed metrics.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/smart-tsp-benchmark.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/smart-tsp-benchmark" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Smart TSP Solver</td>
-                                        <td>A high-performance Python library for solving the Traveling Salesman Problem (TSP) using novel heuristic approaches. Features advanced algorithms that outperform classical methods by 25% on real-world clustered data while maintaining practical computational efficiency.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/smart-tsp-solver.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/smart-tsp-solver" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>smart-pch-tsp-rs</td>
-                                        <td>Universal TSP path improver using the PCH (Position-Candidate-Hypothesis) paradigm. PCH takes ANY TSP path (from ANY algorithm), statistically analyzes it, and synthesizes a shorter path.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/smart-pch-tsp-rs.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/smart-pch-tsp-rs" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>smart-dynamic-gravity-tsp-rs</td>
-                                        <td>A high-performance Rust library for solving the Traveling Salesman Problem (TSP) using the novel Dynamic Gravity algorithm.</td>
-                                        <td><a href="https://smartlegionlab.github.io/projects/smart-dynamic-gravity-tsp-rs.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/smart-dynamic-gravity-tsp-rs" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Position-Candidate-Hypothesis Paradigm</td>
-                                        <td>A theoretical paradigm for structural-statistical analysis of NP-complete problems. Shifting focus from combinatorial search to structural decomposition.</td>
-                                        <td><a href="https://smartlegionlab.github.io/research/position-candidate-hypothesis-paradigm.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                        <td><a href="https://github.com/smartlegionlab/position-candidate-hypothesis-paradigm" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Ecosystem</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">
+                    <strong>smart-dynamic-gravity-tsp-rs</strong> is part of the
+                    <a href="https://smartlegionlab.com/ecosystems/np-problem-ecosystem.html" class="text-primary" target="_blank">NP Problem Ecosystem</a>
+                    - a family of exact and heuristic solvers for NP-complete problems such as the Traveling Salesman Problem, from provably optimal solutions to large-scale heuristics, with a professional benchmark framework, grounded in the Position-Candidate-Hypothesis (PCH) paradigm.
+                </p>
+                <div class="uk-overflow-auto uk-margin-top">
+                    <table class="uk-table uk-table-small">
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>Description</th>
+                                <th>Site</th>
+                                <th>Repository</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Exact TSP Solver (Rust)</td>
+                                <td>Dual-mode TSP solver in Rust: exact Branch &amp; Bound with proven optimality, plus heuristic threshold search with reference gap.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/exact-tsp-solver-rs.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/exact-tsp-solver-rs" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>Exact TSP Solver</td>
+                                <td>A dual-mode solver for the Traveling Salesman Problem written in Go, featuring exact Branch &amp; Bound with proven optimality and heuristic threshold search with reference gap.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/exact-tsp-solver.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/exact-tsp-solver" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>Smart TSP Oracle</td>
+                                <td>A high-performance, exact solver for the Traveling Salesman Problem (TSP) implemented in Python. Utilizes an intelligent Branch and Bound algorithm with adaptive thresholding to find the globally optimal solution for small to medium-sized TSP instances.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/smart-tsp-oracle.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/smart-tsp-oracle" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>Smart TSP Benchmark</td>
+                                <td>Professional algorithm testing infrastructure with customizable scenarios and detailed metrics.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/smart-tsp-benchmark.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/smart-tsp-benchmark" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>Smart TSP Solver</td>
+                                <td>A high-performance Python library for solving the Traveling Salesman Problem (TSP) using novel heuristic approaches. Features advanced algorithms that outperform classical methods by 25% on real-world clustered data while maintaining practical computational efficiency.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/smart-tsp-solver.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/smart-tsp-solver" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>smart-pch-tsp-rs</td>
+                                <td>Universal TSP path improver using the PCH (Position-Candidate-Hypothesis) paradigm. PCH takes ANY TSP path (from ANY algorithm), statistically analyzes it, and synthesizes a shorter path.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/smart-pch-tsp-rs.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/smart-pch-tsp-rs" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>smart-dynamic-gravity-tsp-rs</td>
+                                <td>A high-performance Rust library for solving the Traveling Salesman Problem (TSP) using the novel Dynamic Gravity algorithm.</td>
+                                <td><a href="https://smartlegionlab.github.io/projects/smart-dynamic-gravity-tsp-rs.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/smart-dynamic-gravity-tsp-rs" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>Position-Candidate-Hypothesis Paradigm</td>
+                                <td>A theoretical paradigm for structural-statistical analysis of NP-complete problems. Shifting focus from combinatorial search to structural decomposition.</td>
+                                <td><a href="https://smartlegionlab.github.io/research/position-candidate-hypothesis-paradigm.html" class="text-primary" target="_blank">Page <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                                <td><a href="https://github.com/smartlegionlab/position-candidate-hypothesis-paradigm" class="text-primary" target="_blank">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDev" aria-expanded="false">
-                        <i class="bi bi-laptop me-2 text-primary"></i> Development
-                    </button>
-                </h2>
-                <div id="collapseDev" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-laptop uk-margin-small-right text-primary"></i> Development</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 # Clone repository
 git clone https://github.com/smartlegionlab/smart-dynamic-gravity-tsp-rs
 cd smart-dynamic-gravity-tsp-rs
@@ -372,8 +315,8 @@ cargo bench
 
 # Build documentation
 cargo doc --open</pre>
-                        <p class="text-light mt-2"><strong>Publishing:</strong></p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light uk-margin-top"><strong>Publishing:</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 # Login to crates.io (one time)
 cargo login
 
@@ -385,70 +328,48 @@ cargo publish
 # Create and push git tag
 git tag v0.1.1
 git push origin v0.1.1</pre>
-                    </div>
+
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-person-badge uk-margin-small-right text-primary"></i> Author</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Alexander Suvorov</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-dot text-primary"></i><strong>GitHub:</strong> <a href="https://github.com/smartlegionlab" class="text-primary" target="_blank">smartlegionlab</a></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dot text-primary"></i><strong>Website:</strong> <a href="https://smartlegionlab.github.io" class="text-primary" target="_blank">smartlegionlab.github.io</a></li>
+                </ul>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAuthor" aria-expanded="false">
-                        <i class="bi bi-person-badge me-2 text-primary"></i> Author
-                    </button>
-                </h2>
-                <div id="collapseAuthor" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Alexander Suvorov</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-dot text-primary"></i><strong>GitHub:</strong> <a href="https://github.com/smartlegionlab" class="text-primary" target="_blank">smartlegionlab</a></li>
-                            <li class="mb-1"><i class="bi bi-dot text-primary"></i><strong>Website:</strong> <a href="https://smartlegionlab.github.io" class="text-primary" target="_blank">smartlegionlab.github.io</a></li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-award uk-margin-small-right text-primary"></i> License</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><a href="https://github.com/smartlegionlab/smart-dynamic-gravity-tsp-rs/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
+                <p class="text-light">Copyright © 2026, <a href="https://github.com/smartlegionlab" class="text-primary" target="_blank">Alexander Suvorov</a>.</p>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLicense" aria-expanded="false">
-                        <i class="bi bi-award me-2 text-primary"></i> License
-                    </button>
-                </h2>
-                <div id="collapseLicense" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><a href="https://github.com/smartlegionlab/smart-dynamic-gravity-tsp-rs/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
-                        <p class="text-light">Copyright © 2026, <a href="https://github.com/smartlegionlab" class="text-primary" target="_blank">Alexander Suvorov</a>.</p>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Disclaimer</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
+                <p class="text-light small"><strong>Summary:</strong> Software provided "AS IS" without warranty. You assume all risks.</p>
+                <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/smart-dynamic-gravity-tsp-rs/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDisclaimer" aria-expanded="false">
-                        <i class="bi bi-exclamation-triangle me-2 text-primary"></i> Disclaimer
-                    </button>
-                </h2>
-                <div id="collapseDisclaimer" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
-                        <p class="text-light small"><strong>Summary:</strong> Software provided "AS IS" without warranty. You assume all risks.</p>
-                        <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/smart-dynamic-gravity-tsp-rs/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
-                    </div>
                 </div>
-            </div>
+            </li>
+        </ul>
 
-        </div>
 
-
-        <div class="mb-4">
-            <div class="smart-small-card">
-                <div class="text-center">
-                    <h5 class="text-primary"><i class="bi bi-link-45deg me-2"></i>Author</h5>
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-text-center">
+                    <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
                     <hr>
                     <p class="text-light">
                         <i class="bi bi-person-circle text-primary"></i> Created by
-                        <a href="/profiles/smartlegionlab.html" class="text-primary text-decoration-none">Alexander Suvorov Sr.</a>
+                        <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
                     </p>
                 </div>
             </div>
@@ -495,14 +416,14 @@ git push origin v0.1.1</pre>
 
 <div id="background-trigger" hidden></div>
 
-<script src="../css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
 <script src="../js/config.js"></script>
 <script src="../js/stats-manager.js"></script>
 <script src="../js/background-dispatcher.js"></script>
 <script src="../js/scroll-manager.js"></script>
 
 <script src="../js/console.js"></script>
-<script src="../js/sidebar.js"></script>
 
 </body>
 </html>

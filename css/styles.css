@@ -479,3 +479,74 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
 /* 17. Modal above fixed nav */
 .uk-modal { z-index: 1080; }
 
+
+/* 18. Layout helpers */
+.app-gap-1 { gap: 4px; }
+.app-gap-2 { gap: 8px; }
+.app-gap-3 { gap: 16px; }
+.app-gap-4 { gap: 24px; }
+.app-sheet-pad { padding: 20px 24px; }
+.app-border-bottom { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+
+/* 19. Button primitives for embedded apps */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: 0.85rem;
+    line-height: 1.2;
+    color: var(--text-light);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.btn:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+.btn:active { transform: scale(0.97); }
+.btn:disabled, .btn.disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+.btn-block { width: 100%; }
+.btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary, .btn-green, .btn-cyan, .btn-blue {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+.btn-primary:hover, .btn-green:hover, .btn-cyan:hover, .btn-blue:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: #fff;
+}
+.btn-pink { background: #db61a2; border-color: #db61a2; color: #fff; }
+.btn-pink:hover { background: #c94b90; border-color: #c94b90; color: #fff; }
+.btn-red { background: #ff5252; border-color: #ff5252; color: #fff; }
+.btn-red:hover { background: #e64545; border-color: #e64545; color: #fff; }
+.btn-secondary { background: var(--secondary); border-color: var(--border); color: var(--text-light); }
+.btn-secondary:hover { background: #1c2128; color: var(--text-light); }
+.btn-info,
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-info,
+.btn-outline-success,
+.btn-outline-warning,
+.btn-outline-danger {
+    background: transparent;
+    border-color: rgba(13, 110, 253, 0.35);
+    color: #7ab3ff;
+}
+.btn-info:hover,
+.btn-outline-primary:hover,
+.btn-outline-secondary:hover,
+.btn-outline-info:hover,
+.btn-outline-success:hover,
+.btn-outline-warning:hover,
+.btn-outline-danger:hover {
+    background: rgba(13, 110, 253, 0.15);
+    border-color: var(--accent);
+    color: #7ab3ff;
+}

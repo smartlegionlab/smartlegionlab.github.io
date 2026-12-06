@@ -20,7 +20,7 @@
     <meta name="twitter:title" content="Babylonian Image Library · Alexander Suvorov Sr.">
     <meta name="twitter:description" content="A deterministic infinite image library generator inspired by Borges' 'The Library of Babel'. Generate unique, deterministic images based on coordinate systems without storing image data.">
     <meta name="theme-color" content="#0d1117">
-    <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -34,15 +34,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -60,28 +60,20 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item active"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -90,125 +82,95 @@
 
 <main class="container custom-margin-top">
 
-        <div class="text-center mb-4">
+        <div class="uk-text-center uk-margin-bottom">
             <h1 class="text-primary">Babylonian Image Library</h1>
             <p class="text-light">Deterministic infinite image library generator inspired by Borges' "The Library of Babel"</p>
             <p class="text-light">Generate unique, deterministic images based on coordinate systems <span class="text-primary">without storing image data</span>.</p>
             <hr>
-            <div class="d-flex flex-wrap justify-content-center gap-2">
-                <a target="_blank" href="https://github.com/smartlegionlab/babylonian-image-library" class="btn btn-outline-primary btn-sm">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://pypi.org/project/babylonian-image-library/" class="btn btn-outline-info btn-sm">PyPI <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://github.com/smartlegionlab/babylonian-image-library/blob/master/LICENSE" class="btn btn-outline-success btn-sm">License <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://github.com/smartlegionlab/babylonian-image-library/blob/master/DISCLAIMER.md" class="btn btn-outline-warning btn-sm">Disclaimer <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+            <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+                <a target="_blank" href="https://github.com/smartlegionlab/babylonian-image-library" class="uk-button uk-button-default app-pill">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://pypi.org/project/babylonian-image-library/" class="uk-button uk-button-default app-pill">PyPI <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/babylonian-image-library/blob/master/LICENSE" class="uk-button uk-button-default app-pill">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/babylonian-image-library/blob/master/DISCLAIMER.md" class="uk-button uk-button-default app-pill">Disclaimer <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
             </div>
         </div>
 
-        <div class="mb-4">
-            <div class="smart-small-card">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
                 <p class="text-light">
                     <strong>babylonian-image-library</strong> - a deterministic infinite image library generator inspired by Borges' "The Library of Babel". Generate unique, deterministic images based on coordinate systems without storing image data.
                 </p>
             </div>
         </div>
 
-        <div class="mb-4">
-            <div class="smart-small-card border border-warning">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
                 <p class="text-warning"><strong>⚠️ Project Status: Research & Development</strong></p>
                 <p class="text-light small"><strong>IMPORTANT DISCLAIMER:</strong> This project is currently in active research and development phase. It is provided as-is for academic and experimental purposes only. No guarantees of stability, security, or fitness for any particular purpose are provided. Users assume all risks associated with usage.</p>
             </div>
         </div>
 
-        <div class="accordion accordion-flush mb-4" id="featuresAccordion">
+        <ul class="uk-accordion" uk-accordion>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-tag uk-margin-small-right text-primary"></i> Version Information</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Current Version: 1.0.1 (New Modular Architecture)</strong></p>
+                <p class="text-light small"><strong>Complete rewrite with breaking changes</strong> - this version introduces a completely new architecture inspired by the Smart Babylon Library:</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Multi-Universe Support</strong> - Isolated image libraries with different configurations</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>6D Coordinate System</strong> - Floor, room, cabinet, shelf, book, page coordinates</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Deterministic Generation</strong> - Same coordinates always produce the same image</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Home Directory Storage</strong> - Organized storage in <code>~/babylonian_image_library/</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Multiple Image Types</strong> - Standard and abstract image generation</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Configurable Settings</strong> - Custom dimensions, formats, and quality</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Modular Architecture</strong> - Clean separation with config, coordinates, core, and generator modules</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Legacy Version: 0.1.4 (Deprecated)</strong></p>
+                <p class="text-light small">Version <code>0.1.4</code> and earlier are no longer supported. The previous monolithic architecture has been completely replaced by the new modular system.</p>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseVersion" aria-expanded="false">
-                        <i class="bi bi-tag me-2 text-primary"></i> Version Information
-                    </button>
-                </h2>
-                <div id="collapseVersion" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Current Version: 1.0.1 (New Modular Architecture)</strong></p>
-                        <p class="text-light small"><strong>Complete rewrite with breaking changes</strong> - this version introduces a completely new architecture inspired by the Smart Babylon Library:</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Multi-Universe Support</strong> - Isolated image libraries with different configurations</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>6D Coordinate System</strong> - Floor, room, cabinet, shelf, book, page coordinates</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Deterministic Generation</strong> - Same coordinates always produce the same image</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Home Directory Storage</strong> - Organized storage in <code>~/babylonian_image_library/</code></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Multiple Image Types</strong> - Standard and abstract image generation</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Configurable Settings</strong> - Custom dimensions, formats, and quality</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Modular Architecture</strong> - Clean separation with config, coordinates, core, and generator modules</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Legacy Version: 0.1.4 (Deprecated)</strong></p>
-                        <p class="text-light small">Version <code>0.1.4</code> and earlier are no longer supported. The previous monolithic architecture has been completely replaced by the new modular system.</p>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-mortarboard uk-margin-small-right text-primary"></i> Related Research Publications</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">This library implements concepts from our published research:</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://doi.org/10.5281/zenodo.17204738" class="text-primary" target="_blank">Pointer-Based Security Paradigm</a> - Architectural shift from data protection to data non-existence</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://doi.org/10.5281/zenodo.17264327" class="text-primary" target="_blank">Local Data Regeneration Paradigm</a> - Ontological shift from data transmission to synchronous state discovery</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://doi.org/10.5281/zenodo.17383447" class="text-primary" target="_blank">Deterministic Game Engine</a> - Practical implementation validating the theoretical paradigms</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://doi.org/10.5281/zenodo.17614888" class="text-primary" target="_blank">Position-Candidate-Hypothesis (PCH) Paradigm</a> - A New Research Direction for NP-Complete Problems</li>
+                </ul>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseResearch" aria-expanded="false">
-                        <i class="bi bi-mortarboard me-2 text-primary"></i> Related Research Publications
-                    </button>
-                </h2>
-                <div id="collapseResearch" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">This library implements concepts from our published research:</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://doi.org/10.5281/zenodo.17204738" class="text-primary" target="_blank">Pointer-Based Security Paradigm</a> - Architectural shift from data protection to data non-existence</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://doi.org/10.5281/zenodo.17264327" class="text-primary" target="_blank">Local Data Regeneration Paradigm</a> - Ontological shift from data transmission to synchronous state discovery</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://doi.org/10.5281/zenodo.17383447" class="text-primary" target="_blank">Deterministic Game Engine</a> - Practical implementation validating the theoretical paradigms</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><a href="https://doi.org/10.5281/zenodo.17614888" class="text-primary" target="_blank">Position-Candidate-Hypothesis (PCH) Paradigm</a> - A New Research Direction for NP-Complete Problems</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-list-check uk-margin-small-right text-primary"></i> Features</a>
+                <div class="uk-accordion-content">
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Deterministic Image Generation</strong> - Same coordinates always produce the same image</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Infinite Image Library</strong> - Virtually unlimited images through coordinate system</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Zero Image Storage</strong> - Images generated on-demand, only metadata stored</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Multi-Universe Support</strong> - Isolated libraries with different configurations</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Home Directory Storage</strong> - Automatic organization in user's home directory</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Configurable</strong> - Custom image dimensions, formats, and quality</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Abstract Art Generation</strong> - Algorithmic abstract image creation</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Modular Design</strong> - Clean, maintainable architecture</li>
+                </ul>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFeatures" aria-expanded="false">
-                        <i class="bi bi-list-check me-2 text-primary"></i> Features
-                    </button>
-                </h2>
-                <div id="collapseFeatures" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Deterministic Image Generation</strong> - Same coordinates always produce the same image</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Infinite Image Library</strong> - Virtually unlimited images through coordinate system</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Zero Image Storage</strong> - Images generated on-demand, only metadata stored</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Multi-Universe Support</strong> - Isolated libraries with different configurations</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Home Directory Storage</strong> - Automatic organization in user's home directory</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Configurable</strong> - Custom image dimensions, formats, and quality</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Abstract Art Generation</strong> - Algorithmic abstract image creation</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Modular Design</strong> - Clean, maintainable architecture</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstall" aria-expanded="false">
-                        <i class="bi bi-gear me-2 text-primary"></i> Installation
-                    </button>
-                </h2>
-                <div id="collapseInstall" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 pip install babylonian-image-library</pre>
-                    </div>
-                </div>
-            </div>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseQuickStart" aria-expanded="false">
-                        <i class="bi bi-play me-2 text-primary"></i> Quick Start
-                    </button>
-                </h2>
-                <div id="collapseQuickStart" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Quick Start</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 from babylonian_image_library import SmartBabylonImageLibrary
 
 # Create library instance
@@ -221,60 +183,42 @@ print(f"Image saved: {image_path}")
 # Get specific image by coordinates
 image = library.get_image(floor=1, room=3, cabinet=2, shelf=5, book=42, page=1)
 image.save("specific_image.png")</pre>
-                    </div>
-                </div>
-            </div>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseArchitecture" aria-expanded="false">
-                        <i class="bi bi-diagram-3 me-2 text-primary"></i> Architecture
-                    </button>
-                </h2>
-                <div id="collapseArchitecture" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">The library follows a modular architecture:</p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Architecture</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">The library follows a modular architecture:</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 babylonian_image_library/
 ├── library/
 │   ├── config.py      # ImageLibraryConfig
 │   ├── coordinates.py # ImageCoordinates
 │   ├── core.py        # BabylonianImageLibrary, SmartBabylonImageLibrary
 │   └── generator.py   # BabylonianImageGenerator</pre>
-                    </div>
-                </div>
-            </div>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCoordinates" aria-expanded="false">
-                        <i class="bi bi-grid-3x3-gap-fill me-2 text-primary"></i> Coordinate System
-                    </button>
-                </h2>
-                <div id="collapseCoordinates" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">Each image is located using 6-dimensional coordinates:</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>floor</code> - Library floor (0-100)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>room</code> - Room number (0-50)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>cabinet</code> - Cabinet number (0-20)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>shelf</code> - Shelf number (0-10)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>book</code> - Book number (0-1000)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>page</code> - Page number (0-500)</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right text-primary"></i> Coordinate System</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">Each image is located using 6-dimensional coordinates:</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>floor</code> - Library floor (0-100)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>room</code> - Room number (0-50)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>cabinet</code> - Cabinet number (0-20)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>shelf</code> - Shelf number (0-10)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>book</code> - Book number (0-1000)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>page</code> - Page number (0-500)</li>
+                </ul>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseConfig" aria-expanded="false">
-                        <i class="bi bi-sliders2 me-2 text-primary"></i> Configuration
-                    </button>
-                </h2>
-                <div id="collapseConfig" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-sliders2 uk-margin-small-right text-primary"></i> Configuration</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 from babylonian_image_library import SmartBabylonImageLibrary, ImageLibraryConfig
 
 # Custom configuration
@@ -287,19 +231,13 @@ config = ImageLibraryConfig(
 )
 
 library = SmartBabylonImageLibrary(config)</pre>
-                    </div>
-                </div>
-            </div>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMultiUniverse" aria-expanded="false">
-                        <i class="bi bi-globe2 me-2 text-primary"></i> Multi-Universe Support
-                    </button>
-                </h2>
-                <div id="collapseMultiUniverse" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-globe2 uk-margin-small-right text-primary"></i> Multi-Universe Support</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 from babylonian_image_library import SmartBabylonImageLibrary, ImageLibraryConfig
 
 # Different universes - different images
@@ -312,108 +250,84 @@ scifi_library = SmartBabylonImageLibrary(scifi_config)
 # Same coordinates, different images
 fantasy_image = fantasy_library.get_image(1, 1, 1, 1, 1, 1)
 scifi_image = scifi_library.get_image(1, 1, 1, 1, 1, 1)</pre>
-                    </div>
-                </div>
-            </div>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAPI" aria-expanded="false">
-                        <i class="bi bi-code-square me-2 text-primary"></i> API Reference
-                    </button>
-                </h2>
-                <div id="collapseAPI" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>SmartBabylonImageLibrary:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>get_image(floor, room, cabinet, shelf, book, page)</code> - Get image by coordinates</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>get_abstract_image(floor, room, cabinet, shelf, book, page)</code> - Get abstract image</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>save_image(floor, room, cabinet, shelf, book, page, filename)</code> - Save image to file</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>save_abstract_image(floor, room, cabinet, shelf, book, page, filename)</code> - Save abstract image</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>generate_random_image()</code> - Generate and save random image</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>get_library_info()</code> - Get library information</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>ImageLibraryConfig:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>universe</code> - Universe name (default: "default")</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>width</code> - Image width (default: 1920)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>height</code> - Image height (default: 1080)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>image_format</code> - Image format (default: "PNG")</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>quality</code> - JPEG quality (default: 95)</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>ImageCoordinates:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>floor, room, cabinet, shelf, book, page</code> - Coordinate components</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>seed</code> - Combined seed string for generation</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>to_dict()</code> - Convert to dictionary</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>to_json()</code> - Convert to JSON string</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-code-square uk-margin-small-right text-primary"></i> API Reference</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>SmartBabylonImageLibrary:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>get_image(floor, room, cabinet, shelf, book, page)</code> - Get image by coordinates</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>get_abstract_image(floor, room, cabinet, shelf, book, page)</code> - Get abstract image</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>save_image(floor, room, cabinet, shelf, book, page, filename)</code> - Save image to file</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>save_abstract_image(floor, room, cabinet, shelf, book, page, filename)</code> - Save abstract image</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>generate_random_image()</code> - Generate and save random image</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>get_library_info()</code> - Get library information</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>ImageLibraryConfig:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>universe</code> - Universe name (default: "default")</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>width</code> - Image width (default: 1920)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>height</code> - Image height (default: 1080)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>image_format</code> - Image format (default: "PNG")</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>quality</code> - JPEG quality (default: 95)</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>ImageCoordinates:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>floor, room, cabinet, shelf, book, page</code> - Coordinate components</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>seed</code> - Combined seed string for generation</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>to_dict()</code> - Convert to dictionary</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>to_json()</code> - Convert to JSON string</li>
+                </ul>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMigration" aria-expanded="false">
-                        <i class="bi bi-arrow-repeat me-2 text-primary"></i> Migration Guide from 0.1.4 to 1.0.1
-                    </button>
-                </h2>
-                <div id="collapseMigration" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Before (0.1.4):</strong></p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-arrow-repeat uk-margin-small-right text-primary"></i> Migration Guide from 0.1.4 to 1.0.1</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Before (0.1.4):</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 from babylonian_image_library import BabylonianImageLibrary
 
 library = BabylonianImageLibrary()
 address = library.generate_random_address()  # "Room42:Wall3:Shelf7:Volume5:Book23:Page456"
 library.save_image(address, "image.png")</pre>
-                        <p class="text-light mt-2"><strong>After (1.0.1):</strong></p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light uk-margin-top"><strong>After (1.0.1):</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 from babylonian_image_library import SmartBabylonImageLibrary
 
 library = SmartBabylonImageLibrary()
 image_path = library.generate_random_image()  # Automatically generates coordinates
 # Or use specific coordinates:
 image = library.get_image(floor=1, room=3, cabinet=2, shelf=5, book=42, page=1)</pre>
-                        <p class="text-light small mt-2"><strong>Key breaking changes:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>New import paths: <code>from babylonian_image_library import SmartBabylonImageLibrary</code></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Different coordinate system: 6D coordinates instead of address strings</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Modular structure with separate config, coordinates, core, and generator modules</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Multi-universe support with isolated libraries</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Home directory storage: <code>~/babylonian_image_library/</code></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+                <p class="text-light small uk-margin-top"><strong>Key breaking changes:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>New import paths: <code>from babylonian_image_library import SmartBabylonImageLibrary</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Different coordinate system: 6D coordinates instead of address strings</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Modular structure with separate config, coordinates, core, and generator modules</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Multi-universe support with isolated libraries</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Home directory storage: <code>~/babylonian_image_library/</code></li>
+                </ul>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseStorage" aria-expanded="false">
-                        <i class="bi bi-folder2-open me-2 text-primary"></i> Storage Location
-                    </button>
-                </h2>
-                <div id="collapseStorage" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">Images are automatically stored in:</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Linux/Mac:</strong> <code>~/babylonian_image_library/{universe}/</code></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Windows:</strong> <code>C:\Users\{username}\babylonian_image_library\{universe}\</code></li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-folder2-open uk-margin-small-right text-primary"></i> Storage Location</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">Images are automatically stored in:</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Linux/Mac:</strong> <code>~/babylonian_image_library/{universe}/</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Windows:</strong> <code>C:\Users\{username}\babylonian_image_library\{universe}\</code></li>
+                </ul>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDeterministic" aria-expanded="false">
-                        <i class="bi bi-repeat me-2 text-primary"></i> Deterministic Behavior
-                    </button>
-                </h2>
-                <div id="collapseDeterministic" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light">Image generation is deterministic based on coordinates and universe:</p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-repeat uk-margin-small-right text-primary"></i> Deterministic Behavior</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">Image generation is deterministic based on coordinates and universe:</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 # Same coordinates = same image
 library1 = SmartBabylonImageLibrary(ImageLibraryConfig(universe="test"))
 library2 = SmartBabylonImageLibrary(ImageLibraryConfig(universe="test"))
@@ -422,21 +336,15 @@ image1 = library1.get_image(1, 1, 1, 1, 1, 1)
 image2 = library2.get_image(1, 1, 1, 1, 1, 1)
 
 # Images will be identical</pre>
-                        <p class="text-light small mt-2"><strong>RESEARCH STATUS:</strong> This implementation is part of ongoing research into deterministic systems and pointer-based architectures. It should not be used in production environments or for any critical applications.</p>
-                    </div>
-                </div>
-            </div>
+                <p class="text-light small uk-margin-top"><strong>RESEARCH STATUS:</strong> This implementation is part of ongoing research into deterministic systems and pointer-based architectures. It should not be used in production environments or for any critical applications.</p>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExamples" aria-expanded="false">
-                        <i class="bi bi-code-square me-2 text-primary"></i> Examples
-                    </button>
-                </h2>
-                <div id="collapseExamples" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Basic Usage:</strong></p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-code-square uk-margin-small-right text-primary"></i> Examples</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Basic Usage:</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 from babylonian_image_library import SmartBabylonImageLibrary
 
 library = SmartBabylonImageLibrary()
@@ -450,8 +358,8 @@ for i in range(5):
 info = library.get_library_info()
 print(f"Library location: {info['library_path']}")
 print(f"Total images: {info['total_images']}")</pre>
-                        <p class="text-light mt-2"><strong>Working with Coordinates:</strong></p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light uk-margin-top"><strong>Working with Coordinates:</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 from babylonian_image_library import ImageCoordinates
 
 # Create specific coordinates
@@ -462,8 +370,8 @@ print(f"Seed: {coords.seed}")
 # Use coordinates with library
 image = library.get_image(coords.floor, coords.room, coords.cabinet,
                          coords.shelf, coords.book, coords.page)</pre>
-                        <p class="text-light mt-2"><strong>Advanced Usage:</strong></p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light uk-margin-top"><strong>Advanced Usage:</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 from babylonian_image_library import SmartBabylonImageLibrary, ImageLibraryConfig
 
 # Create specialized universe for digital art
@@ -479,35 +387,29 @@ art_library = SmartBabylonImageLibrary(art_config)
 # Generate a series of abstract artworks
 for i in range(10):
     art_library.save_abstract_image(1, 1, 1, 1, i, 0, f"artwork_{i}.png")</pre>
-                    </div>
+
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Disclaimer</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
+                <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
+                <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/babylonian-image-library/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
+                <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/babylonian-image-library/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
 
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDisclaimer" aria-expanded="false">
-                        <i class="bi bi-exclamation-triangle me-2 text-primary"></i> Disclaimer                    </button>
-                </h2>
-                <div id="collapseDisclaimer" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
-                        <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
-                        <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/babylonian-image-library/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
-                        <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/babylonian-image-library/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
-                    </div>
                 </div>
-            </div>
+            </li>
+        </ul>
 
-        </div>
-
-        <div class="mb-4">
-            <div class="smart-small-card">
-                <div class="text-center">
-                    <h5 class="text-primary"><i class="bi bi-link-45deg me-2"></i>Author</h5>
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-text-center">
+                    <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
                     <hr>
                     <p class="text-light">
                         <i class="bi bi-person-circle text-primary"></i> Created by
-                        <a href="/profiles/smartlegionlab.html" class="text-primary text-decoration-none">Alexander Suvorov Sr.</a>
+                        <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
                     </p>
                 </div>
             </div>
@@ -552,13 +454,13 @@ for i in range(10):
 
 <div id="background-trigger" hidden></div>
 
-<script src="../css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
 <script src="../js/config.js"></script>
 <script src="../js/stats-manager.js"></script>
 <script src="../js/background-dispatcher.js"></script>
 <script src="../js/scroll-manager.js"></script>
 <script src="../js/console.js"></script>
-<script src="../js/sidebar.js"></script>
 
 </body>
 </html>

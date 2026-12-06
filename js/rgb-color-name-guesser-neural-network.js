@@ -431,24 +431,11 @@ function showToast(msg, ok) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
 }
 function openModal(id) {
-  document.getElementById(id).classList.add('open');
-  document.body.style.overflow = 'hidden';
+  UIkit.modal(document.getElementById(id)).show();
 }
 function closeModal(el) {
-  el.closest('.modal-overlay').classList.remove('open');
-  document.body.style.overflow = '';
+  UIkit.modal(el.closest('.uk-modal')).hide();
 }
-document.querySelectorAll('.modal-overlay').forEach(o =>
-  o.addEventListener('click', e => {
-    if (e.target === o) { o.classList.remove('open'); document.body.style.overflow = ''; }
-  }));
-window.addEventListener('keydown', e => {
-  if (e.key === 'Escape')
-    document.querySelectorAll('.modal-overlay.open').forEach(o => {
-      o.classList.remove('open');
-      document.body.style.overflow = '';
-    });
-});
 function rgba(r, g, b, a) {
   return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
 }

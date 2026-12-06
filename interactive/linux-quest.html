@@ -16,7 +16,7 @@
     <meta property="og:site_name" content="Smart Legion Lab">
     <meta property="og:image" content="/interactive/linux-quest.png">
     <meta name="theme-color" content="#0d1117">
-    <link href="/css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/uikit/css/uikit.min.css" rel="stylesheet">
     <link href="/css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/linux-quest.css">
@@ -57,15 +57,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light">Home</a>
             <a href="/projects.html" class="small text-light">Projects</a>
             <a href="/research.html" class="small text-light">Research</a>
@@ -82,30 +82,20 @@
         <div class="nav-progress-ball">0%</div>
     </div>
 </nav>
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">
-        <i class="bi bi-x-lg" aria-hidden="true"></i>
-    </button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/interactive.html" class="menu-item active"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li class="uk-active"><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 <div class="scroll-progress">
@@ -114,25 +104,25 @@
 <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
     <i class="bi bi-chevron-up" aria-hidden="true"></i>
 </button>
-<main class="container-fluid custom-margin-top px-lg-4">
-    <div class="container">
-        <h1 class="text-center text-primary mb-1">Linux Quest <sup class="text-warning">Terminal Quest</sup></h1>
-        <p class="text-light text-center">
+<main class="container custom-margin-top app-shell">
+    <div class="uk-container">
+        <h1 class="uk-text-center text-primary uk-margin-bottom">Linux Quest <sup class="text-warning">Terminal Quest</sup></h1>
+        <p class="text-light uk-text-center">
             An educational <strong>terminal quest</strong>: <strong>18 missions</strong> built around real Linux commands —
             whoami, ls, cat, grep, chmod, ps, sudo su, rm, reboot. Earn XP, grow your rank from
             <strong>Newbie</strong> to <strong>IT-Hero</strong>. Runs entirely in the browser.
         </p>
         <hr>
     </div>
-    <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
-        <a href="/interactive.html" class="btn btn-sm btn-outline-primary">
-            <i class="bi bi-arrow-left me-1"></i> Back
+    <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2 uk-margin-bottom">
+        <a href="/interactive.html" class="uk-button uk-button-default app-pill">
+            <i class="bi bi-arrow-left uk-margin-small-right"></i> Back
         </a>
-        <button type="button" class="btn btn-sm btn-outline-primary" onclick="openModal('helpModal')">
-            <i class="bi bi-question-circle me-1"></i> Help
+        <button type="button" class="uk-button uk-button-default app-pill" onclick="openModal('helpModal')">
+            <i class="bi bi-question-circle uk-margin-small-right"></i> Help
         </button>
-        <button type="button" class="btn btn-sm btn-outline-primary" onclick="openModal('aboutModal')">
-            <i class="bi bi-info-circle me-1"></i> About
+        <button type="button" class="uk-button uk-button-default app-pill" onclick="openModal('aboutModal')">
+            <i class="bi bi-info-circle uk-margin-small-right"></i> About
         </button>
     </div>
     <div class="linux-quest-app" id="linuxQuestApp">
@@ -183,51 +173,41 @@
             <div class="note" id="miniHint">Q - back to terminal</div>
         </div>
     </div>
-    <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="helpModalLabel">How to Play</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <ol>
-                        <li>Complete all <b class="accent">18 missions</b> by typing real Linux commands into the terminal.</li>
-                        <li>Start with <b class="accent">whoami, pwd, ls, cat README.md</b>, then explore mkdir, cd, touch, echo, grep, chmod, bash and ps.</li>
-                        <li><b class="accent">help</b> lists all commands, <b class="accent">hint</b> gives a tip for the current mission (on Hard it costs XP).</li>
-                        <li>Difficulty: <b class="accent">Easy ×1</b>, <b class="accent">Medium ×1.5</b>, <b class="accent">Hard ×2</b> XP multiplier.</li>
-                        <li>Escalate: <b class="accent">sudo su</b> (password: linux), grab the flags, delete the virus and finish with <b class="accent">sudo reboot</b>.</li>
-                        <li>On your phone: the terminal works with the on-screen keyboard — tap the line at the bottom, type a command and press <b class="accent">Enter</b>. Play in portrait.</li>
-                        <li>Bonus commands: <b class="accent">neofetch, cowsay, fortune, cmatrix, snake</b>.</li>
-                    </ol>
-                </div>
-            </div>
+    <div id="helpModal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body app-sheet">
+            <button class="uk-modal-close-default" type="button" uk-close aria-label="Close"></button>
+            <h4 class="uk-modal-title text-primary">How to Play</h4>
+            <ol>
+                <li>Complete all <b class="accent">18 missions</b> by typing real Linux commands into the terminal.</li>
+                <li>Start with <b class="accent">whoami, pwd, ls, cat README.md</b>, then explore mkdir, cd, touch, echo, grep, chmod, bash and ps.</li>
+                <li><b class="accent">help</b> lists all commands, <b class="accent">hint</b> gives a tip for the current mission (on Hard it costs XP).</li>
+                <li>Difficulty: <b class="accent">Easy ×1</b>, <b class="accent">Medium ×1.5</b>, <b class="accent">Hard ×2</b> XP multiplier.</li>
+                <li>Escalate: <b class="accent">sudo su</b> (password: linux), grab the flags, delete the virus and finish with <b class="accent">sudo reboot</b>.</li>
+                <li>On your phone: the terminal works with the on-screen keyboard — tap the line at the bottom, type a command and press <b class="accent">Enter</b>. Play in portrait.</li>
+                <li>Bonus commands: <b class="accent">neofetch, cowsay, fortune, cmatrix, snake</b>.</li>
+            </ol>
+
         </div>
     </div>
-    <div class="modal fade" id="aboutModal" tabindex="-1" aria-labelledby="aboutModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="aboutModalLabel">About</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="ab-head">
-                        <div class="ab-name">Linux Quest</div>
-                        <div class="ab-ver">version 1.0.0</div>
-                    </div>
-                    <p><b>Linux Quest</b> is an educational terminal quest with <b>18 missions</b> built around real Linux commands.</p>
-                    <p><b>Filesystem:</b> a virtual machine with /home, /etc, /opt, /tmp and /root. Commands like whoami, pwd, ls, cat, mkdir, cd, touch, echo, grep, chmod, bash, ps, sudo, rm and reboot are simulated.</p>
-                    <p><b>Progression:</b> each completed mission gives XP; ranks go from Newbie to IT-Hero. Difficulty changes the XP multiplier (Easy ×1, Medium ×1.5, Hard ×2).</p>
-                    <p><b>Goals:</b> follow the README plan, collect the flags, escalate to root, neutralize the virus and reboot. Hints are free on Easy/Medium and cost XP on Hard.</p>
-                    <p><b>Everything is real:</b> commands are parsed and executed in pure JavaScript inside a browser terminal.</p>
-                    <div class="ab-meta">
-                        <div><b>Author:</b> Alexander Suvorov</div>
-                        <div><b>License:</b> BSD 3-Clause</div>
-                        <div><b>Repository:</b> <a href="https://github.com/smartlegionlab/smartlegionlab.github.io" target="_blank" rel="noopener">github.com/smartlegionlab</a></div>
-                    </div>
-                </div>
+    <div id="aboutModal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body app-sheet">
+            <button class="uk-modal-close-default" type="button" uk-close aria-label="Close"></button>
+            <h4 class="uk-modal-title text-primary">About</h4>
+            <div class="ab-head">
+                <div class="ab-name">Linux Quest</div>
+                <div class="ab-ver">version 1.0.0</div>
             </div>
+            <p><b>Linux Quest</b> is an educational terminal quest with <b>18 missions</b> built around real Linux commands.</p>
+            <p><b>Filesystem:</b> a virtual machine with /home, /etc, /opt, /tmp and /root. Commands like whoami, pwd, ls, cat, mkdir, cd, touch, echo, grep, chmod, bash, ps, sudo, rm and reboot are simulated.</p>
+            <p><b>Progression:</b> each completed mission gives XP; ranks go from Newbie to IT-Hero. Difficulty changes the XP multiplier (Easy ×1, Medium ×1.5, Hard ×2).</p>
+            <p><b>Goals:</b> follow the README plan, collect the flags, escalate to root, neutralize the virus and reboot. Hints are free on Easy/Medium and cost XP on Hard.</p>
+            <p><b>Everything is real:</b> commands are parsed and executed in pure JavaScript inside a browser terminal.</p>
+            <div class="ab-meta">
+                <div><b>Author:</b> Alexander Suvorov</div>
+                <div><b>License:</b> BSD 3-Clause</div>
+                <div><b>Repository:</b> <a href="https://github.com/smartlegionlab/smartlegionlab.github.io" target="_blank" rel="noopener">github.com/smartlegionlab</a></div>
+            </div>
+
         </div>
     </div>
 </main>
@@ -258,13 +238,13 @@
     </div>
 </div>
 <div id="background-trigger" hidden></div>
-<script src="/css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/uikit/js/uikit.min.js"></script>
+<script src="/uikit/js/uikit-icons.min.js"></script>
 <script src="/js/config.js"></script>
 <script src="/js/stats-manager.js"></script>
 <script src="/js/background-dispatcher.js"></script>
 <script src="/js/scroll-manager.js"></script>
 <script src="/js/console.js"></script>
-<script src="/js/sidebar.js"></script>
 <script src="/js/linux-quest.js"></script>
 </body>
 </html>

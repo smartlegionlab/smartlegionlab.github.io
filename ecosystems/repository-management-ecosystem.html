@@ -20,7 +20,7 @@
     <meta name="twitter:title" content="Repository Management Ecosystem">
     <meta name="twitter:description" content="Repository Management Ecosystem: repository automation for sync, backup, and secure access across hosting platforms.">
     <meta name="theme-color" content="#0d1117">
-    <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -34,16 +34,16 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
 
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-light" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -62,34 +62,21 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">
-        <i class="bi bi-x-lg" aria-hidden="true"></i>
-    </button>
-
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item active"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li class="uk-active"><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -104,17 +91,17 @@
 <main class="container custom-margin-top">
 
     <div class="custom-margin-top">
-        <h1 class="text-center text-primary">Repository Management Ecosystem</h1>
-        <div class="d-flex justify-content-center align-items-center gap-4 my-3 flex-wrap">
-            <div class="d-flex align-items-center gap-2">
+        <h1 class="uk-text-center text-primary">Repository Management Ecosystem</h1>
+        <div class="uk-flex uk-flex-center uk-flex-middle app-gap-4 uk-margin uk-flex-wrap">
+            <div class="uk-flex uk-flex-middle app-gap-2">
                 <i class="bi bi-person-circle text-primary" style="font-size: 1.2rem;"></i>
                 <span class="text-muted small">Author:</span>
-                <a href="/profiles/smartlegionlab.html" class="text-decoration-none">
+                <a href="/profiles/smartlegionlab.html">
                     Alexander Suvorov Sr.
                 </a>
             </div>
         </div>
-        <p class="text-center text-muted">
+        <p class="uk-text-center text-muted">
             The Repository Management Ecosystem is a family of tools for automating the everyday management of source repositories,
             covering synchronization, backup, and secure access. Both graphical and command-line tools are available for the hosting platforms in use.
         </p>
@@ -122,82 +109,63 @@
 
     <hr>
 
-    <div class="accordion accordion-flush mt-4" id="ecoAccordion">
-
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button"
-                        data-bs-toggle="collapse" data-bs-target="#collapseApps"
-                        aria-expanded="false" aria-controls="collapseApps">
-                    <i class="bi bi-grid-3x3-gap-fill me-2"></i>
-                    Applications <span class="badge bg-primary ms-2">6+</span>
-                </button>
-            </h2>
-            <div id="collapseApps" class="accordion-collapse collapse" data-bs-parent="#ecoAccordion">
-                <div class="accordion-body">
-                    <div class="row">
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/smart-repository-manager-gui.html" class="fw-bold text-primary text-decoration-none">Smart Repository Manager GUI</a>
-                            <p class="small text-secondary mb-0">GitHub repository management with visual interface, multi-user support, batch operations</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/smart-repository-manager-cli.html" class="fw-bold text-primary text-decoration-none">Smart Repository Manager CLI</a>
-                            <p class="small text-secondary mb-0">GitHub repository management from command line</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/forgejo-sync-manager-gui.html" class="fw-bold text-primary text-decoration-none">Forgejo Sync Manager GUI</a>
-                            <p class="small text-secondary mb-0">Desktop GUI for batch synchronization of Forgejo repositories</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/forgejo-sync-manager-cli.html" class="fw-bold text-primary text-decoration-none">Forgejo Sync Manager CLI</a>
-                            <p class="small text-secondary mb-0">Command-line Forgejo sync tool</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/github-repos-backup-tools.html" class="fw-bold text-primary text-decoration-none">GitHub Repos Backup Tools</a>
-                            <p class="small text-secondary mb-0">Automated backup of GitHub repositories and GISTs</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/github-ssh-key.html" class="fw-bold text-primary text-decoration-none">GitHub SSH Key Manager</a>
-                            <p class="small text-secondary mb-0">Manage GitHub SSH keys from CLI</p></div>
-                        </div>
-                    </div>
-                    <p class="text-muted mt-2 small"><i class="bi bi-plus-circle"></i> Full list on <a href="/applications.html" class="text-primary">Applications page</a></p>
+    <ul class="uk-accordion" uk-accordion>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i> Applications <span class="uk-badge uk-margin-small-left">6+</span></a>
+            <div class="uk-accordion-content">
+            <div class="uk-grid-small" uk-grid>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/smart-repository-manager-gui.html" class="fw-bold text-primary">Smart Repository Manager GUI</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">GitHub repository management with visual interface, multi-user support, batch operations</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/smart-repository-manager-cli.html" class="fw-bold text-primary">Smart Repository Manager CLI</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">GitHub repository management from command line</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/forgejo-sync-manager-gui.html" class="fw-bold text-primary">Forgejo Sync Manager GUI</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Desktop GUI for batch synchronization of Forgejo repositories</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/forgejo-sync-manager-cli.html" class="fw-bold text-primary">Forgejo Sync Manager CLI</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Command-line Forgejo sync tool</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/github-repos-backup-tools.html" class="fw-bold text-primary">GitHub Repos Backup Tools</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Automated backup of GitHub repositories and GISTs</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/github-ssh-key.html" class="fw-bold text-primary">GitHub SSH Key Manager</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Manage GitHub SSH keys from CLI</p></div>
                 </div>
             </div>
-        </div>
+            <p class="text-muted uk-margin-top small"><i class="bi bi-plus-circle"></i> Full list on <a href="/applications.html" class="text-primary">Applications page</a></p>
 
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button"
-                        data-bs-toggle="collapse" data-bs-target="#collapseLibs"
-                        aria-expanded="false" aria-controls="collapseLibs">
-                    <i class="bi bi-box-seam me-2"></i>
-                    Libraries <span class="badge bg-primary ms-2">2+</span>
-                </button>
-            </h2>
-            <div id="collapseLibs" class="accordion-collapse collapse" data-bs-parent="#ecoAccordion">
-                <div class="accordion-body">
-                    <div class="row">
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/smart-repository-manager-core.html" class="fw-bold text-primary text-decoration-none">Smart Repository Manager Core</a>
-                            <p class="small text-secondary mb-0">Python library for managing Git repositories with SSH validation</p></div>
-                        </div>
-                        <div class="col-md-6 col-lg-6 mb-3">
-                            <div><a href="/projects/forgejo-sync-manager-core.html" class="fw-bold text-primary text-decoration-none">Forgejo Sync Manager Core</a>
-                            <p class="small text-secondary mb-0">Universal Python core library for Forgejo repository synchronization</p></div>
-                        </div>
-                    </div>
-                    <p class="text-muted mt-2 small"><i class="bi bi-plus-circle"></i> Full list on <a href="/libraries.html" class="text-primary">Libraries page</a></p>
+            </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-box-seam uk-margin-small-right"></i> Libraries <span class="uk-badge uk-margin-small-left">2+</span></a>
+            <div class="uk-accordion-content">
+            <div class="uk-grid-small" uk-grid>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/smart-repository-manager-core.html" class="fw-bold text-primary">Smart Repository Manager Core</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Python library for managing Git repositories with SSH validation</p></div>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
+                    <div><a href="/projects/forgejo-sync-manager-core.html" class="fw-bold text-primary">Forgejo Sync Manager Core</a>
+                    <p class="small text-secondary uk-margin-remove-bottom">Universal Python core library for Forgejo repository synchronization</p></div>
                 </div>
             </div>
-        </div>
+            <p class="text-muted uk-margin-top small"><i class="bi bi-plus-circle"></i> Full list on <a href="/libraries.html" class="text-primary">Libraries page</a></p>
 
-    </div>
+            </div>
+        </li>
+    </ul>
 
     <hr>
 
-    <div class="text-center mt-4 mb-5">
-        <a href="/ecosystems.html" class="btn btn-outline-primary btn-sm px-4">
+    <div class="uk-text-center uk-margin-top uk-margin-bottom">
+        <a href="/ecosystems.html" class="uk-button uk-button-default app-pill uk-padding-small-left uk-padding-small-right">
             <i class="bi bi-arrow-left"></i> Back to Ecosystems
         </a>
     </div>
@@ -241,13 +209,13 @@
 
 <div id="background-trigger" hidden></div>
 
-<script src="/css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/uikit/js/uikit.min.js"></script>
+<script src="/uikit/js/uikit-icons.min.js"></script>
 <script src="/js/config.js"></script>
 <script src="/js/stats-manager.js"></script>
 <script src="/js/background-dispatcher.js"></script>
 <script src="/js/scroll-manager.js"></script>
 <script src="/js/console.js"></script>
-<script src="/js/sidebar.js"></script>
 
 </body>
 </html>

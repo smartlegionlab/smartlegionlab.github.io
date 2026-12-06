@@ -15,7 +15,7 @@
     <meta property="og:url" content="https://smartlegionlab.com/interactive/logic-gates-neural-network.html">
     <meta property="og:site_name" content="Smart Legion Lab">
     <meta name="theme-color" content="#0d1117">
-    <link href="/css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/uikit/css/uikit.min.css" rel="stylesheet">
     <link href="/css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/logic-gates-neural-network.css">
@@ -63,15 +63,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light">Home</a>
             <a href="/projects.html" class="small text-light">Projects</a>
             <a href="/research.html" class="small text-light">Research</a>
@@ -88,30 +88,20 @@
         <div class="nav-progress-ball">0%</div>
     </div>
 </nav>
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">
-        <i class="bi bi-x-lg" aria-hidden="true"></i>
-    </button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/interactive.html" class="menu-item active"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li class="uk-active"><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 <div class="scroll-progress">
@@ -120,30 +110,30 @@
 <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
     <i class="bi bi-chevron-up" aria-hidden="true"></i>
 </button>
-<main class="container-fluid custom-margin-top px-lg-4">
-    <div class="container">
-        <h1 class="text-center text-primary mb-1">Boolean-Logic <sup class="text-warning">Neural Network</sup></h1>
-        <p class="text-light text-center">
+<main class="container custom-margin-top app-shell">
+    <div class="uk-container">
+        <h1 class="uk-text-center text-primary uk-margin-bottom">Boolean-Logic <sup class="text-warning">Neural Network</sup></h1>
+        <p class="text-light uk-text-center">
             Interactive machine learning. A from-scratch MLP (2 -&gt; 3 -&gt; 1) in pure JavaScript
             that learns XOR, AND, OR, NAND and XNOR live in your browser.
         </p>
         <hr>
     </div>
-    <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
-        <a href="/interactive.html" class="btn btn-sm btn-outline-primary">
-            <i class="bi bi-arrow-left me-1"></i> Back
+    <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2 uk-margin-bottom">
+        <a href="/interactive.html" class="uk-button uk-button-default app-pill">
+            <i class="bi bi-arrow-left uk-margin-small-right"></i> Back
         </a>
-        <a href="https://github.com/smartlegionlab/logic-gates-neural-network" target="_blank" rel="noopener" class="btn btn-sm btn-outline-warning">
-            <i class="bi bi-github me-1"></i> Repo
+        <a href="https://github.com/smartlegionlab/logic-gates-neural-network" target="_blank" rel="noopener" class="uk-button uk-button-default app-pill">
+            <i class="bi bi-github uk-margin-small-right"></i> Repo
         </a>
-        <a href="/projects/from-scratch-neural-networks.html" target="_blank" rel="noopener" class="btn btn-sm btn-outline-warning">
-            <i class="bi bi-box-arrow-up-right me-1"></i> Projects
+        <a href="/projects/from-scratch-neural-networks.html" target="_blank" rel="noopener" class="uk-button uk-button-default app-pill">
+            <i class="bi bi-box-arrow-up-right uk-margin-small-right"></i> Projects
         </a>
-        <button type="button" class="btn btn-sm btn-outline-primary" onclick="openModal('helpModal')">
-            <i class="bi bi-question-circle me-1"></i> Help
+        <button type="button" class="uk-button uk-button-default app-pill" onclick="openModal('helpModal')">
+            <i class="bi bi-question-circle uk-margin-small-right"></i> Help
         </button>
-        <button type="button" class="btn btn-sm btn-outline-primary" onclick="openModal('aboutModal')">
-            <i class="bi bi-info-circle me-1"></i> About
+        <button type="button" class="uk-button uk-button-default app-pill" onclick="openModal('aboutModal')">
+            <i class="bi bi-info-circle uk-margin-small-right"></i> About
         </button>
     </div>
     <div class="app-scope" id="logicApp">
@@ -167,7 +157,7 @@
                             <button type="button" class="on" onclick="setBit('b',1)">1</button>
                         </div>
                     </div>
-                    <div class="d-flex flex-wrap justify-content-center gap-2 mt-1">
+                    <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2 uk-margin-top">
                         <button type="button" class="btn btn-outline-secondary" onclick="randomTest()">🎲 Random</button>
                         <button type="button" class="btn btn-outline-secondary" onclick="testAll()">✔ Test all</button>
                     </div>
@@ -183,23 +173,23 @@
                 <div class="canvas-area">
                     <canvas id="netCanvas" width="640" height="400"></canvas>
                 </div>
-                <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+                <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2 uk-margin-top">
                     <button type="button" class="btn btn-cyan" id="trainBtn" onclick="toggleTrain()">Start Training</button>
                     <button type="button" class="btn btn-green" onclick="trainEpochs(3000)">Fast Learn → 100%</button>
                     <button type="button" class="btn btn-red" onclick="resetNetwork()">Reset</button>
                 </div>
-                <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mt-3">
+                <div class="uk-flex uk-flex-wrap uk-flex-center uk-flex-middle app-gap-2 uk-margin-top">
                     <span style="color:#aaa;font-size:13px">learning rate</span>
                     <button type="button" class="lr-btn" data-lr="0.6" onclick="setLR(0.6,this)">Med</button>
                     <button type="button" class="lr-btn" data-lr="1.0" onclick="setLR(1.0,this)">Fast</button>
                     <button type="button" class="lr-btn active" data-lr="0.3" onclick="setLR(0.3,this)">Precise</button>
                 </div>
-                <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mt-3">
+                <div class="uk-flex uk-flex-wrap uk-flex-center uk-flex-middle app-gap-2 uk-margin-top">
                     <span style="color:#aaa;font-size:13px">optimizer</span>
                     <button type="button" class="opt-btn" data-opt="adam" onclick="setOpt('adam',this)">Adam</button>
                     <button type="button" class="opt-btn active" data-opt="sgd" onclick="setOpt('sgd',this)">SGD</button>
                 </div>
-                <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mt-3">
+                <div class="uk-flex uk-flex-wrap uk-flex-center uk-flex-middle app-gap-2 uk-margin-top">
                     <span style="color:#aaa;font-size:13px">model</span>
                     <button type="button" class="btn btn-outline-secondary" onclick="exportModel()">Export</button>
                     <button type="button" class="btn btn-outline-secondary" onclick="importModel()">Import</button>
@@ -222,49 +212,39 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="helpModalLabel">How to Use</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <ol>
-                        <li>Pick a logic function: <b class="accent">XOR, AND, OR, NAND, XNOR</b> - switching resets the network, so you train it again from zero.</li>
-                        <li><b class="accent">Play:</b> flip <b>a</b> / <b>b</b> - the answer is green when right, red when wrong, with a confidence bar.</li>
-                        <li><b class="accent">🎲 Random / ✔ Test all</b> run quick checks; results flash in the toast.</li>
-                        <li>Press <b class="accent">Start Training</b> or <b class="accent">Fast Learn → 100%</b>. Training <b class="accent">auto-stops at 4/4 correct</b> and the weights freeze, so Random is always right afterwards.</li>
-                        <li>Adjust <b class="accent">learning rate</b> (Precise by default) and pick the <b class="accent">optimizer</b> (SGD by default, Adam also available). Press <b class="accent">Reset</b> or switch function to retrain.</li>
-                        <li><b class="accent">Export</b> saves the trained brain as a JSON file; <b class="accent">Import</b> loads one back - share or keep your trained models.</li>
-                    </ol>
-                    <p><b>Why XOR is special:</b> a single-layer perceptron cannot learn XOR - the two "on" corners sit diagonally, no straight line splits them. The hidden layer bends the space; watch the decision map reshape as it learns.</p>
-                </div>
-            </div>
+    <div id="helpModal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body app-sheet">
+            <button class="uk-modal-close-default" type="button" uk-close aria-label="Close"></button>
+            <h4 class="uk-modal-title text-primary">How to Use</h4>
+            <ol>
+                <li>Pick a logic function: <b class="accent">XOR, AND, OR, NAND, XNOR</b> - switching resets the network, so you train it again from zero.</li>
+                <li><b class="accent">Play:</b> flip <b>a</b> / <b>b</b> - the answer is green when right, red when wrong, with a confidence bar.</li>
+                <li><b class="accent">🎲 Random / ✔ Test all</b> run quick checks; results flash in the toast.</li>
+                <li>Press <b class="accent">Start Training</b> or <b class="accent">Fast Learn → 100%</b>. Training <b class="accent">auto-stops at 4/4 correct</b> and the weights freeze, so Random is always right afterwards.</li>
+                <li>Adjust <b class="accent">learning rate</b> (Precise by default) and pick the <b class="accent">optimizer</b> (SGD by default, Adam also available). Press <b class="accent">Reset</b> or switch function to retrain.</li>
+                <li><b class="accent">Export</b> saves the trained brain as a JSON file; <b class="accent">Import</b> loads one back - share or keep your trained models.</li>
+            </ol>
+            <p><b>Why XOR is special:</b> a single-layer perceptron cannot learn XOR - the two "on" corners sit diagonally, no straight line splits them. The hidden layer bends the space; watch the decision map reshape as it learns.</p>
+
         </div>
     </div>
-    <div class="modal fade" id="aboutModal" tabindex="-1" aria-labelledby="aboutModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="aboutModalLabel">About</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="ab-head">
-                        <div class="ab-name">Boolean-Logic Neural Network</div>
-                        <div class="ab-ver">version 1.0.0</div>
-                    </div>
-                    <p><b>Boolean-Logic Neural Network</b> is a real multilayer perceptron (MLP) written from scratch in pure JavaScript, learning classic Boolean logic with full live visualization.</p>
-                    <p><b>Architecture:</b> 2 inputs → 3 sigmoid hidden neurons → 1 sigmoid output (&gt; 0.5 = true). Trained by <b>stochastic mini-batch optimization</b> - <b>SGD with momentum (0.9)</b> (default) or <b>Adam</b>. Training <b>auto-stops at 4/4 correct</b>, and switching functions resets the network. Trained brains can be saved and loaded as JSON.</p>
-                    <p><b>Decision map:</b> every pixel feeds continuous (a, b) through the brain and colors it by output - blue = false, red = true. As it trains, the map reshapes into the correct pattern before your eyes.</p>
-                    <div class="ab-meta">
-                        <div><b>Author:</b> Alexander Suvorov</div>
-                        <div><b>License:</b> BSD 3-Clause</div>
-                        <div><b>Repository:</b> <a href="https://github.com/smartlegionlab/logic-gates-neural-network" target="_blank" rel="noopener">github.com/smartlegionlab/logic-gates-neural-network</a></div>
-                    </div>
-                </div>
+    <div id="aboutModal" uk-modal>
+        <div class="uk-modal-dialog uk-modal-body app-sheet">
+            <button class="uk-modal-close-default" type="button" uk-close aria-label="Close"></button>
+            <h4 class="uk-modal-title text-primary">About</h4>
+            <div class="ab-head">
+                <div class="ab-name">Boolean-Logic Neural Network</div>
+                <div class="ab-ver">version 1.0.0</div>
             </div>
+            <p><b>Boolean-Logic Neural Network</b> is a real multilayer perceptron (MLP) written from scratch in pure JavaScript, learning classic Boolean logic with full live visualization.</p>
+            <p><b>Architecture:</b> 2 inputs → 3 sigmoid hidden neurons → 1 sigmoid output (&gt; 0.5 = true). Trained by <b>stochastic mini-batch optimization</b> - <b>SGD with momentum (0.9)</b> (default) or <b>Adam</b>. Training <b>auto-stops at 4/4 correct</b>, and switching functions resets the network. Trained brains can be saved and loaded as JSON.</p>
+            <p><b>Decision map:</b> every pixel feeds continuous (a, b) through the brain and colors it by output - blue = false, red = true. As it trains, the map reshapes into the correct pattern before your eyes.</p>
+            <div class="ab-meta">
+                <div><b>Author:</b> Alexander Suvorov</div>
+                <div><b>License:</b> BSD 3-Clause</div>
+                <div><b>Repository:</b> <a href="https://github.com/smartlegionlab/logic-gates-neural-network" target="_blank" rel="noopener">github.com/smartlegionlab/logic-gates-neural-network</a></div>
+            </div>
+
         </div>
     </div>
 </main>
@@ -295,13 +275,13 @@
     </div>
 </div>
 <div id="background-trigger" hidden></div>
-<script src="/css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/uikit/js/uikit.min.js"></script>
+<script src="/uikit/js/uikit-icons.min.js"></script>
 <script src="/js/config.js"></script>
 <script src="/js/stats-manager.js"></script>
 <script src="/js/background-dispatcher.js"></script>
 <script src="/js/scroll-manager.js"></script>
 <script src="/js/console.js"></script>
-<script src="/js/sidebar.js"></script>
 <script src="/js/logic-gates-neural-network.js"></script>
 </body>
 </html>

@@ -24,7 +24,7 @@
     <meta name="twitter:description" content="A modern desktop task management application built with Python and PyQt5, featuring an intuitive dark theme interface, priority-based organization, and automatic data persistence.">
     <meta name="twitter:image" content="https://raw.githubusercontent.com/smartlegionlab/smart-task-manager/master/data/images/smart-task-manager.png">
     <meta name="theme-color" content="#0d1117">
-    <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -39,15 +39,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -65,28 +65,20 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item active"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -97,22 +89,22 @@
 <main class="container custom-margin-top">
 
 
-        <div class="text-center mb-4">
+        <div class="uk-text-center uk-margin-bottom">
             <h1 class="text-primary">Smart Task Manager</h1>
             <p class="text-light">Modern desktop task management application</p>
             <p class="text-light">Built with <span class="text-primary">Python and PyQt5</span>, featuring an intuitive dark theme interface, priority-based organization, and automatic data persistence.</p>
             <p class="text-light small">Version 1.3.0</p>
             <hr>
-            <div class="d-flex flex-wrap justify-content-center gap-2">
-                <a target="_blank" href="https://github.com/smartlegionlab/smart-task-manager" class="btn btn-outline-primary btn-sm">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://github.com/smartlegionlab/smart-task-manager/blob/master/LICENSE" class="btn btn-outline-success btn-sm">License <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://github.com/smartlegionlab/smart-task-manager/blob/master/DISCLAIMER.md" class="btn btn-outline-warning btn-sm">Disclaimer <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+            <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-task-manager" class="uk-button uk-button-default app-pill">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-task-manager/blob/master/LICENSE" class="uk-button uk-button-default app-pill">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-task-manager/blob/master/DISCLAIMER.md" class="uk-button uk-button-default app-pill">Disclaimer <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
             </div>
         </div>
 
 
-        <div class="mb-4">
-            <div class="smart-small-card">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
                 <p class="text-light">
                     <strong>Smart Task Manager</strong> is a feature-rich desktop application designed to help you efficiently organize and track your tasks. With a clean dark-themed interface, priority management, due date tracking, and automatic saving, it's the perfect tool for personal productivity.
                 </p>
@@ -120,12 +112,12 @@
         </div>
 
 
-        <div class="mb-4">
-            <div class="smart-small-card">
-                <div class="row g-2 justify-content-center">
-                    <div class="col-12 col-md-12 text-center">
-                        <a href="https://raw.githubusercontent.com/smartlegionlab/smart-task-manager/master/data/images/smart-task-manager.png" target="_blank" class="d-block">
-                            <img src="https://raw.githubusercontent.com/smartlegionlab/smart-task-manager/master/data/images/smart-task-manager.png" class="img-fluid rounded mx-auto d-block" alt="smart-task-manager" referrerpolicy="no-referrer">
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-grid-small uk-flex-center" uk-grid>
+                    <div class="uk-width-1-1 uk-text-center">
+                        <a href="https://raw.githubusercontent.com/smartlegionlab/smart-task-manager/master/data/images/smart-task-manager.png" target="_blank">
+                            <img src="https://raw.githubusercontent.com/smartlegionlab/smart-task-manager/master/data/images/smart-task-manager.png" class="uk-width-1-1 uk-margin-auto" alt="smart-task-manager" referrerpolicy="no-referrer">
                         </a>
                     </div>
                 </div>
@@ -133,82 +125,68 @@
         </div>
 
 
-        <div class="accordion accordion-flush mb-4" id="featuresAccordion">
+        <ul class="uk-accordion" uk-accordion>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-list-check uk-margin-small-right text-primary"></i> Features</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Task Management:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Create tasks with title, description, priority, and due date</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Edit tasks anytime with full detail modification</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>View task details in a dedicated dialog</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Delete tasks individually or clear completed tasks in bulk</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Double-click</strong> a task row or press <strong>Enter</strong> to open task details</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Priority System:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Three priority levels</strong>: High, Medium, Low</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Color-coded visual indicators</strong> for quick identification</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Task Status:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Toggle completion status with one click or <code>Space</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Visual strikethrough for completed tasks</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Overdue task highlighting (red text for overdue items)</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Data Management:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Automatic saving to <code>~/.smart_task_manager/tasks.json</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Persistent storage between sessions</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>JSON-based data format for easy backup and migration</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>JSON export to any file</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>JSON import with automatic temporary backup before overwrite</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Statistics tracking (total, completed, pending tasks)</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>User Interface:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Dark theme with modern styling</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Responsive table layout with resizable columns</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Context menu for quick actions (right-click on tasks)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Task statistics displayed in real-time</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Menu bar (File / Edit / View / Help) with keyboard shortcuts</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Status bar with live feedback</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Compact single-row filters (search + status + priority + due date + reset)</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Additional Features:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Due date calendar picker with visual date selection</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Task descriptions with word wrap</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Overdue task notifications (visual indicators)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Help documentation built into the application</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>About dialog with project information</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Keyboard shortcuts dialog</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Confirmation dialogs for destructive actions</li>
+                </ul>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFeatures" aria-expanded="false">
-                        <i class="bi bi-list-check me-2 text-primary"></i> Features
-                    </button>
-                </h2>
-                <div id="collapseFeatures" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Task Management:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Create tasks with title, description, priority, and due date</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Edit tasks anytime with full detail modification</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>View task details in a dedicated dialog</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Delete tasks individually or clear completed tasks in bulk</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Double-click</strong> a task row or press <strong>Enter</strong> to open task details</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Priority System:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Three priority levels</strong>: High, Medium, Low</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Color-coded visual indicators</strong> for quick identification</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Task Status:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Toggle completion status with one click or <code>Space</code></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Visual strikethrough for completed tasks</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Overdue task highlighting (red text for overdue items)</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Data Management:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Automatic saving to <code>~/.smart_task_manager/tasks.json</code></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Persistent storage between sessions</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>JSON-based data format for easy backup and migration</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>JSON export to any file</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>JSON import with automatic temporary backup before overwrite</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Statistics tracking (total, completed, pending tasks)</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>User Interface:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Dark theme with modern styling</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Responsive table layout with resizable columns</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Context menu for quick actions (right-click on tasks)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Task statistics displayed in real-time</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Menu bar (File / Edit / View / Help) with keyboard shortcuts</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Status bar with live feedback</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Compact single-row filters (search + status + priority + due date + reset)</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Additional Features:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Due date calendar picker with visual date selection</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Task descriptions with word wrap</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Overdue task notifications (visual indicators)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Help documentation built into the application</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>About dialog with project information</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Keyboard shortcuts dialog</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Confirmation dialogs for destructive actions</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Prerequisites:</strong> Python 3.7+, PyQt5, Git (installer only), curl (installer only)</p>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstall" aria-expanded="false">
-                        <i class="bi bi-gear me-2 text-primary"></i> Installation
-                    </button>
-                </h2>
-                <div id="collapseInstall" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Prerequisites:</strong> Python 3.7+, PyQt5, Git (installer only), curl (installer only)</p>
-
-                        <p class="text-light mt-3"><strong>Option 1 - Run from Source (no system install)</strong></p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light uk-margin-top"><strong>Option 1 - Run from Source (no system install)</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 git clone https://github.com/smartlegionlab/smart-task-manager.git
 cd smart-task-manager
 python3 -m venv venv
@@ -216,228 +194,194 @@ source venv/bin/activate
 pip install -r requirements.txt
 python app.py</pre>
 
-                        <p class="text-light mt-3"><strong>Option 2 - Install System-Wide (recommended)</strong></p>
-                        <p class="text-light small">One-command install:</p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light uk-margin-top"><strong>Option 2 - Install System-Wide (recommended)</strong></p>
+                <p class="text-light small">One-command install:</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-task-manager/master/install.sh | bash</pre>
 
-                        <p class="text-light mt-2"><strong>What the installer does:</strong></p>
-                        <ol class="text-light small">
-                            <li>Downloads the source code from GitHub.</li>
-                            <li>Installs the application to <code>~/.local/share/smart-task-manager/</code>. No root, no sudo - everything lives inside your home directory.</li>
-                            <li>Creates a dedicated Python virtual environment at <code>~/.local/share/smart-task-manager/venv/</code> and installs dependencies into it.</li>
-                            <li>Registers the app in your desktop environment by creating <code>~/.local/share/applications/smart-task-manager.desktop</code>.</li>
-                            <li>Refreshes the desktop database so the menu entry appears without a full re-login on most systems.</li>
-                        </ol>
+                <p class="text-light uk-margin-top"><strong>What the installer does:</strong></p>
+                <ol class="text-light small">
+                    <li>Downloads the source code from GitHub.</li>
+                    <li>Installs the application to <code>~/.local/share/smart-task-manager/</code>. No root, no sudo - everything lives inside your home directory.</li>
+                    <li>Creates a dedicated Python virtual environment at <code>~/.local/share/smart-task-manager/venv/</code> and installs dependencies into it.</li>
+                    <li>Registers the app in your desktop environment by creating <code>~/.local/share/applications/smart-task-manager.desktop</code>.</li>
+                    <li>Refreshes the desktop database so the menu entry appears without a full re-login on most systems.</li>
+                </ol>
 
-                        <p class="text-light mt-2"><strong>Launch after install:</strong> Application menu -> <strong>Smart Task Manager</strong></p>
+                <p class="text-light uk-margin-top"><strong>Launch after install:</strong> Application menu -> <strong>Smart Task Manager</strong></p>
 
-                        <p class="text-light mt-2"><strong>Desktop shortcut (opt-in):</strong></p>
-                        <p class="text-light small">By default, no Desktop shortcut is created. This is intentional - on GNOME (default on Ubuntu), desktop icons are hidden by default, which would make a shortcut invisible and confusing.</p>
-                        <p class="text-light small">To also create a Desktop shortcut during install, pass the <code>STM_CREATE_DESKTOP_SHORTCUT=1</code> environment variable to <strong>bash</strong> - the second command in the pipeline:</p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light uk-margin-top"><strong>Desktop shortcut (opt-in):</strong></p>
+                <p class="text-light small">By default, no Desktop shortcut is created. This is intentional - on GNOME (default on Ubuntu), desktop icons are hidden by default, which would make a shortcut invisible and confusing.</p>
+                <p class="text-light small">To also create a Desktop shortcut during install, pass the <code>STM_CREATE_DESKTOP_SHORTCUT=1</code> environment variable to <strong>bash</strong> - the second command in the pipeline:</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-task-manager/master/install.sh | STM_CREATE_DESKTOP_SHORTCUT=1 bash</pre>
-                        <p class="text-light small">Or export it first, then run the normal installer:</p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light small">Or export it first, then run the normal installer:</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 export STM_CREATE_DESKTOP_SHORTCUT=1
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-task-manager/master/install.sh | bash</pre>
-                        <p class="text-light small"><strong>Note:</strong> Writing <code>STM_CREATE_DESKTOP_SHORTCUT=1 curl ... | bash</code> does <strong>not</strong> work - in a shell pipeline, an environment variable prefix applies only to the command on the <strong>left</strong> side of the <code>|</code>. The variable never reaches <code>bash</code>, which is on the right side. Pass it to <code>bash</code> directly, or <code>export</code> it beforehand.</p>
+                <p class="text-light small"><strong>Note:</strong> Writing <code>STM_CREATE_DESKTOP_SHORTCUT=1 curl ... | bash</code> does <strong>not</strong> work - in a shell pipeline, an environment variable prefix applies only to the command on the <strong>left</strong> side of the <code>|</code>. The variable never reaches <code>bash</code>, which is on the right side. Pass it to <code>bash</code> directly, or <code>export</code> it beforehand.</p>
 
-                        <p class="text-light mt-2"><strong>Alternative - install from a cloned repo:</strong></p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light uk-margin-top"><strong>Alternative - install from a cloned repo:</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 cd smart-task-manager
 ./install.sh</pre>
 
-                        <p class="text-light mt-3"><strong>Uninstall</strong></p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light uk-margin-top"><strong>Uninstall</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-task-manager/master/uninstall.sh | bash</pre>
-                        <p class="text-light mt-2"><strong>What the uninstaller removes:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>~/.local/share/smart-task-manager/</code> - the application and its venv</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>~/.local/share/applications/smart-task-manager.desktop</code> - the menu entry</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>~/Desktop/smart-task-manager.desktop</code> - the Desktop shortcut (if present)</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>What the uninstaller never touches:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>~/.smart_task_manager/tasks.json</code> - your tasks. It is your data. Only you decide what to do with it.</li>
-                        </ul>
-                        <p class="text-light small mt-2">If you want to remove your data as well, run after uninstall:</p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <p class="text-light uk-margin-top"><strong>What the uninstaller removes:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>~/.local/share/smart-task-manager/</code> - the application and its venv</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>~/.local/share/applications/smart-task-manager.desktop</code> - the menu entry</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>~/Desktop/smart-task-manager.desktop</code> - the Desktop shortcut (if present)</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>What the uninstaller never touches:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>~/.smart_task_manager/tasks.json</code> - your tasks. It is your data. Only you decide what to do with it.</li>
+                </ul>
+                <p class="text-light small uk-margin-top">If you want to remove your data as well, run after uninstall:</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 rm -rf ~/.smart_task_manager</pre>
 
-                        <p class="text-light mt-3"><strong>Installation Paths</strong></p>
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm small">
-                                <thead>
-                                    <tr><th>Item</th><th>Path</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td>Application files</td><td><code>~/.local/share/smart-task-manager/</code></td></tr>
-                                    <tr><td>Virtual environment</td><td><code>~/.local/share/smart-task-manager/venv/</code></td></tr>
-                                    <tr><td>Application menu entry</td><td><code>~/.local/share/applications/smart-task-manager.desktop</code></td></tr>
-                                    <tr><td>Desktop shortcut (opt-in)</td><td><code>~/Desktop/smart-task-manager.desktop</code></td></tr>
-                                    <tr><td>User data (tasks)</td><td><code>~/.smart_task_manager/tasks.json</code></td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+                <p class="text-light uk-margin-top"><strong>Installation Paths</strong></p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small small">
+                        <thead>
+                            <tr><th>Item</th><th>Path</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Application files</td><td><code>~/.local/share/smart-task-manager/</code></td></tr>
+                            <tr><td>Virtual environment</td><td><code>~/.local/share/smart-task-manager/venv/</code></td></tr>
+                            <tr><td>Application menu entry</td><td><code>~/.local/share/applications/smart-task-manager.desktop</code></td></tr>
+                            <tr><td>Desktop shortcut (opt-in)</td><td><code>~/Desktop/smart-task-manager.desktop</code></td></tr>
+                            <tr><td>User data (tasks)</td><td><code>~/.smart_task_manager/tasks.json</code></td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseUsage" aria-expanded="false">
-                        <i class="bi bi-tools me-2 text-primary"></i> Usage Guide
-                    </button>
-                </h2>
-                <div id="collapseUsage" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Creating a New Task:</strong></p>
-                        <ol class="text-light small">
-                            <li>Click the <strong>"+ Add Task"</strong> button or use <strong>File -> New Task</strong> (<code>Ctrl+N</code>)</li>
-                            <li>Fill in the task details:
-                                <ul class="list-unstyled">
-                                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Title</strong> (required): Brief description of the task</li>
-                                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Description</strong> (optional): Detailed notes</li>
-                                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Priority</strong>: Select from High, Medium, or Low</li>
-                                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Due Date</strong>: Choose from the calendar picker</li>
-                                </ul>
-                            </li>
-                            <li>Click <strong>"Create Task"</strong></li>
-                        </ol>
-                        <p class="text-light mt-2"><strong>Managing Tasks:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Toggle Completion</strong>: Click the status button, or press <code>Space</code></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>View Details</strong>: Double-click the row, press <code>Enter</code>, or click "View"</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Edit Task</strong>: Click the "Edit" button, or press <code>Ctrl+E</code></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Delete Task</strong>: Click the "Delete" button, or press <code>Delete</code></li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Quick Actions (Context Menu):</strong></p>
-                        <p class="text-light small">Right-click on any task in the table to access:</p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Mark as Complete/Pending</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Edit Task</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>View Details</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Delete Task</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Bulk Operations:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Clear Completed Tasks</strong>: Click "Clear Completed" or use <strong>File -> Clear Completed</strong> (<code>Ctrl+Shift+C</code>)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Exit Confirmation</strong>: Application warns if unsaved tasks exist on exit</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Import and Export:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Export</strong>: <strong>File -> Export...</strong> (<code>Ctrl+Shift+E</code>) writes all tasks to a JSON file</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Import</strong>: <strong>File -> Import...</strong> (<code>Ctrl+I</code>) replaces the current dataset with a JSON file</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>A temporary backup of the current data file is created automatically before import</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Import is validated and rejected if the format does not match</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMenu" aria-expanded="false">
-                        <i class="bi bi-menu-button-wide me-2 text-primary"></i> Menu Bar
-                    </button>
-                </h2>
-                <div id="collapseMenu" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>File</strong>: Create Desktop Entry (<code>Ctrl+Shift+D</code>, Linux only), New Task (<code>Ctrl+N</code>), Import (<code>Ctrl+I</code>), Export (<code>Ctrl+Shift+E</code>), Clear Completed (<code>Ctrl+Shift+C</code>), Exit (<code>Ctrl+Q</code>)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Edit</strong>: Edit Selected Task (<code>Ctrl+E</code>), Delete Selected Task (<code>Delete</code>), Toggle Completion (<code>Space</code>)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>View</strong>: Focus Search (<code>Ctrl+F</code>), Refresh (<code>F5</code>), Reset Filters (<code>Ctrl+R</code>)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Help</strong>: Help (<code>F1</code>), Keyboard Shortcuts (<code>Ctrl+/</code>), About (<code>Ctrl+A</code>)</li>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-tools uk-margin-small-right text-primary"></i> Usage Guide</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Creating a New Task:</strong></p>
+                <ol class="text-light small">
+                    <li>Click the <strong>"+ Add Task"</strong> button or use <strong>File -> New Task</strong> (<code>Ctrl+N</code>)</li>
+                    <li>Fill in the task details:
+                        <ul class="uk-list">
+                            <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Title</strong> (required): Brief description of the task</li>
+                            <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Description</strong> (optional): Detailed notes</li>
+                            <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Priority</strong>: Select from High, Medium, or Low</li>
+                            <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Due Date</strong>: Choose from the calendar picker</li>
                         </ul>
-                    </div>
+                    </li>
+                    <li>Click <strong>"Create Task"</strong></li>
+                </ol>
+                <p class="text-light uk-margin-top"><strong>Managing Tasks:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Toggle Completion</strong>: Click the status button, or press <code>Space</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>View Details</strong>: Double-click the row, press <code>Enter</code>, or click "View"</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Edit Task</strong>: Click the "Edit" button, or press <code>Ctrl+E</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Delete Task</strong>: Click the "Delete" button, or press <code>Delete</code></li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Quick Actions (Context Menu):</strong></p>
+                <p class="text-light small">Right-click on any task in the table to access:</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Mark as Complete/Pending</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Edit Task</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>View Details</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Delete Task</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Bulk Operations:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Clear Completed Tasks</strong>: Click "Clear Completed" or use <strong>File -> Clear Completed</strong> (<code>Ctrl+Shift+C</code>)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Exit Confirmation</strong>: Application warns if unsaved tasks exist on exit</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Import and Export:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Export</strong>: <strong>File -> Export...</strong> (<code>Ctrl+Shift+E</code>) writes all tasks to a JSON file</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Import</strong>: <strong>File -> Import...</strong> (<code>Ctrl+I</code>) replaces the current dataset with a JSON file</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>A temporary backup of the current data file is created automatically before import</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Import is validated and rejected if the format does not match</li>
+                </ul>
+
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-menu-button-wide uk-margin-small-right text-primary"></i> Menu Bar</a>
+                <div class="uk-accordion-content">
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>File</strong>: Create Desktop Entry (<code>Ctrl+Shift+D</code>, Linux only), New Task (<code>Ctrl+N</code>), Import (<code>Ctrl+I</code>), Export (<code>Ctrl+Shift+E</code>), Clear Completed (<code>Ctrl+Shift+C</code>), Exit (<code>Ctrl+Q</code>)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Edit</strong>: Edit Selected Task (<code>Ctrl+E</code>), Delete Selected Task (<code>Delete</code>), Toggle Completion (<code>Space</code>)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>View</strong>: Focus Search (<code>Ctrl+F</code>), Refresh (<code>F5</code>), Reset Filters (<code>Ctrl+R</code>)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Help</strong>: Help (<code>F1</code>), Keyboard Shortcuts (<code>Ctrl+/</code>), About (<code>Ctrl+A</code>)</li>
+                </ul>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseShortcuts" aria-expanded="false">
-                        <i class="bi bi-keyboard me-2 text-primary"></i> Keyboard Shortcuts
-                    </button>
-                </h2>
-                <div id="collapseShortcuts" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <div class="table-responsive">
-                            <table class="table table-dark table-sm small">
-                                <thead>
-                                    <tr><th>Shortcut</th><th>Action</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><code>Ctrl+N</code></td><td>New task</td></tr>
-                                    <tr><td><code>Ctrl+I</code></td><td>Import data</td></tr>
-                                    <tr><td><code>Ctrl+Shift+E</code></td><td>Export data</td></tr>
-                                    <tr><td><code>Ctrl+Shift+D</code></td><td>Create desktop entry (Linux)</td></tr>
-                                    <tr><td><code>Ctrl+Shift+C</code></td><td>Clear completed tasks</td></tr>
-                                    <tr><td><code>Ctrl+Q</code></td><td>Exit application</td></tr>
-                                    <tr><td><code>Ctrl+E</code></td><td>Edit selected task</td></tr>
-                                    <tr><td><code>Delete</code></td><td>Delete selected task</td></tr>
-                                    <tr><td><code>Space</code></td><td>Toggle completion of selection</td></tr>
-                                    <tr><td><code>Enter</code></td><td>View details of selected task</td></tr>
-                                    <tr><td><code>Ctrl+F</code></td><td>Focus search box</td></tr>
-                                    <tr><td><code>Ctrl+R</code></td><td>Reset filters</td></tr>
-                                    <tr><td><code>F5</code></td><td>Refresh view</td></tr>
-                                    <tr><td><code>F1</code></td><td>Open help</td></tr>
-                                    <tr><td><code>Ctrl+/</code></td><td>Show keyboard shortcuts dialog</td></tr>
-                                    <tr><td><code>Ctrl+A</code></td><td>Open about dialog</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-keyboard uk-margin-small-right text-primary"></i> Keyboard Shortcuts</a>
+                <div class="uk-accordion-content">
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small small">
+                        <thead>
+                            <tr><th>Shortcut</th><th>Action</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>Ctrl+N</code></td><td>New task</td></tr>
+                            <tr><td><code>Ctrl+I</code></td><td>Import data</td></tr>
+                            <tr><td><code>Ctrl+Shift+E</code></td><td>Export data</td></tr>
+                            <tr><td><code>Ctrl+Shift+D</code></td><td>Create desktop entry (Linux)</td></tr>
+                            <tr><td><code>Ctrl+Shift+C</code></td><td>Clear completed tasks</td></tr>
+                            <tr><td><code>Ctrl+Q</code></td><td>Exit application</td></tr>
+                            <tr><td><code>Ctrl+E</code></td><td>Edit selected task</td></tr>
+                            <tr><td><code>Delete</code></td><td>Delete selected task</td></tr>
+                            <tr><td><code>Space</code></td><td>Toggle completion of selection</td></tr>
+                            <tr><td><code>Enter</code></td><td>View details of selected task</td></tr>
+                            <tr><td><code>Ctrl+F</code></td><td>Focus search box</td></tr>
+                            <tr><td><code>Ctrl+R</code></td><td>Reset filters</td></tr>
+                            <tr><td><code>F5</code></td><td>Refresh view</td></tr>
+                            <tr><td><code>F1</code></td><td>Open help</td></tr>
+                            <tr><td><code>Ctrl+/</code></td><td>Show keyboard shortcuts dialog</td></tr>
+                            <tr><td><code>Ctrl+A</code></td><td>Open about dialog</td></tr>
+                        </tbody>
+                    </table>
+                </div>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDesktop" aria-expanded="false">
-                        <i class="bi bi-ubuntu me-2 text-primary"></i> Desktop Integration (Linux)
-                    </button>
-                </h2>
-                <div id="collapseDesktop" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light small"><strong>Note:</strong> If you installed the app via <code>install.sh</code>, the application menu entry is already created automatically. The in-app option described below is useful when you run the app manually from a custom location, or when you want to add a Desktop shortcut on demand. It is also the recommended way for development: it creates a shortcut pointing to the <strong>currently running instance</strong> (your working copy), not to a copy under <code>~/.local/share/</code>.</p>
-                        <p class="text-light mt-2"><strong>Creating Application Shortcuts:</strong></p>
-                        <p class="text-light small">The application allows you to create desktop entries directly from the menu:</p>
-                        <ol class="text-light small">
-                            <li>Go to <strong>File -> Create Desktop Entry</strong> (<code>Ctrl+Shift+D</code>)</li>
-                            <li>Choose locations:
-                                <ul class="list-unstyled">
-                                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Application Menu (<code>~/.local/share/applications/</code>) - adds to system app menu</li>
-                                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Desktop (<code>~/Desktop/</code>) - creates shortcut on desktop</li>
-                                </ul>
-                            </li>
-                            <li>Click <strong>"Create Entry"</strong></li>
-                        </ol>
-                        <p class="text-light mt-2"><strong>After creation:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Application Menu</strong>: log out and back in (or restart desktop) for the entry to appear</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Desktop shortcut</strong>: may show "Unsecured Application Launcher" warning. Right-click on shortcut -> "Allow Launching" or "Trust". This is a one-time security confirmation</li>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-ubuntu uk-margin-small-right text-primary"></i> Desktop Integration (Linux)</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small"><strong>Note:</strong> If you installed the app via <code>install.sh</code>, the application menu entry is already created automatically. The in-app option described below is useful when you run the app manually from a custom location, or when you want to add a Desktop shortcut on demand. It is also the recommended way for development: it creates a shortcut pointing to the <strong>currently running instance</strong> (your working copy), not to a copy under <code>~/.local/share/</code>.</p>
+                <p class="text-light uk-margin-top"><strong>Creating Application Shortcuts:</strong></p>
+                <p class="text-light small">The application allows you to create desktop entries directly from the menu:</p>
+                <ol class="text-light small">
+                    <li>Go to <strong>File -> Create Desktop Entry</strong> (<code>Ctrl+Shift+D</code>)</li>
+                    <li>Choose locations:
+                        <ul class="uk-list">
+                            <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Application Menu (<code>~/.local/share/applications/</code>) - adds to system app menu</li>
+                            <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Desktop (<code>~/Desktop/</code>) - creates shortcut on desktop</li>
                         </ul>
-                    </div>
+                    </li>
+                    <li>Click <strong>"Create Entry"</strong></li>
+                </ol>
+                <p class="text-light uk-margin-top"><strong>After creation:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Application Menu</strong>: log out and back in (or restart desktop) for the entry to appear</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Desktop shortcut</strong>: may show "Unsecured Application Launcher" warning. Right-click on shortcut -> "Allow Launching" or "Trust". This is a one-time security confirmation</li>
+                </ul>
+
                 </div>
-            </div>
-
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseStorage" aria-expanded="false">
-                        <i class="bi bi-folder2-open me-2 text-primary"></i> Data Storage
-                    </button>
-                </h2>
-                <div id="collapseStorage" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>File Location:</strong></p>
-                        <p class="text-light small">Tasks are automatically saved to: <code>~/.smart_task_manager/tasks.json</code></p>
-                        <p class="text-light small">The folder <code>~/.smart_task_manager/</code> is created automatically on first run.</p>
-                        <p class="text-light mt-2"><strong>Data Format:</strong></p>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-folder2-open uk-margin-small-right text-primary"></i> Data Storage</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>File Location:</strong></p>
+                <p class="text-light small">Tasks are automatically saved to: <code>~/.smart_task_manager/tasks.json</code></p>
+                <p class="text-light small">The folder <code>~/.smart_task_manager/</code> is created automatically on first run.</p>
+                <p class="text-light uk-margin-top"><strong>Data Format:</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 {
   "task-uuid-here": {
     "id": "uuid-string",
@@ -449,124 +393,103 @@ rm -rf ~/.smart_task_manager</pre>
     "due_date": "2025-12-10"
   }
 }</pre>
-                        <p class="text-light mt-2"><strong>Backup & Migration:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Simply copy the <code>~/.smart_task_manager/tasks.json</code> file to back up your tasks</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Use <strong>File -> Export...</strong> to write a JSON copy anywhere</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Use <strong>File -> Import...</strong> to load a JSON file (overwrites current data, temporary backup is created automatically)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>The JSON format is human-readable and editable</li>
-                        </ul>
-                    </div>
+                <p class="text-light uk-margin-top"><strong>Backup & Migration:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Simply copy the <code>~/.smart_task_manager/tasks.json</code> file to back up your tasks</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Use <strong>File -> Export...</strong> to write a JSON copy anywhere</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Use <strong>File -> Import...</strong> to load a JSON file (overwrites current data, temporary backup is created automatically)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>The JSON format is human-readable and editable</li>
+                </ul>
+
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-cpu uk-margin-small-right text-primary"></i> Technical Details</a>
+                <div class="uk-accordion-content">
+                <p class="text-light"><strong>Architecture:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Model</strong>: <code>Task</code> class representing individual tasks</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Controller</strong>: <code>TaskManager</code> handling data persistence and operations</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Service</strong>: <code>ImportExportService</code> handling import/export with validation and backup</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>View</strong>: PyQt5-based GUI with dialog windows and table view</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Key Components:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>MainWindow</strong>: Primary application interface with menu bar, filters, task table, status bar</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>TaskInputDialog</strong>: Modal dialog for creating/editing tasks</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>TaskDisplayDialog</strong>: Modal dialog for viewing task details</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>AboutDialog</strong>: Project information dialog</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>HelpDialog</strong>: Built-in help documentation</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>ShortcutsDialog</strong>: Keyboard shortcuts reference</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>DesktopEntryDialog</strong>: Linux desktop integration</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Context Menu</strong>: Right-click menu for quick task operations</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Dependencies:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>PyQt5</strong>: GUI framework</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Python Standard Library</strong>: json, os, shutil, tempfile, uuid, datetime, typing</li>
+                </ul>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTechnical" aria-expanded="false">
-                        <i class="bi bi-cpu me-2 text-primary"></i> Technical Details
-                    </button>
-                </h2>
-                <div id="collapseTechnical" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light"><strong>Architecture:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Model</strong>: <code>Task</code> class representing individual tasks</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Controller</strong>: <code>TaskManager</code> handling data persistence and operations</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Service</strong>: <code>ImportExportService</code> handling import/export with validation and backup</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>View</strong>: PyQt5-based GUI with dialog windows and table view</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Key Components:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>MainWindow</strong>: Primary application interface with menu bar, filters, task table, status bar</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>TaskInputDialog</strong>: Modal dialog for creating/editing tasks</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>TaskDisplayDialog</strong>: Modal dialog for viewing task details</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>AboutDialog</strong>: Project information dialog</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>HelpDialog</strong>: Built-in help documentation</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>ShortcutsDialog</strong>: Keyboard shortcuts reference</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>DesktopEntryDialog</strong>: Linux desktop integration</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Context Menu</strong>: Right-click menu for quick task operations</li>
-                        </ul>
-                        <p class="text-light mt-2"><strong>Dependencies:</strong></p>
-                        <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>PyQt5</strong>: GUI framework</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Python Standard Library</strong>: json, os, shutil, tempfile, uuid, datetime, typing</li>
-                        </ul>
-                    </div>
                 </div>
-            </div>
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTroubleshooting" aria-expanded="false">
-                        <i class="bi bi-wrench me-2 text-primary"></i> Troubleshooting
-                    </button>
-                </h2>
-                <div id="collapseTroubleshooting" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <ol class="text-light small">
-                            <li class="mb-2"><strong>"ModuleNotFoundError: No module named 'PyQt5'"</strong>
-                                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-wrench uk-margin-small-right text-primary"></i> Troubleshooting</a>
+                <div class="uk-accordion-content">
+                <ol class="text-light small">
+                    <li class="uk-margin-bottom"><strong>"ModuleNotFoundError: No module named 'PyQt5'"</strong>
+                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 pip install -r requirements.txt</pre>
-                            </li>
-                            <li class="mb-2"><strong>Application won't start</strong>
-                                <ul class="list-unstyled">
-                                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Ensure Python 3.7+ is installed</li>
-                                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Check file permissions on <code>~/.smart_task_manager/tasks.json</code></li>
-                                </ul>
-                            </li>
-                            <li class="mb-2"><strong>Tasks not saving</strong>
-                                <ul class="list-unstyled">
-                                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Verify write permissions in home directory</li>
-                                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Check disk space availability</li>
-                                </ul>
-                            </li>
-                            <li class="mb-2"><strong>Import fails</strong>
-                                <ul class="list-unstyled">
-                                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>The file must be a JSON object where each value has <code>id</code> and <code>title</code></li>
-                                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Export from Smart Task Manager always passes validation</li>
-                                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>On failure, the current data file is restored from the temporary backup</li>
-                                </ul>
-                            </li>
-                            <li class="mb-2"><strong>UI elements look wrong</strong>
-                                <ul class="list-unstyled">
-                                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Ensure all dependencies are installed</li>
-                                    <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Try restarting the application</li>
-                                </ul>
-                            </li>
-                        </ol>
-                    </div>
+                    </li>
+                    <li class="uk-margin-bottom"><strong>Application won't start</strong>
+                        <ul class="uk-list">
+                            <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Ensure Python 3.7+ is installed</li>
+                            <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Check file permissions on <code>~/.smart_task_manager/tasks.json</code></li>
+                        </ul>
+                    </li>
+                    <li class="uk-margin-bottom"><strong>Tasks not saving</strong>
+                        <ul class="uk-list">
+                            <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Verify write permissions in home directory</li>
+                            <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Check disk space availability</li>
+                        </ul>
+                    </li>
+                    <li class="uk-margin-bottom"><strong>Import fails</strong>
+                        <ul class="uk-list">
+                            <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>The file must be a JSON object where each value has <code>id</code> and <code>title</code></li>
+                            <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Export from Smart Task Manager always passes validation</li>
+                            <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>On failure, the current data file is restored from the temporary backup</li>
+                        </ul>
+                    </li>
+                    <li class="uk-margin-bottom"><strong>UI elements look wrong</strong>
+                        <ul class="uk-list">
+                            <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Ensure all dependencies are installed</li>
+                            <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Try restarting the application</li>
+                        </ul>
+                    </li>
+                </ol>
+
                 </div>
-            </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Disclaimer</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
+                <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
+                <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/smart-task-manager/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
+                <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/smart-task-manager/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
 
-
-            <div class="accordion-item bg-transparent">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDisclaimer" aria-expanded="false">
-                        <i class="bi bi-exclamation-triangle me-2 text-primary"></i> Disclaimer
-                    </button>
-                </h2>
-                <div id="collapseDisclaimer" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                    <div class="accordion-body text-light">
-                        <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
-                        <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
-                        <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/smart-task-manager/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
-                        <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/smart-task-manager/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
-                    </div>
                 </div>
-            </div>
+            </li>
+        </ul>
 
-        </div>
 
-
-        <div class="mb-4">
-            <div class="smart-small-card">
-                <div class="text-center">
-                    <h5 class="text-primary"><i class="bi bi-link-45deg me-2"></i>Author</h5>
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-text-center">
+                    <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
                     <hr>
                     <p class="text-light">
                         <i class="bi bi-person-circle text-primary"></i> Created by
-                        <a href="/profiles/smartlegionlab.html" class="text-primary text-decoration-none">Alexander Suvorov Sr.</a>
+                        <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
                     </p>
                 </div>
             </div>
@@ -613,14 +536,14 @@ pip install -r requirements.txt</pre>
 
 <div id="background-trigger" hidden></div>
 
-<script src="../css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
 <script src="../js/config.js"></script>
 <script src="../js/stats-manager.js"></script>
 <script src="../js/background-dispatcher.js"></script>
 <script src="../js/scroll-manager.js"></script>
 
 <script src="../js/console.js"></script>
-<script src="../js/sidebar.js"></script>
 
 </body>
 </html>

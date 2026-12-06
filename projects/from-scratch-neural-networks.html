@@ -24,7 +24,7 @@
     <meta name="twitter:description" content="Collection hub of nine neural networks (MLPs and a GRU) implemented from scratch in pure JavaScript - train and run neural networks in the browser with live visualization.">
     <meta name="twitter:image" content="https://raw.githubusercontent.com/smartlegionlab/from-scratch-neural-networks/master/data/images/index.png">
     <meta name="theme-color" content="#0d1117">
-    <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -38,15 +38,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -64,30 +64,20 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">
-        <i class="bi bi-x-lg" aria-hidden="true"></i>
-    </button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item active"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research &amp; Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -96,29 +86,29 @@
 
 <main class="container custom-margin-top">
 
-    <div class="text-center mb-4">
+    <div class="uk-text-center uk-margin-bottom">
         <h1 class="text-primary">From-Scratch Neural Networks</h1>
         <p class="text-light">Collection of neural networks (MLPs and a GRU) implemented <span class="text-primary">from scratch in pure JavaScript</span>.</p>
         <p class="text-light">This repository is the <strong>collection hub</strong>. Each of the nine demos now lives in its <span class="text-primary">own standalone repository</span> (own releases, issues, docs and live demo), and this page links you to all of them. No frameworks, no external libraries, no runtime dependencies - train and run a neural network entirely in the browser with live visualization.</p>
         <hr>
-        <div class="d-flex flex-wrap justify-content-center gap-2">
-            <a target="_blank" href="https://github.com/smartlegionlab/from-scratch-neural-networks" class="btn btn-outline-primary btn-sm">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-            <a target="_blank" href="https://github.com/smartlegionlab/from-scratch-neural-networks/blob/master/LICENSE" class="btn btn-outline-success btn-sm">License <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-            <a href="/interactive.html" class="btn btn-outline-secondary btn-sm">All Live Demos</a>
-            <a href="/interactive/logic-gates-neural-network.html" target="_blank" class="btn btn-outline-warning btn-sm">Try Boolean Logic</a>
-            <a href="/interactive/digit-recognition-neural-network.html" target="_blank" class="btn btn-outline-warning btn-sm">Try Digit Recognition</a>
-            <a href="/interactive/x-o-recognition-neural-network.html" target="_blank" class="btn btn-outline-warning btn-sm">Try X / O</a>
-            <a href="/interactive/name-gender-classifier-neural-network.html" target="_blank" class="btn btn-outline-warning btn-sm">Try Name Classifier</a>
-            <a href="/interactive/chiptune-composer-neural-network.html" target="_blank" class="btn btn-outline-warning btn-sm">Try Chiptune</a>
-            <a href="/interactive/rgb-color-name-guesser-neural-network.html" target="_blank" class="btn btn-outline-warning btn-sm">Try RGB Color</a>
-            <a href="/interactive/morse-decoder-neural-network.html" target="_blank" class="btn btn-outline-warning btn-sm">Try Morse Decoder</a>
-            <a href="/interactive/tic-tac-toe-brain-neural-network.html" target="_blank" class="btn btn-outline-warning btn-sm">Try Tic-Tac-Toe</a>
-            <a href="/interactive/melody-generator-neural-network.html" target="_blank" class="btn btn-outline-warning btn-sm">Try Melody Generator</a>
+        <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+            <a target="_blank" href="https://github.com/smartlegionlab/from-scratch-neural-networks" class="uk-button uk-button-default app-pill">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+            <a target="_blank" href="https://github.com/smartlegionlab/from-scratch-neural-networks/blob/master/LICENSE" class="uk-button uk-button-default app-pill">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+            <a href="/interactive.html" class="uk-button uk-button-default app-pill">All Live Demos</a>
+            <a href="/interactive/logic-gates-neural-network.html" target="_blank" class="uk-button uk-button-default app-pill">Try Boolean Logic</a>
+            <a href="/interactive/digit-recognition-neural-network.html" target="_blank" class="uk-button uk-button-default app-pill">Try Digit Recognition</a>
+            <a href="/interactive/x-o-recognition-neural-network.html" target="_blank" class="uk-button uk-button-default app-pill">Try X / O</a>
+            <a href="/interactive/name-gender-classifier-neural-network.html" target="_blank" class="uk-button uk-button-default app-pill">Try Name Classifier</a>
+            <a href="/interactive/chiptune-composer-neural-network.html" target="_blank" class="uk-button uk-button-default app-pill">Try Chiptune</a>
+            <a href="/interactive/rgb-color-name-guesser-neural-network.html" target="_blank" class="uk-button uk-button-default app-pill">Try RGB Color</a>
+            <a href="/interactive/morse-decoder-neural-network.html" target="_blank" class="uk-button uk-button-default app-pill">Try Morse Decoder</a>
+            <a href="/interactive/tic-tac-toe-brain-neural-network.html" target="_blank" class="uk-button uk-button-default app-pill">Try Tic-Tac-Toe</a>
+            <a href="/interactive/melody-generator-neural-network.html" target="_blank" class="uk-button uk-button-default app-pill">Try Melody Generator</a>
         </div>
     </div>
 
-    <div class="mb-4">
-        <div class="smart-small-card">
+    <div class="uk-margin-bottom">
+        <div class="app-sheet app-sheet-pad">
             <p class="text-light">
                 <strong>from-scratch-neural-networks</strong> - a collection of nine independent applications. Each one implements a complete training pipeline by hand: the forward pass, the backward pass (backpropagation, and BPTT for the recurrent demo), and the weight updates with gradient descent. Everything runs client-side, so no server or build step is required.
             </p>
@@ -126,7 +116,7 @@
                 Each application is maintained in its own repository and described on its own project page below. All values rendered on screen correspond to the actual state of the network - the demos show, in real time, how a small network reorganizes its weights to solve a specific problem.
             </p>
             <p class="text-light small">
-                <i class="bi bi-box-arrow-up-right text-primary me-1"></i>Standalone repositories:
+                <i class="bi bi-box-arrow-up-right text-primary uk-margin-small-right"></i>Standalone repositories:
                 <a class="text-primary" href="/projects/logic-gates-neural-network.html">Boolean Logic</a> ·
                 <a class="text-primary" href="/projects/digit-recognition-neural-network.html">Digits</a> ·
                 <a class="text-primary" href="/projects/x-o-recognition-neural-network.html">X / O</a> ·
@@ -140,11 +130,11 @@
         </div>
     </div>
 
-    <div class="mb-4">
-        <div class="smart-small-card">
-            <div class="text-center mb-3"><h5 class="text-primary mb-0"><i class="bi bi-grid me-2"></i>Applications</h5></div>
-            <div class="table-responsive">
-                <table class="table table-dark table-sm">
+    <div class="uk-margin-bottom">
+        <div class="app-sheet app-sheet-pad">
+            <div class="uk-text-center uk-margin-bottom"><h5 class="text-primary uk-margin-remove-bottom"><i class="bi bi-grid uk-margin-small-right"></i>Applications</h5></div>
+            <div class="uk-overflow-auto">
+                <table class="uk-table uk-table-small">
                     <thead>
                         <tr><th>#</th><th>App</th><th>Network</th><th>Learns</th><th>Page</th><th>Demo</th><th>Repo</th></tr>
                     </thead>
@@ -161,139 +151,120 @@
                     </tbody>
                 </table>
             </div>
-            <p class="text-light small mt-2">Live demos live under <code>/interactive/</code>; the index of all demonstrations is at <a href="/interactive.html" class="text-primary">interactive.html</a>.</p>
+            <p class="text-light small uk-margin-top">Live demos live under <code>/interactive/</code>; the index of all demonstrations is at <a href="/interactive.html" class="text-primary">interactive.html</a>.</p>
         </div>
     </div>
 
-    <div class="mb-4">
-        <div class="smart-small-card">
-            <div class="row g-2 justify-content-center">
-                <div class="col-12 col-md-6 text-center">
-                    <a href="https://raw.githubusercontent.com/smartlegionlab/from-scratch-neural-networks/master/data/images/index.png" target="_blank" class="d-block">
-                        <img src="https://raw.githubusercontent.com/smartlegionlab/from-scratch-neural-networks/master/data/images/index.png" class="img-fluid rounded mx-auto d-block" alt="Main Page - gallery index.html" referrerpolicy="no-referrer">
+    <div class="uk-margin-bottom">
+        <div class="app-sheet app-sheet-pad">
+            <div class="uk-grid-small uk-flex-center" uk-grid>
+                <div class="uk-width-1-1 uk-width-1-2@m uk-text-center">
+                    <a href="https://raw.githubusercontent.com/smartlegionlab/from-scratch-neural-networks/master/data/images/index.png" target="_blank">
+                        <img src="https://raw.githubusercontent.com/smartlegionlab/from-scratch-neural-networks/master/data/images/index.png" class="uk-width-1-1 uk-margin-auto" alt="Main Page - gallery index.html" referrerpolicy="no-referrer">
                     </a>
                 </div>
-                <div class="col-12 col-md-6 text-center">
-                    <a href="https://raw.githubusercontent.com/smartlegionlab/digit-recognition-neural-network/master/data/images/digit-recognition-neural-network.png" target="_blank" class="d-block">
-                        <img src="https://raw.githubusercontent.com/smartlegionlab/digit-recognition-neural-network/master/data/images/digit-recognition-neural-network.png" class="img-fluid rounded mx-auto d-block" alt="Handwritten-Digit Recognition Neural Network" referrerpolicy="no-referrer">
+                <div class="uk-width-1-1 uk-width-1-2@m uk-text-center">
+                    <a href="https://raw.githubusercontent.com/smartlegionlab/digit-recognition-neural-network/master/data/images/digit-recognition-neural-network.png" target="_blank">
+                        <img src="https://raw.githubusercontent.com/smartlegionlab/digit-recognition-neural-network/master/data/images/digit-recognition-neural-network.png" class="uk-width-1-1 uk-margin-auto" alt="Handwritten-Digit Recognition Neural Network" referrerpolicy="no-referrer">
                     </a>
                 </div>
-                <div class="col-12 col-md-6 text-center">
-                    <a href="https://raw.githubusercontent.com/smartlegionlab/logic-gates-neural-network/master/data/images/logic-gates-neural-network.png" target="_blank" class="d-block">
-                        <img src="https://raw.githubusercontent.com/smartlegionlab/logic-gates-neural-network/master/data/images/logic-gates-neural-network.png" class="img-fluid rounded mx-auto d-block" alt="Boolean-Logic Neural Network" referrerpolicy="no-referrer">
+                <div class="uk-width-1-1 uk-width-1-2@m uk-text-center">
+                    <a href="https://raw.githubusercontent.com/smartlegionlab/logic-gates-neural-network/master/data/images/logic-gates-neural-network.png" target="_blank">
+                        <img src="https://raw.githubusercontent.com/smartlegionlab/logic-gates-neural-network/master/data/images/logic-gates-neural-network.png" class="uk-width-1-1 uk-margin-auto" alt="Boolean-Logic Neural Network" referrerpolicy="no-referrer">
                     </a>
                 </div>
-                <div class="col-12 col-md-6 text-center">
-                    <a href="https://raw.githubusercontent.com/smartlegionlab/name-gender-classifier-neural-network/master/data/images/name-gender-classifier-neural-network.png" target="_blank" class="d-block">
-                        <img src="https://raw.githubusercontent.com/smartlegionlab/name-gender-classifier-neural-network/master/data/images/name-gender-classifier-neural-network.png" class="img-fluid rounded mx-auto d-block" alt="Name Gender Classifier Neural Network" referrerpolicy="no-referrer">
+                <div class="uk-width-1-1 uk-width-1-2@m uk-text-center">
+                    <a href="https://raw.githubusercontent.com/smartlegionlab/name-gender-classifier-neural-network/master/data/images/name-gender-classifier-neural-network.png" target="_blank">
+                        <img src="https://raw.githubusercontent.com/smartlegionlab/name-gender-classifier-neural-network/master/data/images/name-gender-classifier-neural-network.png" class="uk-width-1-1 uk-margin-auto" alt="Name Gender Classifier Neural Network" referrerpolicy="no-referrer">
                     </a>
                 </div>
-                <div class="col-12 col-md-6 text-center">
-                    <a href="https://raw.githubusercontent.com/smartlegionlab/x-o-recognition-neural-network/master/data/images/x-o-recognition-neural-network.png" target="_blank" class="d-block">
-                        <img src="https://raw.githubusercontent.com/smartlegionlab/x-o-recognition-neural-network/master/data/images/x-o-recognition-neural-network.png" class="img-fluid rounded mx-auto d-block" alt="X / O Shape Recognition Neural Network" referrerpolicy="no-referrer">
+                <div class="uk-width-1-1 uk-width-1-2@m uk-text-center">
+                    <a href="https://raw.githubusercontent.com/smartlegionlab/x-o-recognition-neural-network/master/data/images/x-o-recognition-neural-network.png" target="_blank">
+                        <img src="https://raw.githubusercontent.com/smartlegionlab/x-o-recognition-neural-network/master/data/images/x-o-recognition-neural-network.png" class="uk-width-1-1 uk-margin-auto" alt="X / O Shape Recognition Neural Network" referrerpolicy="no-referrer">
                     </a>
                 </div>
-                <div class="col-12 col-md-6 text-center">
-                    <a href="https://raw.githubusercontent.com/smartlegionlab/rgb-color-name-guesser-neural-network/master/data/images/rgb-color-name-guesser-neural-network.png" target="_blank" class="d-block">
-                        <img src="https://raw.githubusercontent.com/smartlegionlab/rgb-color-name-guesser-neural-network/master/data/images/rgb-color-name-guesser-neural-network.png" class="img-fluid rounded mx-auto d-block" alt="RGB Color Name Guesser Neural Network" referrerpolicy="no-referrer">
+                <div class="uk-width-1-1 uk-width-1-2@m uk-text-center">
+                    <a href="https://raw.githubusercontent.com/smartlegionlab/rgb-color-name-guesser-neural-network/master/data/images/rgb-color-name-guesser-neural-network.png" target="_blank">
+                        <img src="https://raw.githubusercontent.com/smartlegionlab/rgb-color-name-guesser-neural-network/master/data/images/rgb-color-name-guesser-neural-network.png" class="uk-width-1-1 uk-margin-auto" alt="RGB Color Name Guesser Neural Network" referrerpolicy="no-referrer">
                     </a>
                 </div>
-                <div class="col-12 col-md-6 text-center">
-                    <a href="https://raw.githubusercontent.com/smartlegionlab/morse-decoder-neural-network/master/data/images/morse-decoder-neural-network.png" target="_blank" class="d-block">
-                        <img src="https://raw.githubusercontent.com/smartlegionlab/morse-decoder-neural-network/master/data/images/morse-decoder-neural-network.png" class="img-fluid rounded mx-auto d-block" alt="Morse Decoder Neural Network" referrerpolicy="no-referrer">
+                <div class="uk-width-1-1 uk-width-1-2@m uk-text-center">
+                    <a href="https://raw.githubusercontent.com/smartlegionlab/morse-decoder-neural-network/master/data/images/morse-decoder-neural-network.png" target="_blank">
+                        <img src="https://raw.githubusercontent.com/smartlegionlab/morse-decoder-neural-network/master/data/images/morse-decoder-neural-network.png" class="uk-width-1-1 uk-margin-auto" alt="Morse Decoder Neural Network" referrerpolicy="no-referrer">
                     </a>
                 </div>
-                <div class="col-12 col-md-6 text-center">
-                    <a href="https://raw.githubusercontent.com/smartlegionlab/tic-tac-toe-brain-neural-network/master/data/images/tic-tac-toe-brain-neural-network.png" target="_blank" class="d-block">
-                        <img src="https://raw.githubusercontent.com/smartlegionlab/tic-tac-toe-brain-neural-network/master/data/images/tic-tac-toe-brain-neural-network.png" class="img-fluid rounded mx-auto d-block" alt="Tic-Tac-Toe Brain Neural Network" referrerpolicy="no-referrer">
+                <div class="uk-width-1-1 uk-width-1-2@m uk-text-center">
+                    <a href="https://raw.githubusercontent.com/smartlegionlab/tic-tac-toe-brain-neural-network/master/data/images/tic-tac-toe-brain-neural-network.png" target="_blank">
+                        <img src="https://raw.githubusercontent.com/smartlegionlab/tic-tac-toe-brain-neural-network/master/data/images/tic-tac-toe-brain-neural-network.png" class="uk-width-1-1 uk-margin-auto" alt="Tic-Tac-Toe Brain Neural Network" referrerpolicy="no-referrer">
                     </a>
                 </div>
-                <div class="col-12 col-md-6 text-center">
-                    <a href="https://raw.githubusercontent.com/smartlegionlab/chiptune-composer-neural-network/master/data/images/chiptune-composer-neural-network.png" target="_blank" class="d-block">
-                        <img src="https://raw.githubusercontent.com/smartlegionlab/chiptune-composer-neural-network/master/data/images/chiptune-composer-neural-network.png" class="img-fluid rounded mx-auto d-block" alt="Chiptune Composer Neural Network" referrerpolicy="no-referrer">
+                <div class="uk-width-1-1 uk-width-1-2@m uk-text-center">
+                    <a href="https://raw.githubusercontent.com/smartlegionlab/chiptune-composer-neural-network/master/data/images/chiptune-composer-neural-network.png" target="_blank">
+                        <img src="https://raw.githubusercontent.com/smartlegionlab/chiptune-composer-neural-network/master/data/images/chiptune-composer-neural-network.png" class="uk-width-1-1 uk-margin-auto" alt="Chiptune Composer Neural Network" referrerpolicy="no-referrer">
                     </a>
                 </div>
-                <div class="col-12 col-md-6 text-center">
-                    <a href="https://raw.githubusercontent.com/smartlegionlab/melody-generator-neural-network/master/data/images/melody-generator-neural-network.png" target="_blank" class="d-block">
-                        <img src="https://raw.githubusercontent.com/smartlegionlab/melody-generator-neural-network/master/data/images/melody-generator-neural-network.png" class="img-fluid rounded mx-auto d-block" alt="Melody Generator Neural Network" referrerpolicy="no-referrer">
+                <div class="uk-width-1-1 uk-width-1-2@m uk-text-center">
+                    <a href="https://raw.githubusercontent.com/smartlegionlab/melody-generator-neural-network/master/data/images/melody-generator-neural-network.png" target="_blank">
+                        <img src="https://raw.githubusercontent.com/smartlegionlab/melody-generator-neural-network/master/data/images/melody-generator-neural-network.png" class="uk-width-1-1 uk-margin-auto" alt="Melody Generator Neural Network" referrerpolicy="no-referrer">
                     </a>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="accordion accordion-flush mb-4" id="featuresAccordion">
+    <ul class="uk-accordion" uk-accordion>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-list-check uk-margin-small-right text-primary"></i> Features</a>
+            <div class="uk-accordion-content">
+            <ul class="uk-list">
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Networks trained from scratch</strong> - plain JavaScript (sigmoid/tanh activations, backpropagation and BPTT, mini-batch SGD; the Boolean, RGB Color, Morse and Tic-Tac-Toe apps also offer Adam as an optimizer)</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Recurrent demo</strong> - the Melody Generator app uses a from-scratch GRU (13 → 24 → 13) trained with full Backpropagation Through Time and auto-freezes at 96% note accuracy</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Interactive input</strong> - draw, type, flip values, press a telegraph key, play a board game, and watch predictions update live</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Live visualization</strong> - neurons rendered as pulsing orbs whose brightness reflects activation; synapse lines show weight sign and magnitude; loss graphs and decision maps reflect real training dynamics</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Policy learning</strong> - the Tic-Tac-Toe app (27 → 48 → 32 → 9) learns a perfect policy from every reachable position labeled by a minimax teacher and never loses</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Multi-head output</strong> - the Chiptune app predicts both the next pitch class and a per-bar rhythm groove</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Audio</strong> - a native Web Audio API engine (no samples) for chiptune with WAV recording, synthesized telegraph key sounds (dit, dah, key click) for the Morse app, and a melody synthesizer with ADSR envelopes for the Melody Generator app</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Debug console</strong> - the Tic-Tac-Toe app logs live training diagnostics and every move with its top-3 candidates, with one-click copy</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Auto-stop at the learning target</strong> - the Boolean, RGB Color, Morse, Tic-Tac-Toe and Melody Generator apps freeze the weights the moment training reaches the target</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Model persistence</strong> - every app can export its trained weights to a JSON file and import them back</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Responsive layout</strong> - the interfaces adapt for desktop, tablet, and mobile, including touch drawing</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Built-in Help and About dialogs</strong> - in every application</li>
+            </ul>
 
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFeatures" aria-expanded="false">
-                    <i class="bi bi-list-check me-2 text-primary"></i> Features
-                </button>
-            </h2>
-            <div id="collapseFeatures" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <ul class="list-unstyled">
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Networks trained from scratch</strong> - plain JavaScript (sigmoid/tanh activations, backpropagation and BPTT, mini-batch SGD; the Boolean, RGB Color, Morse and Tic-Tac-Toe apps also offer Adam as an optimizer)</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Recurrent demo</strong> - the Melody Generator app uses a from-scratch GRU (13 → 24 → 13) trained with full Backpropagation Through Time and auto-freezes at 96% note accuracy</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Interactive input</strong> - draw, type, flip values, press a telegraph key, play a board game, and watch predictions update live</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Live visualization</strong> - neurons rendered as pulsing orbs whose brightness reflects activation; synapse lines show weight sign and magnitude; loss graphs and decision maps reflect real training dynamics</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Policy learning</strong> - the Tic-Tac-Toe app (27 → 48 → 32 → 9) learns a perfect policy from every reachable position labeled by a minimax teacher and never loses</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Multi-head output</strong> - the Chiptune app predicts both the next pitch class and a per-bar rhythm groove</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Audio</strong> - a native Web Audio API engine (no samples) for chiptune with WAV recording, synthesized telegraph key sounds (dit, dah, key click) for the Morse app, and a melody synthesizer with ADSR envelopes for the Melody Generator app</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Debug console</strong> - the Tic-Tac-Toe app logs live training diagnostics and every move with its top-3 candidates, with one-click copy</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Auto-stop at the learning target</strong> - the Boolean, RGB Color, Morse, Tic-Tac-Toe and Melody Generator apps freeze the weights the moment training reaches the target</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Model persistence</strong> - every app can export its trained weights to a JSON file and import them back</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Responsive layout</strong> - the interfaces adapt for desktop, tablet, and mobile, including touch drawing</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Built-in Help and About dialogs</strong> - in every application</li>
-                    </ul>
-                </div>
             </div>
-        </div>
-
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGettingStarted" aria-expanded="false">
-                    <i class="bi bi-rocket-takeoff me-2 text-primary"></i> Getting Started
-                </button>
-            </h2>
-            <div id="collapseGettingStarted" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <p class="text-light">Each of the nine applications is now maintained in its <strong>own standalone repository</strong> listed in the Applications table above. To run any of them, clone that repository and serve its folder over HTTP:</p>
-                    <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-rocket-takeoff uk-margin-small-right text-primary"></i> Getting Started</a>
+            <div class="uk-accordion-content">
+            <p class="text-light">Each of the nine applications is now maintained in its <strong>own standalone repository</strong> listed in the Applications table above. To run any of them, clone that repository and serve its folder over HTTP:</p>
+            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 git clone https://github.com/smartlegionlab/&lt;repo-name&gt;.git
 cd &lt;repo-name&gt;
 python -m http.server 8000</pre>
-                    <p class="text-light small">then open <code>http://localhost:8000</code>. Each app is split into an HTML file, a stylesheet (<code>css/</code>) and a script (<code>js/</code>), so <strong>opening the HTML file directly by double-click will not work</strong> - you must serve the folder over HTTP. Any static server works, for example <code>npx serve</code>, or a GitHub Pages deployment.</p>
-                    <p class="text-light small mt-2">No build step, no package manager, and no internet connection is required - everything runs 100% client-side once served.</p>
-                </div>
+            <p class="text-light small">then open <code>http://localhost:8000</code>. Each app is split into an HTML file, a stylesheet (<code>css/</code>) and a script (<code>js/</code>), so <strong>opening the HTML file directly by double-click will not work</strong> - you must serve the folder over HTTP. Any static server works, for example <code>npx serve</code>, or a GitHub Pages deployment.</p>
+            <p class="text-light small uk-margin-top">No build step, no package manager, and no internet connection is required - everything runs 100% client-side once served.</p>
+
             </div>
-        </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-award uk-margin-small-right text-primary"></i> License</a>
+            <div class="uk-accordion-content">
+            <p class="text-light small">This project is licensed under the <strong>BSD 3-Clause License</strong> - see <a href="https://github.com/smartlegionlab/from-scratch-neural-networks/blob/master/LICENSE" class="text-primary" target="_blank">LICENSE</a>.</p>
+            <p class="text-light small"><strong>Author:</strong> <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a></p>
+            <p class="text-light small"><strong>Collection:</strong> <a href="https://github.com/smartlegionlab/from-scratch-neural-networks" class="text-primary" target="_blank">github.com/smartlegionlab/from-scratch-neural-networks</a></p>
 
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLicense" aria-expanded="false">
-                    <i class="bi bi-award me-2 text-primary"></i> License
-                </button>
-            </h2>
-            <div id="collapseLicense" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <p class="text-light small">This project is licensed under the <strong>BSD 3-Clause License</strong> - see <a href="https://github.com/smartlegionlab/from-scratch-neural-networks/blob/master/LICENSE" class="text-primary" target="_blank">LICENSE</a>.</p>
-                    <p class="text-light small"><strong>Author:</strong> <a href="/profiles/smartlegionlab.html" class="text-primary text-decoration-none">Alexander Suvorov Sr.</a></p>
-                    <p class="text-light small"><strong>Collection:</strong> <a href="https://github.com/smartlegionlab/from-scratch-neural-networks" class="text-primary" target="_blank">github.com/smartlegionlab/from-scratch-neural-networks</a></p>
-                </div>
             </div>
-        </div>
+        </li>
+    </ul>
 
-    </div>
-
-    <div class="mb-4">
-        <div class="smart-small-card">
-            <div class="text-center">
-                <h5 class="text-primary"><i class="bi bi-link-45deg me-2"></i>Author</h5>
+    <div class="uk-margin-bottom">
+        <div class="app-sheet app-sheet-pad">
+            <div class="uk-text-center">
+                <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
                 <hr>
                 <p class="text-light">
                     <i class="bi bi-person-circle text-primary"></i> Created by
-                    <a href="/profiles/smartlegionlab.html" class="text-primary text-decoration-none">Alexander Suvorov Sr.</a>
+                    <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
                 </p>
             </div>
         </div>
@@ -332,13 +303,13 @@ python -m http.server 8000</pre>
 
 <div id="background-trigger" hidden></div>
 
-<script src="../css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
 <script src="../js/config.js"></script>
 <script src="../js/stats-manager.js"></script>
 <script src="../js/background-dispatcher.js"></script>
 <script src="../js/scroll-manager.js"></script>
 <script src="../js/console.js"></script>
-<script src="../js/sidebar.js"></script>
 
 </body>
 </html>

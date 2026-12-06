@@ -24,7 +24,7 @@
     <meta name="twitter:description" content="A 3 → 12-output multilayer perceptron from scratch in pure JavaScript that learns to name any RGB color across 12 classes, trained to ~100% with live confidence bars.">
     <meta name="twitter:image" content="https://raw.githubusercontent.com/smartlegionlab/rgb-color-name-guesser-neural-network/master/data/images/rgb-color-name-guesser-neural-network.png">
     <meta name="theme-color" content="#0d1117">
-    <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -38,15 +38,15 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -64,30 +64,20 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">
-        <i class="bi bi-x-lg" aria-hidden="true"></i>
-    </button>
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item active"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research &amp; Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -96,20 +86,20 @@
 
 <main class="container custom-margin-top">
 
-    <div class="text-center mb-4">
+    <div class="uk-text-center uk-margin-bottom">
         <h1 class="text-primary">RGB Color Name Guesser</h1>
         <p class="text-light"><span class="text-primary">3 → 12 classes</span> · names any RGB color</p>
         <p class="text-light">A real multilayer perceptron written <span class="text-primary">from scratch in pure JavaScript</span> that learns to name any RGB color across 12 color classes (red, orange, yellow, green, cyan, blue, purple, pink, brown, gray, black, white), trained to ~100% with live confidence bars.</p>
         <hr>
-        <div class="d-flex flex-wrap justify-content-center gap-2">
-            <a target="_blank" href="https://github.com/smartlegionlab/rgb-color-name-guesser-neural-network" class="btn btn-outline-primary btn-sm">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-            <a target="_blank" href="https://github.com/smartlegionlab/rgb-color-name-guesser-neural-network/blob/master/LICENSE" class="btn btn-outline-success btn-sm">License <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-            <a href="/interactive/rgb-color-name-guesser-neural-network.html" target="_blank" class="btn btn-outline-warning btn-sm">Try it live <i class="bi bi-play-fill ms-1"></i></a>
+        <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+            <a target="_blank" href="https://github.com/smartlegionlab/rgb-color-name-guesser-neural-network" class="uk-button uk-button-default app-pill">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+            <a target="_blank" href="https://github.com/smartlegionlab/rgb-color-name-guesser-neural-network/blob/master/LICENSE" class="uk-button uk-button-default app-pill">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+            <a href="/interactive/rgb-color-name-guesser-neural-network.html" target="_blank" class="uk-button uk-button-default app-pill">Try it live <i class="bi bi-play-fill uk-margin-small-left"></i></a>
         </div>
     </div>
 
-    <div class="mb-4">
-        <div class="smart-small-card">
+    <div class="uk-margin-bottom">
+        <div class="app-sheet app-sheet-pad">
             <p class="text-light">
                 <strong>rgb-color-name-guesser-neural-network</strong> - a standalone application that implements the full training pipeline by hand: forward pass, error backpropagation, weight updates with gradient descent. Mix R, G and B with the sliders and the network names the color with a confidence percentage.
             </p>
@@ -119,99 +109,74 @@
         </div>
     </div>
 
-    <div class="mb-4">
-        <div class="smart-small-card">
-            <div class="row g-2 justify-content-center">
-                <div class="col-12 col-md-8 text-center">
-                    <a href="https://raw.githubusercontent.com/smartlegionlab/rgb-color-name-guesser-neural-network/master/data/images/rgb-color-name-guesser-neural-network.png" target="_blank" class="d-block">
-                        <img src="https://raw.githubusercontent.com/smartlegionlab/rgb-color-name-guesser-neural-network/master/data/images/rgb-color-name-guesser-neural-network.png" class="img-fluid rounded mx-auto d-block" alt="RGB Color Name Guesser Neural Network" referrerpolicy="no-referrer">
+    <div class="uk-margin-bottom">
+        <div class="app-sheet app-sheet-pad">
+            <div class="uk-grid-small uk-flex-center" uk-grid>
+                <div class="uk-width-1-1 uk-width-2-3@m uk-text-center">
+                    <a href="https://raw.githubusercontent.com/smartlegionlab/rgb-color-name-guesser-neural-network/master/data/images/rgb-color-name-guesser-neural-network.png" target="_blank">
+                        <img src="https://raw.githubusercontent.com/smartlegionlab/rgb-color-name-guesser-neural-network/master/data/images/rgb-color-name-guesser-neural-network.png" class="uk-width-1-1 uk-margin-auto" alt="RGB Color Name Guesser Neural Network" referrerpolicy="no-referrer">
                     </a>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="accordion accordion-flush mb-4" id="featuresAccordion">
+    <ul class="uk-accordion" uk-accordion>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-list-check uk-margin-small-right text-primary"></i> Features</a>
+            <div class="uk-accordion-content">
+            <ul class="uk-list">
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Network trained from scratch</strong> - plain JavaScript (sigmoid activation, backpropagation, mini-batch SGD with momentum or Adam)</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Live prediction</strong> - move the R, G, B sliders; confidence bars show the guess per color</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Synthetic dataset</strong> - generated on load (~2,000 colors), tight clusters around prototype RGB colors; Auto-gen regenerates it</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Teach it yourself</strong> - pick a color chip and press + Save Sample</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Auto-stop</strong> - training freezes at ~100% accuracy (best-weights plateau)</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Live visualization</strong> - neuron orbs, weight synapses, a color swatch watch and per-color confidence bars</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Model persistence</strong> - export / import the trained brain as a JSON file</li>
+                <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Responsive layout</strong> - 3-column panels on desktop/landscape, single column in portrait</li>
+            </ul>
 
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFeatures" aria-expanded="false">
-                    <i class="bi bi-list-check me-2 text-primary"></i> Features
-                </button>
-            </h2>
-            <div id="collapseFeatures" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <ul class="list-unstyled">
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Network trained from scratch</strong> - plain JavaScript (sigmoid activation, backpropagation, mini-batch SGD with momentum or Adam)</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Live prediction</strong> - move the R, G, B sliders; confidence bars show the guess per color</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Synthetic dataset</strong> - generated on load (~2,000 colors), tight clusters around prototype RGB colors; Auto-gen regenerates it</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Teach it yourself</strong> - pick a color chip and press + Save Sample</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Auto-stop</strong> - training freezes at ~100% accuracy (best-weights plateau)</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Live visualization</strong> - neuron orbs, weight synapses, a color swatch watch and per-color confidence bars</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Model persistence</strong> - export / import the trained brain as a JSON file</li>
-                        <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Responsive layout</strong> - 3-column panels on desktop/landscape, single column in portrait</li>
-                    </ul>
-                </div>
             </div>
-        </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-play-circle uk-margin-small-right text-primary"></i> How to Use</a>
+            <div class="uk-accordion-content">
+            <ol class="text-light small">
+                <li class="uk-margin-bottom">The dataset is generated automatically on load (~1,900 colors across 12 classes).</li>
+                <li class="uk-margin-bottom">Move the <strong>R, G, B</strong> sliders - the network guesses the color name with a confidence percentage.</li>
+                <li class="uk-margin-bottom">Press <strong>Auto-gen</strong> to regenerate the dataset and <strong>Start Training</strong> to train.</li>
+                <li class="uk-margin-bottom">Watch the <strong>loss curve</strong> fall and the <strong>accuracy</strong> rise in panel 3.</li>
+                <li class="uk-margin-bottom">Teach the network yourself: pick a color chip below the sliders, then press <strong>+ Save Sample</strong>.</li>
+                <li class="uk-margin-bottom"><strong>Random</strong> throws a random color; try colors that sit between classes (teal, lime, navy).</li>
+                <li class="uk-margin-bottom"><strong>Export / Import</strong> saves and loads the trained brain as a JSON file.</li>
+            </ol>
 
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHow" aria-expanded="false">
-                    <i class="bi bi-play-circle me-2 text-primary"></i> How to Use
-                </button>
-            </h2>
-            <div id="collapseHow" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <ol class="text-light small">
-                        <li class="mb-1">The dataset is generated automatically on load (~1,900 colors across 12 classes).</li>
-                        <li class="mb-1">Move the <strong>R, G, B</strong> sliders - the network guesses the color name with a confidence percentage.</li>
-                        <li class="mb-1">Press <strong>Auto-gen</strong> to regenerate the dataset and <strong>Start Training</strong> to train.</li>
-                        <li class="mb-1">Watch the <strong>loss curve</strong> fall and the <strong>accuracy</strong> rise in panel 3.</li>
-                        <li class="mb-1">Teach the network yourself: pick a color chip below the sliders, then press <strong>+ Save Sample</strong>.</li>
-                        <li class="mb-1"><strong>Random</strong> throws a random color; try colors that sit between classes (teal, lime, navy).</li>
-                        <li class="mb-1"><strong>Export / Import</strong> saves and loads the trained brain as a JSON file.</li>
-                    </ol>
-                </div>
             </div>
-        </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Architecture</a>
+            <div class="uk-accordion-content">
+            <p class="text-light small">3 inputs (normalized R, G, B) → hidden neurons → 12 softmax outputs, one per color class. Loss is cross-entropy with softmax, trained by mini-batch SGD with momentum (default) or Adam. The dataset is synthetic - thousands of samples labeled by a deterministic color rule, so the classes are fuzzy but consistent - exactly what makes color naming interesting for a small network.</p>
 
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseArch" aria-expanded="false">
-                    <i class="bi bi-diagram-3 me-2 text-primary"></i> Architecture
-                </button>
-            </h2>
-            <div id="collapseArch" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <p class="text-light small">3 inputs (normalized R, G, B) → hidden neurons → 12 softmax outputs, one per color class. Loss is cross-entropy with softmax, trained by mini-batch SGD with momentum (default) or Adam. The dataset is synthetic - thousands of samples labeled by a deterministic color rule, so the classes are fuzzy but consistent - exactly what makes color naming interesting for a small network.</p>
-                </div>
             </div>
-        </div>
+        </li>
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-award uk-margin-small-right text-primary"></i> License</a>
+            <div class="uk-accordion-content">
+            <p class="text-light small">Licensed under the <strong>BSD 3-Clause License</strong> - see <a href="https://github.com/smartlegionlab/rgb-color-name-guesser-neural-network/blob/master/LICENSE" class="text-primary" target="_blank">LICENSE</a>.</p>
+            <p class="text-light small"><strong>Author:</strong> <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a></p>
+            <p class="text-light small"><strong>Repository:</strong> <a href="https://github.com/smartlegionlab/rgb-color-name-guesser-neural-network" class="text-primary" target="_blank">github.com/smartlegionlab/rgb-color-name-guesser-neural-network</a></p>
 
-        <div class="accordion-item bg-transparent">
-            <h2 class="accordion-header">
-                <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLicense" aria-expanded="false">
-                    <i class="bi bi-award me-2 text-primary"></i> License
-                </button>
-            </h2>
-            <div id="collapseLicense" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
-                <div class="accordion-body text-light">
-                    <p class="text-light small">Licensed under the <strong>BSD 3-Clause License</strong> - see <a href="https://github.com/smartlegionlab/rgb-color-name-guesser-neural-network/blob/master/LICENSE" class="text-primary" target="_blank">LICENSE</a>.</p>
-                    <p class="text-light small"><strong>Author:</strong> <a href="/profiles/smartlegionlab.html" class="text-primary text-decoration-none">Alexander Suvorov Sr.</a></p>
-                    <p class="text-light small"><strong>Repository:</strong> <a href="https://github.com/smartlegionlab/rgb-color-name-guesser-neural-network" class="text-primary" target="_blank">github.com/smartlegionlab/rgb-color-name-guesser-neural-network</a></p>
-                </div>
             </div>
-        </div>
+        </li>
+    </ul>
 
-    </div>
-
-    <div class="mb-4">
-        <div class="smart-small-card">
-            <div class="text-center mb-3"><h5 class="text-primary mb-0"><i class="bi bi-diagram-3 me-2"></i>Ecosystem</h5></div>
-            <p class="text-light small text-center">Part of the <strong>Smart Legion Lab</strong> from-scratch neural-network ecosystem - eight from-scratch MLPs in pure JavaScript with live visualization, model export/import and a responsive 3-column layout. Collection hub: <a class="text-primary" href="/projects/from-scratch-neural-networks.html">from-scratch-neural-networks</a> · index: <a class="text-primary" href="/interactive.html">interactive.html</a>.</p>
-            <div class="table-responsive">
-                <table class="table table-dark table-sm">
+    <div class="uk-margin-bottom">
+        <div class="app-sheet app-sheet-pad">
+            <div class="uk-text-center uk-margin-bottom"><h5 class="text-primary uk-margin-remove-bottom"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystem</h5></div>
+            <p class="text-light small uk-text-center">Part of the <strong>Smart Legion Lab</strong> from-scratch neural-network ecosystem - eight from-scratch MLPs in pure JavaScript with live visualization, model export/import and a responsive 3-column layout. Collection hub: <a class="text-primary" href="/projects/from-scratch-neural-networks.html">from-scratch-neural-networks</a> · index: <a class="text-primary" href="/interactive.html">interactive.html</a>.</p>
+            <div class="uk-overflow-auto">
+                <table class="uk-table uk-table-small">
                     <thead>
                         <tr><th>#</th><th>Project</th><th>Network</th><th>Learns</th><th>Page</th><th>Demo</th><th>Repo</th></tr>
                     </thead>
@@ -230,14 +195,14 @@
         </div>
     </div>
 
-    <div class="mb-4">
-        <div class="smart-small-card">
-            <div class="text-center">
-                <h5 class="text-primary"><i class="bi bi-link-45deg me-2"></i>Author</h5>
+    <div class="uk-margin-bottom">
+        <div class="app-sheet app-sheet-pad">
+            <div class="uk-text-center">
+                <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
                 <hr>
                 <p class="text-light">
                     <i class="bi bi-person-circle text-primary"></i> Created by
-                    <a href="/profiles/smartlegionlab.html" class="text-primary text-decoration-none">Alexander Suvorov Sr.</a>
+                    <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
                 </p>
             </div>
         </div>
@@ -276,13 +241,13 @@
 
 <div id="background-trigger" hidden></div>
 
-<script src="../css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
 <script src="../js/config.js"></script>
 <script src="../js/stats-manager.js"></script>
 <script src="../js/background-dispatcher.js"></script>
 <script src="../js/scroll-manager.js"></script>
 <script src="../js/console.js"></script>
-<script src="../js/sidebar.js"></script>
 
 </body>
 </html>

@@ -1049,31 +1049,13 @@ document.getElementById('sndBtn').addEventListener('click', e => {
 function openModal(id) {
     const el = document.getElementById(id);
     if (!el) return;
-    if (window.bootstrap && bootstrap.Modal) {
-        bootstrap.Modal.getOrCreateInstance(el).show();
-    } else {
-        el.classList.add('show');
-        el.style.display = 'block';
-        if (!document.getElementById('tanksModalBackdrop')) {
-            const back = document.createElement('div');
-            back.className = 'modal-backdrop fade show';
-            back.id = 'tanksModalBackdrop';
-            document.body.appendChild(back);
-        }
-    }
+    UIkit.modal(el).show();
 }
 
 function closeModal(id) {
     const el = document.getElementById(id);
     if (!el) return;
-    if (window.bootstrap && bootstrap.Modal) {
-        bootstrap.Modal.getOrCreateInstance(el).hide();
-    } else {
-        el.classList.remove('show');
-        el.style.display = '';
-        const back = document.getElementById('tanksModalBackdrop');
-        if (back) back.remove();
-    }
+    UIkit.modal(el).hide();
 }
 
 const app = document.getElementById('tanksApp');

@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://smartlegionlab.com/articles/position-candidate-hypothesis-paradigm-article.html">
     <meta name="theme-color" content="#0d1117">
-    <link href="/css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/uikit/css/uikit.min.css" rel="stylesheet">
     <link href="/css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
@@ -26,16 +26,16 @@
 <nav class="fixed-top-nav">
     <div class="nav-container">
         <div class="nav-left">
-            <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation menu">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
             <a href="/" class="nav-logo">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
 
-        <div class="d-none d-lg-flex gap-3 mx-auto main-links">
+        <div class="main-links uk-visible@m">
             <a href="/" class="small text-light" aria-label="View Home">Home</a>
             <a href="/projects.html" class="small text-light" aria-label="View Projects">Projects</a>
             <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
@@ -54,34 +54,21 @@
     </div>
 </nav>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-<div class="boot-sidebar" id="bootSidebar">
-    <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">
-        <i class="bi bi-x-lg" aria-hidden="true"></i>
-    </button>
-
-    <div class="sidebar-header">
-        <a href="/" class="nav-logo">
-            <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
-            <span class="logo-text">Smart Legion Lab</span>
-        </a>
-    </div>
-
-    <div class="sidebar-menu">
-        <a href="/" class="menu-item"><i class="bi bi-house"></i><span>Home</span></a>
-        <a href="/projects.html" class="menu-item"><i class="bi bi-code-slash"></i><span>Projects</span></a>
-        <a href="/research.html" class="menu-item"><i class="bi bi-mortarboard"></i><span>Research & Publications</span></a>
-        <a href="/ecosystems.html" class="menu-item"><i class="bi bi-diagram-3"></i><span>Ecosystems</span></a>
-        <a href="/applications.html" class="menu-item"><i class="bi bi-grid-3x3-gap-fill"></i><span>Applications</span></a>
-        <a href="/interactive.html" class="menu-item"><i class="bi bi-cpu"></i><span>Interactive</span></a>
-        <a href="/libraries.html" class="menu-item"><i class="bi bi-box-seam"></i><span>Libraries</span></a>
-        <a href="/articles.html" class="menu-item active"><i class="bi bi-newspaper"></i><span>Articles</span></a>
-        <a href="/about.html" class="menu-item"><i class="bi bi-people"></i><span>About</span></a>
-    </div>
-
-    <div class="sidebar-footer">
-        <p>© <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a></p>
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <div class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li class="uk-active"><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
     </div>
 </div>
 
@@ -95,15 +82,15 @@
 
 <main class="container custom-margin-top">
 
-        <h1 class="text-center text-primary">Position-Candidate-Hypothesis Paradigm <sup class="text-warning">Article</sup></h1>
-        <p class="text-center">
+        <h1 class="uk-text-center text-primary">Position-Candidate-Hypothesis Paradigm <sup class="text-warning">Article</sup></h1>
+        <p class="uk-text-center">
             Structural-statistical approach to NP-complete problems.
         </p>
-        <div class="d-flex justify-content-center align-items-center gap-4 my-3 flex-wrap">
-            <div class="d-flex align-items-center gap-2">
+        <div class="uk-flex uk-flex-center uk-flex-middle app-gap-4 uk-margin uk-flex-wrap">
+            <div class="uk-flex uk-flex-middle app-gap-2">
                 <i class="bi bi-person-circle text-primary" style="font-size: 1.2rem;"></i>
                 <span class="text-muted small">Author:</span>
-                <a href="/profiles/smartlegionlab.html" class="text-decoration-none">
+                <a href="/profiles/smartlegionlab.html">
                     Alexander Suvorov Sr.
                 </a>
             </div>
@@ -111,20 +98,20 @@
 
         <hr>
 
-        <div class="container text-center text-muted">
-            <div class="text-center">
-                <a href="/research/position-candidate-hypothesis-paradigm.html" class="btn btn-sm btn-outline-danger m-1">Research</a>
-                <a target="_blank" href="https://orcid.org/0009-0006-3427-9611" class="btn btn-sm btn-outline-success m-1">ORCID <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://doi.org/10.5281/zenodo.17614888" class="btn btn-sm btn-outline-warning m-1">ZENODO <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://zenodo.org/records/17614888/files/suvorov_position_candidate_hypothesis_en.pdf?download=1" class="btn btn-sm btn-outline-secondary m-1">PDF <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-                <a target="_blank" href="https://github.com/smartlegionlab/position-candidate-hypothesis-paradigm" class="btn btn-sm btn-outline-primary m-1">Github <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+        <div class="container uk-text-center text-muted">
+            <div class="uk-text-center">
+                <a href="/research/position-candidate-hypothesis-paradigm.html" class="uk-button uk-button-default app-pill uk-margin-small">Research</a>
+                <a target="_blank" href="https://orcid.org/0009-0006-3427-9611" class="uk-button uk-button-default app-pill uk-margin-small">ORCID <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://doi.org/10.5281/zenodo.17614888" class="uk-button uk-button-default app-pill uk-margin-small">ZENODO <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://zenodo.org/records/17614888/files/suvorov_position_candidate_hypothesis_en.pdf?download=1" class="uk-button uk-button-default app-pill uk-margin-small">PDF <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/position-candidate-hypothesis-paradigm" class="uk-button uk-button-default app-pill uk-margin-small">Github <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
             </div>
         </div>
 
         <h2 class="section-title">Abstract</h2>
-        <div class="pdf-viewer-section mb-5">
+        <div class="pdf-viewer-section uk-margin-bottom">
             <div class="pdf-container">
-                <div class="pdf-header d-flex justify-content-between align-items-center flex-wrap p-3" style="background: rgba(13, 110, 253, 0.05); border-radius: 12px 12px 0 0;">
+                <div class="pdf-header uk-flex uk-flex-between uk-flex-middle uk-flex-wrap uk-padding-small" style="background: rgba(13, 110, 253, 0.05); border-radius: 12px 12px 0 0;">
                     <p class="small">
                         This research paper introduces the Position-Candidate-Hypothesis (PCH) paradigm
                         as a novel theoretical approach to NP-complete problems. This work proposes a fundamental shift
@@ -137,31 +124,30 @@
             </div>
         </div>
 
-        <div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-lg-10">
-            <div class="card shadow-sm">
-                <div class="card-body p-5">
-                    <h1 class="display-5 fw-bold mb-3 text-primary">Position-Candidate-Hypothesis (PCH) Paradigm:<br><span class="fs-3 text-primary-emphasis">A Structural-Statistical Approach to NP-Complete Problems</span></h1>
+        <div class="uk-container uk-margin-top">
+            <div class="uk-grid-small uk-flex-center" uk-grid>
+                <div class="uk-width-1-1 uk-width-5-6@l">
+                    <article class="uk-article uk-article-large">
+                    <h1 class="fw-bold uk-margin-bottom text-primary">Position-Candidate-Hypothesis (PCH) Paradigm:<br><span>A Structural-Statistical Approach to NP-Complete Problems</span></h1>
 
-                    <p class="lead mb-1"><strong>Alexander Suvorov</strong></p>
-                    <p class="text-muted mb-4"><a href="https://github.com/smartlegionlab" class="text-decoration-none">https://github.com/smartlegionlab</a><br><span class="text-muted">2025</span></p>
+                    <p class="uk-text-large uk-margin-bottom"><strong>Alexander Suvorov</strong></p>
+                    <p class="text-muted uk-margin-bottom"><a href="https://github.com/smartlegionlab">https://github.com/smartlegionlab</a><br><span class="text-muted">2025</span></p>
 
-                    <div class="card bg-dark border-primary mb-4">
-                        <div class="card-body">
+                    <div class="app-sheet uk-margin-bottom">
+                        <div class="uk-card-body">
                             <h6 class="fw-bold text-primary">Abstract</h6>
-                            <p class="mb-0">This research paper introduces the Position-Candidate-Hypothesis (PCH) paradigm as a novel theoretical approach to NP-complete problems. This work proposes a fundamental shift from traditional combinatorial search to structural-statistical analysis. The research explores the decomposition of problems into three interconnected components: positions, candidates, and hypotheses, followed by statistical integration. This work presents a new perspective on computational problem-solving that emphasizes structural analysis and pattern recognition over exhaustive search methods.</p>
+                            <p class="uk-margin-remove-bottom">This research paper introduces the Position-Candidate-Hypothesis (PCH) paradigm as a novel theoretical approach to NP-complete problems. This work proposes a fundamental shift from traditional combinatorial search to structural-statistical analysis. The research explores the decomposition of problems into three interconnected components: positions, candidates, and hypotheses, followed by statistical integration. This work presents a new perspective on computational problem-solving that emphasizes structural analysis and pattern recognition over exhaustive search methods.</p>
                         </div>
                     </div>
 
                     <p><strong>Keywords:</strong> <span class="text-primary">NP-complete problems</span>, <span class="text-primary">PCH paradigm</span>, <span class="text-primary">theoretical computer science</span>, <span class="text-primary">structural analysis</span>, <span class="text-primary">computational complexity</span></p>
 
-                    <h2 class="border-bottom pb-2 mt-5 text-primary">1. Introduction</h2>
+                    <h2 class="app-border-bottom uk-padding-small-bottom uk-margin-top text-primary">1. Introduction</h2>
                     <p>NP-complete problems represent one of the most profound challenges in computational complexity theory. Traditional methodologies, predominantly based on combinatorial search and heuristic optimization, have provided valuable insights but face inherent limitations in scalability and generalizability.</p>
                     <p>This paper introduces the Position-Candidate-Hypothesis (PCH) paradigm-a theoretical approach that reconceptualizes NP-complete problems through the lens of structural-statistical analysis. Rather than focusing on improved search algorithms, PCH proposes a fundamental rethinking of how we represent and approach computational complexity.</p>
                     <p><strong>Research Context.</strong> The PCH paradigm continues a line of inquiry established in our previous work on paradigm shifts in computing. It shares the philosophical foundation of the Pointer-Based Security Paradigm, which argued for replacing data protection with architectural elimination of vulnerable data, and the Local Data Regeneration Paradigm, which proposed shifting from data transmission to synchronous state discovery. The present work applies a similar structural-philosophical approach to the domain of computational complexity and NP-complete problems.</p>
 
-                    <h2 class="border-bottom pb-2 mt-5 text-primary">2. The PCH Paradigm</h2>
+                    <h2 class="app-border-bottom uk-padding-small-bottom uk-margin-top text-primary">2. The PCH Paradigm</h2>
                     <p>The PCH paradigm is founded on a structural decomposition approach:</p>
                     <ul>
                         <li><strong>Positions</strong> represent the fixed structural elements of a solution</li>
@@ -171,15 +157,15 @@
                     </ul>
                     <p>This approach shifts the focus from permutation spaces to structured component analysis.</p>
 
-                    <h2 class="border-bottom pb-2 mt-5 text-primary">3. Core Components</h2>
+                    <h2 class="app-border-bottom uk-padding-small-bottom uk-margin-top text-primary">3. Core Components</h2>
 
-                    <h3 class="mt-4 text-primary-emphasis">3.1. Positions: The Structural Foundation</h3>
+                    <h3 class="uk-margin-top">3.1. Positions: The Structural Foundation</h3>
                     <p>Positions define the architectural structure of a solution. In any NP-complete problem of size <em>n</em>, positions represent the <em>n</em> structural slots that must be filled to constitute a complete solution. Each position carries specific constraints, relationships, and requirements that influence candidate suitability.</p>
 
-                    <h3 class="mt-4 text-primary-emphasis">3.2. Candidates: The Assignment Space</h3>
+                    <h3 class="uk-margin-top">3.2. Candidates: The Assignment Space</h3>
                     <p>Candidates represent the entities available for assignment to positions. The approach considers <em>n</em> candidates for analysis, with each candidate evaluated against position-specific criteria. Candidate assessment incorporates multidimensional metrics including compatibility, optimization potential, and constraint satisfaction.</p>
 
-                    <h3 class="mt-4 text-primary-emphasis">3.3. Hypotheses: Independent Investigation Processes</h3>
+                    <h3 class="uk-margin-top">3.3. Hypotheses: Independent Investigation Processes</h3>
                     <p>Hypotheses embody the core investigative mechanism of the PCH paradigm. For a problem of size <em>n</em>, exactly <em>n</em> hypotheses are employed, each initiating from a unique starting configuration:</p>
                     <ul>
                         <li>Hypothesis <em>h₁</em> begins with candidate <em>c₁</em></li>
@@ -189,9 +175,9 @@
                     </ul>
                     <p>Each hypothesis conducts comprehensive research across all positions, exploring candidate assignments and solution pathways independently.</p>
 
-                    <h2 class="border-bottom pb-2 mt-5 text-primary">4. Methodological Approach</h2>
+                    <h2 class="app-border-bottom uk-padding-small-bottom uk-margin-top text-primary">4. Methodological Approach</h2>
 
-                    <h3 class="mt-4 text-primary-emphasis">4.1. Parallel Investigation</h3>
+                    <h3 class="uk-margin-top">4.1. Parallel Investigation</h3>
                     <p>The PCH approach enables simultaneous multi-hypothesis investigation:</p>
                     <ul>
                         <li>All <em>n</em> hypotheses execute concurrently</li>
@@ -201,7 +187,7 @@
                     </ul>
                     <p>This natural parallelism makes the approach particularly suitable for emerging computational architectures, including quantum and massively parallel systems.</p>
 
-                    <h3 class="mt-4 text-primary-emphasis">4.2. Structural Analysis</h3>
+                    <h3 class="uk-margin-top">4.2. Structural Analysis</h3>
                     <p>Unlike traditional approaches that traverse permutation spaces, PCH focuses on:</p>
                     <ul>
                         <li>Position-candidate compatibility analysis</li>
@@ -210,7 +196,7 @@
                         <li>Pattern emergence across hypotheses</li>
                     </ul>
 
-                    <h3 class="mt-4 text-primary-emphasis">4.3. Statistical Synthesis</h3>
+                    <h3 class="uk-margin-top">4.3. Statistical Synthesis</h3>
                     <p>After hypothesis completion, statistical methods integrate findings:</p>
                     <ul>
                         <li>Consensus pattern identification</li>
@@ -219,9 +205,9 @@
                         <li>Optimal solution derivation</li>
                     </ul>
 
-                    <h2 class="border-bottom pb-2 mt-5 text-primary">5. Theoretical Foundations</h2>
+                    <h2 class="app-border-bottom uk-padding-small-bottom uk-margin-top text-primary">5. Theoretical Foundations</h2>
 
-                    <h3 class="mt-4 text-primary-emphasis">5.1. Philosophical Shift</h3>
+                    <h3 class="uk-margin-top">5.1. Philosophical Shift</h3>
                     <p>PCH represents a paradigmatic shift in computational thinking:</p>
                     <ul>
                         <li><strong>From search to structure</strong> - Emphasizing architectural analysis over combinatorial traversal</li>
@@ -230,7 +216,7 @@
                         <li><strong>From black-box to interpretable</strong> - Providing transparent solution derivation</li>
                     </ul>
 
-                    <h3 class="mt-4 text-primary-emphasis">5.2. Cognitive Alignment</h3>
+                    <h3 class="uk-margin-top">5.2. Cognitive Alignment</h3>
                     <p>The PCH approach aligns with human problem-solving approaches:</p>
                     <ul>
                         <li>Multiple hypothesis testing in scientific discovery</li>
@@ -239,33 +225,33 @@
                         <li>Pattern recognition over exhaustive enumeration</li>
                     </ul>
 
-                    <h2 class="border-bottom pb-2 mt-5 text-primary">6. Application Spectrum</h2>
+                    <h2 class="app-border-bottom uk-padding-small-bottom uk-margin-top text-primary">6. Application Spectrum</h2>
                     <p>The PCH paradigm offers a unified approach to diverse NP-complete problems:</p>
 
-                    <h3 class="mt-4 text-primary-emphasis">6.1. Traveling Salesman Problem</h3>
+                    <h3 class="uk-margin-top">6.1. Traveling Salesman Problem</h3>
                     <ul>
                         <li><strong>Positions:</strong> Cities in the travel sequence</li>
                         <li><strong>Candidates:</strong> Cities available for each position</li>
                         <li><strong>Hypotheses:</strong> Different starting city investigations</li>
                     </ul>
 
-                    <h3 class="mt-4 text-primary-emphasis">6.2. Boolean Satisfiability</h3>
+                    <h3 class="uk-margin-top">6.2. Boolean Satisfiability</h3>
                     <ul>
                         <li><strong>Positions:</strong> Variable assignments in the formula</li>
                         <li><strong>Candidates:</strong> Truth value assignments</li>
                         <li><strong>Hypotheses:</strong> Different initial assignment strategies</li>
                     </ul>
 
-                    <h3 class="mt-4 text-primary-emphasis">6.3. Graph Coloring</h3>
+                    <h3 class="uk-margin-top">6.3. Graph Coloring</h3>
                     <ul>
                         <li><strong>Positions:</strong> Vertices to be colored</li>
                         <li><strong>Candidates:</strong> Available colors</li>
                         <li><strong>Hypotheses:</strong> Various initial coloring approaches</li>
                     </ul>
 
-                    <h2 class="border-bottom pb-2 mt-5 text-primary">7. Research Implications</h2>
+                    <h2 class="app-border-bottom uk-padding-small-bottom uk-margin-top text-primary">7. Research Implications</h2>
 
-                    <h3 class="mt-4 text-primary-emphasis">7.1. Theoretical Contributions</h3>
+                    <h3 class="uk-margin-top">7.1. Theoretical Contributions</h3>
                     <ul>
                         <li>Novel problem decomposition methodology</li>
                         <li>Unified approach for NP-complete analysis</li>
@@ -273,7 +259,7 @@
                         <li>Parallel investigation paradigm</li>
                     </ul>
 
-                    <h3 class="mt-4 text-primary-emphasis">7.2. Practical Potential</h3>
+                    <h3 class="uk-margin-top">7.2. Practical Potential</h3>
                     <ul>
                         <li>Natural parallelization capabilities</li>
                         <li>Interpretable solution processes</li>
@@ -281,7 +267,7 @@
                         <li>Cross-problem methodology transfer</li>
                     </ul>
 
-                    <h2 class="border-bottom pb-2 mt-5 text-primary">8. Conclusion and Future Directions</h2>
+                    <h2 class="app-border-bottom uk-padding-small-bottom uk-margin-top text-primary">8. Conclusion and Future Directions</h2>
                     <p>The Position-Candidate-Hypothesis paradigm represents a significant theoretical contribution to computational complexity theory. By shifting focus from combinatorial search to structural-statistical analysis, PCH opens new avenues for understanding and approaching NP-complete problems.</p>
                     <p>Future research directions include:</p>
                     <ul>
@@ -293,27 +279,26 @@
                     </ul>
                     <p>The PCH paradigm demonstrates that fundamental advances in computational problem-solving may emerge not from faster search methods, but from reconceptualizing the very nature of the problems we seek to solve.</p>
 
-                    <h2 class="border-bottom pb-2 mt-5 text-primary">Research Perspective</h2>
+                    <h2 class="app-border-bottom uk-padding-small-bottom uk-margin-top text-primary">Research Perspective</h2>
                     <p>This paper presents a theoretical perspective for conceptualizing NP-complete problems. The PCH paradigm represents a philosophical and methodological approach rather than a specific algorithm implementation. The value of this work lies in its potential to stimulate new ways of thinking about computational complexity and problem-solving strategies.</p>
 
-                    <h2 class="border-bottom pb-2 mt-5 text-primary">References</h2>
-                    <ol class="list-unstyled">
-                        <li class="mb-2">[1] Cook, S. (1971). The complexity of theorem-proving procedures</li>
-                        <li class="mb-2">[2] Karp, R. M. (1972). Reducibility among combinatorial problems</li>
-                        <li class="mb-2">[3] Garey, M. R., Johnson, D. S. (1979). Computers and Intractability: A Guide to the Theory of NP-Completeness</li>
-                        <li class="mb-2">[4] Suvorov, A. (2025). The Pointer-Based Security Paradigm: Architectural Shift from Data Protection to Data Non-Existence. Zenodo. <a href="https://doi.org/10.5281/zenodo.17204738" class="text-decoration-none">https://doi.org/10.5281/zenodo.17204738</a></li>
-                        <li class="mb-2">[5] Suvorov, A. (2025). The Local Data Regeneration Paradigm: Ontological Shift from Data Transmission to Synchronous State Discovery. Zenodo. <a href="https://doi.org/10.5281/zenodo.17264327" class="text-decoration-none">https://doi.org/10.5281/zenodo.17264327</a></li>
+                    <h2 class="app-border-bottom uk-padding-small-bottom uk-margin-top text-primary">References</h2>
+                    <ol class="uk-list">
+                        <li class="uk-margin-bottom">[1] Cook, S. (1971). The complexity of theorem-proving procedures</li>
+                        <li class="uk-margin-bottom">[2] Karp, R. M. (1972). Reducibility among combinatorial problems</li>
+                        <li class="uk-margin-bottom">[3] Garey, M. R., Johnson, D. S. (1979). Computers and Intractability: A Guide to the Theory of NP-Completeness</li>
+                        <li class="uk-margin-bottom">[4] Suvorov, A. (2025). The Pointer-Based Security Paradigm: Architectural Shift from Data Protection to Data Non-Existence. Zenodo. <a href="https://doi.org/10.5281/zenodo.17204738">https://doi.org/10.5281/zenodo.17204738</a></li>
+                        <li class="uk-margin-bottom">[5] Suvorov, A. (2025). The Local Data Regeneration Paradigm: Ontological Shift from Data Transmission to Synchronous State Discovery. Zenodo. <a href="https://doi.org/10.5281/zenodo.17264327">https://doi.org/10.5281/zenodo.17264327</a></li>
                     </ol>
+                    </article>
                 </div>
             </div>
         </div>
-    </div>
-</div>
 
         <hr>
 
-        <div class="text-center mt-4 mb-5">
-            <a href="/articles.html" class="btn btn-outline-primary btn-sm px-4">
+        <div class="uk-text-center uk-margin-top uk-margin-bottom">
+            <a href="/articles.html" class="uk-button uk-button-default app-pill uk-padding-small-left uk-padding-small-right">
                 <i class="bi bi-arrow-left"></i> Back to Articles
             </a>
         </div>
@@ -357,13 +342,13 @@
 
 <div id="background-trigger" hidden></div>
 
-<script src="/css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/uikit/js/uikit.min.js"></script>
+<script src="/uikit/js/uikit-icons.min.js"></script>
 <script src="/js/config.js"></script>
 <script src="/js/stats-manager.js"></script>
 <script src="/js/background-dispatcher.js"></script>
 <script src="/js/scroll-manager.js"></script>
 <script src="/js/console.js"></script>
-<script src="/js/sidebar.js"></script>
 
 </body>
 </html>

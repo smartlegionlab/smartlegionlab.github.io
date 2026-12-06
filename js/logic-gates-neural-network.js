@@ -518,7 +518,7 @@ function stats() {
     'Current: ' + curr.toFixed(4) + ' | Best: ' + (bestLoss === Infinity ? '-' : bestLoss.toFixed(4));
 }
 function openModal(id) {
-  bootstrap.Modal.getOrCreateInstance(document.getElementById(id)).show();
+  UIkit.modal(document.getElementById(id)).show();
 }
 function loop() {
   anim = performance.now() / 1000;
