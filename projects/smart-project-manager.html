@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Project Manager · Alexander Suvorov Sr.</title>
-    <meta name="description" content="Smart Project Manager - Desktop application for comprehensive project and task management. Built with Python and PyQt5. Hierarchical system for organizing projects, tasks, and subtasks with automatic progress tracking and search.">
+    <meta name="description" content="Smart Project Manager - desktop application for project and task management. Projects, tasks, subtasks and ideas, progress tracking, search, JSON import and export, Markdown export. Python 3 and PyQt5.">
     <meta name="author" content="Alexander Suvorov Sr.">
     <meta name="copyright" content="Smart Legion Lab">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://smartlegionlab.com/projects/smart-project-manager.html">
     <link rel="author" href="https://github.com/smartlegionlab">
     <meta property="og:title" content="Smart Project Manager · Alexander Suvorov Sr.">
-    <meta property="og:description" content="Desktop application for comprehensive project and task management. Hierarchical system for organizing projects, tasks, and subtasks with automatic progress tracking and search.">
+    <meta property="og:description" content="Desktop application for project and task management. Projects, tasks, subtasks and ideas, progress tracking, search, JSON import and export. Python 3 and PyQt5.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://smartlegionlab.com/projects/smart-project-manager.html">
     <meta property="og:site_name" content="Smart Legion Lab">
@@ -21,7 +21,7 @@
     <meta property="og:image:alt" content="Smart Project Manager">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Smart Project Manager · Alexander Suvorov Sr.">
-    <meta name="twitter:description" content="Desktop application for comprehensive project and task management. Hierarchical system with automatic progress tracking and search.">
+    <meta name="twitter:description" content="Desktop application for project and task management with ideas, progress tracking, search and JSON export.">
     <meta name="twitter:image" content="https://raw.githubusercontent.com/smartlegionlab/smart-project-manager/master/data/images/smart-project-manager.png">
     <meta name="theme-color" content="#0d1117">
     <link href="../css/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -99,8 +99,8 @@
 
         <div class="text-center mb-4">
             <h1 class="text-primary">Smart Project Manager</h1>
-            <p class="text-light">Desktop application for comprehensive project and task management</p>
-            <p class="text-light">Hierarchical system for organizing projects, tasks, and subtasks with <span class="text-primary">automatic progress tracking</span> and a dark-themed user interface.</p>
+            <p class="text-light">Desktop application for project and task management</p>
+            <p class="text-light">Projects contain tasks, tasks contain subtasks, ideas are standalone notes. Progress is computed from <span class="text-primary">completed tasks and subtasks</span>. Data stays on the local machine.</p>
             <hr>
             <div class="d-flex flex-wrap justify-content-center gap-2">
                 <a target="_blank" href="https://github.com/smartlegionlab/smart-project-manager" class="btn btn-outline-primary btn-sm">GitHub <i class="bi bi-box-arrow-up-right ms-1"></i></a>
@@ -114,10 +114,10 @@
         <div class="mb-4">
             <div class="smart-small-card">
                 <p class="text-light">
-                    <strong>Smart Project Manager</strong> - desktop application for comprehensive project and task management, built with Python and PyQt5.
+                    <strong>Smart Project Manager</strong> - desktop application written in Python 3 with PyQt5.
                 </p>
                 <p class="text-light">
-                    Provides a hierarchical system for organizing projects, tasks, and subtasks, featuring automatic progress tracking and a dark-themed user interface.
+                    Projects contain tasks, tasks contain subtasks. Ideas are standalone notes with text and a creation date. Data is stored locally in a single JSON file. The build supports search in every pane, project progress tracking, JSON import and export, and Markdown export of a single project.
                 </p>
             </div>
         </div>
@@ -147,19 +147,21 @@
                 </h2>
                 <div id="collapseFeatures" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
                     <div class="accordion-body text-light">
-                        <p class="text-light"><strong>1. Three-Pane Splitter Workspace</strong></p>
+                        <p class="text-light"><strong>1. Splitter Workspace</strong></p>
                         <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Left pane: project list</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Left pane: project list on top, ideas list below, separated by a vertical splitter</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Both left lists have a header counter, a search box and a context menu</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Top-right: project card with status, counters, author and overall progress</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Bottom-right, two panes side by side: task list and the selected task with its subtasks</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Splitter handles are resizable; panes never collapse completely</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Each pane has a strict uppercase label (<code>PROJECTS</code>, <code>PROJECT</code>, <code>TASKS</code>, <code>TASK</code>, <code>SUBTASKS</code>) with a live counter in parentheses</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Splitter handles are draggable; panes never collapse completely</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Each pane has a strict uppercase label (<code>PROJECTS</code>, <code>IDEAS</code>, <code>PROJECT</code>, <code>TASKS</code>, <code>TASK</code>, <code>SUBTASKS</code>) with a live counter in parentheses</li>
                         </ul>
                         <p class="text-light mt-2"><strong>2. Search</strong></p>
                         <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Dedicated search box in the <code>PROJECTS</code> pane, filters by project name and description</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Dedicated search box in the <code>TASKS</code> pane, filters by task title and description</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Dedicated search box in the <code>SUBTASKS</code> pane, filters by subtask title</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Search box in the <code>PROJECTS</code> pane, filters by project name and description</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Search box in the <code>IDEAS</code> pane, filters by idea text</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Search box in the <code>TASKS</code> pane, filters by task title and description</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Search box in the <code>SUBTASKS</code> pane, filters by subtask title</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Case-insensitive, substring matching, built-in clear button</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Searches are independent of each other</li>
                         </ul>
@@ -168,6 +170,7 @@
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Projects are ordered by creation time, oldest first</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Tasks inside a project are ordered by creation time, oldest first</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Subtasks inside a task are ordered by creation time, oldest first</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Ideas are ordered by creation time, newest first</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Manual ordering is not supported</li>
                         </ul>
                         <p class="text-light mt-2"><strong>4. Project Management</strong></p>
@@ -185,7 +188,7 @@
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Create, edit and delete tasks</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Task title limited to 100 characters and description to 2000 characters, with live counters</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Task completion is manual: toggle the task yourself, subtask completion does not auto-complete the parent</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Clear completed tasks with the <code>Clear Completed (N)</code> button in the TASKS pane</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Clear completed tasks with the <code>Clear Completed (N)</code> button in the TASKS pane after confirmation</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Toggle completion, edit and delete directly from the task list context menu or the task header</li>
                         </ul>
                         <p class="text-light mt-2"><strong>6. Subtasks</strong></p>
@@ -196,34 +199,44 @@
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Create, edit and delete subtasks</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Subtask completion does not change the parent task status</li>
                         </ul>
-                        <p class="text-light mt-2"><strong>7. Progress Tracking & Statistics</strong></p>
+                        <p class="text-light mt-2"><strong>7. Ideas</strong></p>
+                        <ul class="list-unstyled">
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Ideas are short standalone notes for the future: text and creation date</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>An idea is neither a task nor a subtask and has no priority, due date or completion state</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Idea text limited to 500 characters, with a live counter</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Create, edit and delete ideas from the pane header, the context menu, or the <code>File</code> and <code>Edit</code> menus</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Double-click a row to edit it</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>The <code>IDEAS</code> pane sits under <code>PROJECTS</code> in the left column and is resizable</li>
+                        </ul>
+                        <p class="text-light mt-2"><strong>8. Progress Tracking & Statistics</strong></p>
                         <ul class="list-unstyled">
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Per-project progress bar in the project card</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Per-task progress based on subtasks</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Compact global statistics panel in the status bar (always visible): projects, tasks, subtasks, and completion rates</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Compact global statistics panel in the status bar (always visible): projects, tasks, subtasks, ideas, and completion rates</li>
                         </ul>
-                        <p class="text-light mt-2"><strong>8. Export</strong></p>
+                        <p class="text-light mt-2"><strong>9. Export</strong></p>
                         <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Export the entire dataset to a JSON file (<code>File → Export...</code>, <code>Ctrl+Shift+S</code>)</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Export projects, tasks, subtasks and ideas to a JSON file (<code>File → Export...</code>, <code>Ctrl+Shift+S</code>)</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Import a JSON file back (<code>File → Import...</code>, <code>Ctrl+I</code>) with automatic temporary backup</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Export a single project to a Markdown document (<code>File → Export Project to Markdown...</code>, <code>Ctrl+Shift+M</code>), or via the project context menu</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>The Markdown document includes the project name, author, description, link, creation and update dates, progress, status, all tasks with their fields, and all subtasks in a readable hierarchy</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Markdown export is read-only and does not change the stored JSON data</li>
                         </ul>
-                        <p class="text-light mt-2"><strong>9. User Interface</strong></p>
+                        <p class="text-light mt-2"><strong>10. User Interface</strong></p>
                         <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Dark theme optimized for extended use</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>No decorative borders, only subtle background separation between panes</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Dark theme</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>No decorative borders, only background separation between panes</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Flat buttons, uppercase panel headers with live counters</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Context menus everywhere for CRUD actions</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Context menus for all CRUD actions</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Built-in Help, About and Keyboard Shortcuts dialogs accessible from the Help menu</li>
                         </ul>
-                        <p class="text-light mt-2"><strong>10. Data Persistence</strong></p>
+                        <p class="text-light mt-2"><strong>11. Data Persistence</strong></p>
                         <ul class="list-unstyled">
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Automatic saving to <code>~/.smart_project_manager/projects.json</code></li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>JSON-based storage for projects, tasks and subtasks</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>JSON storage for projects, tasks, subtasks and ideas</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Data loaded automatically on application startup</li>
                         </ul>
-                        <p class="text-light mt-2"><strong>11. Stable Selection</strong></p>
+                        <p class="text-light mt-2"><strong>12. Stable Selection</strong></p>
                         <ul class="list-unstyled">
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Selection in all three lists is preserved across any CRUD operation</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Programmatic selection updates do not emit change signals</li>
@@ -243,10 +256,17 @@
                 <div id="collapseRequirements" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
                     <div class="accordion-body text-light">
                         <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Python 3.7 or higher</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Python 3.7 or newer</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>PyQt5, pinned in <code>requirements.txt</code>:
+                                <ul class="list-unstyled ms-4 mt-1">
+                                    <li class="mb-1"><code>PyQt5==5.15.9</code></li>
+                                    <li class="mb-1"><code>PyQt5-Qt5==5.15.18</code></li>
+                                    <li class="mb-1"><code>PyQt5_sip==12.17.2</code></li>
+                                </ul>
+                            </li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Git (only for the installer)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>curl (only for the installer)</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>PyQt5</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>curl (to download the installer script)</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Linux with a <code>.desktop</code> capable desktop environment for menu entries and shortcuts</li>
                         </ul>
                     </div>
                 </div>
@@ -261,10 +281,10 @@
                 </h2>
                 <div id="collapseInstall" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
                     <div class="accordion-body text-light">
-                        <p class="text-light">There are <strong>two independent ways</strong> to use this application:</p>
+                        <p class="text-light">Two independent options. Pick one; they are not meant to be combined.</p>
                         <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Run from source</strong> - clone the repo, create a virtual environment, launch manually. Nothing is installed system-wide.</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Install system-wide</strong> - one command creates a menu entry. Desktop shortcut is opt-in.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Run from source</strong> - clone the repo, create a virtual environment, launch manually. Nothing is installed outside the repository.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Install system-wide</strong> - one command creates the application menu entry. Desktop shortcut is opt-in.</li>
                         </ul>
 
                         <p class="text-light mt-3"><strong>Option 1 - Run from Source (no system install)</strong></p>
@@ -284,55 +304,60 @@ pip install -r requirements.txt
 
 # 5. Launch the app
 python app.py</pre>
+                        <p class="text-light small">Later runs:</p>
+                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+cd smart-project-manager
+source venv/bin/activate
+python app.py</pre>
 
                         <p class="text-light mt-3"><strong>Option 2 - Install System-Wide (recommended)</strong></p>
                         <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-project-manager/master/install.sh | bash</pre>
                         <p class="text-light small"><strong>What the installer does:</strong></p>
                         <ol class="text-light small">
-                            <li>Downloads the source code from GitHub.</li>
-                            <li>Installs the application to <code>~/.local/share/smart-project-manager/</code>. No root, no sudo.</li>
-                            <li>Creates a dedicated Python virtual environment at <code>~/.local/share/smart-project-manager/venv/</code> and installs dependencies into it.</li>
-                            <li>Registers the app in your desktop environment by creating <code>~/.local/share/applications/smart-project-manager.desktop</code>.</li>
-                            <li>Refreshes the desktop database so the menu entry appears without a full re-login on most systems.</li>
+                            <li>Clones the repository into a temporary directory.</li>
+                            <li>Copies the sources to <code>~/.local/share/smart-project-manager/</code>. No root, no sudo.</li>
+                            <li>Creates a virtual environment at <code>~/.local/share/smart-project-manager/venv/</code> and installs <code>requirements.txt</code> into it.</li>
+                            <li>Writes the menu entry <code>~/.local/share/applications/smart-project-manager.desktop</code>.</li>
+                            <li>Runs <code>update-desktop-database</code> when available.</li>
                         </ol>
 
                         <p class="text-light mt-2"><strong>Launch after install:</strong> Application menu → <strong>Smart Project Manager</strong></p>
 
                         <p class="text-light mt-2"><strong>Desktop shortcut (opt-in):</strong></p>
-                        <p class="text-light small">By default, no Desktop shortcut is created. This is intentional - on GNOME (default on Ubuntu), desktop icons are hidden by default, which would make a shortcut invisible and confusing. To also create a Desktop shortcut during install, pass the <code>SPM_CREATE_DESKTOP_SHORTCUT=1</code> environment variable to <strong>bash</strong> - the second command in the pipeline:</p>
+                        <p class="text-light small">No Desktop shortcut is created by default. GNOME (default on Ubuntu) hides desktop icons, so the shortcut would be invisible. To create it, pass <code>SPM_CREATE_DESKTOP_SHORTCUT=1</code> to <strong>bash</strong>, the second command in the pipeline:</p>
                         <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-project-manager/master/install.sh | SPM_CREATE_DESKTOP_SHORTCUT=1 bash</pre>
-                        <p class="text-light small">Or export it first, then run the normal installer:</p>
+                        <p class="text-light small">Or export it first, then run the installer:</p>
                         <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 export SPM_CREATE_DESKTOP_SHORTCUT=1
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-project-manager/master/install.sh | bash</pre>
-                        <p class="text-warning small"><strong>Note:</strong> Writing <code>SPM_CREATE_DESKTOP_SHORTCUT=1 curl ... | bash</code> does not work - in a shell pipeline, an environment variable prefix applies only to the command on the left side of the pipe. Pass it to <code>bash</code> directly, or export it beforehand.</p>
+                        <p class="text-warning small"><strong>Note:</strong> <code>SPM_CREATE_DESKTOP_SHORTCUT=1 curl ... | bash</code> has no effect. In a pipeline the prefix applies to the command on the left side of the pipe, so <code>bash</code> never sees the variable.</p>
 
-                        <p class="text-light small"><strong>Notes:</strong></p>
+                        <p class="text-light small"><strong>Installer notes:</strong></p>
                         <ul class="list-unstyled small">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>On GNOME (default on Ubuntu), desktop icons may be hidden by default. Enable Desktop Icons in GNOME Tweaks to see the shortcut.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>GNOME hides desktop icons by default. Enable Desktop Icons in GNOME Tweaks to see the shortcut.</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>The Desktop shortcut may show an <strong>"Unsecured Application Launcher"</strong> warning. Right-click → <strong>Allow Launching</strong> (one-time action).</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>If the menu entry does not appear immediately, log out and back in.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>If the menu entry is missing, log out and log in again.</li>
                         </ul>
 
                         <p class="text-light mt-3"><strong>Alternative - install from a cloned repo</strong></p>
                         <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 cd smart-project-manager
 ./install.sh</pre>
-                        <p class="text-light small">It works the same way. It ignores any local <code>venv/</code> and creates its own under <code>~/.local/share/smart-project-manager/venv/</code>.</p>
+                        <p class="text-light small">The installer ignores a local <code>venv/</code> and creates its own under <code>~/.local/share/smart-project-manager/venv/</code>.</p>
 
                         <p class="text-light mt-2"><strong>Uninstall:</strong></p>
                         <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-project-manager/master/uninstall.sh | bash</pre>
-                        <p class="text-light small"><strong>What the uninstaller removes:</strong></p>
+                        <p class="text-light small"><strong>Removed:</strong></p>
                         <ul class="list-unstyled small">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>~/.local/share/smart-project-manager/</code> - the application and its venv</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>~/.local/share/applications/smart-project-manager.desktop</code> - the menu entry</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>~/Desktop/smart-project-manager.desktop</code> - the Desktop shortcut (if present)</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>~/.local/share/smart-project-manager/</code> - application files and virtual environment</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>~/.local/share/applications/smart-project-manager.desktop</code> - menu entry</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>~/Desktop/smart-project-manager.desktop</code> - desktop shortcut, if present</li>
                         </ul>
-                        <p class="text-light small"><strong>What the uninstaller never touches:</strong> <code>~/.smart_project_manager/projects.json</code> - your projects, tasks and subtasks. It is your data. Only you decide what to do with it.</p>
-                        <p class="text-light small">If you want to remove your data as well, run after uninstall:</p>
+                        <p class="text-light small"><strong>Kept:</strong> <code>~/.smart_project_manager/projects.json</code> - projects, tasks, subtasks and ideas. The uninstaller never touches user data.</p>
+                        <p class="text-light small">Remove the data manually:</p>
                         <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
 rm -rf ~/.smart_project_manager</pre>
 
@@ -345,9 +370,9 @@ rm -rf ~/.smart_project_manager</pre>
                                 <tbody>
                                     <tr><td>Application files</td><td><code>~/.local/share/smart-project-manager/</code></td></tr>
                                     <tr><td>Virtual environment</td><td><code>~/.local/share/smart-project-manager/venv/</code></td></tr>
-                                    <tr><td>Application menu entry</td><td><code>~/.local/share/applications/smart-project-manager.desktop</code></td></tr>
+                                    <tr><td>Menu entry</td><td><code>~/.local/share/applications/smart-project-manager.desktop</code></td></tr>
                                     <tr><td>Desktop shortcut (opt-in)</td><td><code>~/Desktop/smart-project-manager.desktop</code></td></tr>
-                                    <tr><td>User data (projects)</td><td><code>~/.smart_project_manager/projects.json</code></td></tr>
+                                    <tr><td>User data</td><td><code>~/.smart_project_manager/projects.json</code></td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -364,20 +389,20 @@ rm -rf ~/.smart_project_manager</pre>
                 </h2>
                 <div id="collapseDesktop" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
                     <div class="accordion-body text-light">
-                        <p class="text-light small"><strong>Note:</strong> If you installed the app via <code>install.sh</code>, the application menu entry is already created automatically. The in-app option described below is useful when you run the app manually from a custom location, or when you want to add a Desktop shortcut on demand. It is also the recommended way for development: it creates a shortcut pointing to the <strong>currently running instance</strong> (your working copy), not to a copy under <code>~/.local/share/</code>.</p>
+                        <p class="text-light small"><strong>Note:</strong> <code>install.sh</code> already creates the application menu entry. The in-app option below is for manually run copies, for an on-demand Desktop shortcut, and for development: it creates a shortcut pointing to the <strong>currently running instance</strong>, not to a copy under <code>~/.local/share/</code>.</p>
 
                         <p class="text-light"><strong>Creating Application Shortcuts:</strong></p>
                         <ol class="text-light small">
-                            <li>Go to <strong>File → Create Desktop Entry</strong></li>
-                            <li>Choose locations: Application Menu (<code>~/.local/share/applications/</code>) and/or Desktop (<code>~/Desktop/</code>)</li>
+                            <li>Open <strong>File → Create Desktop Entry</strong></li>
+                            <li>Choose targets: Application Menu (<code>~/.local/share/applications/</code>) and/or Desktop (<code>~/Desktop/</code>)</li>
                             <li>Click <strong>Create Entry</strong></li>
                         </ol>
                         <p class="text-light small"><strong>After creation:</strong></p>
                         <ul class="list-unstyled small">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Application Menu</strong>: Log out and back in (or restart desktop) for entry to appear</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Desktop shortcut</strong>: May show "Unsecured Application Launcher" warning - right-click → "Allow Launching" or "Trust" (one-time action)</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Application Menu</strong>: log out and back in, or restart the desktop, for the entry to appear</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Desktop shortcut</strong>: may show "Unsecured Application Launcher" - right-click → "Allow Launching" or "Trust" (one-time action)</li>
                         </ul>
-                        <p class="text-light small"><strong>Note:</strong> This feature is only available on Linux systems with desktop environments that support <code>.desktop</code> files (GNOME, KDE, XFCE, etc.).</p>
+                        <p class="text-light small"><strong>Note:</strong> available only on Linux with a desktop environment that supports <code>.desktop</code> files (GNOME, KDE, XFCE, etc.).</p>
                     </div>
                 </div>
             </div>
@@ -393,27 +418,29 @@ rm -rf ~/.smart_project_manager</pre>
                     <div class="accordion-body text-light">
                         <p class="text-light"><strong>Getting Started</strong></p>
                         <ol class="text-light">
-                            <li class="mb-2"><strong>Create a project:</strong> <code>File → New Project</code> (<code>Ctrl+N</code>) or the <strong>+ New</strong> button in the <code>PROJECTS</code> pane. Enter a name and, optionally, a description, author and link.</li>
-                            <li class="mb-2"><strong>Select a project:</strong> click it in the <code>PROJECTS</code> list on the left. The project card in the top-right and the task list in the bottom-left update automatically.</li>
-                            <li class="mb-2"><strong>Create a task:</strong> with a project selected, use <code>File → New Task</code> (<code>Ctrl+T</code>) or the <strong>+ Add</strong> button in the <code>TASKS</code> pane.</li>
-                            <li class="mb-2"><strong>Select a task:</strong> click it in the <code>TASKS</code> list. The <code>TASK</code> header and the <code>SUBTASKS</code> list update automatically.</li>
-                            <li class="mb-2"><strong>Create a subtask:</strong> with a task selected, use <code>File → New Subtask</code> (<code>Ctrl+Shift+T</code>) or the <strong>+ Add</strong> button in the <code>SUBTASKS</code> pane. Fill in title and priority.</li>
+                            <li class="mb-2"><strong>Create a project:</strong> <code>File → New Project</code> (<code>Ctrl+N</code>) or the <strong>+ New</strong> button in the <code>PROJECTS</code> pane. Name is required; description, author and link are optional.</li>
+                            <li class="mb-2"><strong>Select a project:</strong> click it in the <code>PROJECTS</code> list. The <code>PROJECT</code> card and the <code>TASKS</code> list update automatically.</li>
+                            <li class="mb-2"><strong>Create a task:</strong> with a project selected, use <code>File → New Task</code> (<code>Ctrl+T</code>) or the <strong>+ Add</strong> button in the <code>TASKS</code> pane. Set title, description, priority and due date.</li>
+                            <li class="mb-2"><strong>Select a task:</strong> click it in the <code>TASKS</code> list. The <code>TASK</code> card and the <code>SUBTASKS</code> list update automatically.</li>
+                            <li class="mb-2"><strong>Create a subtask:</strong> with a task selected, use <code>File → New Subtask</code> (<code>Ctrl+Shift+T</code>) or the <strong>+ Add</strong> button in the <code>SUBTASKS</code> pane. Set title and priority.</li>
+                            <li class="mb-2"><strong>Capture an idea:</strong> use <code>File → New Idea</code> (<code>Ctrl+Shift+I</code>) or the <strong>+ Add</strong> button in the <code>IDEAS</code> pane under the project list. Enter text; the creation date is set automatically.</li>
                         </ol>
 
                         <p class="text-light mt-3"><strong>Workspace Layout</strong></p>
                         <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>The window is split into three logical areas, each with its own header.</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>The vertical splitter on the left separates the project list from the workspace.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>The window is split into areas, each with its own header.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>The left column is split vertically into the project list (top) and the ideas list (bottom).</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>The vertical splitter on the left separates the left column from the workspace.</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>The workspace is split vertically into the project card (top) and the task/subtask area (bottom).</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>The task/subtask area is split horizontally into the task list (left) and the selected task with its subtasks (right).</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>All splitter handles are draggable. Panes never collapse completely, so you cannot accidentally hide the project list or the task list.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>All splitter handles are draggable. Panes never collapse completely, so the project list and the task list cannot be hidden accidentally.</li>
                         </ul>
 
                         <p class="text-light mt-3"><strong>Search</strong></p>
                         <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Each pane has its own search box: <code>Search projects...</code>, <code>Search tasks...</code>, <code>Search subtasks...</code></li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Each pane has its own search box: <code>Search projects...</code>, <code>Search ideas...</code>, <code>Search tasks...</code>, <code>Search subtasks...</code></li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Search is case-insensitive and matches substrings</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Projects filter by name and description, tasks by title and description, subtasks by title</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>PROJECTS</code> filters by name and description, <code>IDEAS</code> by text, <code>TASKS</code> by title and description, <code>SUBTASKS</code> by title</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Each search box has a built-in clear button</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Searches are independent, so you can narrow down projects, then tasks, then subtasks</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Panel counters always show the total count, not the filtered count</li>
@@ -424,6 +451,7 @@ rm -rf ~/.smart_project_manager</pre>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Projects are ordered by creation time, oldest first</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Tasks inside a project are ordered by creation time, oldest first</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Subtasks inside a task are ordered by creation time, oldest first</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Ideas are ordered by creation time, newest first</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Manual ordering is not supported</li>
                         </ul>
 
@@ -455,10 +483,20 @@ rm -rf ~/.smart_project_manager</pre>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Subtask completion does not change the parent task status.</li>
                         </ul>
 
-                        <p class="text-light mt-3"><strong>Export</strong></p>
+                        <p class="text-light mt-3"><strong>Ideas</strong></p>
                         <ul class="list-unstyled">
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Export to JSON:</strong> <code>File → Export...</code> (<code>Ctrl+Shift+S</code>) writes the whole dataset (projects, tasks, subtasks) to a single JSON file.</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Export project to Markdown:</strong> <code>File → Export Project to Markdown...</code> (<code>Ctrl+Shift+M</code>), or right-click a project in the list and choose <strong>Export to Markdown...</strong>. Saves the selected project as a readable <code>.md</code> document with name, author, description, link, dates, progress, status, all tasks and their subtasks.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>An idea is text plus a creation date. No priority, due date or completion state.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Text is limited to 500 characters, with a live counter in the dialog.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Full CRUD: <strong>+ Add</strong> in the <code>IDEAS</code> header, double-click a row, context menu, or <code>Edit → Edit Idea</code> (<code>Ctrl+Alt+E</code>) and <code>Edit → Delete Idea</code> (<code>Ctrl+Alt+R</code>).</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Rows show the text and the creation date.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>The <code>IDEAS</code> header shows the total count, for example <code>IDEAS (4)</code>; the status bar shows the global idea counter.</li>
+                        </ul>
+
+                        <p class="text-light mt-3"><strong>Export and Import</strong></p>
+                        <ul class="list-unstyled">
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Export to JSON:</strong> <code>File → Export...</code> (<code>Ctrl+Shift+S</code>) writes projects, tasks, subtasks and ideas to a single JSON file.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Import JSON:</strong> <code>File → Import...</code> (<code>Ctrl+I</code>) replaces the current dataset. A temporary backup of the current file is created first and removed on success.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Export project to Markdown:</strong> <code>File → Export Project to Markdown...</code> (<code>Ctrl+Shift+M</code>), or right-click a project in the list and choose <strong>Export to Markdown...</strong>. Saves the selected project as a <code>.md</code> document with name, author, description, link, dates, progress, status, all tasks and their subtasks.</li>
                         </ul>
 
                         <p class="text-light mt-3"><strong>Stable Selection</strong></p>
@@ -490,10 +528,13 @@ rm -rf ~/.smart_project_manager</pre>
                                     <tr><td><code>Ctrl+N</code></td><td>New project</td></tr>
                                     <tr><td><code>Ctrl+T</code></td><td>New task in the current project</td></tr>
                                     <tr><td><code>Ctrl+Shift+T</code></td><td>New subtask in the current task</td></tr>
+                                    <tr><td><code>Ctrl+Shift+I</code></td><td>New idea</td></tr>
                                     <tr><td><code>Ctrl+E</code></td><td>Edit current project</td></tr>
                                     <tr><td><code>Ctrl+D</code></td><td>Delete current project</td></tr>
                                     <tr><td><code>Ctrl+Shift+E</code></td><td>Edit current task</td></tr>
                                     <tr><td><code>Ctrl+Shift+D</code></td><td>Delete current task</td></tr>
+                                    <tr><td><code>Ctrl+Alt+E</code></td><td>Edit selected idea</td></tr>
+                                    <tr><td><code>Ctrl+Alt+R</code></td><td>Delete selected idea</td></tr>
                                     <tr><td><code>Ctrl+I</code></td><td>Import JSON</td></tr>
                                     <tr><td><code>Ctrl+Shift+S</code></td><td>Export JSON</td></tr>
                                     <tr><td><code>Ctrl+Shift+M</code></td><td>Export current project to Markdown</td></tr>
@@ -524,18 +565,21 @@ rm -rf ~/.smart_project_manager</pre>
                                     <tr><th>Item</th><th>Path</th></tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>Projects</td><td><code>~/.smart_project_manager/projects.json</code></td></tr>
+                                    <tr><td>Projects, tasks, subtasks, ideas</td><td><code>~/.smart_project_manager/projects.json</code></td></tr>
                                 </tbody>
                             </table>
                         </div>
                         <p class="text-light small"><strong>Data Format Notes:</strong></p>
                         <ul class="list-unstyled small">
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Top-level keys: <code>projects</code>, <code>tasks</code>, <code>subtasks</code>, <code>ideas</code>. All are objects keyed by id.</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>projects</code> entries may contain <code>link</code> (optional string) and <code>author</code> (optional string, up to 50 characters).</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>subtasks</code> entries contain only <code>id</code>, <code>title</code>, <code>priority</code>, <code>completed</code>, <code>task_id</code>, <code>project_id</code>, and timestamps.</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Older data files with <code>labels</code> on tasks still load correctly; the <code>labels</code> field is ignored on import.</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Older data files with <code>task_order</code> on projects still load correctly; the <code>task_order</code> field is ignored. Manual task ordering is not supported.</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Older data files without <code>author</code> load correctly; the project gets <code>author = null</code> and the UI shows <b>Author: Not specified</b>.</li>
-                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Exports from this version no longer include <code>labels</code> or <code>task_order</code> in the data.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>subtasks</code> entries contain <code>id</code>, <code>title</code>, <code>priority</code>, <code>completed</code>, <code>task_id</code>, <code>project_id</code> and timestamps.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i><code>ideas</code> entries contain <code>id</code>, <code>text</code>, <code>created_at</code> and <code>updated_at</code>.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Files with <code>labels</code> on tasks still load correctly; the field is ignored.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Files with <code>task_order</code> on projects still load correctly; the field is ignored. Manual task ordering is not supported.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Files without <code>author</code> load correctly; the project gets <code>author = null</code> and the UI shows <b>Author: Not specified</b>.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Files without an <code>ideas</code> key load correctly; the ideas list starts empty.</li>
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Exports from this version do not include <code>labels</code> or <code>task_order</code>.</li>
                             <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Markdown export is read-only and does not affect the stored JSON data.</li>
                         </ul>
                     </div>
@@ -552,7 +596,7 @@ rm -rf ~/.smart_project_manager</pre>
                 <div id="collapseDisclaimer" class="accordion-collapse collapse" data-bs-parent="#featuresAccordion">
                     <div class="accordion-body text-light">
                         <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
-                        <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
+                        <p class="text-light small">The software is provided "AS IS", without warranty. You assume all risks.</p>
                         <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/smart-project-manager/blob/master/DISCLAIMER.md" class="text-primary" target="_blank">DISCLAIMER.md</a></p>
                         <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/smart-project-manager/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
                     </div>
