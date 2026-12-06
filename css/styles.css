@@ -211,18 +211,19 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
     backface-visibility: hidden;
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
-.card-custom:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 0 0 1px rgba(13, 110, 253, 0.45), 0 18px 46px rgba(13, 110, 253, 0.28), 0 10px 28px rgba(0, 0, 0, 0.55);
-    border-color: rgba(13, 110, 253, 0.55);
+@media (hover: hover) and (pointer: fine) {
+    .card-custom:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 0 0 1px rgba(13, 110, 253, 0.45), 0 18px 46px rgba(13, 110, 253, 0.28), 0 10px 28px rgba(0, 0, 0, 0.55);
+        border-color: rgba(13, 110, 253, 0.55);
+    }
 }
 .explore-block-style {
     padding: 22px 24px;
-    background-color: rgba(16, 23, 34, 0.55);
+    background-color: rgba(16, 23, 34, 0.72);
     background-image: linear-gradient(165deg, rgba(13, 110, 253, 0.10), rgba(13, 110, 253, 0.02) 60%, rgba(255, 255, 255, 0.01));
     border: 1px solid rgba(13, 110, 253, 0.18);
     border-radius: 18px;
-    backdrop-filter: blur(4px);
 }
 .explore-block-style::before {
     content: '';
@@ -241,14 +242,13 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
     right: 14px;
     padding: 3px 10px;
     border-radius: 999px;
-    background: rgba(13, 110, 253, 0.22);
+    background: rgba(13, 110, 253, 0.28);
     border: 1px solid rgba(122, 179, 255, 0.35);
     color: #eaf2ff;
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    backdrop-filter: blur(6px);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
 }
 .app-card-head {
@@ -283,7 +283,6 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
     padding: 10px 14px;
     border-top: 1px solid rgba(122, 179, 255, 0.2);
     background: rgba(3, 6, 16, 0.62);
-    backdrop-filter: blur(8px);
 }
 .app-card-footer .uk-button {
     font-size: 0.76rem;
@@ -589,6 +588,19 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
 }
 .app-focus-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .app-focus-tags .smart-tag { margin: 0; }
+@media (max-width: 767px) {
+    .explore-block-style {
+        background-color: #101722;
+        background-image: none;
+    }
+    .explore-block-style::before { display: none; }
+    .fixed-top-nav {
+        background: rgba(13, 17, 23, 0.98);
+        backdrop-filter: none;
+    }
+    .smart-badge { box-shadow: none; }
+    .card-custom { transition: none; }
+}
 @media (max-width: 639px) {
     .app-phero-info { justify-content: center; text-align: center; gap: 18px; }
     .app-phero-roles { justify-content: center; }

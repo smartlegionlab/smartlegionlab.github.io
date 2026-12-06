@@ -71,7 +71,7 @@
             '<div class="app-card-footer">' + btnBlock + '</div></div>';
 
         const col = document.createElement('div');
-        if (animate) {
+        if (animate && window.innerWidth > 767) {
             col.className = 'fade-in-up';
             col.style.transitionDelay = Math.min(index, 40) * 0.03 + 's';
         }
