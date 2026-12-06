@@ -1,4 +1,4 @@
-# Smart Legion Lab Website <sup>v7.9.4</sup>
+# Smart Legion Lab Website <sup>v7.9.5</sup>
 
 The official website of Smart Legion Lab, a software research and development laboratory founded by Alexander Suvorov. It collects the lab's work in software architecture, open-source projects, cross-platform ecosystems and theoretical computer science research.
 
