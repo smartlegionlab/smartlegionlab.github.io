@@ -63,7 +63,7 @@
         const tagsBlock = '<div class="uk-margin">' + tags + '</div>';
 
         const buttons = '<a href="' + p.viewLink + '" class="uk-button uk-button-default uk-button-small">View ' + icon('bi-arrow-right uk-margin-small-left') + '</a>';
-        const btnBlock = '<div class="uk-margin-top uk-margin-top-auto uk-text-center">' + buttons + '</div>';
+        const btnBlock = '<div class="uk-margin-top uk-margin-top-auto app-btn-row">' + buttons + '</div>';
 
         const inner = '<div class="card-custom explore-block-style uk-padding uk-position-relative uk-flex uk-flex-column uk-height-1-1">' +
             badge + '<div class="uk-margin-bottom">' + title + author + '</div>' + desc + tagsBlock + btnBlock + '</div>';
