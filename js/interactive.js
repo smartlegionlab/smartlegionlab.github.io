@@ -86,14 +86,14 @@
         (p.features || []).forEach(function (f) {
             features += featureBadge(f);
         });
-        const featuresBlock = '<div class="uk-margin">' + features + '</div>';
+        const featuresBlock = '<div class="uk-margin-small-top">' + features + '</div>';
 
         const buttons = '<a href="' + p.tryLink + '" class="uk-button uk-button-primary uk-button-small">Try it ' + icon('bi-box-arrow-in-up-right uk-margin-small-left') + '</a>' +
             '<a href="' + p.repo + '" target="_blank" rel="noopener" class="uk-button uk-button-default uk-button-small">Repo ' + icon('bi-github uk-margin-small-left') + '</a>';
         const btnBlock = '<div class="uk-margin-top uk-margin-auto-top app-btn-row">' + buttons + '</div>';
 
         const inner = '<div class="card-custom explore-block-style uk-position-relative uk-flex uk-flex-column uk-height-1-1">' +
-            badge + '<div class="uk-margin-bottom">' + title + author + '</div>' + media + featuresBlock + btnBlock + '</div>';
+            badge + '<div>' + title + author + '</div>' + media + featuresBlock + btnBlock + '</div>';
 
         const col = document.createElement('div');
         if (animate) {

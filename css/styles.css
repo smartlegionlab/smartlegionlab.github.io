@@ -40,6 +40,7 @@ a:hover, .uk-link:hover { color: var(--accent-dark); }
 .text-secondary { color: var(--text-muted) !important; }
 .text-success { color: var(--success) !important; }
 .text-warning { color: var(--warning) !important; }
+.smart-badge.text-warning { color: var(--text-light) !important; }
 .text-danger { color: var(--danger) !important; }
 .text-info { color: var(--info) !important; }
 .text-light { color: var(--text-light) !important; }
@@ -211,16 +212,17 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 .card-custom:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
-    border-color: rgba(13, 110, 253, 0.5);
+    transform: translateY(-4px);
+    box-shadow: 0 0 0 1px rgba(13, 110, 253, 0.45), 0 18px 46px rgba(13, 110, 253, 0.28), 0 10px 28px rgba(0, 0, 0, 0.55);
+    border-color: rgba(13, 110, 253, 0.55);
 }
 .explore-block-style {
     padding: 22px 24px;
-    background-color: #101722;
-    background-image: linear-gradient(165deg, rgba(13, 110, 253, 0.14), rgba(13, 110, 253, 0.03) 55%, rgba(255, 255, 255, 0.01));
-    border: 1px solid rgba(13, 110, 253, 0.20);
+    background-color: rgba(16, 23, 34, 0.55);
+    background-image: linear-gradient(165deg, rgba(13, 110, 253, 0.10), rgba(13, 110, 253, 0.02) 60%, rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(13, 110, 253, 0.18);
     border-radius: 18px;
+    backdrop-filter: blur(4px);
 }
 .explore-block-style::before {
     content: '';
@@ -251,8 +253,7 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
 .card-custom .uk-button { border-radius: 999px; }
 .card-custom .app-btn-row { justify-content: flex-start; }
 .card-custom .author { font-size: 0.8rem; }
-.card-custom .uk-h4 { line-height: 1.35; }
-.card-custom .uk-h4 { font-size: 1.05rem; font-weight: 700; margin-top: 4px; }
+.card-custom .uk-h4 { font-size: 1.05rem; font-weight: 700; line-height: 1.35; margin-top: 4px; }
 .card-custom .uk-h4 a { color: inherit; }
 .app-card-text p { margin: 0; color: #aab6c8; font-size: 0.9rem; line-height: 1.6; }
 .content-section { padding: 60px 10px; background: transparent !important; }
@@ -392,7 +393,14 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
 
 /* 14. Catalog search */
 .uk-form-icon { color: var(--accent); }
-.uk-form-icon-flip { color: var(--text-muted); cursor: pointer; }
+.uk-form-icon-flip {
+    color: var(--text-muted);
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    line-height: 1;
+}
 .uk-form-icon-flip:hover { color: var(--accent); }
 .smart-search-input.uk-input {
     background: var(--primary);
@@ -605,6 +613,11 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
     font-size: 1.25rem;
 }
 .app-tile-title { color: var(--text-light); font-size: 1rem; font-weight: 700; }
+.app-tile:hover .app-tile-icon {
+    color: #fff;
+    background: rgba(13, 110, 253, 0.28);
+    border-color: rgba(13, 110, 253, 0.6);
+}
 .app-tile-more {
     margin-top: auto;
     display: inline-flex;

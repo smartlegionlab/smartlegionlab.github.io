@@ -65,13 +65,13 @@
         counts += statBadge('libs', 'bi-box-seam', p.libs);
         counts += statBadge('research', 'bi-mortarboard-fill', p.research);
         counts += statBadge('eco', 'bi-diagram-3', p.eco);
-        const countsBlock = '<div class="uk-margin">' + counts + '</div>';
+        const countsBlock = '<div class="uk-margin-small-top">' + counts + '</div>';
 
         const buttons = '<a href="' + p.viewLink + '" class="uk-button uk-button-default uk-button-small">View ' + icon('bi-arrow-right uk-margin-small-left') + '</a>';
         const btnBlock = '<div class="uk-margin-top uk-margin-auto-top app-btn-row">' + buttons + '</div>';
 
         const inner = '<div class="card-custom explore-block-style uk-position-relative uk-flex uk-flex-column uk-height-1-1">' +
-            badge + '<div class="uk-margin-bottom">' + title + author + '</div>' + desc + countsBlock + btnBlock + '</div>';
+            badge + '<div>' + title + author + '</div>' + desc + countsBlock + btnBlock + '</div>';
 
         const col = document.createElement('div');
         if (animate) {

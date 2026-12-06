@@ -98,7 +98,7 @@
         (p.tags || []).forEach(function (t) {
             tags += '<span class="smart-tag">' + esc(t) + '</span> ';
         });
-        const tagsBlock = '<div class="uk-margin">' + tags + '</div>';
+        const tagsBlock = '<div class="uk-margin-small-top">' + tags + '</div>';
 
         let buttons = '<a href="' + p.viewLink + '" class="uk-button uk-button-default uk-button-small">View</a>';
         if (p.github) {
@@ -110,7 +110,7 @@
         const btnBlock = '<div class="uk-margin-top uk-margin-auto-top app-btn-row">' + buttons + '</div>';
 
         const inner = '<div class="card-custom explore-block-style uk-position-relative uk-flex uk-flex-column uk-height-1-1">' +
-            badge + '<div class="uk-margin-bottom">' + title + author + '</div>' + desc + tagsBlock + btnBlock + '</div>';
+            badge + '<div>' + title + author + '</div>' + desc + tagsBlock + btnBlock + '</div>';
 
         const col = document.createElement('div');
         if (animate) {

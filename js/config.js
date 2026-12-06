@@ -270,7 +270,6 @@ const CONFIG = {
         {
             title: "Pointer-Based Security Paradigm",
             type: "Paradigm",
-            typeClass: "text-warning",
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             owner: "smartlegionlab",
@@ -281,7 +280,6 @@ const CONFIG = {
         {
             title: "Local Data Regeneration Paradigm",
             type: "Paradigm",
-            typeClass: "text-warning",
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             owner: "smartlegionlab",
@@ -303,7 +301,6 @@ const CONFIG = {
         {
             title: "Position-Candidate-Hypothesis Paradigm",
             type: "Paradigm",
-            typeClass: "text-warning",
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             owner: "smartlegionlab",
@@ -2682,5 +2679,5 @@ const CONFIG = {
             }
         }
     },
-    VERSION: "v7.8.5"
+    VERSION: "v7.9.0"
 };
