@@ -66,17 +66,17 @@ Demos that open in the browser with no install, no server and no build. Every ne
 
 Neural networks:
 
-| Demo | Architecture | What it does |
-|---|---|---|
-| Boolean logic | `2 → 3 → 1` | Learns XOR, AND, OR, NAND, XNOR with a live decision map |
-| Handwritten digits | `144 → 24 → 10` | Recognises digits 0-9 on a 12x12 grid with generated hand-style samples |
-| Melody generator | `13 → 24 → 13` | GRU that learns a motif on a 16x13 piano roll and composes variations |
-| X / O shapes | `64 → 12 → 2` | Minimal dense net that separates X and O on an 8x8 grid |
-| Name gender | `2,746 → 48 → 1` | Guesses gender from Russian, English or transliterated names, about 750 names in the dataset |
-| Chiptune composer | `53 → 48 → 12` | Composes 8-bit chiptune with melody, bass and drums on a native Web Audio engine |
-| RGB colour names | `3 → 24 → 12` | Names any RGB colour across 12 classes, trains to about 100% and stops |
-| Morse decoder | `10 → 16 → 36` | Learns the International Morse table (A-Z, 0-9) and decodes key presses live |
-| Tic-tac-toe brain | `27 → 48 → 32 → 9` | Policy network trained on minimax labels; once trained it blocks every fork and never loses |
+| Demo               | Architecture       | What it does                                                                                 |
+|--------------------|--------------------|----------------------------------------------------------------------------------------------|
+| Boolean logic      | `2 → 3 → 1`        | Learns XOR, AND, OR, NAND, XNOR with a live decision map                                     |
+| Handwritten digits | `144 → 24 → 10`    | Recognises digits 0-9 on a 12x12 grid with generated hand-style samples                      |
+| Melody generator   | `13 → 24 → 13`     | GRU that learns a motif on a 16x13 piano roll and composes variations                        |
+| X / O shapes       | `64 → 12 → 2`      | Minimal dense net that separates X and O on an 8x8 grid                                      |
+| Name gender        | `2,746 → 48 → 1`   | Guesses gender from Russian, English or transliterated names, about 750 names in the dataset |
+| Chiptune composer  | `53 → 48 → 12`     | Composes 8-bit chiptune with melody, bass and drums on a native Web Audio engine             |
+| RGB colour names   | `3 → 24 → 12`      | Names any RGB colour across 12 classes, trains to about 100% and stops                       |
+| Morse decoder      | `10 → 16 → 36`     | Learns the International Morse table (A-Z, 0-9) and decodes key presses live                 |
+| Tic-tac-toe brain  | `27 → 48 → 32 → 9` | Policy network trained on minimax labels; once trained it blocks every fork and never loses  |
 
 Tools and games: SmartPassLib, a deterministic zero-storage password generator (same secret and length give the same password on any platform), Tanks (Battle City-style, 35 levels), Tetris (7-bag randomizer, hold, ghost piece) and Linux Quest (18 missions, XP, ranks, 3 difficulty levels).
 
@@ -112,16 +112,16 @@ A working terminal in the site, opened by the "Console" button in the bottom-lef
 
 ![Developer console](https://github.com/smartlegionlab/smartlegionlab.github.io/blob/master/data/images/console.png)
 
-| Command | Action |
-|---|---|
-| `smartpass` | Deterministic password from a secret phrase |
-| `randpass` | Random password from a cryptographic source |
-| `calc` | Expression evaluator |
-| `demo` | Visual demo of the lab's work |
-| `map` | Opens the 3D site map |
-| `dino` | Chrome Dino-style mini-game |
+| Command             | Action                                                    |
+|---------------------|-----------------------------------------------------------|
+| `smartpass`         | Deterministic password from a secret phrase               |
+| `randpass`          | Random password from a cryptographic source               |
+| `calc`              | Expression evaluator                                      |
+| `demo`              | Visual demo of the lab's work                             |
+| `map`               | Opens the 3D site map                                     |
+| `dino`              | Chrome Dino-style mini-game                               |
 | `clear` / `history` | Terminal management, `↑` and `↓` walk the command history |
-| `help` | Command list |
+| `help`              | Command list                                              |
 
 ### 3D site map
 
@@ -135,11 +135,11 @@ Drag rotates the camera, scroll zooms, click sends the ship to an object, double
 
 `js/background-dispatcher.js` is the single entry point: it inspects device type, viewport and pathname, then loads exactly one engine. The others are never downloaded on that device.
 
-| Context | Engine | File |
-|---|---|---|
-| Mobile device (user agent, touch, narrow viewport) | Traveling salesman animation | `js/tsp-background.js` |
-| Path matching `/projects/i` | Self-typing console session | `js/console-background.js` |
-| Everything else (desktop) | Floating tech words on canvas | `js/particle-background.js` |
+| Context                                            | Engine                        | File                        |
+|----------------------------------------------------|-------------------------------|-----------------------------|
+| Mobile device (user agent, touch, narrow viewport) | Traveling salesman animation  | `js/tsp-background.js`      |
+| Path matching `/projects/i`                        | Self-typing console session   | `js/console-background.js`  |
+| Everything else (desktop)                          | Floating tech words on canvas | `js/particle-background.js` |
 
 - TSP: dots drift slowly, a greedy route is rebuilt periodically and animated with a glowing traveler and a fading trail. Cheaper than the particle engine: no `fillText`, no per-frame O(n²).
 - Console: a coherent self-typing session log with five scenarios (research, smartpasslib, TSP, 2FA, infrastructure), picked at random. DOM and CSS only.
@@ -160,13 +160,13 @@ Nothing else changes.
 
 ## Stack
 
-| Component | Location |
-|---|---|
-| UIkit 3 | `uikit/css/uikit.min.css`, `uikit/js/uikit.min.js`, `uikit/js/uikit-icons.min.js` |
-| Bootstrap Icons | `css/bootstrap/bootstrap_icons/` |
-| Site styles | `css/styles.css` |
-| Page-specific styles | `css/<page>.css` |
-| Site scripts | `js/` |
+| Component            | Location                                                                          |
+|----------------------|-----------------------------------------------------------------------------------|
+| UIkit 3              | `uikit/css/uikit.min.css`, `uikit/js/uikit.min.js`, `uikit/js/uikit-icons.min.js` |
+| Bootstrap Icons      | `css/bootstrap/bootstrap_icons/`                                                  |
+| Site styles          | `css/styles.css`                                                                  |
+| Page-specific styles | `css/<page>.css`                                                                  |
+| Site scripts         | `js/`                                                                             |
 
 ## Structure
 
@@ -209,12 +209,12 @@ Then open `http://localhost:8000/`.
 
 ## Data
 
-| File | Source | Script |
-|---|---|---|
-| `data/user.json` | GitHub API user endpoint | `scripts/fetch_github.py` |
-| `data/repos.json` | GitHub API repositories endpoint | `scripts/fetch_github.py` |
-| `data/pypi.json` | PyPI JSON API | `scripts/fetch_pypi.py` |
-| `data/zenodo.json` | Zenodo records API | `scripts/fetch_zenodo.py` |
+| File               | Source                           | Script                    |
+|--------------------|----------------------------------|---------------------------|
+| `data/user.json`   | GitHub API user endpoint         | `scripts/fetch_github.py` |
+| `data/repos.json`  | GitHub API repositories endpoint | `scripts/fetch_github.py` |
+| `data/pypi.json`   | PyPI JSON API                    | `scripts/fetch_pypi.py`   |
+| `data/zenodo.json` | Zenodo records API               | `scripts/fetch_zenodo.py` |
 
 Requirements: `scripts/requirements.txt` (`requests>=2.32.0`).
 
