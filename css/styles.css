@@ -505,6 +505,19 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
 }
 .app-profile-name { margin: 0; }
 .app-phero-text { max-width: 640px; }
+.app-avatar-round {
+    display: block;
+    width: 176px;
+    height: 176px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 0 6px rgba(13, 110, 253, 0.14), 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+@media (max-width: 639px) {
+    .app-avatar-round { width: 140px; height: 140px; }
+}
 .app-profile-handle { margin: 4px 0 0; color: var(--text-muted); font-size: 0.9rem; }
 .app-profile-handle span { margin: 0 6px; color: var(--border); }
 .app-profile-role { margin: 10px 0 0; color: #aab6c8; font-size: 0.95rem; line-height: 1.55; }

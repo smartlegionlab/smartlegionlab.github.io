@@ -73,262 +73,211 @@
         applyLayout();
 
         var SCENARIO_RESEARCH = [
-            { cmd: '$ uname -srm', out: [
-                { t: '> Linux 6.12.4-arch1-1 x86_64', c: '#6c757d' }
-            ]},
-            { cmd: '$ cd ~/research/cross-platform-architecture-paradigm', out: [] },
+            { cmd: '$ cd ~/research/pointer-based-security-paradigm', out: [] },
             { cmd: '$ ls', out: [
-                { t: '> main.tex  sections/  figures/  references.bib  Makefile  README.md', c: '#6c757d' }
-            ]},
-            { cmd: '$ ls sections/', out: [
-                { t: '> 01-introduction.tex  02-fundamental-paradigms.tex', c: '#6c757d' },
-                { t: '> 03-ecosystems.tex     04-evaluation.tex', c: '#6c757d' },
-                { t: '> 05-conclusion.tex', c: '#6c757d' }
-            ]},
-            { cmd: '$ git log --oneline -3', out: [
-                { t: '> 9c2f1a7 docs: revise evaluation section', c: '#6c757d' },
-                { t: '> b8e74a2 docs: add ecosystem comparison table', c: '#6c757d' },
-                { t: '> 3f9c21a init: paper skeleton', c: '#6c757d' }
+                { t: '> main.tex  sections/  figures/  refs.bib  Makefile', c: '#6c757d' }
             ]},
             { cmd: '$ make', out: [
-                { t: '> pdflatex -interaction=nonstopmode main.tex', c: '#6c757d' },
+                { t: '> pdflatex main.tex', c: '#6c757d' },
                 { t: '> bibtex main', c: '#6c757d' },
                 { t: '> pdflatex main.tex', c: '#6c757d' },
-                { t: '> pdflatex main.tex', c: '#6c757d' },
-                { t: '> Output written on main.pdf (18 pages, 246 KiB)', c: '#198754' }
+                { t: '> output: main.pdf (21 pages, 412 KiB)', c: '#198754' }
             ]},
-            { cmd: '$ git add sections/ figures/ && git commit -m "docs: finalize paradigm classification model"', out: [
-                { t: '> [master 4d7a90c] docs: finalize paradigm classification model', c: '#198754' },
-                { t: '> 5 files changed, 312 insertions(+), 48 deletions(-)', c: '#6c757d' }
+            { cmd: '$ grep -c "\\\\cite" sections/*.tex', out: [
+                { t: '> 63 citations, 0 undefined', c: '#6c757d' }
             ]},
-            { cmd: '$ git push origin master', out: [
-                { t: '> To github.com:smartlegionlab/cross-platform-architecture-paradigm.git', c: '#6c757d' },
-                { t: '>    b8e74a2..4d7a90c  master -> master', c: '#198754' }
+            { cmd: '$ curl -s -H "Authorization: Bearer $ZENODO_TOKEN" -X POST \\', out: [
+                { t: '>   https://zenodo.org/api/deposit/depositions', c: '#6c757d' },
+                { t: '> {"id": 17204738, "state": "unsubmitted"}', c: '#0dcaf0' }
             ]},
-            { cmd: '$ zenodo upload main.pdf --metadata zenodo.json', out: [
-                { t: '> uploading 246 KiB', c: '#6c757d' },
-                { t: '> DOI: 10.5281/zenodo.17205123', c: '#0dcaf0' },
-                { t: '> published', c: '#198754' }
+            { cmd: '$ curl -s -X PUT $BUCKET/main.pdf --data-binary @main.pdf', out: [
+                { t: '> uploaded 412 KiB in 1.8s', c: '#6c757d' }
             ]},
-            { cmd: '$ curl -s https://zenodo.org/api/records/17205123 | jq .stats', out: [
-                { t: '> { views: 2031, downloads: 788, unique_views: 1612 }', c: '#0dcaf0' }
+            { cmd: '$ curl -s -X POST $DEPOSITION/actions/publish', out: [
+                { t: '> doi: 10.5281/zenodo.17204738', c: '#0dcaf0' },
+                { t: '> state: published', c: '#198754' }
             ]},
-            { cmd: '$ orcid-export --format bibtex > orcid.bib', out: [
-                { t: '> exported 5 works', c: '#198754' }
+            { cmd: '$ git tag -a v1.0.0 -m "published: 10.5281/zenodo.17204738"', out: [] },
+            { cmd: '$ git push --tags', out: [
+                { t: '> * [new tag] v1.0.0 -> v1.0.0', c: '#198754' }
             ]},
-            { cmd: '$ exit', out: [
-                { t: '> session closed', c: '#6c757d' }
+            { cmd: '$ curl -s https://zenodo.org/api/records/17204738 | jq .stats', out: [
+                { t: '> {"views": 2031, "unique_views": 1612, "downloads": 788}', c: '#0dcaf0' }
             ]}
         ];
 
-        var SCENARIO_ARCHITECTURE = [
-            { cmd: '$ cd ~/lab/core-registry', out: [] },
-            { cmd: '$ git checkout -b feat/component-registry', out: [
-                { t: '> Switched to a new branch "feat/component-registry"', c: '#198754' }
+        var SCENARIO_PARITY = [
+            { cmd: '$ cd ~/lab/smartpasslib && source .venv/bin/activate', out: [
+                { t: '> (.venv) python 3.12.7', c: '#6c757d' }
             ]},
-            { cmd: '$ ls architecture/', out: [
-                { t: '> components.md  data-flow.md  evolution.md', c: '#6c757d' }
+            { cmd: '$ make parity SECRET=demo-secret LENGTH=24', out: [
+                { t: '> python   9f2c41b0e7...', c: '#6c757d' },
+                { t: '> rust     9f2c41b0e7...', c: '#6c757d' },
+                { t: '> go       9f2c41b0e7...', c: '#6c757d' },
+                { t: '> csharp   9f2c41b0e7...', c: '#6c757d' },
+                { t: '> kotlin   9f2c41b0e7...', c: '#6c757d' },
+                { t: '> node     9f2c41b0e7...', c: '#6c757d' },
+                { t: '> 6/6 languages agree', c: '#198754' }
             ]},
-            { cmd: '$ python -m archgen --input architecture/components.md --output build/components.dot', out: [
-                { t: '> parsed 12 components, 17 relations', c: '#6c757d' },
-                { t: '> diagram: build/components.dot', c: '#198754' }
-            ]},
-            { cmd: '$ dot -Tsvg build/components.dot -o build/architecture.svg', out: [
-                { t: '> generated architecture.svg (94 KiB)', c: '#198754' }
-            ]},
-            { cmd: '$ vim src/registry/core.py', out: [
-                { t: '> 128,44 → 156,52', c: '#6c757d' },
-                { t: '> :wq', c: '#6c757d' }
-            ]},
-            { cmd: '$ python -m pytest -q', out: [
-                { t: '> 156 passed in 1.9s', c: '#198754' },
-                { t: '> coverage: 92.7%', c: '#0dcaf0' }
-            ]},
-            { cmd: '$ git add . && git commit -m "feat: versioned component registry"', out: [
-                { t: '> [feat/component-registry a71c2e8] feat: versioned component registry', c: '#198754' }
-            ]},
-            { cmd: '$ git push -u origin feat/component-registry', out: [
-                { t: '> To github.com:smartlegionlab/core-registry.git', c: '#6c757d' },
-                { t: '>    * [new branch] feat/component-registry -> feat/component-registry', c: '#198754' }
-            ]},
-            { cmd: '$ gh pr create --title "feat: versioned component registry" --fill', out: [
-                { t: '> https://github.com/smartlegionlab/core-registry/pull/58', c: '#0dcaf0' }
-            ]},
-            { cmd: '$ gh pr checks 58', out: [
-                { t: '> all checks passed ✓', c: '#198754' }
-            ]},
-            { cmd: '$ gh pr merge 58 --squash --delete-branch', out: [
-                { t: '> Merged pull request #58', c: '#198754' },
-                { t: '> Switched to branch "master"', c: '#6c757d' }
-            ]},
-            { cmd: '$ exit', out: [
-                { t: '> session closed', c: '#6c757d' }
-            ]}
-        ];
-
-        var SCENARIO_ECOSYSTEM = [
-            { cmd: '$ cd ~/lab/smartpasslib', out: [] },
-            { cmd: '$ git pull --rebase', out: [
-                { t: '> Updating 4d7a90c..b31c2f5', c: '#198754' }
-            ]},
-            { cmd: '$ source .venv/bin/activate', out: [
-                { t: '> (.venv) activated', c: '#0dcaf0' }
-            ]},
-            { cmd: '$ python -m pytest -q', out: [
+            { cmd: '$ python -m pytest -q --cov=smartpasslib', out: [
                 { t: '> 128 passed in 2.1s', c: '#198754' },
-                { t: '> coverage: 94.2%', c: '#0dcaf0' }
+                { t: '> coverage 94.2%', c: '#0dcaf0' }
             ]},
             { cmd: '$ python -m build', out: [
-                { t: '> Successfully built smartpasslib-1.5.0.tar.gz', c: '#198754' },
-                { t: '> Successfully built smartpasslib-1.5.0-py3-none-any.whl', c: '#198754' }
+                { t: '> built smartpasslib-1.5.1.tar.gz', c: '#6c757d' },
+                { t: '> built smartpasslib-1.5.1-py3-none-any.whl', c: '#6c757d' }
             ]},
             { cmd: '$ twine upload dist/*', out: [
-                { t: '> View at: https://pypi.org/project/smartpasslib/1.5.0/', c: '#0dcaf0' }
+                { t: '> View at: https://pypi.org/project/smartpasslib/1.5.1/', c: '#0dcaf0' }
             ]},
             { cmd: '$ cd ../smartpasslib-rs && cargo test --release', out: [
                 { t: '> running 42 tests', c: '#6c757d' },
-                { t: '> test result: ok. 42 passed; 0 failed', c: '#198754' }
+                { t: '> test result: ok. 42 passed', c: '#198754' }
             ]},
             { cmd: '$ cargo publish', out: [
-                { t: '> Uploading smartpasslib v0.5.0', c: '#6c757d' },
+                { t: '> Uploading smartpasslib v0.5.1', c: '#6c757d' },
                 { t: '> View at: https://crates.io/crates/smartpasslib', c: '#0dcaf0' }
-            ]},
-            { cmd: '$ cd ../smartpasslib-go && go test ./...', out: [
-                { t: '> ok  github.com/smartlegionlab/smartpasslib-go  0.118s', c: '#198754' }
-            ]},
-            { cmd: '$ cd ../smartpasslib-kotlin && ./gradlew test', out: [
-                { t: '> BUILD SUCCESSFUL in 9s', c: '#198754' }
-            ]},
-            { cmd: '$ cd ../smartpasslib-csharp && dotnet test', out: [
-                { t: '> Passed! - Failed: 0, Passed: 42, Skipped: 0', c: '#198754' }
-            ]},
-            { cmd: '$ cd ../smartpasslib-js && npm test', out: [
-                { t: '> 42 passing (318ms)', c: '#198754' }
-            ]},
-            { cmd: '$ npm publish', out: [
-                { t: '> + smartpasslib@0.5.0', c: '#0dcaf0' }
-            ]},
-            { cmd: '$ exit', out: [
-                { t: '> session closed', c: '#6c757d' }
             ]}
         ];
 
-        var SCENARIO_ALGORITHM = [
-            { cmd: '$ cd ~/research/tsp-solvers', out: [] },
-            { cmd: '$ ls tsplib/', out: [
-                { t: '> eil51.tsp  berlin52.tsp  st70.tsp  kroA100.tsp  ch150.tsp', c: '#6c757d' }
+        var SCENARIO_TSP = [
+            { cmd: '$ cd ~/lab/smart-tsp-solver', out: [] },
+            { cmd: '$ python -m smart_tsp solve --instance tsplib/berlin52.tsp --seed 7', out: [
+                { t: '> berlin52: 52 nodes', c: '#6c757d' },
+                { t: '> best known: 7542', c: '#6c757d' },
+                { t: '> dynamic gravity: 7561 (gap 0.25%)', c: '#0dcaf0' },
+                { t: '> 0.84s, 118 iterations', c: '#6c757d' }
             ]},
-            { cmd: '$ python -m bench --solver dynamic-gravity --instances tsplib/eil51.tsp', out: [
-                { t: '> loading TSPLIB instance: eil51', c: '#6c757d' },
-                { t: '> known optimum: 426', c: '#0dcaf0' },
-                { t: '> iterations: 10,000', c: '#6c757d' },
-                { t: '> best path: 428  (gap: 0.47%)', c: '#198754' }
+            { cmd: '$ cargo run --release --bin exact -- tsplib/eil51.tsp', out: [
+                { t: '> branch and bound, mst+2-edge bound', c: '#6c757d' },
+                { t: '> optimal 426 proven, 1.2M nodes, 3.1s', c: '#198754' }
             ]},
-            { cmd: '$ python -m bench --compare all --instances tsplib/*.tsp', out: [
-                { t: '> benchmarking 4 solvers on 5 instances', c: '#6c757d' },
-                { t: '> branch & bound  : avg 0.42s   (optimal)', c: '#198754' },
-                { t: '> dynamic gravity : avg 0.11s   (-24.7%)', c: '#0dcaf0' },
-                { t: '> pch improver    : avg 0.08s   (-8.2%)', c: '#0dcaf0' },
-                { t: '> angular-radial  : avg 0.14s   (-18.4%)', c: '#0dcaf0' }
+            { cmd: '$ python -m bench compare --instances "tsplib/*.tsp"', out: [
+                { t: '> solver            avg gap   avg time', c: '#6c757d' },
+                { t: '> exact             0.00%      3.4s', c: '#198754' },
+                { t: '> dynamic gravity   0.61%      0.9s', c: '#0dcaf0' },
+                { t: '> pch improver      0.34%      0.6s', c: '#0dcaf0' },
+                { t: '> angular radial    0.88%      0.7s', c: '#0dcaf0' }
             ]},
-            { cmd: '$ python -m smart_tsp --solve --input tsplib/berlin52.tsp', out: [
-                { t: '> loading TSPLIB instance: berlin52', c: '#6c757d' },
-                { t: '> known optimum: 7542', c: '#0dcaf0' },
-                { t: '> path length: 7544  (gap: 0.03%)', c: '#198754' }
+            { cmd: '$ git commit -am "perf: tighten dynamic gravity schedule"', out: [
+                { t: '> [master c4d20f7] 3 files changed, 42 insertions(+), 11 deletions(-)', c: '#198754' }
             ]},
-            { cmd: '$ git add . && git commit -m "perf: improve dynamic gravity convergence"', out: [
-                { t: '> [master c4d20f7] perf: improve dynamic gravity convergence', c: '#198754' },
-                { t: '> 3 files changed, 42 insertions(+), 11 deletions(-)', c: '#6c757d' }
+            { cmd: '$ python -m bench report --output report.html', out: [
+                { t: '> report saved: report.html (84 KiB)', c: '#198754' }
+            ]}
+        ];
+
+        var SCENARIO_NN = [
+            { cmd: '$ cd ~/lab/from-scratch-neural-networks', out: [] },
+            { cmd: '$ node train.js --model digits --epochs 12 --lr 0.08', out: [
+                { t: '> arch 144-24-10, params 3,974, relu+softmax', c: '#6c757d' },
+                { t: '> epoch 1  loss 1.873  acc 0.41', c: '#6c757d' },
+                { t: '> epoch 4  loss 0.786  acc 0.74', c: '#6c757d' },
+                { t: '> epoch 8  loss 0.284  acc 0.91', c: '#6c757d' },
+                { t: '> epoch 12 loss 0.112  acc 0.96', c: '#198754' }
             ]},
-            { cmd: '$ python -m bench --report --output report.html', out: [
-                { t: '> report saved: report.html', c: '#198754' }
+            { cmd: '$ node export.js --model digits --format json', out: [
+                { t: '> weights.json 18 KiB, 3,974 values', c: '#0dcaf0' }
             ]},
-            { cmd: '$ exit', out: [
-                { t: '> session closed', c: '#6c757d' }
+            { cmd: '$ node eval.js --model digits --input samples/7.png', out: [
+                { t: '> prediction: 7 (0.983)', c: '#198754' },
+                { t: '> runner-up: 1 (0.009)', c: '#6c757d' }
+            ]},
+            { cmd: '$ node train.js --model logic --gates xor --stop-at 4/4', out: [
+                { t: '> arch 2-3-1, 13 params', c: '#6c757d' },
+                { t: '> epoch 5120  loss 0.0004', c: '#6c757d' },
+                { t: '> target reached, stopped', c: '#198754' }
             ]}
         ];
 
         var SCENARIO_SECURITY = [
             { cmd: '$ cd ~/apps/smart-2fa-manager', out: [] },
-            { cmd: '$ source .venv/bin/activate', out: [
-                { t: '> (.venv) activated', c: '#0dcaf0' }
+            { cmd: '$ smart-2fa vault unlock', out: [
+                { t: '> master password: ********', c: '#6c757d' },
+                { t: '> vault decrypted (AES-256-GCM)', c: '#0dcaf0' }
             ]},
             { cmd: '$ smart-2fa list', out: [
-                { t: '> github      TOTP  SHA1    6 digits  30s', c: '#6c757d' },
-                { t: '> gitlab      TOTP  SHA1    6 digits  30s', c: '#6c757d' },
-                { t: '> aws         TOTP  SHA256  6 digits  30s', c: '#6c757d' }
+                { t: '> github    TOTP  SHA1    6 digits  30s', c: '#6c757d' },
+                { t: '> gitlab    TOTP  SHA1    6 digits  30s', c: '#6c757d' },
+                { t: '> aws       TOTP  SHA256  6 digits  30s', c: '#6c757d' }
             ]},
-            { cmd: '$ smart-2fa generate --totp --account github', out: [
-                { t: '> TOTP: 482913', c: '#0dcaf0' },
-                { t: '> valid for 28s', c: '#6c757d' }
+            { cmd: '$ smart-2fa code github', out: [
+                { t: '> 482913  (28s left)', c: '#0dcaf0' }
             ]},
-            { cmd: '$ smart-2fa add --account digitalocean --qr', out: [
-                { t: '> scanning QR code...', c: '#6c757d' },
-                { t: '> secret encrypted (AES-256-GCM)', c: '#0dcaf0' },
-                { t: '> account added', c: '#198754' }
+            { cmd: '$ smart-2fa backup --to ~/backups --gpg', out: [
+                { t: '> 2fa-2026-12-06.gpg 4.1 KiB', c: '#6c757d' },
+                { t: '> gpg signature: good', c: '#198754' }
             ]},
-            { cmd: '$ smart-2fa backup --encrypt --gpg', out: [
-                { t: '> encrypting with AES-256-GCM', c: '#6c757d' },
-                { t: '> GPG signing backup', c: '#6c757d' },
-                { t: '> backup saved: 2fa_backup.gpg', c: '#198754' }
+            { cmd: '$ smart-2fa restore --verify ~/backups/2fa-2026-12-06.gpg', out: [
+                { t: '> 4 accounts restored, 0 errors', c: '#198754' }
             ]},
-            { cmd: '$ smart-2fa verify backup 2fa_backup.gpg', out: [
-                { t: '> GPG signature: valid', c: '#198754' },
-                { t: '> decrypting...', c: '#6c757d' },
-                { t: '> 4 accounts restored', c: '#198754' }
-            ]},
-            { cmd: '$ python -m pytest -q', out: [
+            { cmd: '$ python -m pytest -q tests', out: [
                 { t: '> 64 passed in 1.1s', c: '#198754' },
-                { t: '> coverage: 96.8%', c: '#0dcaf0' }
-            ]},
-            { cmd: '$ exit', out: [
-                { t: '> session closed', c: '#6c757d' }
+                { t: '> coverage 96.8%', c: '#0dcaf0' }
             ]}
         ];
 
-        var SCENARIO_INFRA = [
-            { cmd: '$ cd ~/lab/infra', out: [] },
-            { cmd: '$ lab repos sync --all', out: [
-                { t: '> fetching repository list from GitHub', c: '#6c757d' },
-                { t: '> fetched 75 repositories', c: '#6c757d' },
-                { t: '> synced 75 / 75 OK', c: '#198754' }
+        var SCENARIO_REPOS = [
+            { cmd: '$ cd ~/lab/smart-repository-manager', out: [] },
+            { cmd: '$ smart-repo sync --all', out: [
+                { t: '> token ok, rate limit 4872/5000', c: '#6c757d' },
+                { t: '> cloned 9, updated 84, failed 0', c: '#198754' }
             ]},
-            { cmd: '$ lab repos health --check-ssh', out: [
-                { t: '> ssh keys validated', c: '#6c757d' },
-                { t: '> all remotes reachable', c: '#198754' }
+            { cmd: '$ forgejo-sync --server https://git.lab.local --all', out: [
+                { t: '> auth ok, 14 repositories', c: '#6c757d' },
+                { t: '> done in 42s, 0 errors', c: '#198754' }
             ]},
-            { cmd: '$ lab repos backup --all --include-gists', out: [
-                { t: '> backing up 75 repositories', c: '#6c757d' },
-                { t: '> backing up 12 gists', c: '#6c757d' },
-                { t: '> archive: backup_2026-09-18.tar.gz', c: '#198754' },
-                { t: '> sha256: 8f4a1b2c9d3e...', c: '#0dcaf0' }
+            { cmd: '$ github-repos-backup --all --include-gists', out: [
+                { t: '> repositories 93, gists 12', c: '#6c757d' },
+                { t: '> archive backup-2026-12-06.tar.gz 214 MiB', c: '#6c757d' },
+                { t: '> sha256 8f4a1b2c9d3e...', c: '#0dcaf0' }
             ]},
-            { cmd: '$ docker compose up -d', out: [
-                { t: '> Container infra_nginx    Started', c: '#198754' },
-                { t: '> Container infra_redis    Started', c: '#198754' },
-                { t: '> Container infra_postgres Started', c: '#198754' }
+            { cmd: '$ github-ssh-key rotate --label workstation', out: [
+                { t: '> new ed25519 key added', c: '#6c757d' },
+                { t: '> ssh -T git@github.com', c: '#6c757d' },
+                { t: '> Hi smartlegionlab! authenticated', c: '#198754' }
+            ]}
+        ];
+
+        var SCENARIO_DEPLOY = [
+            { cmd: '$ cd ~/lab/smartlegionlab.github.io', out: [] },
+            { cmd: '$ python3 -m http.server 8000', out: [
+                { t: '> Serving HTTP on 0.0.0.0 port 8000', c: '#6c757d' }
             ]},
-            { cmd: '$ docker compose ps', out: [
-                { t: '> NAME             STATUS         PORTS', c: '#6c757d' },
-                { t: '> infra_nginx      Up 2 seconds   0.0.0.0:80->80/tcp', c: '#198754' },
-                { t: '> infra_redis      Up 3 seconds   6379/tcp', c: '#198754' },
-                { t: '> infra_postgres   Up 3 seconds   5432/tcp', c: '#198754' }
+            { cmd: '$ curl -s -o /dev/null -w "%{http_code}" localhost:8000/projects.html', out: [
+                { t: '> 200', c: '#198754' }
             ]},
-            { cmd: '$ curl -s localhost/health | jq .', out: [
-                { t: '> { "status": "ok", "services": 3, "uptime": "2s" }', c: '#0dcaf0' }
+            { cmd: '$ git add -A && git commit -m "style: unify card badges"', out: [
+                { t: '> 7 files changed, 68 insertions(+), 24 deletions(-)', c: '#198754' }
             ]},
-            { cmd: '$ exit', out: [
-                { t: '> session closed', c: '#6c757d' }
+            { cmd: '$ git push origin master --follow-tags', out: [
+                { t: '> To github.com:smartlegionlab/smartlegionlab.github.io.git', c: '#6c757d' },
+                { t: '>    dab99bad..0fe12327  master -> master', c: '#198754' }
+            ]},
+            { cmd: '$ gh run list --limit 1', out: [
+                { t: '> completed  success  Update Data  3m12s', c: '#198754' }
+            ]},
+            { cmd: '$ curl -s -o /dev/null -w "%{http_code}\\n" https://smartlegionlab.com', out: [
+                { t: '> 200', c: '#198754' }
+            ]},
+            { cmd: '$ docker compose -f deploy/compose.yml up -d', out: [
+                { t: '> postgres   started', c: '#6c757d' },
+                { t: '> redis      started', c: '#6c757d' },
+                { t: '> app        started', c: '#198754' }
+            ]},
+            { cmd: '$ curl -s localhost:8000/health | jq -c .', out: [
+                { t: '> {"db":"ok","cache":"ok","version":"2.4.1"}', c: '#0dcaf0' }
             ]}
         ];
 
         var SCENARIOS = [
             SCENARIO_RESEARCH,
-            SCENARIO_ARCHITECTURE,
-            SCENARIO_ECOSYSTEM,
-            SCENARIO_ALGORITHM,
+            SCENARIO_PARITY,
+            SCENARIO_TSP,
+            SCENARIO_NN,
             SCENARIO_SECURITY,
-            SCENARIO_INFRA
+            SCENARIO_REPOS,
+            SCENARIO_DEPLOY
         ];
 
         function maxLines() {
