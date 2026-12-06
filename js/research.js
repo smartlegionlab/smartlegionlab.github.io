@@ -45,8 +45,7 @@
     }
 
     function buildCard(p, index, animate) {
-        const typeClass = p.typeClass || 'text-light';
-        const badge = '<span class="smart-badge ' + typeClass + '">' + esc(p.type || 'Research') + '</span>';
+        const badge = '<span class="smart-badge">' + esc(p.type || 'Research') + '</span>';
 
         const title = '<h4 class="uk-h4 text-light">' + esc(p.title) + '</h4>';
         const author = '<div class="uk-margin-small-top uk-margin-small-bottom">' +
@@ -66,8 +65,10 @@
         const btnBlock = '<div class="app-btn-row">' + buttons + '</div>';
 
         const inner = '<div class="card-custom explore-block-style app-card uk-position-relative uk-flex uk-flex-column uk-height-1-1">' +
-            '<div class="app-card-main">' + title + author + desc + tagsBlock + '</div>' +
-            '<div class="app-card-footer">' + badge + btnBlock + '</div></div>';
+            '<div class="app-card-main">' +
+            '<div class="app-card-head">' + title + badge + '</div>' +
+            author + desc + tagsBlock + '</div>' +
+            '<div class="app-card-footer">' + btnBlock + '</div></div>';
 
         const col = document.createElement('div');
         if (animate) {

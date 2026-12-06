@@ -71,8 +71,10 @@
         const btnBlock = '<div class="app-btn-row">' + buttons + '</div>';
 
         const inner = '<div class="card-custom explore-block-style app-card uk-position-relative uk-flex uk-flex-column uk-height-1-1">' +
-            '<div class="app-card-main">' + title + author + desc + countsBlock + '</div>' +
-            '<div class="app-card-footer">' + badge + btnBlock + '</div></div>';
+            '<div class="app-card-main">' +
+            '<div class="app-card-head">' + title + badge + '</div>' +
+            author + desc + countsBlock + '</div>' +
+            '<div class="app-card-footer">' + btnBlock + '</div></div>';
 
         const col = document.createElement('div');
         if (animate) {

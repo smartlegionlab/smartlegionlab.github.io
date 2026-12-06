@@ -224,7 +224,6 @@ const CONFIG = {
         {
             title: "Pointer-Based Security Paradigm",
             type: "Article",
-            typeClass: "text-light",
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             owner: "smartlegionlab",
@@ -235,7 +234,6 @@ const CONFIG = {
         {
             title: "Local Data Regeneration Paradigm",
             type: "Article",
-            typeClass: "text-light",
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             owner: "smartlegionlab",
@@ -246,7 +244,6 @@ const CONFIG = {
         {
             title: "Deterministic Game Engine",
             type: "Article",
-            typeClass: "text-light",
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             owner: "smartlegionlab",
@@ -257,7 +254,6 @@ const CONFIG = {
         {
             title: "Position-Candidate-Hypothesis Paradigm",
             type: "Article",
-            typeClass: "text-light",
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             owner: "smartlegionlab",
@@ -290,7 +286,6 @@ const CONFIG = {
         {
             title: "Deterministic Game Engine",
             type: "Tech Report",
-            typeClass: "text-light",
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             owner: "smartlegionlab",
