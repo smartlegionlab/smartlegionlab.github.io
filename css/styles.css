@@ -211,12 +211,16 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
     backface-visibility: hidden;
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
+.card-custom:hover {
+    box-shadow: 0 0 0 1px rgba(13, 110, 253, 0.45), 0 18px 46px rgba(13, 110, 253, 0.28), 0 10px 28px rgba(0, 0, 0, 0.55);
+    border-color: rgba(13, 110, 253, 0.55);
+}
 @media (hover: hover) and (pointer: fine) {
-    .card-custom:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 0 0 1px rgba(13, 110, 253, 0.45), 0 18px 46px rgba(13, 110, 253, 0.28), 0 10px 28px rgba(0, 0, 0, 0.55);
-        border-color: rgba(13, 110, 253, 0.55);
-    }
+    .card-custom:hover { transform: translateY(-4px); }
+}
+.card-custom:active {
+    box-shadow: 0 0 0 1px rgba(13, 110, 253, 0.5), 0 10px 30px rgba(13, 110, 253, 0.3);
+    border-color: rgba(13, 110, 253, 0.6);
 }
 .explore-block-style {
     padding: 22px 24px;
@@ -598,8 +602,7 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
         background: rgba(13, 17, 23, 0.98);
         backdrop-filter: none;
     }
-    .smart-badge { box-shadow: none; }
-    .card-custom { transition: none; }
+    .card-custom { transition: box-shadow 0.15s ease, border-color 0.15s ease; }
 }
 @media (max-width: 639px) {
     .app-phero-info { justify-content: center; text-align: center; gap: 18px; }
