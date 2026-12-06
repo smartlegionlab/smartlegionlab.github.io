@@ -1,4 +1,5 @@
 * { margin: 0; padding: 0; }
+html { background: #030610; color-scheme: dark; }
 body {
     overflow: hidden;
     background: #030610;
@@ -7,6 +8,7 @@ body {
     user-select: none;
 }
 #canvas-container {
+    background: #030610;
     position: fixed;
     top: 0;
     left: 0;
@@ -571,3 +573,22 @@ body {
     .help-btn { bottom: 10px; right: 10px; font-size: 0.55rem; padding: 5px 10px; }
     .history-panel { bottom: 60px; max-height: 25vh; }
 }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1px solid rgba(122, 179, 255, 0.2);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #b0c4e0;
+    font: inherit;
+    font-size: 0.85rem;
+    line-height: 1.2;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.btn:hover { border-color: #0d6efd; color: #fff; }

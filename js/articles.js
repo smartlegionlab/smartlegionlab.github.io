@@ -53,8 +53,8 @@
             icon('bi-person-circle text-secondary uk-margin-small-right') +
             '<a href="' + p.authorLink + '" class="small author">' + esc(p.author) + '</a></div>';
 
-        const desc = '<div class="smart-text-block uk-flex uk-flex-1 uk-flex-center uk-flex-middle uk-padding">' +
-            '<p class="uk-margin-remove uk-text-center small">' + esc(p.description) + '</p></div>';
+        const desc = '<div class="app-card-text uk-margin-small-top">' +
+            '<p>' + esc(p.description) + '</p></div>';
 
         let tags = '';
         (p.tags || []).forEach(function (t) {
@@ -63,9 +63,9 @@
         const tagsBlock = '<div class="uk-margin">' + tags + '</div>';
 
         const buttons = '<a href="' + p.viewLink + '" class="uk-button uk-button-default uk-button-small">Read ' + icon('bi-arrow-right uk-margin-small-left') + '</a>';
-        const btnBlock = '<div class="uk-margin-top uk-margin-top-auto app-btn-row">' + buttons + '</div>';
+        const btnBlock = '<div class="uk-margin-top uk-margin-auto-top app-btn-row">' + buttons + '</div>';
 
-        const inner = '<div class="card-custom explore-block-style uk-padding uk-position-relative uk-flex uk-flex-column uk-height-1-1">' +
+        const inner = '<div class="card-custom explore-block-style uk-position-relative uk-flex uk-flex-column uk-height-1-1">' +
             badge + '<div class="uk-margin-bottom">' + title + author + '</div>' + desc + tagsBlock + btnBlock + '</div>';
 
         const col = document.createElement('div');

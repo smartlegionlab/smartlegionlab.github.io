@@ -206,25 +206,55 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
 /* 7. Cards & blocks */
 .card-custom {
     position: relative;
-    border-radius: 15px;
-    transition: box-shadow 0.2s ease-out, transform 0.2s ease-out, background 0.2s ease-out;
+    border-radius: 18px;
     backface-visibility: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
-.card-custom:hover { box-shadow: 0 0 12px rgba(13, 110, 253, 0.8); }
-.explore-block-style { background: rgba(13, 110, 253, 0.05); border-radius: 16px; }
+.card-custom:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+    border-color: rgba(13, 110, 253, 0.5);
+}
+.explore-block-style {
+    padding: 22px 24px;
+    background-color: #101722;
+    background-image: linear-gradient(165deg, rgba(13, 110, 253, 0.14), rgba(13, 110, 253, 0.03) 55%, rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(13, 110, 253, 0.20);
+    border-radius: 18px;
+}
+.explore-block-style::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20px;
+    right: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, rgba(13, 110, 253, 0.55), transparent);
+    pointer-events: none;
+}
 .smart-badge {
     position: absolute;
-    top: -10px;
-    right: -10px;
-    background: rgba(13, 110, 253, 0.3);
-    color: var(--text-light);
+    top: -11px;
+    right: 16px;
+    padding: 3px 10px;
     border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    background: rgba(13, 110, 253, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: var(--text-light);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
-.smart-text-block { background: rgba(13, 110, 253, 0.05); border-radius: 12px; margin-bottom: 10px; }
+.card-custom .uk-button { border-radius: 999px; }
+.card-custom .app-btn-row { justify-content: flex-start; }
+.card-custom .author { font-size: 0.8rem; }
+.card-custom .uk-h4 { line-height: 1.35; }
+.card-custom .uk-h4 { font-size: 1.05rem; font-weight: 700; margin-top: 4px; }
+.card-custom .uk-h4 a { color: inherit; }
+.app-card-text p { margin: 0; color: #aab6c8; font-size: 0.9rem; line-height: 1.6; }
 .content-section { padding: 60px 10px; background: transparent !important; }
 .section-title { color: var(--text-light); font-weight: 700; margin-bottom: 30px; position: relative; padding-bottom: 15px; }
 .section-title:after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--accent); }
@@ -380,13 +410,13 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
 /* 15. Catalog cards */
 .smart-tag {
     display: inline-block;
-    padding: 3px 10px;
-    margin: 2px 6px 2px 0;
+    padding: 2px 9px;
+    margin: 3px 6px 3px 0;
     border-radius: 999px;
-    background: rgba(13, 110, 253, 0.06);
-    border: 1px solid rgba(13, 110, 253, 0.3);
-    color: var(--accent);
-    font-size: 0.75rem;
+    background: rgba(13, 110, 253, 0.07);
+    border: 1px solid rgba(13, 110, 253, 0.24);
+    color: #9fc0ff;
+    font-size: 0.72rem;
     font-weight: 500;
 }
 .author { color: var(--text-light); }
@@ -554,3 +584,34 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
     border-color: var(--accent);
     color: #7ab3ff;
 }
+
+/* 21. Home tiles */
+.app-tile {
+    gap: 10px;
+    color: inherit;
+    text-decoration: none;
+}
+.app-tile:hover { color: inherit; text-decoration: none; }
+.app-tile-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(13, 110, 253, 0.12);
+    border: 1px solid rgba(13, 110, 253, 0.28);
+    color: var(--accent);
+    font-size: 1.25rem;
+}
+.app-tile-title { color: var(--text-light); font-size: 1rem; font-weight: 700; }
+.app-tile-more {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    transition: color 0.15s ease, gap 0.15s ease;
+}
+.app-tile:hover .app-tile-more { color: var(--accent); gap: 10px; }

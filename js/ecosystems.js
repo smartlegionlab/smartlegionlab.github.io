@@ -57,20 +57,20 @@
             icon('bi-person-circle text-secondary uk-margin-small-right') +
             '<a href="' + p.authorLink + '" class="small author">' + esc(p.author) + '</a></div>';
 
-        const desc = '<div class="smart-text-block uk-flex uk-flex-1 uk-flex-center uk-flex-middle uk-padding">' +
-            '<p class="uk-margin-remove uk-text-center small">' + esc(p.description) + '</p></div>';
+        const desc = '<div class="app-card-text uk-margin-small-top">' +
+            '<p>' + esc(p.description) + '</p></div>';
 
         let counts = '';
         counts += statBadge('apps', 'bi-grid-3x3-gap-fill', p.apps);
         counts += statBadge('libs', 'bi-box-seam', p.libs);
         counts += statBadge('research', 'bi-mortarboard-fill', p.research);
         counts += statBadge('eco', 'bi-diagram-3', p.eco);
-        const countsBlock = '<div class="uk-margin uk-text-center">' + counts + '</div>';
+        const countsBlock = '<div class="uk-margin">' + counts + '</div>';
 
         const buttons = '<a href="' + p.viewLink + '" class="uk-button uk-button-default uk-button-small">View ' + icon('bi-arrow-right uk-margin-small-left') + '</a>';
-        const btnBlock = '<div class="uk-margin-top uk-margin-top-auto app-btn-row">' + buttons + '</div>';
+        const btnBlock = '<div class="uk-margin-top uk-margin-auto-top app-btn-row">' + buttons + '</div>';
 
-        const inner = '<div class="card-custom explore-block-style uk-padding uk-position-relative uk-flex uk-flex-column uk-height-1-1">' +
+        const inner = '<div class="card-custom explore-block-style uk-position-relative uk-flex uk-flex-column uk-height-1-1">' +
             badge + '<div class="uk-margin-bottom">' + title + author + '</div>' + desc + countsBlock + btnBlock + '</div>';
 
         const col = document.createElement('div');

@@ -63,10 +63,23 @@
         return list;
     }
 
+    function badgeTextColor(color) {
+        const match = /^#?([0-9a-f]{6})$/i.exec(String(color || '').trim());
+        if (!match) return '#f8f9fa';
+        const value = parseInt(match[1], 16);
+        const channels = [(value >> 16) & 255, (value >> 8) & 255, value & 255].map(function (c) {
+            const v = c / 255;
+            return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        });
+        const luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+        const onLight = 1.05 / (luminance + 0.05);
+        const onDark = (luminance + 0.05) / 0.05;
+        return onLight >= onDark ? '#f8f9fa' : '#0d1117';
+    }
+
     function buildCard(p, index, animate) {
-        const langCls = p.langDark ? 'text-dark' : 'text-light';
         const langColor = p.langColor || 'rgba(13,110,253,0.3)';
-        const badge = '<span class="smart-badge ' + langCls + '" style="background: ' + langColor + ';">' + esc(p.lang) + '</span>';
+        const badge = '<span class="smart-badge" style="background: ' + langColor + '; color: ' + badgeTextColor(langColor) + ';">' + esc(p.lang) + '</span>';
 
         const titleTag = p.plainTitle ? 'p' : 'h4';
         const title = '<' + titleTag + ' class="uk-h4 uk-margin-small-top text-light">' + esc(p.title) + '</' + titleTag + '>';
@@ -78,8 +91,8 @@
         }
         const author = '<div class="uk-margin-small-top uk-margin-small-bottom">' + authorInner + '</div>';
 
-        const desc = '<div class="smart-text-block uk-flex uk-flex-1 uk-flex-center uk-flex-middle uk-padding">' +
-            '<p class="uk-margin-remove uk-text-center small">' + esc(p.description) + '</p></div>';
+        const desc = '<div class="app-card-text uk-margin-small-top">' +
+            '<p>' + esc(p.description) + '</p></div>';
 
         let tags = '';
         (p.tags || []).forEach(function (t) {
@@ -94,9 +107,9 @@
         (p.links || []).forEach(function (l) {
             buttons += '<a target="_blank" rel="noopener" href="' + l.href + '" class="uk-button uk-button-default uk-button-small">' + esc(l.label) + ' ' + icon('bi-box-arrow-in-up-right uk-margin-small-left') + '</a>';
         });
-        const btnBlock = '<div class="uk-margin-top uk-margin-top-auto app-btn-row">' + buttons + '</div>';
+        const btnBlock = '<div class="uk-margin-top uk-margin-auto-top app-btn-row">' + buttons + '</div>';
 
-        const inner = '<div class="card-custom explore-block-style uk-padding uk-position-relative uk-flex uk-flex-column uk-height-1-1">' +
+        const inner = '<div class="card-custom explore-block-style uk-position-relative uk-flex uk-flex-column uk-height-1-1">' +
             badge + '<div class="uk-margin-bottom">' + title + author + '</div>' + desc + tagsBlock + btnBlock + '</div>';
 
         const col = document.createElement('div');
