@@ -113,8 +113,18 @@
         .print-fab { right: 20px; }
         .back-fab:hover, .print-fab:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 8px 26px rgba(13, 110, 253, 0.6); color: #fff; text-decoration: none; }
         @media (max-width: 768px) {
-            .back-fab, .print-fab { padding: 0; width: 46px; height: 46px; border-radius: 50%; }
+            .back-fab, .print-fab {
+                top: auto;
+                bottom: 16px;
+                padding: 0;
+                width: 46px;
+                height: 46px;
+                border-radius: 50%;
+            }
+            .back-fab { left: 14px; }
+            .print-fab { right: 14px; }
             .back-fab .fab-label, .print-fab .fab-label { display: none; }
+            .resume { margin: 16px auto; }
             .resume-name { font-size: 23px; }
         }
         @media print {
@@ -189,8 +199,8 @@
         <div class="uk-card-body">
             <h2 class="cv-title"><i class="bi bi-person-vcard uk-margin-small-right"></i>About Me</h2>
             <div class="cv-body">
-                <p class="uk-margin-remove">Systems architect, independent researcher and <strong>neural-network engineer</strong>. I design and build multi-layer, cross-platform software ecosystems - from foundational paradigms with registered DOIs to fully working systems - and I research and develop <strong>machine learning</strong>: from-scratch neural networks with live training and interactive implementations. As a <strong>DevOps</strong> engineer I handle containerized deployment, CI/CD and server administration. Founder of <strong>Smart Legion Lab</strong>, where I lead the full cycle: scientific research, systems architecture, ecosystem design, development and publication of results.</p>
-                <p class="uk-margin-top">Primary language: <strong>Python</strong>; also design and write in <strong>Rust, C#, Go, JavaScript, Kotlin</strong>. My open-source libraries (BSD-3-Clause) are used worldwide, and my Zenodo publications have confirmed interest from the academic community. I also build information systems - CRM, internal platforms and business-process automation. Open for architecture consulting, research collaborations, full-cycle development, DevOps and ML/neural prototyping.</p>
+                <p class="uk-margin-remove">Systems architect, independent researcher and <strong>neural-network engineer</strong>. I design and build multi-layer, cross-platform software ecosystems - from foundational paradigms with registered DOIs to fully working systems - and I develop <strong>machine learning</strong> from scratch: neural networks with live training and interactive implementations. As a <strong>DevOps</strong> engineer I run containerized deployment, CI/CD and server administration. Founder of <strong>Smart Legion Lab</strong>, where I own the full cycle: research, systems architecture, ecosystem design, development and publication.</p>
+                <p class="uk-margin-top">Primary language: <strong>Python</strong>; also design and write in <strong>Rust, C#, Go, JavaScript, Kotlin</strong>, keeping one system logic consistent across the whole stack. Libraries are published on PyPI and crates.io under BSD-3-Clause; papers are published in open access on Zenodo with registered DOIs. I also build information systems - CRM, internal platforms and business-process automation. Open for architecture consulting, research collaborations, full-cycle development, DevOps and ML/neural prototyping.</p>
             </div>
         </div>
     </div>
@@ -240,7 +250,8 @@
             <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/repository-management-ecosystem.html">Repository Management Ecosystem</a></p></div><p class="cv-entry-desc">Smart repository managers, Forgejo sync cores, GitHub backup automation.</p></div>
             <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/project-management-ecosystem.html">Project Management Ecosystem</a></p></div><p class="cv-entry-desc">An ecosystem of solutions for project and task management.</p></div>
             <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/deterministic-ecosystem.html">Deterministic Ecosystem</a></p></div><p class="cv-entry-desc">Deterministic infinite generators - text, image and library generators.</p></div>
-            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/research-ecosystem.html">Research Ecosystem</a></p></div><p class="cv-entry-desc">4+ paradigms with DOI and working reference implementations.</p></div>
+            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/neural-networks-ecosystem.html">Neural Networks Ecosystem</a></p></div><p class="cv-entry-desc">From-scratch neural networks in pure JavaScript with live training, plus Python and Rust ports.</p></div>
+            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/research-ecosystem.html">Research Ecosystem</a></p></div><p class="cv-entry-desc">4 paradigms with DOI and working reference implementations.</p></div>
         </div>
     </div>
 

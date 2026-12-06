@@ -488,6 +488,8 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
     border-color: var(--accent);
     box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
 }
+.app-sheet .uk-card-body p { margin-bottom: 12px; }
+.app-sheet .uk-card-body p:last-child { margin-bottom: 0; }
 .app-sheet {
     background: rgba(13, 110, 253, 0.05);
     border: 1px solid rgba(13, 110, 253, 0.15);
@@ -502,6 +504,41 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
     box-shadow: 0 0 0 6px rgba(13, 110, 253, 0.14), 0 12px 30px rgba(0, 0, 0, 0.5);
 }
 .app-profile-name { margin: 0; }
+.app-phero-text { max-width: 640px; }
+.app-profile-handle { margin: 4px 0 0; color: var(--text-muted); font-size: 0.9rem; }
+.app-profile-handle span { margin: 0 6px; color: var(--border); }
+.app-profile-role { margin: 10px 0 0; color: #aab6c8; font-size: 0.95rem; line-height: 1.55; }
+.app-side-list { margin: 0; }
+.app-side-list > li + li { margin-top: 4px; }
+.app-side-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.app-side-link:hover { background: rgba(13, 110, 253, 0.1); color: var(--accent); text-decoration: none; }
+.app-side-link .bi { color: var(--accent); font-size: 1rem; }
+.app-focus-group + .app-focus-group { margin-top: 16px; }
+.app-focus-title {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+.app-focus-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.app-focus-tags .smart-tag { margin: 0; }
+@media (max-width: 639px) {
+    .app-phero-info { justify-content: center; text-align: center; gap: 18px; }
+    .app-phero-roles { justify-content: center; }
+    .app-phero-actions { width: 100%; justify-content: center; }
+}
 .app-phero-roles { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .app-phero-roles .uk-label { background: rgba(13, 110, 253, 0.12); color: #b7c2ff; border: 1px solid rgba(13, 110, 253, 0.3); }
 .app-phero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
