@@ -185,7 +185,7 @@ const CONFIG = {
                 { icon: "bi-stars", label: "4 power-ups" }
             ],
             tryLink: "/interactive/tanks.html",
-            repo: "https://github.com/smartlegionlab/"
+            repo: "https://github.com/smartlegionlab/smartlegionlab.github.io"
         },
         {
             type: "Game",
@@ -201,7 +201,7 @@ const CONFIG = {
                 { icon: "bi-trophy", label: "Local best" }
             ],
             tryLink: "/interactive/tetris.html",
-            repo: "https://github.com/smartlegionlab/"
+            repo: "https://github.com/smartlegionlab/smartlegionlab.github.io"
         },
         {
             type: "Game",
@@ -217,7 +217,7 @@ const CONFIG = {
                 { icon: "bi-trophy", label: "3 difficulties" }
             ],
             tryLink: "/interactive/linux-quest.html",
-            repo: "https://github.com/smartlegionlab/"
+            repo: "https://github.com/smartlegionlab/smartlegionlab.github.io"
         }
     ],
     ARTICLES: [
@@ -393,7 +393,7 @@ const CONFIG = {
             apps: 11,
             eco: 1,
             viewLink: "/ecosystems/neural-networks-ecosystem.html"
-        },
+        }
     ],
     APPLICATIONS: [
         {
@@ -522,7 +522,7 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             lang: "Desktop",
-            title: "Smart Password Manager",
+            title: "Smart Password Manager (Desktop)",
             description: "Linux desktop manager for deterministic smart passwords. Generate, manage, and retrieve passwords without storing them. Your secret phrase is the only key you need.",
             tags: ["smartpasslib", "linux", "python"],
             viewLink: "/projects/smart-password-manager-desktop.html",
@@ -555,7 +555,7 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             lang: "Mobile",
-            title: "Smart 2FA Manager",
+            title: "Smart 2FA Manager (Android)",
             description: "Smart 2FA Manager is a lightweight, offline TOTP (Time-based One-Time Password) manager for Android. Store your 2FA secrets encrypted locally, generate codes without an internet connection, and maintain full control over your authentication data.",
             tags: ["two-factor-manager", "android", "kotlin"],
             viewLink: "/projects/smart-2fa-manager-android.html",
@@ -566,7 +566,7 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             lang: "Web",
-            title: "Smart Password Manager",
+            title: "Smart Password Manager (Web)",
             description: "Web-based smart password manager with deterministic password generation. Generate, manage, and retrieve passwords without storing them. Your secret phrase never leaves your browser.",
             tags: ["smartpasslib", "smart-passwords", "python"],
             viewLink: "/projects/smart-password-manager-web.html",
@@ -577,7 +577,7 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             lang: "Desktop",
-            title: "Smart Repository Manager",
+            title: "Smart Repository Manager (GUI)",
             description: "A powerful desktop application for managing GitHub repositories with intelligent synchronization, and comprehensive visual management tools.",
             tags: ["repository-management", "linux", "python"],
             viewLink: "/projects/smart-repository-manager-gui.html",
@@ -588,7 +588,7 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             lang: "Desktop",
-            title: "Smart Password Manager",
+            title: "Smart Password Manager (C# Desktop)",
             description: "Desktop manager for deterministic smart passwords. Generate, manage, and retrieve passwords without storing them. Your secret phrase never leaves your device.",
             tags: ["smartpasslib", "windows", "c#"],
             viewLink: "/projects/smart-password-manager-csharp-desktop.html",
@@ -610,7 +610,7 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             lang: "Desktop",
-            title: "Smart File Duplicate Manager",
+            title: "Smart File Duplicate Manager (Desktop)",
             description: "Smart File Duplicate Manager is an app for finding and managing duplicate files. It's written on Python using PyQt.",
             tags: ["duplicate-detection", "linux", "python"],
             viewLink: "/projects/smart-file-duplicate-manager.html",
@@ -621,7 +621,7 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             lang: "Desktop",
-            title: "Smart 2FA Manager",
+            title: "Smart 2FA Manager (Desktop)",
             description: "Offline, independent TOTP 2FA manager for Linux with graphical interface. No cloud, no phone required. Store your secrets locally, generate codes, create encrypted backups, and sync with Google Authenticator via QR codes.",
             tags: ["2fa-management-ecosystem", "linux", "python"],
             viewLink: "/projects/smart-2fa-manager-desktop.html",
@@ -643,7 +643,7 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             lang: "Desktop",
-            title: "Forgejo Sync Manager",
+            title: "Forgejo Sync Manager (GUI)",
             description: "Desktop GUI application for batch synchronization of Forgejo repositories to local machine.",
             tags: ["repository-management", "linux", "python"],
             viewLink: "/projects/forgejo-sync-manager-gui.html",
@@ -654,7 +654,7 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             lang: "Mobile",
-            title: "Smart Password Manager",
+            title: "Smart Password Manager (Android)",
             description: "A secure, offline smart password manager for Android with deterministic password generation. Store only metadata - passwords never exist until you generate them.",
             tags: ["smartpasslib", "android", "kotlin"],
             viewLink: "/projects/smart-password-manager-android.html",
@@ -731,7 +731,7 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             lang: "CLI",
-            title: "Smart Repository Manager",
+            title: "Smart Repository Manager (CLI)",
             description: "A comprehensive command-line tool for managing GitHub repositories with advanced synchronization, and intelligent local repository management.",
             tags: ["repository-management", "linux", "python"],
             viewLink: "/projects/smart-repository-manager-cli.html",
@@ -742,8 +742,8 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             lang: "CLI",
-            title: "Smart Password Generator",
-            description: "A comprehensive command-line tool for managing GitHub repositories with advanced synchronization, and intelligent local repository management.",
+            title: "CliPassGen",
+            description: "Terminal-based smart password generator with deterministic password generation. Generate passwords from secret phrases - the same secret always produces the same password, no storage required.",
             tags: ["smartpasslib", "crossplatform", "python"],
             viewLink: "/projects/clipassgen.html",
             github: "https://github.com/smartlegionlab/clipassgen"
@@ -753,7 +753,7 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             lang: "CLI",
-            title: "Smart Password Manager",
+            title: "CliPassMan",
             description: "Console Smart Password Manager - Terminal-based smart password manager with deterministic password generation. Generate, manage, and retrieve passwords without storing them - all from your command line.",
             tags: ["smartpasslib", "crossplatform", "python"],
             viewLink: "/projects/clipassman.html",
@@ -775,7 +775,7 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             lang: "CLI",
-            title: "Smart Password Manager",
+            title: "Smart Password Manager (C# CLI)",
             description: "Terminal-based smart password manager with deterministic password generation. Generate, manage, and retrieve passwords without storing them - all from your command line. Your secret phrase never leaves your device.",
             tags: ["smart-passwords", "windows", "c#"],
             viewLink: "/projects/smart-password-manager-csharp-cli.html",
@@ -797,7 +797,7 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             lang: "CLI",
-            title: "Smart 2FA Manager",
+            title: "Smart 2FA Manager (CLI)",
             description: "Lightweight, offline, independent TOTP 2FA manager for Linux.",
             tags: ["2fa-manager", "linux", "python"],
             viewLink: "/projects/smart-2fa-manager-cli.html",
@@ -808,7 +808,7 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             lang: "CLI",
-            title: "Smart 2FA Manager",
+            title: "Smart 2FA Manager (Bash)",
             description: "Smart 2FA Manager Bash. Lightweight, offline, independent TOTP 2FA manager for Linux.",
             tags: ["2fa-manager", "linux", "bash"],
             viewLink: "/projects/smart-2fa-manager-bash.html",
@@ -852,7 +852,7 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             lang: "CLI",
-            title: "Forgejo Sync Manager",
+            title: "Forgejo Sync Manager (CLI)",
             description: "CLI tool for batch synchronization of Forgejo repositories to local machine.",
             tags: ["repository-management", "linux", "python"],
             viewLink: "/projects/forgejo-sync-manager-cli.html",
@@ -946,6 +946,72 @@ const CONFIG = {
             tags: ["todo-manager", "linux", "js"],
             viewLink: "/projects/smart-todo-app-local.html",
             github: "https://github.com/smartlegionlab/smart-todo-app-local"
+        },
+        {
+            owner: "smartlegionlab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            lang: "CLI",
+            title: "Smart Password Generator (Legacy)",
+            description: "Console password generator for Windows in C# with both default and smart deterministic password generation.",
+            tags: ["smart-password-generator", "windows", "c#"],
+            viewLink: "/projects/smart-password-generator.html",
+            github: "https://github.com/smartlegionlab/SmartPasswordGenerator"
+        },
+        {
+            owner: "smartlegionlab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            lang: "CLI",
+            title: "Name Gender NN (Python)",
+            description: "Gender classifier for first names. A small fully connected neural network written in pure Python with no dependencies, multilingual over any dataset with its own alphabet.",
+            tags: ["neural-networks", "machine-learning", "linux"],
+            viewLink: "/projects/name-gender-nn-py.html",
+            github: "https://github.com/smartlegionlab/name-gender-nn-py"
+        },
+        {
+            owner: "smartlegionlab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            lang: "CLI",
+            title: "Name Gender NN (Rust)",
+            description: "Rust port of name-gender-nn-py: same algorithm, same datasets, about 40x faster training. A small fully connected neural network written from scratch without external ML libraries.",
+            tags: ["neural-networks", "machine-learning", "linux"],
+            viewLink: "/projects/name-gender-nn-rs.html",
+            github: "https://github.com/smartlegionlab/name-gender-nn-rs"
+        },
+        {
+            owner: "smartlegionlab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            lang: "CLI",
+            title: "Exact TSP Solver",
+            description: "Dual-mode Traveling Salesman Problem solver in Go: exact Branch and Bound with proven optimality, plus heuristic threshold search with reference gap.",
+            tags: ["np-problem", "tsp", "linux"],
+            viewLink: "/projects/exact-tsp-solver.html",
+            github: "https://github.com/smartlegionlab/exact-tsp-solver"
+        },
+        {
+            owner: "smartlegionlab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            lang: "CLI",
+            title: "Exact TSP Solver (Rust)",
+            description: "Dual-mode Traveling Salesman Problem solver in Rust: exact Branch and Bound with proven optimality, plus heuristic threshold search with reference gap.",
+            tags: ["np-problem", "tsp", "linux"],
+            viewLink: "/projects/exact-tsp-solver-rs.html",
+            github: "https://github.com/smartlegionlab/exact-tsp-solver-rs"
+        },
+        {
+            owner: "smartlegionlab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            lang: "Web",
+            title: "Blockchain",
+            description: "Implementation of a blockchain in Python with block creation, transaction processing, and a consensus algorithm, exposed through a Flask API.",
+            tags: ["blockchain", "flask", "web"],
+            viewLink: "/projects/blockchain.html",
+            github: "https://github.com/smartlegionlab/blockchain"
         }
     ],
     LIBRARIES: [
@@ -970,7 +1036,7 @@ const CONFIG = {
             langDark: true,
             title: "smart-dynamic-gravity-tsp-rs",
             description: "A high-performance Rust library for solving the Traveling Salesman Problem (TSP) using the novel Dynamic Gravity algorithm.",
-            tags: ["heuristics", "smartpasslib", "algorithms"],
+            tags: ["heuristics", "tsp", "algorithms"],
             viewLink: "/projects/smart-dynamic-gravity-tsp-rs.html",
             github: "https://github.com/smartlegionlab/smart-dynamic-gravity-tsp-rs",
             links: [{ label: "Crates", href: "https://crates.io/crates/smart-dynamic-gravity-tsp" }]
