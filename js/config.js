@@ -185,7 +185,7 @@ const CONFIG = {
                 { icon: "bi-stars", label: "4 power-ups" }
             ],
             tryLink: "/interactive/tanks.html",
-            repo: "https://github.com/smartlegionlab/smartlegionlab.github.io"
+            repo: "https://github.com/smartlegionlab/"
         },
         {
             type: "Game",
@@ -201,7 +201,7 @@ const CONFIG = {
                 { icon: "bi-trophy", label: "Local best" }
             ],
             tryLink: "/interactive/tetris.html",
-            repo: "https://github.com/smartlegionlab/smartlegionlab.github.io"
+            repo: "https://github.com/smartlegionlab/"
         },
         {
             type: "Game",
@@ -217,7 +217,7 @@ const CONFIG = {
                 { icon: "bi-trophy", label: "3 difficulties" }
             ],
             tryLink: "/interactive/linux-quest.html",
-            repo: "https://github.com/smartlegionlab/smartlegionlab.github.io"
+            repo: "https://github.com/smartlegionlab/"
         }
     ],
     ARTICLES: [
