@@ -36,8 +36,16 @@ body {
     border-radius: 20px;
     border: 1px solid rgba(13, 110, 253, 0.25);
     display: inline-block;
+    box-sizing: border-box;
+    max-width: 100%;
     font-size: 1.6rem;
+    line-height: 1.25;
     letter-spacing: -0.5px;
+    overflow-wrap: break-word;
+}
+.header-ui h1 a {
+    display: inline;
+    text-decoration: none;
 }
 .header-ui h1 small {
     color: #0d6efd;
@@ -519,12 +527,28 @@ body {
         right: 10px;
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
         gap: 8px;
     }
-    .header-ui h1 { font-size: 1rem; padding: 8px 14px; width: 100%; text-align: center; }
+    .header-ui h1 {
+        font-size: clamp(0.78rem, 3.8vw, 1rem);
+        padding: 8px 12px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+        white-space: normal;
+    }
     .header-ui h1 small { font-size: 0.7rem; }
-    .btn-pause { font-size: 0.75rem; padding: 6px 16px; margin-left: 0; width: 100%; text-align: center; }
+    .btn-pause {
+        font-size: 0.75rem;
+        padding: 6px 16px;
+        margin-left: 0;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
     .history-panel {
         top: auto; bottom: 80px; left: 10px; right: 10px;
         min-width: unset; max-width: unset; max-height: 35vh;
@@ -555,7 +579,8 @@ body {
 }
 
 @media (max-width: 480px) {
-    .header-ui h1 { font-size: 0.85rem; padding: 6px 10px; }
+    .header-ui h1 { font-size: clamp(0.7rem, 3.6vw, 0.85rem); padding: 6px 10px; }
+    .header-ui h1 small { font-size: 0.62rem; }
     .btn-pause { font-size: 0.65rem; padding: 5px 12px; }
     .history-panel { max-height: 30vh; bottom: 70px; padding: 8px 10px; }
     .stats-ui { font-size: 0.5rem; padding: 4px 10px; bottom: 10px; left: 10px; right: 10px; }
