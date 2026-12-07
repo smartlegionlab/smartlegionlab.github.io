@@ -184,6 +184,27 @@
                 ]
             },
             {
+                name: 'interactive',
+                label: 'Interactive',
+                url: 'https://smartlegionlab.com/interactive.html',
+                description: 'Browser demos: neural networks, games and tools that run entirely in the browser.',
+                moons: [
+                    { label: 'Morse Decoder', url: 'https://smartlegionlab.com/interactive/morse-decoder-neural-network.html' },
+                    { label: 'Tic-Tac-Toe Brain', url: 'https://smartlegionlab.com/interactive/tic-tac-toe-brain-neural-network.html' },
+                    { label: 'Name Gender Classifier', url: 'https://smartlegionlab.com/interactive/name-gender-classifier-neural-network.html' },
+                    { label: 'Handwritten-Digit Recognition', url: 'https://smartlegionlab.com/interactive/digit-recognition-neural-network.html' },
+                    { label: 'Melody Generator', url: 'https://smartlegionlab.com/interactive/melody-generator-neural-network.html' },
+                    { label: 'Chiptune Composer Neural Network', url: 'https://smartlegionlab.com/interactive/chiptune-composer-neural-network.html' },
+                    { label: 'Boolean-Logic Neural Network', url: 'https://smartlegionlab.com/interactive/logic-gates-neural-network.html' },
+                    { label: 'X / O Shape Recognition', url: 'https://smartlegionlab.com/interactive/x-o-recognition-neural-network.html' },
+                    { label: 'RGB Color Name Guesser', url: 'https://smartlegionlab.com/interactive/rgb-color-name-guesser-neural-network.html' },
+                    { label: 'SmartPassLib', url: 'https://smartlegionlab.com/interactive/smartpasslib.html' },
+                    { label: 'Tanks', url: 'https://smartlegionlab.com/interactive/tanks.html' },
+                    { label: 'Tetris', url: 'https://smartlegionlab.com/interactive/tetris.html' },
+                    { label: 'Linux Quest', url: 'https://smartlegionlab.com/interactive/linux-quest.html' }
+                ]
+            },
+            {
                 name: 'about',
                 label: 'About',
                 url: 'https://smartlegionlab.com/about.html',
@@ -233,9 +254,9 @@
         const rootId = 'root';
         nodes.push({ id: rootId, label: sun.label, group: 'root', url: sun.url, description: sun.description });
 
-        const sectionColors = [0x0b5ed7, 0x0d6efd, 0x1f6feb, 0x2f81f7, 0x3b82f6, 0x5aa7ff, 0x4d96ff, 0x7ab3ff];
-        const hasRing = [false, true, false, true, true, false, true, false];
-        const orbitRadii = [7, 10, 13, 16, 19, 22, 25];
+        const sectionColors = [0x0b5ed7, 0x0d6efd, 0x1f6feb, 0x2f81f7, 0x3b82f6, 0x5aa7ff, 0x4d96ff, 0x7ab3ff, 0x6aa8ff];
+        const hasRing = [false, true, false, true, true, false, true, false, true];
+        const orbitRadii = [7, 9.5, 12, 14.5, 17, 19.5, 22, 24.5];
 
         UNIVERSE_DATA.planets.forEach((planet, idx) => {
             const sectionId = 'sec_' + planet.name;
