@@ -18,7 +18,7 @@
 }
 
 /* 2. Base */
-html { background: var(--primary); color-scheme: dark; }
+html { background: var(--primary); color-scheme: dark; -webkit-tap-highlight-color: transparent; }
 body {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     background: var(--primary);
@@ -430,7 +430,19 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
 }
 
 /* 12. UIkit offcanvas */
-.uk-offcanvas-bar { background: var(--primary); width: 280px; padding-top: 76px; }
+.uk-offcanvas-bar {
+    background: var(--primary);
+    width: 280px;
+    padding-top: 76px;
+    left: 0;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease-out;
+    will-change: transform;
+}
+.uk-offcanvas.uk-open > .uk-offcanvas-bar {
+    left: 0;
+    transform: translateX(0);
+}
 .uk-offcanvas-close { color: var(--text-muted); margin: 12px 12px 0 0; }
 .uk-offcanvas-close:hover { color: var(--accent); }
 .app-side-nav.uk-nav-default { padding: 0; }
@@ -611,7 +623,29 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
 }
 .app-phero-roles { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .app-phero-roles .uk-label { background: rgba(13, 110, 253, 0.12); color: #b7c2ff; border: 1px solid rgba(13, 110, 253, 0.3); }
-.app-phero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.app-phero-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.app-lang-switch {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid rgba(13, 110, 253, 0.3);
+    border-radius: 999px;
+    background: rgba(13, 110, 253, 0.06);
+}
+.app-lang-btn {
+    padding: 3px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.app-lang-btn:hover { color: var(--text-light); }
+.app-lang-btn.is-active { background: var(--accent); color: #fff; }
 .app-phero-actions .uk-button {
     display: inline-flex;
     align-items: center;

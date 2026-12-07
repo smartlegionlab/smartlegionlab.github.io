@@ -54,7 +54,8 @@
         for (var i = 0; i < items.length; i++) {
             var span = items[i].querySelector('.app-side-label');
             if (!span) continue;
-            if (span.textContent.trim() !== targetLabel) continue;
+            var labelKey = span.getAttribute('data-key');
+            if (labelKey ? labelKey !== key : span.textContent.trim() !== targetLabel) continue;
             var old = items[i].querySelector('.count-auto');
             if (old) old.remove();
             if (count === 0) return;

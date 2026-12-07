@@ -60,21 +60,21 @@
             <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
                 <span uk-navbar-toggle-icon></span>
             </a>
-            <a href="/" class="nav-logo">
+            <a href="/" class="nav-logo" aria-label="View Home page">
                 <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
                 <span class="logo-text">Smart Legion Lab</span>
             </a>
         </div>
         <div class="main-links uk-visible@m">
-            <a href="/" class="small text-light">Home</a>
-            <a href="/projects.html" class="small text-light">Projects</a>
-            <a href="/research.html" class="small text-light">Research</a>
-            <a href="/ecosystems.html" class="small text-light">Ecosystems</a>
-            <a href="/applications.html" class="small text-light">Applications</a>
-            <a href="/interactive.html" class="small text-primary">Interactive</a>
-            <a href="/libraries.html" class="small text-light">Libraries</a>
-            <a href="/articles.html" class="small text-light">Articles</a>
-            <a href="/about.html" class="small text-light">About</a>
+            <a href="/" class="small text-light" aria-label="View Home">Home</a>
+            <a href="/projects.html" class="small text-light" aria-label="View Projects">Projects</a>
+            <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
+            <a href="/ecosystems.html" class="small text-light" aria-label="View Ecosystems">Ecosystems</a>
+            <a href="/applications.html" class="small text-light" aria-label="View Applications">Applications</a>
+            <a href="/interactive.html" class="small text-primary" aria-label="View Interactive">Interactive</a>
+            <a href="/libraries.html" class="small text-light" aria-label="View Libraries">Libraries</a>
+            <a href="/articles.html" class="small text-light" aria-label="View Articles">Articles</a>
+            <a href="/about.html" class="small text-light" aria-label="View About">About</a>
         </div>
     </div>
     <div class="nav-progress">
@@ -83,20 +83,20 @@
     </div>
 </nav>
 <div id="offcanvas-menu" uk-offcanvas="overlay: true">
-    <div class="uk-offcanvas-bar">
+    <nav class="uk-offcanvas-bar">
         <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
         <ul class="uk-nav uk-nav-default app-side-nav">
             <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
             <li><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
             <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
             <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
-            <li class="uk-active"><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
             <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li class="uk-active"><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
             <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
             <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
             <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
         </ul>
-    </div>
+    </nav>
 </div>
 <div class="scroll-progress">
     <div class="scroll-progress-bar"></div>
@@ -211,16 +211,22 @@
         </div>
     </div>
 </main>
-<div class="content-section">
+<footer class="content-section">
     <div class="sidebar-footer">
         <p>©
             <span id="currentYear">2026</span>
-            <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">Smart Legion Lab</a> |
-            <a href="https://github.com/smartlegionlab/smartlegionlab.github.io" target="_blank"><span data-smart-version>v7.9.5</span></a> |
-            <a href="/smartlegionlab-map.html" target="_blank">Site Map</a>
+            <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">
+                Smart Legion Lab
+            </a> |
+            <a href="https://github.com/smartlegionlab/smartlegionlab.github.io" target="_blank">
+                <span data-smart-version>v7.9.5</span>
+            </a> |
+            <a href="/smartlegionlab-map.html" target="_blank">
+                Site Map
+            </a>
         </p>
     </div>
-</div>
+</footer>
 <button id="consoleToggle" class="smart-console-toggle" aria-label="Toggle console">
     <i class="bi bi-terminal" aria-hidden="true"></i>
 </button>
