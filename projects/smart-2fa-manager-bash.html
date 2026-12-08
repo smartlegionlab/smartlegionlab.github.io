@@ -133,7 +133,7 @@
                 <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Dependencies & Installation</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>Dependencies:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Arch Linux
 sudo pacman -S oath-toolkit gnupg qrencode
 
@@ -143,7 +143,7 @@ sudo apt install oathtool gpg qrencode
 # Fedora/RHEL
 sudo dnf install oathtool gnupg2 qrencode</pre>
                 <p class="text-light uk-margin-top"><strong>Setup:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Clone repository
 git clone https://github.com/smartlegionlab/smart-2fa-manager-bash.git
 cd smart-2fa-manager-bash
@@ -156,7 +156,7 @@ chmod +x 2fa.sh
 sudo cp 2fa.sh /usr/local/bin/2fa.sh</pre>
                 <p class="text-light uk-margin-top"><strong>Important!</strong></p>
                 <p class="text-light small">The command <code>2fa.sh init</code> should only be run on first launch! If you already have a <code>.2fa</code> folder created earlier that already stores your services, initialization is not required; you can start using the application immediately.</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Initialize storage (creates encrypted ~/.2fa/secrets.gpg)
 2fa.sh init</pre>
 
@@ -194,7 +194,7 @@ sudo cp 2fa.sh /usr/local/bin/2fa.sh</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Quick Start</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>Basic Usage:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Important! This command should only be run on first launch!!!
 # Run only if you don't have a ~/.2fa folder
 2fa.sh init
@@ -228,7 +228,7 @@ sudo cp 2fa.sh /usr/local/bin/2fa.sh</pre>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-folder2-open uk-margin-small-right text-primary"></i> File Structure</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 ~/.2fa/
 ├── secrets.gpg          # Encrypted master storage
 └── backups/

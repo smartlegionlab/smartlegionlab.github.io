@@ -152,14 +152,14 @@
                 <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Setup & Installation</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>1. Clone and Get Token:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Clone the repository
 git clone https://github.com/smartlegionlab/todo-app-tg-bot.git
 cd todo-app-tg-bot
 
 # Create a bot and get a token using: @BotFather</pre>
                 <p class="text-light uk-margin-top"><strong>2. MariaDB Setup:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 sudo mysql -u root -p
 
 CREATE USER 'USER_NAME'@'localhost' IDENTIFIED BY 'PASSWORD';
@@ -167,14 +167,14 @@ CREATE DATABASE database_name CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 GRANT ALL PRIVILEGES ON database_name.* TO 'USER_NAME'@'localhost';
 FLUSH PRIVILEGES;</pre>
                 <p class="text-light uk-margin-top"><strong>3. Create .env File:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 API_TOKEN="[token]"
 DB_USER="[db_user]"
 DB_NAME="[db_name]"
 DB_PASSWORD="[password]"
 DB_HOST="[host]"</pre>
                 <p class="text-light uk-margin-top"><strong>4. Install and Run:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 python -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
@@ -186,7 +186,7 @@ python bot.py</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-phone uk-margin-small-right text-primary"></i> Deploy on Termux (Android)</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>Initial Termux Setup:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Install Termux, then run:
 termux-wake-lock
 pkg update
@@ -201,7 +201,7 @@ pkg install mariadb
 # The problem with installing aiogram is solved by installing rust:
 pkg install rust</pre>
                 <p class="text-light uk-margin-top"><strong>MariaDB on Termux:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 mysql_install_db
 mysqld_safe &
 mysql -u root -p
@@ -212,7 +212,7 @@ CREATE DATABASE database_name CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 GRANT ALL PRIVILEGES ON database_name.* TO 'USER_NAME'@'localhost';
 FLUSH PRIVILEGES;</pre>
                 <p class="text-light uk-margin-top"><strong>Clone and Run:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 git clone https://github.com/smartlegionlab/todo-app-tg-bot.git
 cd todo-app-tg-bot
 

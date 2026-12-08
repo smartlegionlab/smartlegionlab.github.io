@@ -186,7 +186,7 @@
                 <p class="text-light"><strong>Prerequisites:</strong> Python 3.7+, PyQt5, Git (installer only), curl (installer only)</p>
 
                 <p class="text-light uk-margin-top"><strong>Option 1 - Run from Source (no system install)</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 git clone https://github.com/smartlegionlab/smart-task-manager.git
 cd smart-task-manager
 python3 -m venv venv
@@ -196,7 +196,7 @@ python app.py</pre>
 
                 <p class="text-light uk-margin-top"><strong>Option 2 - Install System-Wide (recommended)</strong></p>
                 <p class="text-light small">One-command install:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-task-manager/master/install.sh | bash</pre>
 
                 <p class="text-light uk-margin-top"><strong>What the installer does:</strong></p>
@@ -213,21 +213,21 @@ curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-task-manager/m
                 <p class="text-light uk-margin-top"><strong>Desktop shortcut (opt-in):</strong></p>
                 <p class="text-light small">By default, no Desktop shortcut is created. This is intentional - on GNOME (default on Ubuntu), desktop icons are hidden by default, which would make a shortcut invisible and confusing.</p>
                 <p class="text-light small">To also create a Desktop shortcut during install, pass the <code>STM_CREATE_DESKTOP_SHORTCUT=1</code> environment variable to <strong>bash</strong> - the second command in the pipeline:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-task-manager/master/install.sh | STM_CREATE_DESKTOP_SHORTCUT=1 bash</pre>
                 <p class="text-light small">Or export it first, then run the normal installer:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 export STM_CREATE_DESKTOP_SHORTCUT=1
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-task-manager/master/install.sh | bash</pre>
                 <p class="text-light small"><strong>Note:</strong> Writing <code>STM_CREATE_DESKTOP_SHORTCUT=1 curl ... | bash</code> does <strong>not</strong> work - in a shell pipeline, an environment variable prefix applies only to the command on the <strong>left</strong> side of the <code>|</code>. The variable never reaches <code>bash</code>, which is on the right side. Pass it to <code>bash</code> directly, or <code>export</code> it beforehand.</p>
 
                 <p class="text-light uk-margin-top"><strong>Alternative - install from a cloned repo:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 cd smart-task-manager
 ./install.sh</pre>
 
                 <p class="text-light uk-margin-top"><strong>Uninstall</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-task-manager/master/uninstall.sh | bash</pre>
                 <p class="text-light uk-margin-top"><strong>What the uninstaller removes:</strong></p>
                 <ul class="uk-list">
@@ -240,7 +240,7 @@ curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-task-manager/m
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>~/.smart_task_manager/tasks.json</code> - your tasks. It is your data. Only you decide what to do with it.</li>
                 </ul>
                 <p class="text-light small uk-margin-top">If you want to remove your data as well, run after uninstall:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 rm -rf ~/.smart_task_manager</pre>
 
                 <p class="text-light uk-margin-top"><strong>Installation Paths</strong></p>
@@ -381,7 +381,7 @@ rm -rf ~/.smart_task_manager</pre>
                 <p class="text-light small">Tasks are automatically saved to: <code>~/.smart_task_manager/tasks.json</code></p>
                 <p class="text-light small">The folder <code>~/.smart_task_manager/</code> is created automatically on first run.</p>
                 <p class="text-light uk-margin-top"><strong>Data Format:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 {
   "task-uuid-here": {
     "id": "uuid-string",
@@ -437,7 +437,7 @@ rm -rf ~/.smart_task_manager</pre>
                 <div class="uk-accordion-content">
                 <ol class="text-light small">
                     <li class="uk-margin-bottom"><strong>"ModuleNotFoundError: No module named 'PyQt5'"</strong>
-                        <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                        <pre class="text-light small">
 pip install -r requirements.txt</pre>
                     </li>
                     <li class="uk-margin-bottom"><strong>Application won't start</strong>

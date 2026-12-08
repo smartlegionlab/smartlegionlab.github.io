@@ -272,11 +272,11 @@
                 <a class="uk-accordion-title" href="#"><i class="bi bi-database uk-margin-small-right text-primary"></i> Data Storage</a>
                 <div class="uk-accordion-content">
                 <p class="text-light">Secrets are stored in a single file encrypted with GPG (AES-256):</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 ~/.2fa/
 └── secrets.gpg</pre>
                 <p class="text-light uk-margin-top"><strong>Format before encryption:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 service_name:base32secret
 another_service:base32secret</pre>
                 <p class="text-light uk-margin-top"><strong>Compatible with:</strong></p>
@@ -311,7 +311,7 @@ another_service:base32secret</pre>
                     <li><code>gpg</code> (GNU Privacy Guard) - required for encryption</li>
                     <li>Rust 1.88+ and Cargo - only for building from source</li>
                 </ul>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Arch Linux
 sudo pacman -S gnupg
 
@@ -323,13 +323,13 @@ sudo dnf install gnupg2</pre>
 
                 <p class="text-light fw-bold uk-margin-top">Option 1: Prebuilt binary</p>
                 <p class="text-light small">Download the musl binary from the Releases page, then:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 chmod +x smart-2fa-manager-tui-&lt;version&gt;-linux-x86_64-musl
 ./smart-2fa-manager-tui-&lt;version&gt;-linux-x86_64-musl</pre>
                 <p class="text-light small">The musl build is statically linked and runs on any modern Linux distribution.</p>
 
                 <p class="text-light fw-bold uk-margin-top">Option 2: Build from source</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 git clone https://github.com/smartlegionlab/smart-2fa-manager-tui-rs.git
 cd smart-2fa-manager-tui-rs
 cargo build --release &amp;&amp; \
@@ -337,16 +337,16 @@ install -Dm755 target/release/smart-2fa-manager-tui "$HOME/.local/bin/smart-2fa-
                 <p class="text-light small">Make sure <code>~/.local/bin</code> is in your <code>PATH</code>.</p>
 
                 <p class="text-light fw-bold uk-margin-top">Option 3: One-command install</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-2fa-manager-tui-rs/master/install.sh | bash</pre>
                 <p class="text-light small">Installs the binary to <code>~/.local/bin/</code> and registers the application in your desktop menu.</p>
 
                 <p class="text-light fw-bold uk-margin-top">Option 4: Cargo</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 cargo install smart-2fa-manager-tui</pre>
 
                 <p class="text-light fw-bold uk-margin-top">Uninstall</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 rm -f ~/.local/bin/smart-2fa-manager-tui
 rm -f ~/.local/share/applications/smart-2fa-manager-tui.desktop</pre>
                 <p class="text-light small">Your encrypted secrets in <code>~/.2fa/</code> are never touched by the uninstaller.</p>
@@ -356,7 +356,7 @@ rm -f ~/.local/share/applications/smart-2fa-manager-tui.desktop</pre>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-folder uk-margin-small-right text-primary"></i> Project Layout</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 smart-2fa-manager-tui-rs/
 ├── Cargo.toml
 ├── README.md

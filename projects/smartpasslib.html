@@ -204,7 +204,7 @@
         <li>
             <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
             <div class="uk-accordion-content">
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 pip install smartpasslib</pre>
 
             </div>
@@ -212,10 +212,10 @@ pip install smartpasslib</pre>
         <li>
             <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Quick Start</a>
             <div class="uk-accordion-content">
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 pip install smartpasslib</pre>
             <p class="text-light uk-margin-top"><strong>Generate Password</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 from smartpasslib import SmartPasswordMaster
 
 secret = "my_strong_secret_key"
@@ -225,7 +225,7 @@ password = SmartPasswordMaster.generate_smart_password(
 )
 print(f"Your password: {password}")</pre>
             <p class="text-light uk-margin-top"><strong>Verification Without Storage</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 public_key = SmartPasswordMaster.generate_public_key(secret)
 is_valid = SmartPasswordMaster.check_public_key(secret, public_key)
 print(is_valid)  # True</pre>
@@ -236,7 +236,7 @@ print(is_valid)  # True</pre>
             <a class="uk-accordion-title" href="#"><i class="bi bi-puzzle uk-margin-small-right text-primary"></i> Core Components</a>
             <div class="uk-accordion-content">
             <p class="text-light"><strong>SmartPasswordMaster - Main Interface</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 from smartpasslib import SmartPasswordMaster
 
 base_password = SmartPasswordMaster.generate_base_password(length=12)
@@ -244,7 +244,7 @@ strong_password = SmartPasswordMaster.generate_strong_password(length=14)
 smart_password = SmartPasswordMaster.generate_smart_password("my_strong_secret_key", 12)
 auth_code = SmartPasswordMaster.generate_code(8)</pre>
             <p class="text-light uk-margin-top"><strong>SmartPasswordManager - Metadata Storage</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 from smartpasslib import SmartPasswordManager, SmartPassword, SmartPasswordMaster
 
 manager = SmartPasswordManager()

@@ -202,7 +202,7 @@
             <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Quick Start</a>
             <div class="uk-accordion-content">
             <p class="text-light"><strong>Generate Smart Password:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 using SmartLegionLab.SmartPassLib;
 
 var secret = "MyStrongSecretPhrase2026!";
@@ -211,7 +211,7 @@ var length = 16;
 var password = SmartPasswordGenerator.GenerateSmartPassword(secret, length);
 Console.WriteLine(password);</pre>
             <p class="text-light uk-margin-top"><strong>Generate Public/Private Keys:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 var secret = "MyStrongSecretPhrase2026!";
 
 var publicKey = SmartPasswordGenerator.GeneratePublicKey(secret);
@@ -220,7 +220,7 @@ var privateKey = SmartPasswordGenerator.GeneratePrivateKey(secret);
 Console.WriteLine($"Public Key (store locally): {publicKey}");
 Console.WriteLine($"Private Key (never store): {privateKey}");</pre>
             <p class="text-light uk-margin-top"><strong>Verify Secret Against Public Key:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 var secret = "MyStrongSecretPhrase2026!";
 var storedPublicKey = "..."; // from local storage
 
@@ -230,7 +230,7 @@ if (isValid)
     var password = SmartPasswordGenerator.GenerateSmartPassword(secret, 16);
 }</pre>
             <p class="text-light uk-margin-top"><strong>Generate Random Passwords:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 // Strong random (cryptographically secure)
 var strong = SmartPasswordGenerator.GenerateStrongPassword(20);
 
@@ -240,7 +240,7 @@ var basePwd = SmartPasswordGenerator.GenerateBasePassword(16);
 // Authentication code (4-100 chars)
 var code = SmartPasswordGenerator.GenerateCode(8);</pre>
             <p class="text-light uk-margin-top"><strong>Metadata Manager:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 var manager = new SmartPasswordManager();
 var smartPassword = new SmartPassword(publicKey, "GitHub Account", 16);
 manager.AddSmartPassword(smartPassword);
@@ -322,12 +322,12 @@ manager.DeleteSmartPassword(publicKey);</pre>
                 <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>NEVER</strong> use your password description as secret phrase</li>
             </ul>
             <p class="text-light uk-margin-top"><strong>Strong Secret Examples:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 "MyStrongSecretPhrase2026!"   - mixed case + numbers + symbols
 "P@ssw0rd!LongSecret"         - special chars + numbers + length
 "GitHubPersonal2026!"         - description + extra chars</pre>
             <p class="text-light uk-margin-top"><strong>Weak Secret Examples (avoid):</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 "short"                       - too short, raises exception
 "GitHub Account"              - using description as secret (weak!)
 "password"                    - dictionary word, too short

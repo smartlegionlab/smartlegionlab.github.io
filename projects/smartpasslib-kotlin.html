@@ -203,7 +203,7 @@
             <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Quick Start</a>
             <div class="uk-accordion-content">
             <p class="text-light"><strong>Generate Smart Password:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 import com.smartlegionlab.smartpasslib.SmartPassLib
 
 fun main() {
@@ -214,7 +214,7 @@ fun main() {
     println(password)
 }</pre>
             <p class="text-light uk-margin-top"><strong>Generate Public/Private Keys:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 val secret = "MyStrongSecretPhrase2026!"
 
 val publicKey = SmartPassLib.generatePublicKey(secret)
@@ -223,7 +223,7 @@ val privateKey = SmartPassLib.generatePrivateKey(secret)
 println("Public Key (store locally): $publicKey")
 println("Private Key (never store): $privateKey")</pre>
             <p class="text-light uk-margin-top"><strong>Verify Secret Against Public Key:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 val secret = "MyStrongSecretPhrase2026!"
 val storedPublicKey = "..." // from local
 
@@ -232,7 +232,7 @@ if (isValid) {
     val password = SmartPassLib.generateSmartPassword(secret, 16)
 }</pre>
             <p class="text-light uk-margin-top"><strong>Generate Random Passwords:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 // Strong random (cryptographically secure)
 val strong = SmartPassLib.generateStrongPassword(20)
 
@@ -304,12 +304,12 @@ val code = SmartPassLib.generateCode(8)</pre>
                 <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>NEVER</strong> use your password description as secret phrase</li>
             </ul>
             <p class="text-light uk-margin-top"><strong>Strong Secret Examples:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 "MyStrongSecretPhrase2026!"   - mixed case + numbers + symbols
 "P@ssw0rd!LongSecret"         - special chars + numbers + length
 "GitHubPersonal2026!"         - description + extra chars</pre>
             <p class="text-light uk-margin-top"><strong>Weak Secret Examples (avoid):</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 "short"                       - too short, raises exception
 "GitHub Account"              - using description as secret (weak!)
 "password"                    - dictionary word, too short
@@ -363,7 +363,7 @@ val code = SmartPassLib.generateCode(8)</pre>
             <a class="uk-accordion-title" href="#"><i class="bi bi-bar-chart uk-margin-small-right text-primary"></i> Testing</a>
             <div class="uk-accordion-content">
             <p class="text-light">Run the test script:</p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 kotlin test.kts</pre>
 
             </div>

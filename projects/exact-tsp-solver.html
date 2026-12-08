@@ -251,7 +251,7 @@
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-download uk-margin-small-right text-primary"></i> Installation</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 git clone https://github.com/smartlegionlab/exact-tsp-solver
 cd exact-tsp-solver
 go build -o exact-tsp-solver .</pre>
@@ -264,7 +264,7 @@ go build -o exact-tsp-solver .</pre>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-terminal uk-margin-small-right text-primary"></i> Usage</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 ./exact-tsp-solver [OPTIONS]</pre>
                 <div class="uk-overflow-auto uk-margin-top">
                     <table class="uk-table uk-table-small">
@@ -286,7 +286,7 @@ go build -o exact-tsp-solver .</pre>
                     <li><code>-mode auto</code> (default) - exact for n ≤ 20, heuristic for larger n.</li>
                 </ul>
                 <p class="text-primary uk-margin-top"><strong>Examples</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Exact, small instance
 go run . -n 20 -seed 1222 -mode exact
 
@@ -304,7 +304,7 @@ go run . -n 30 -seed 123</pre>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-file-text uk-margin-small-right text-primary"></i> Output format</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 ==================================================
 TSP SOLVER v1.1.0 (Go)
 Points: 20
@@ -411,7 +411,7 @@ Results saved to results/tsp_result_n20_seed1222.txt</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-clipboard-check uk-margin-small-right text-primary"></i> Testing</a>
                 <div class="uk-accordion-content">
                 <p class="text-light">The solver is deterministic given <code>-n</code> and <code>-seed</code>.</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Small exact instances - expect OPTIMAL (proven)
 go run . -n 15 -seed 1222 -mode exact
 go run . -n 20 -seed 1222 -mode exact

@@ -166,7 +166,7 @@
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 git clone https://github.com/smartlegionlab/forgejo-sync-manager-core.git
 cd forgejo-sync-manager-core
 python -m venv venv
@@ -178,7 +178,7 @@ pip install -r requirements.txt</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Usage</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>Basic Authentication:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from forgejo_sync_manager_core.core.auth import ForgejoAuth
 
 auth = ForgejoAuth(
@@ -187,14 +187,14 @@ auth = ForgejoAuth(
     username="your_username"
 )</pre>
                 <p class="text-light uk-margin-top"><strong>API Client:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from forgejo_sync_manager_core.core.api_client import ForgejoAPIClient
 
 client = ForgejoAPIClient(auth)
 user_info = client.get_user_info()
 repositories = client.get_user_repos()</pre>
                 <p class="text-light uk-margin-top"><strong>Sync Manager for GUI Applications:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from forgejo_sync_manager_core.core.sync_manager_gui import GUISyncManager
 
 sync_manager = GUISyncManager(auth)
@@ -204,7 +204,7 @@ for repo in repositories:
     status = sync_manager.sync_repository(repo)
     # status: "CLONED", "UPDATED", "FAILED"</pre>
                 <p class="text-light uk-margin-top"><strong>Sync Manager for CLI Applications:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from forgejo_sync_manager_core.core.sync_manager_cli import CLISyncManager
 
 sync_manager = CLISyncManager(auth)
@@ -249,7 +249,7 @@ results = sync_manager.sync_all_repositories(repositories)
                 <a class="uk-accordion-title" href="#"><i class="bi bi-file-earmark-text uk-margin-small-right text-primary"></i> Configuration</a>
                 <div class="uk-accordion-content">
                 <p class="text-light">Configuration is stored in <code>~/forgejo-sync-manager/config.json</code>:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 {
     "token": "your_access_token",
     "server_url": "http://localhost:3000",

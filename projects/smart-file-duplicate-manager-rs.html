@@ -203,20 +203,20 @@
                 <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
                 <div class="uk-accordion-content">
                 <p class="text-light">Requires Rust 1.70 or newer.</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 git clone https://github.com/smartlegionlab/smart-file-duplicate-manager-rs
 cd smart-file-duplicate-manager-rs
 cargo build --release</pre>
                 <p class="text-light uk-margin-top"><strong>Binary:</strong> <code>target/release/smart_file_duplicate_manager</code></p>
                 <p class="text-light uk-margin-top"><strong>Install for system-wide use (Linux):</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 mkdir -p ~/.local/bin
 ln -sf "$PWD/target/release/smart_file_duplicate_manager" ~/.local/bin/sfdm</pre>
                 <p class="text-light small uk-margin-top">Make sure <code>~/.local/bin</code> is in your <code>PATH</code>. Add this to <code>~/.bashrc</code> if needed:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 export PATH="$HOME/.local/bin:$PATH"</pre>
                 <p class="text-light uk-margin-top"><strong>Verify:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 which sfdm
 sfdm --version</pre>
 
@@ -226,7 +226,7 @@ sfdm --version</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-terminal uk-margin-small-right text-primary"></i> Usage</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>Basic:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 smart_file_duplicate_manager --path ~/Downloads
 smart_file_duplicate_manager -p ~/Pictures</pre>
                 <p class="text-light uk-margin-top"><strong>Options:</strong></p>
@@ -268,30 +268,30 @@ smart_file_duplicate_manager -p ~/Pictures</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-code-square uk-margin-small-right text-primary"></i> Examples</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>Report only (safe):</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 smart_file_duplicate_manager --path ~/Photos</pre>
                 <p class="text-light uk-margin-top"><strong>Only images, keep the newest copy, show top 10 groups:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 smart_file_duplicate_manager --path ~/Photos \
     --ext jpg,jpeg,png,heic \
     --keep newest \
     --limit 10</pre>
                 <p class="text-light uk-margin-top"><strong>Find duplicates larger than 10 MB, exclude .git and node_modules:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 smart_file_duplicate_manager --path ~/Projects \
     --min-size 10M \
     --exclude .git,node_modules,target</pre>
                 <p class="text-light uk-margin-top"><strong>Preview trash operation (dry-run):</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 smart_file_duplicate_manager --path ~/Downloads --action trash</pre>
                 <p class="text-light uk-margin-top"><strong>Execute trash operation:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 smart_file_duplicate_manager --path ~/Downloads --action trash --yes</pre>
                 <p class="text-light uk-margin-top"><strong>Execute trash operation with per-file confirmation:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 smart_file_duplicate_manager --path ~/Downloads --action trash --interactive</pre>
                 <p class="text-light uk-margin-top"><strong>Export JSON report to file:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 smart_file_duplicate_manager --path ~/Music --output json --output-file report.json</pre>
 
                 </div>
@@ -300,7 +300,7 @@ smart_file_duplicate_manager --path ~/Music --output json --output-file report.j
                 <a class="uk-accordion-title" href="#"><i class="bi bi-journal-code uk-margin-small-right text-primary"></i> Command Cheat Sheet</a>
                 <div class="uk-accordion-content">
                 <p class="text-light fw-bold">Scan and report</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Report duplicates in a directory (safe, nothing is deleted)
 smart_file_duplicate_manager --path ~/Downloads
 
@@ -331,7 +331,7 @@ smart_file_duplicate_manager --path ~/Videos --group-by-dir
 # No color (for logs or files)
 smart_file_duplicate_manager --path ~/Downloads --color never</pre>
                 <p class="text-light fw-bold uk-margin-top">Keep strategies</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Keep the first by path (alphabetical)
 smart_file_duplicate_manager --path ~/Photos --keep first
 
@@ -344,7 +344,7 @@ smart_file_duplicate_manager --path ~/Photos --keep oldest
 # Keep the file with the shortest path
 smart_file_duplicate_manager --path ~/Photos --keep shortest</pre>
                 <p class="text-light fw-bold uk-margin-top">Actions (dry-run by default)</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Dry-run (no changes, just the plan)
 smart_file_duplicate_manager --path ~/Downloads --action trash
 smart_file_duplicate_manager --path ~/Downloads --action delete
@@ -363,7 +363,7 @@ smart_file_duplicate_manager --path ~/Downloads --action hardlink --yes
 # Permanently delete duplicates (irreversible)
 smart_file_duplicate_manager --path ~/Downloads --action delete --yes</pre>
                 <p class="text-light fw-bold uk-margin-top">Interactive mode</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Confirm each file individually (requires a TTY)
 smart_file_duplicate_manager --path ~/Downloads --action trash --interactive
 
@@ -371,7 +371,7 @@ smart_file_duplicate_manager --path ~/Downloads --action trash --interactive
 smart_file_duplicate_manager --from-report /tmp/dupes.json --action trash --interactive</pre>
                 <p class="text-light small uk-margin-top"><strong>Prompt keys:</strong> <code>y</code> - do it · <code>n</code> or Enter - skip · <code>a</code> - apply to all remaining · <code>q</code> - quit</p>
                 <p class="text-light fw-bold uk-margin-top">Fast mode for large files</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Sample 3 chunks per large file (fast, not guaranteed)
 smart_file_duplicate_manager --path /media/data --sample-chunk 4M
 
@@ -381,7 +381,7 @@ smart_file_duplicate_manager --path /media/data \
     --sample-chunk 4M \
     --sample-threshold 500M</pre>
                 <p class="text-light fw-bold uk-margin-top">Reuse a saved report (no rescanning)</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Step 1: scan once and save
 smart_file_duplicate_manager --path /media/data \
     --min-size 100M \
@@ -396,7 +396,7 @@ smart_file_duplicate_manager --from-report /tmp/dupes.json --action trash
 # Step 4: execute
 smart_file_duplicate_manager --from-report /tmp/dupes.json --action trash --yes</pre>
                 <p class="text-light fw-bold uk-margin-top">Shell script output</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Generate a delete script (does NOT execute it)
 smart_file_duplicate_manager --path /media/data \
     --action delete --output shell --output-file /tmp/cleanup.sh
@@ -411,7 +411,7 @@ bash /tmp/cleanup.sh     # execute when ready</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-code-slash uk-margin-small-right text-primary"></i> Output Formats</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>JSON output:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 {
   "path": "/home/user/Downloads",
   "keep_strategy": "First",
@@ -464,7 +464,7 @@ bash /tmp/cleanup.sh     # execute when ready</pre>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>1</code> - invalid arguments, path does not exist, or report cannot be loaded</li>
                 </ul>
                 <p class="text-light uk-margin-top"><strong>Testing:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 cargo test</pre>
                 <p class="text-light small uk-margin-top">Runs unit and integration tests in isolated temporary directories. Never touches real files.</p>
 

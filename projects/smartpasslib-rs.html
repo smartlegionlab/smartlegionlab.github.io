@@ -215,7 +215,7 @@
                 <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
                 <div class="uk-accordion-content">
                 <p class="text-light">Add to your <code>Cargo.toml</code>:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 [dependencies]
 smartpasslib = "4.0"</pre>
 
@@ -225,14 +225,14 @@ smartpasslib = "4.0"</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Quick Start</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>Generate Smart Password:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 use smartpasslib::generate_smart_password_sync;
 
 let secret = "MyStrongSecretPhrase2026!";
 let password = generate_smart_password_sync(secret, 16).unwrap();
 println!("{}", password);</pre>
                 <p class="text-light uk-margin-top"><strong>Generate Public/Private Keys:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 use smartpasslib::{generate_private_key, generate_public_key};
 
 let secret = "MyStrongSecretPhrase2026!";
@@ -240,7 +240,7 @@ let secret = "MyStrongSecretPhrase2026!";
 let public_key = generate_public_key(secret).unwrap();
 let private_key = generate_private_key(secret).unwrap();</pre>
                 <p class="text-light uk-margin-top"><strong>Verify Secret:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 use smartpasslib::{generate_public_key, verify_secret};
 
 let secret = "MyStrongSecretPhrase2026!";
@@ -248,13 +248,13 @@ let stored_public_key = "...";
 
 let is_valid = verify_secret(secret, &stored_public_key).unwrap();</pre>
                 <p class="text-light uk-margin-top"><strong>Generate Random:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 use smartpasslib::{generate_strong_password, generate_code};
 
 let strong = generate_strong_password(20).unwrap();
 let code = generate_code(8).unwrap();</pre>
                 <p class="text-light uk-margin-top"><strong>Metadata Manager:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 use smartpasslib::{SmartPasswordManager, SmartPassword};
 
 let mut manager = SmartPasswordManager::new().unwrap();
@@ -371,7 +371,7 @@ manager.delete(&public_key).unwrap();</pre>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-laptop uk-margin-small-right text-primary"></i> Development</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 git clone https://github.com/smartlegionlab/smartpasslib-rs
 cd smartpasslib-rs
 

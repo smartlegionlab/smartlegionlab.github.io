@@ -175,7 +175,7 @@
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 pip install smart-babylon-library</pre>
 
                 </div>
@@ -183,7 +183,7 @@ pip install smart-babylon-library</pre>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Quick Start</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from smart_babylon_library import SmartBabylonLibrary
 
 # Create library instance
@@ -206,7 +206,7 @@ print(f"Page content: {page.content}")</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-globe2 uk-margin-small-right text-primary"></i> Multiple Universes Support</a>
                 <div class="uk-accordion-content">
                 <p class="text-light">Library now supports multiple parallel universes - each with its own deterministic content:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from smart_babylon_library import SmartBabylonLibrary, LibraryConfig
 
 # Different universes - different content
@@ -245,7 +245,7 @@ print(fantasy_book.to_json())  # Includes 'universe' field</pre>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-sliders2 uk-margin-small-right text-primary"></i> Configuration</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from smart_babylon_library import SmartBabylonLibrary, LibraryConfig
 from smart_babylon_library.character_sets.alphabets import LatinAlphabet, CyrillicAlphabet
 from smart_babylon_library.character_sets.digits import Digits
@@ -317,7 +317,7 @@ library = SmartBabylonLibrary(config)</pre>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>Punctuation()</code> - Punctuation and symbols</li>
                 </ul>
                 <p class="text-light uk-margin-top"><strong>Custom Character Sets:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from smart_babylon_library.character_sets.core import CharacterSet
 from smart_babylon_library.library.config import LibraryConfig
 
@@ -339,7 +339,7 @@ config = LibraryConfig(universe="custom_universe", character_sets=[MyCharset()])
                 <a class="uk-accordion-title" href="#"><i class="bi bi-repeat uk-margin-small-right text-primary"></i> Deterministic Behavior</a>
                 <div class="uk-accordion-content">
                 <p class="text-light">Content generation is deterministic based on coordinates and universe:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Same coordinates = same content
 book1 = library.get_book(1, 1, 1, 1, 1)
 book2 = library.get_book(1, 1, 1, 1, 1)
@@ -358,7 +358,7 @@ assert book1.title != book3.title  # Different universes</pre>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-file-text uk-margin-small-right text-primary"></i> Example Output</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 🚀 SMART BABYLON LIBRARY - COMPREHENSIVE DEMO
 ============================================================
 

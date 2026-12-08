@@ -156,7 +156,7 @@
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-download uk-margin-small-right text-primary"></i> Installation</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 git clone https://github.com/smartlegionlab/name-gender-nn-rs.git
 cd name-gender-nn-rs
 cargo build --release</pre>
@@ -171,11 +171,11 @@ cargo build --release</pre>
                 <p class="text-light">All commands are subcommands of a single binary.</p>
 
                 <p class="text-primary uk-margin-top"><strong>Validate a dataset</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 cargo run --release -- check --data data/names_ru.json
 cargo run --release -- check --data data/names_en.json</pre>
                 <p class="text-light small">Output for the Russian dataset:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 File: data/names_ru.json
 Alphabet size: 34
 Loaded 49 female and 59 male names
@@ -188,11 +188,11 @@ All checks passed.</pre>
                 <p class="text-light small">Checks: all names use only characters from the dataset alphabet; no duplicates inside each list; no name appears in both <code>female</code> and <code>male</code>.</p>
 
                 <p class="text-primary uk-margin-top"><strong>Train</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 cargo run --release -- train --data data/names_ru.json --out weights_ru.json
 cargo run --release -- train --data data/names_en.json --out weights_en.json</pre>
                 <p class="text-light small">Output for the Russian dataset:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 Loaded 108 names from data/names_ru.json
 Alphabet size: 34
 epoch     0  error=13.671195  t=0.0s
@@ -205,15 +205,15 @@ Weights saved to weights_ru.json
 Total time: 1.0s</pre>
 
                 <p class="text-primary uk-margin-top"><strong>Predict</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 cargo run --release -- predict --weights weights_ru.json александр
 cargo run --release -- predict --weights weights_en.json alexander</pre>
                 <p class="text-light small">One-liner output:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 александр -> male  (confidence 99.7%)
 alexander -> male  (confidence 99.8%)</pre>
                 <p class="text-light small">Interactive mode (no name argument):</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 cargo run --release -- predict --weights weights_ru.json
 
 Enter a name (or 'exit' to quit):
@@ -247,7 +247,7 @@ Enter a name (or 'exit' to quit):
                 <a class="uk-accordion-title" href="#"><i class="bi bi-clipboard-check uk-margin-small-right text-primary"></i> Sanity check</a>
                 <div class="uk-accordion-content">
                 <p class="text-primary"><strong>Inputs from the datasets</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 анна       -> female  (confidence 99.8%)
 дмитрий    -> male    (confidence 100.0%)
 ольга      -> female  (confidence 99.5%)
@@ -260,7 +260,7 @@ alexander  -> male    (confidence 99.8%)
 catherine  -> female  (confidence 99.9%)</pre>
 
                 <p class="text-primary uk-margin-top"><strong>Full forms not in the datasets</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 сара       -> female  (confidence 85.5%)
 мара       -> female  (confidence 93.9%)
 федот      -> male    (confidence 96.1%)
@@ -278,7 +278,7 @@ peter      -> female  (confidence 99.7%)   wrong</pre>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-folder uk-margin-small-right text-primary"></i> Project layout</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 name-gender-nn-rs/
 ├── Cargo.toml
 ├── Cargo.lock
@@ -302,14 +302,14 @@ name-gender-nn-rs/
                 <a class="uk-accordion-title" href="#"><i class="bi bi-plus-circle uk-margin-small-right text-primary"></i> Adding names</a>
                 <div class="uk-accordion-content">
                 <p class="text-light small">Open the dataset file and add a name to either <code>female</code> or <code>male</code>:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 {
   "alphabet": "абвгдеёжзийклмнопрстуфхцчшщъыьэюя_",
   "female": ["анна", "...", "александра"],
   "male":   ["иван", "...", "александр"]
 }</pre>
                 <p class="text-light small">Then retrain:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 cargo run --release -- train --data data/names_ru.json --out weights_ru.json</pre>
 
                 </div>
@@ -318,7 +318,7 @@ cargo run --release -- train --data data/names_ru.json --out weights_ru.json</pr
                 <a class="uk-accordion-title" href="#"><i class="bi bi-globe uk-margin-small-right text-primary"></i> Adding a new language</a>
                 <div class="uk-accordion-content">
                 <p class="text-light small">Create <code>data/names_XX.json</code> with the correct alphabet and name lists, then train:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 cargo run --release -- train --data data/names_XX.json --out weights_XX.json
 cargo run --release -- predict --weights weights_XX.json</pre>
                 <p class="text-light small">The model reads the alphabet from the dataset, so any language with a single-alphabet script works out of the box.</p>

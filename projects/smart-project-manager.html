@@ -259,7 +259,7 @@
                 </ul>
 
                 <p class="text-light uk-margin-top"><strong>Option 1 - Run from Source (no system install)</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # 1. Clone the repository
 git clone https://github.com/smartlegionlab/smart-project-manager.git
 cd smart-project-manager
@@ -276,13 +276,13 @@ pip install -r requirements.txt
 # 5. Launch the app
 python app.py</pre>
                 <p class="text-light small">Later runs:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 cd smart-project-manager
 source venv/bin/activate
 python app.py</pre>
 
                 <p class="text-light uk-margin-top"><strong>Option 2 - Install System-Wide (recommended)</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-project-manager/master/install.sh | bash</pre>
                 <p class="text-light small"><strong>What the installer does:</strong></p>
                 <ol class="text-light small">
@@ -297,10 +297,10 @@ curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-project-manage
 
                 <p class="text-light uk-margin-top"><strong>Desktop shortcut (opt-in):</strong></p>
                 <p class="text-light small">No Desktop shortcut is created by default. GNOME (default on Ubuntu) hides desktop icons, so the shortcut would be invisible. To create it, pass <code>SPM_CREATE_DESKTOP_SHORTCUT=1</code> to <strong>bash</strong>, the second command in the pipeline:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-project-manager/master/install.sh | SPM_CREATE_DESKTOP_SHORTCUT=1 bash</pre>
                 <p class="text-light small">Or export it first, then run the installer:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 export SPM_CREATE_DESKTOP_SHORTCUT=1
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-project-manager/master/install.sh | bash</pre>
                 <p class="text-warning small"><strong>Note:</strong> <code>SPM_CREATE_DESKTOP_SHORTCUT=1 curl ... | bash</code> has no effect. In a pipeline the prefix applies to the command on the left side of the pipe, so <code>bash</code> never sees the variable.</p>
@@ -313,13 +313,13 @@ curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-project-manage
                 </ul>
 
                 <p class="text-light uk-margin-top"><strong>Alternative - install from a cloned repo</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 cd smart-project-manager
 ./install.sh</pre>
                 <p class="text-light small">The installer ignores a local <code>venv/</code> and creates its own under <code>~/.local/share/smart-project-manager/venv/</code>.</p>
 
                 <p class="text-light uk-margin-top"><strong>Uninstall:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-project-manager/master/uninstall.sh | bash</pre>
                 <p class="text-light small"><strong>Removed:</strong></p>
                 <ul class="uk-list small">
@@ -329,7 +329,7 @@ curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-project-manage
                 </ul>
                 <p class="text-light small"><strong>Kept:</strong> <code>~/.smart_project_manager/projects.json</code> - projects, tasks, subtasks and ideas. The uninstaller never touches user data.</p>
                 <p class="text-light small">Remove the data manually:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 rm -rf ~/.smart_project_manager</pre>
 
                 <p class="text-light uk-margin-top"><strong>Installation Paths:</strong></p>

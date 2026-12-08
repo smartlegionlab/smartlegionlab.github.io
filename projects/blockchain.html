@@ -140,13 +140,13 @@
                 <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Usage</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>Installation:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 pip install -r requirements.txt</pre>
                 <p class="text-light uk-margin-top"><strong>Run Flask API:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 python blockchain.py</pre>
                 <p class="text-light uk-margin-top"><strong>Run Simple Blockchain:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 python blockchain_base.py</pre>
 
                 </div>
@@ -155,10 +155,10 @@ python blockchain_base.py</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-code-square uk-margin-small-right text-primary"></i> API Examples</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>Mine a new block:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 curl http://localhost:5000/mine</pre>
                 <p class="text-light"><strong>Response:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 {
   "index": 2,
   "message": "New Block Forged",
@@ -173,17 +173,17 @@ curl http://localhost:5000/mine</pre>
   ]
 }</pre>
                 <p class="text-light uk-margin-top"><strong>Get full chain:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 curl http://localhost:5000/chain</pre>
                 <p class="text-light uk-margin-top"><strong>Create a new transaction:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 curl -X POST -H "Content-Type: application/json" -d '{
     "sender": "d4ee26eee15148ee92c6cd394edd974e",
     "recipient": "someone-other-address",
     "amount": 5
 }' "http://localhost:5000/transactions/new"</pre>
                 <p class="text-light"><strong>Response:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 {
   "message": "Transaction will be added to Block 4"
 }</pre>
@@ -193,7 +193,7 @@ curl -X POST -H "Content-Type: application/json" -d '{
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-terminal uk-margin-small-right text-primary"></i> Simple Blockchain Output</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 Index: 0
 Timestamp: 2024-10-30 00:01:20.180414
 Data: Genesis Block

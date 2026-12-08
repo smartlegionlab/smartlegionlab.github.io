@@ -142,13 +142,13 @@
                 <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>Via PyPI:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 pip3 install smartprinter</pre>
                 <p class="text-light uk-margin-top"><strong>With requirements:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 pip install -r requirements.txt</pre>
                 <p class="text-light uk-margin-top"><strong>For development:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 pip install requirements/requirements-dev.txt</pre>
 
                 </div>
@@ -157,7 +157,7 @@ pip install requirements/requirements-dev.txt</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Usage</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>Using Printer class:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from smartprinter.printers import Printer
 
 printer = Printer()
@@ -166,7 +166,7 @@ printer.click.echo('Text', show=True, color='green')
 printer.smart.echo('Text', show=True, char='*')
 printer.pager.echo('Text', show=True)</pre>
                 <p class="text-light uk-margin-top"><strong>Using PrintersFactory:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from smartprinter.printers import PrintersFactory
 
 def_printer = PrintersFactory.get_base()
@@ -199,7 +199,7 @@ pager = PrintersFactory.get_pager()</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-bar-chart uk-margin-small-right text-primary"></i> Test Coverage</a>
                 <div class="uk-accordion-content">
                 <p class="text-light">Comprehensive test coverage with pytest:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 pytest --cov --cov-report=html</pre>
 
                 </div>

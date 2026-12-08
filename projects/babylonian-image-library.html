@@ -162,7 +162,7 @@
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 pip install babylonian-image-library</pre>
 
                 </div>
@@ -170,7 +170,7 @@ pip install babylonian-image-library</pre>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Quick Start</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from babylonian_image_library import SmartBabylonImageLibrary
 
 # Create library instance
@@ -190,7 +190,7 @@ image.save("specific_image.png")</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Architecture</a>
                 <div class="uk-accordion-content">
                 <p class="text-light">The library follows a modular architecture:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 babylonian_image_library/
 ├── library/
 │   ├── config.py      # ImageLibraryConfig
@@ -218,7 +218,7 @@ babylonian_image_library/
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-sliders2 uk-margin-small-right text-primary"></i> Configuration</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from babylonian_image_library import SmartBabylonImageLibrary, ImageLibraryConfig
 
 # Custom configuration
@@ -237,7 +237,7 @@ library = SmartBabylonImageLibrary(config)</pre>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-globe2 uk-margin-small-right text-primary"></i> Multi-Universe Support</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from babylonian_image_library import SmartBabylonImageLibrary, ImageLibraryConfig
 
 # Different universes - different images
@@ -287,14 +287,14 @@ scifi_image = scifi_library.get_image(1, 1, 1, 1, 1, 1)</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-arrow-repeat uk-margin-small-right text-primary"></i> Migration Guide from 0.1.4 to 1.0.1</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>Before (0.1.4):</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from babylonian_image_library import BabylonianImageLibrary
 
 library = BabylonianImageLibrary()
 address = library.generate_random_address()  # "Room42:Wall3:Shelf7:Volume5:Book23:Page456"
 library.save_image(address, "image.png")</pre>
                 <p class="text-light uk-margin-top"><strong>After (1.0.1):</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from babylonian_image_library import SmartBabylonImageLibrary
 
 library = SmartBabylonImageLibrary()
@@ -327,7 +327,7 @@ image = library.get_image(floor=1, room=3, cabinet=2, shelf=5, book=42, page=1)<
                 <a class="uk-accordion-title" href="#"><i class="bi bi-repeat uk-margin-small-right text-primary"></i> Deterministic Behavior</a>
                 <div class="uk-accordion-content">
                 <p class="text-light">Image generation is deterministic based on coordinates and universe:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Same coordinates = same image
 library1 = SmartBabylonImageLibrary(ImageLibraryConfig(universe="test"))
 library2 = SmartBabylonImageLibrary(ImageLibraryConfig(universe="test"))
@@ -344,7 +344,7 @@ image2 = library2.get_image(1, 1, 1, 1, 1, 1)
                 <a class="uk-accordion-title" href="#"><i class="bi bi-code-square uk-margin-small-right text-primary"></i> Examples</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>Basic Usage:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from babylonian_image_library import SmartBabylonImageLibrary
 
 library = SmartBabylonImageLibrary()
@@ -359,7 +359,7 @@ info = library.get_library_info()
 print(f"Library location: {info['library_path']}")
 print(f"Total images: {info['total_images']}")</pre>
                 <p class="text-light uk-margin-top"><strong>Working with Coordinates:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from babylonian_image_library import ImageCoordinates
 
 # Create specific coordinates
@@ -371,7 +371,7 @@ print(f"Seed: {coords.seed}")
 image = library.get_image(coords.floor, coords.room, coords.cabinet,
                          coords.shelf, coords.book, coords.page)</pre>
                 <p class="text-light uk-margin-top"><strong>Advanced Usage:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from babylonian_image_library import SmartBabylonImageLibrary, ImageLibraryConfig
 
 # Create specialized universe for digital art

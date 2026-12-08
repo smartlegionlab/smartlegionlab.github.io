@@ -193,7 +193,7 @@
         <li>
             <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
             <div class="uk-accordion-content">
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 go get github.com/smartlegionlab/smartpasslib-go@v4.0.0</pre>
 
             </div>
@@ -202,7 +202,7 @@ go get github.com/smartlegionlab/smartpasslib-go@v4.0.0</pre>
             <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Quick Start</a>
             <div class="uk-accordion-content">
             <p class="text-light"><strong>Generate Smart Password:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 package main
 
 import (
@@ -218,7 +218,7 @@ func main() {
     fmt.Println(password)
 }</pre>
             <p class="text-light uk-margin-top"><strong>Generate Public/Private Keys:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 secret := "MyStrongSecretPhrase2026!"
 
 publicKey, _ := smartpasslib.GeneratePublicKey(secret)
@@ -227,7 +227,7 @@ privateKey, _ := smartpasslib.GeneratePrivateKey(secret)
 fmt.Println("Public Key (store locally):", publicKey)
 fmt.Println("Private Key (never store):", privateKey)</pre>
             <p class="text-light uk-margin-top"><strong>Verify Secret Against Public Key:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 secret := "MyStrongSecretPhrase2026!"
 storedPublicKey := "..." // from local
 
@@ -236,7 +236,7 @@ if isValid {
     password, _ := smartpasslib.GenerateSmartPassword(secret, 16)
 }</pre>
             <p class="text-light uk-margin-top"><strong>Generate Random Passwords:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 // Strong random (cryptographically secure)
 strong, _ := smartpasslib.GenerateStrongPassword(20)
 
@@ -308,12 +308,12 @@ code, _ := smartpasslib.GenerateCode(8)</pre>
                 <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>NEVER</strong> use your password description as secret phrase</li>
             </ul>
             <p class="text-light uk-margin-top"><strong>Strong Secret Examples:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 "MyStrongSecretPhrase2026!"   - mixed case + numbers + symbols
 "P@ssw0rd!LongSecret"         - special chars + numbers + length
 "GitHubPersonal2026!"         - description + extra chars</pre>
             <p class="text-light uk-margin-top"><strong>Weak Secret Examples (avoid):</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 "short"                       - too short, returns error
 "GitHub Account"              - using description as secret (weak!)
 "password"                    - dictionary word, too short
@@ -367,14 +367,14 @@ code, _ := smartpasslib.GenerateCode(8)</pre>
             <a class="uk-accordion-title" href="#"><i class="bi bi-bar-chart uk-margin-small-right text-primary"></i> Testing</a>
             <div class="uk-accordion-content">
             <p class="text-light"><strong>Install Go:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 # Arch Linux
 sudo pacman -S go
 
 # Ubuntu/Debian
 sudo apt install golang</pre>
             <p class="text-light uk-margin-top"><strong>Run tests:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 go test -v</pre>
 
             </div>

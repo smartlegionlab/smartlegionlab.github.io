@@ -193,7 +193,7 @@
             <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
             <div class="uk-accordion-content">
             <p class="text-light">Just copy <code>smartpasslib.js</code> to your project and include it:</p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 &lt;script src="path/to/smartpasslib.js"&gt;&lt;/script&gt;</pre>
 
             </div>
@@ -202,14 +202,14 @@
             <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Quick Start</a>
             <div class="uk-accordion-content">
             <p class="text-light"><strong>Generate Smart Password:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 const secret = "MyStrongSecretPhrase2026!";
 const length = 16;
 
 const password = await SmartPassLib.generateSmartPassword(secret, length);
 console.log(password);</pre>
             <p class="text-light uk-margin-top"><strong>Generate Public/Private Keys:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 const secret = "MyStrongSecretPhrase2026!";
 
 const publicKey = await SmartPassLib.generatePublicKey(secret);
@@ -218,7 +218,7 @@ const privateKey = await SmartPassLib.generatePrivateKey(secret);
 console.log('Public Key (store locally):', publicKey);
 console.log('Private Key (never store):', privateKey);</pre>
             <p class="text-light uk-margin-top"><strong>Verify Secret Against Public Key:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 const secret = "MyStrongSecretPhrase2026!";
 const storedPublicKey = "..."; // from local
 
@@ -227,7 +227,7 @@ if (isValid) {
     const password = await SmartPassLib.generateSmartPassword(secret, 16);
 }</pre>
             <p class="text-light uk-margin-top"><strong>Generate Random Passwords:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 // Strong random (cryptographically secure)
 const strong = await SmartPassLib.generateStrongPassword(20);
 
@@ -299,12 +299,12 @@ const code = await SmartPassLib.generateCode(8);</pre>
                 <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>NEVER</strong> use your password description as secret phrase</li>
             </ul>
             <p class="text-light uk-margin-top"><strong>Strong Secret Examples:</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 "MyStrongSecretPhrase2026!"   - mixed case + numbers + symbols
 "P@ssw0rd!LongSecret"         - special chars + numbers + length
 "GitHubPersonal2026!"         - description + extra chars</pre>
             <p class="text-light uk-margin-top"><strong>Weak Secret Examples (avoid):</strong></p>
-            <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+            <pre class="text-light small">
 "short"                       - too short, raises exception
 "GitHub Account"              - using description as secret (weak!)
 "password"                    - dictionary word, too short

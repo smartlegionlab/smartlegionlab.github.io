@@ -147,10 +147,10 @@
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 pip install smart-dynamic-path</pre>
                 <p class="text-light uk-margin-top"><strong>Local usage without installation:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 git clone https://github.com/smartlegionlab/smart-dynamic-path
 cd smart-dynamic-path
 
@@ -184,7 +184,7 @@ python -m smart_dynamic_path.cli --secret "my secret phrase" --key-only</pre>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-code-square uk-margin-small-right text-primary"></i> Python API</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from smart_dynamic_path import generate_secret_key, generate_path, secret_to_path
 
 # From secret phrase
@@ -192,7 +192,7 @@ key = generate_secret_key("my secret phrase")
 path = generate_path(key, period='day')
 key, path = secret_to_path("my secret phrase", period='day')</pre>
                 <p class="text-light uk-margin-top"><strong>Quick start:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from smart_dynamic_path import generate_path, secret_to_path
 
 # Generate path from secret key
@@ -211,7 +211,7 @@ key, path = secret_to_path('my secret phrase', period='day')</pre>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> How It Works</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 SECRET_KEY = SHA256(secret_phrase)                 # 64 hex chars (256 bits)
 PATH = SHA256(SECRET_KEY + date)[:16].hex()        # 32 hex chars (128 bits)</pre>
                 <ul class="uk-list">

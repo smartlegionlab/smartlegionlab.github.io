@@ -157,7 +157,7 @@
                 <a class="uk-accordion-title" href="#"><i class="bi bi-file-earmark-code uk-margin-small-right text-primary"></i> File Formats</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>*.cfg - Simple file with command packages:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 [package name 1]
     command 1
     command 2
@@ -167,7 +167,7 @@
     command 2
     command N</pre>
                 <p class="text-light uk-margin-top"><strong>*.json - Simple file with command packages:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 {
     "pack1":
       [
@@ -188,14 +188,14 @@
                 <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>Via PyPI:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 pip install commandman</pre>
                 <p class="text-light uk-margin-top"><strong>From source:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 python setup.py install
 commandman -h</pre>
                 <p class="text-light uk-margin-top"><strong>With requirements:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 pip install -r requirements.txt
 python3 commandmanager.py [options] [path to the file]</pre>
 
@@ -204,7 +204,7 @@ python3 commandmanager.py [options] [path to the file]</pre>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-phone uk-margin-small-right text-primary"></i> Termux Support</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Install Termux
 apt update
 pkg install python
@@ -223,16 +223,16 @@ python3 commandmanager.py [options] [path to the file]</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Usage</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>Basic usage:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 commandman [options] [path to the file with command packages]</pre>
                 <p class="text-light uk-margin-top"><strong>Run specific packages (<code>-a</code>):</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 commandman -a name1 -a name2 -a name3 file.cfg</pre>
                 <p class="text-light uk-margin-top"><strong>Exclude packages (<code>-e</code>):</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 commandman -e name1 -e name2 -e name3 file.cfg</pre>
                 <p class="text-light uk-margin-top"><strong>Manual mode (<code>--no-auto</code>):</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 commandman --no-auto file.cfg</pre>
                 <p class="text-light small uk-margin-top"><span class="text-warning">⚠️</span> If file or package name contains spaces, enclose it in quotation marks.</p>
 

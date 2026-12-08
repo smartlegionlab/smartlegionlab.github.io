@@ -156,7 +156,7 @@
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-download uk-margin-small-right text-primary"></i> Installation</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 git clone https://github.com/smartlegionlab/name-gender-nn-py.git
 cd name-gender-nn-py
 
@@ -173,7 +173,7 @@ python predict.py --weights weights_ru.json</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-terminal uk-margin-small-right text-primary"></i> Usage</a>
                 <div class="uk-accordion-content">
                 <p class="text-primary uk-margin-top"><strong>Predict (interactive)</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 python predict.py --weights weights_ru.json
 
 Enter a name (or 'exit' to quit):
@@ -186,12 +186,12 @@ Enter a name (or 'exit' to quit):
 > exit</pre>
 
                 <p class="text-primary uk-margin-top"><strong>Predict (one-liner)</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 python predict.py --weights weights_ru.json александр
 # александр -> male  (confidence 99.7%)</pre>
 
                 <p class="text-primary uk-margin-top"><strong>Train the English model</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 python train.py --data data/names_en.json --out weights_en.json
 python predict.py --weights weights_en.json
 
@@ -205,11 +205,11 @@ elizabeth -> female  (confidence 99.7%)
 > exit</pre>
 
                 <p class="text-primary uk-margin-top"><strong>Validate a dataset</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 python check_data.py --data data/names_ru.json
 python check_data.py --data data/names_en.json</pre>
                 <p class="text-light small">Output for the Russian dataset:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 File: data/names_ru.json
 Alphabet size: 34
 Loaded 49 female and 59 male names
@@ -228,7 +228,7 @@ All checks passed.</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-graph-up uk-margin-small-right text-primary"></i> Training output</a>
                 <div class="uk-accordion-content">
                 <p class="text-primary"><strong>Russian dataset</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 Loaded 108 names from data/names_ru.json
 Alphabet size: 34
 epoch     0  error=13.357281  t=0.0s
@@ -241,7 +241,7 @@ Weights saved to weights_ru.json
 Total time: 41.2s</pre>
 
                 <p class="text-primary uk-margin-top"><strong>English dataset</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 Loaded 100 names from data/names_en.json
 Alphabet size: 27
 epoch     0  error=13.525733  t=0.0s
@@ -259,7 +259,7 @@ Total time: 38.3s</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-clipboard-check uk-margin-small-right text-primary"></i> Sanity check</a>
                 <div class="uk-accordion-content">
                 <p class="text-primary"><strong>Inputs from the datasets</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 анна       -> female  (confidence 99.8%)
 дмитрий    -> male    (confidence 100.0%)
 ольга      -> female  (confidence 99.5%)
@@ -268,7 +268,7 @@ john       -> male    (confidence 100.0%)
 elizabeth  -> female  (confidence 99.7%)</pre>
 
                 <p class="text-primary uk-margin-top"><strong>Full forms not in the datasets</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 сара       -> female  (confidence 86.1%)
 мара       -> female  (confidence 94.4%)
 федот      -> male    (confidence 95.6%)
@@ -279,7 +279,7 @@ karl       -> male    (confidence 93.5%)</pre>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-folder uk-margin-small-right text-primary"></i> Project layout</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 name-gender-nn-py/
 ├── data/
 │   ├── names_ru.json   # Russian dataset (Cyrillic)
@@ -299,14 +299,14 @@ name-gender-nn-py/
                 <a class="uk-accordion-title" href="#"><i class="bi bi-plus-circle uk-margin-small-right text-primary"></i> Adding names</a>
                 <div class="uk-accordion-content">
                 <p class="text-light small">Open the dataset file you want to extend and add a name to either <code>female</code> or <code>male</code>:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 {
   "alphabet": "абвгдеёжзийклмнопрстуфхцчшщъыьэюя_",
   "female": ["анна", "...", "александра"],
   "male":   ["иван", "...", "александр"]
 }</pre>
                 <p class="text-light small">Then retrain that dataset:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 python train.py --data data/names_ru.json --out weights_ru.json</pre>
                 <p class="text-light small">No code changes needed.</p>
 
@@ -316,7 +316,7 @@ python train.py --data data/names_ru.json --out weights_ru.json</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-globe uk-margin-small-right text-primary"></i> Adding a new language</a>
                 <div class="uk-accordion-content">
                 <p class="text-light small">Create <code>data/names_XX.json</code> with the correct alphabet and name lists, then train:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 python train.py --data data/names_XX.json --out weights_XX.json
 python predict.py --weights weights_XX.json</pre>
                 <p class="text-light small">The model reads the alphabet from the dataset, so the same code can be reused for other languages by providing a new dataset file.</p>

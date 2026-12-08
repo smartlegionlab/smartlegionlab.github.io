@@ -126,7 +126,7 @@
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation & Requirements</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 pip install smart-redis-storage</pre>
                 <p class="text-light uk-margin-top"><strong>Requirements:</strong></p>
                 <ul class="uk-list">
@@ -140,7 +140,7 @@ pip install smart-redis-storage</pre>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Quick Start</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 from smart_redis_storage.redis_storage import RedisStorageManager
 
 # Initialize with default Redis connection (localhost:6379)
@@ -172,7 +172,7 @@ redis_storage.set_data(
                 <a class="uk-accordion-title" href="#"><i class="bi bi-code-square uk-margin-small-right text-primary"></i> Advanced Usage</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>Custom Redis Connection:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Connect to custom Redis instance
 redis_storage = RedisStorageManager(
     host='redis-server.com',
@@ -180,7 +180,7 @@ redis_storage = RedisStorageManager(
     db=1
 )</pre>
                 <p class="text-light uk-margin-top"><strong>Multiple Data Operations:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Store multiple pieces of data under same unique key
 user_id = 456
 redis_storage.set_data(user_id, 'preferences', {'theme': 'dark', 'language': 'en'})
@@ -202,7 +202,7 @@ print(cart_data)  # {'items': [1, 2, 3], 'total': 150.0}
 ttl = redis_storage.get_ttl(user_id)
 print(f"TTL: {ttl} seconds")</pre>
                 <p class="text-light uk-margin-top"><strong>Data Management:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Delete specific key
 redis_storage.delete_key(user_id, 'preferences')
 
@@ -244,7 +244,7 @@ print(data)  # None</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-briefcase uk-margin-small-right text-primary"></i> Use Cases</a>
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>Session Management:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Store user session
 def store_user_session(user_id, session_data):
     redis_storage.set_data(
@@ -261,7 +261,7 @@ def get_valid_session(user_id):
         return session
     return None</pre>
                 <p class="text-light uk-margin-top"><strong>Cache Management:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Cache expensive computation results
 def get_cached_data(user_id, data_key, compute_function):
     cached = redis_storage.get_data(user_id, data_key)
@@ -273,7 +273,7 @@ def get_cached_data(user_id, data_key, compute_function):
     redis_storage.set_data(user_id, data_key, result, expiration=300)
     return result</pre>
                 <p class="text-light uk-margin-top"><strong>Multi-tenant Data Isolation:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 # Different tenants can use the same storage with different unique keys
 tenant_a_data = redis_storage.get_all_data('tenant_a')
 tenant_b_data = redis_storage.get_all_data('tenant_b')</pre>
@@ -290,7 +290,7 @@ tenant_b_data = redis_storage.get_all_data('tenant_b')</pre>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Value:</strong> JSON-serialized data</li>
                 </ul>
                 <p class="text-light uk-margin-top"><strong>Example:</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 uniq:123 (Hash)
   ├── profile → '{"name": "John", "age": 30}'
   ├── session → '{"token": "abc123", "last_login": "2026-01-01"}'
@@ -302,7 +302,7 @@ uniq:123 (Hash)
                 <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Error Handling</a>
                 <div class="uk-accordion-content">
                 <p class="text-light">The library handles Redis connection errors and JSON serialization/deserialization automatically. In case of connection issues, Redis-py will raise appropriate exceptions that you can catch in your application.</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 try:
     redis_storage.set_data(user_id, 'key', {'data': 'value'})
 except redis.ConnectionError as e:

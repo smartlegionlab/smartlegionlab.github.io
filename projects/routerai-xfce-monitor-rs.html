@@ -118,7 +118,7 @@
         <div class="uk-margin-bottom">
             <div class="app-sheet app-sheet-pad">
                 <p class="text-light"><strong>Panel output</strong></p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 RouterAI: 100₽ - 4.02₽ = 95.98₽</pre>
                 <ul class="uk-list text-light small">
                     <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i><code>100₽</code> is the daily key limit</li>
@@ -135,7 +135,7 @@ RouterAI: 100₽ - 4.02₽ = 95.98₽</pre>
             <div class="app-sheet app-sheet-pad">
                 <p class="text-light"><strong>Tooltip</strong></p>
                 <p class="text-light small">Hovering the widget shows every field the endpoint returns. The <code>hash</code> field is skipped because it is derived from the key.</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 RouterAI
 Key: main
 Limit: 100.00 ₽ (reset: daily)
@@ -205,7 +205,7 @@ click to pause</pre>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-terminal uk-margin-small-right text-primary"></i> Command Line</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 routerai-genmon                      # panel line
 routerai-genmon --format genmon      # genmon markup: text, tooltip, click
 routerai-genmon --bar                # block bar plus the remaining amount
@@ -220,7 +220,7 @@ routerai-genmon --diagnose           # endpoint, key source, HTTP status, reply
 routerai-genmon --version
 routerai-genmon --help</pre>
                 <p class="text-light fw-bold uk-margin-top">JSON output</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 {"paused":false,"limit":100.00,"used":4.02,"remaining":95.98,"total":26.15,"monthly":26.15,"reset":"daily","name":"main","created":"2026-12-07 01:43 UTC","disabled":false,"updated":"2026-12-07T07:49:21Z"}</pre>
                 <p class="text-light small uk-margin-top"><code>used</code> is the spend for the current day. The optional fields <code>total</code>, <code>monthly</code>, <code>reset</code>, <code>name</code>, <code>created</code> and <code>disabled</code> are present only when the response contains them, <code>updated</code> is the time of the last successful call. While paused the cached values are printed without the optional fields.</p>
                 <p class="text-light small">On errors <code>--json</code> prints <code>{"paused":false,"error":"auth","detail":"HTTP 401"}</code> and exits with <code>1</code>. Text and genmon modes always exit with <code>0</code>, so a failure never blanks the panel.</p>
@@ -244,7 +244,7 @@ routerai-genmon --help</pre>
                 </div>
                 <p class="text-light small uk-margin-top">During the backoff the command prints the error label, or the last known numbers with <code>--keep-last</code>, and never touches the network. The tooltip shows the last data time and the remaining wait. Calling with <code>--key</code> bypasses the backoff, <code>--set-key</code> clears it, <code>--diagnose</code> always calls the API.</p>
                 <p class="text-light fw-bold uk-margin-top">JSON while the backoff lasts</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 {"paused":false,"limit":100.00,"used":4.02,"remaining":95.98,"error":"rate","retry":240,"updated":"2026-12-07T07:49:21Z"}</pre>
                 <p class="text-light fw-bold uk-margin-top">Watch mode</p>
                 <p class="text-light small"><code>routerai-genmon --watch SEC</code> repaints the terminal every <code>SEC</code> seconds (default <code>5</code>) with the panel line and the tooltip content. <code>--watch 0</code> is clamped to <code>1</code>, a non-numeric value falls back to the default. Useful for checking a key without touching the panel.</p>
@@ -254,14 +254,14 @@ routerai-genmon --help</pre>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
                 <div class="uk-accordion-content">
                 <p class="text-light fw-bold">From crates.io</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 cargo install routerai-xfce-monitor
 ~/.cargo/bin/routerai-genmon --set-key
 ~/.cargo/bin/routerai-genmon --diagnose</pre>
                 <p class="text-light small uk-margin-top">Requires Rust 1.85 or newer. <code>cargo install</code> builds from source and puts the binary in <code>~/.cargo/bin</code>, so that directory has to be in <code>PATH</code>. The crate is published as <code>routerai-xfce-monitor</code>, the binary inside it is <code>routerai-genmon</code>.</p>
                 <p class="text-light fw-bold uk-margin-top">Prebuilt binary (Linux, static musl)</p>
                 <p class="text-light small">Prebuilt binaries are attached to the <a href="https://github.com/smartlegionlab/routerai-xfce-monitor-rs/releases/latest" class="text-primary" target="_blank">latest release</a>. Every <code>v*</code> tag builds a static <code>x86_64-unknown-linux-musl</code> binary, so neither Rust nor a glibc version match is needed.</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 mkdir -p ~/.local/bin
 curl -fsSL -o ~/.local/bin/routerai-genmon \
   https://github.com/smartlegionlab/routerai-xfce-monitor-rs/releases/latest/download/routerai-genmon
@@ -270,7 +270,7 @@ chmod +x ~/.local/bin/routerai-genmon
 ~/.local/bin/routerai-genmon --diagnose</pre>
                 <p class="text-light small uk-margin-top"><code>curl</code> is still required at runtime, the binary uses it for the HTTP request. Checksums are in <code>routerai-genmon-X.Y.Z-linux-x86_64-musl.sha256</code> on the release page.</p>
                 <p class="text-light fw-bold uk-margin-top">Installer from a clone</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 git clone https://github.com/smartlegionlab/routerai-xfce-monitor-rs.git
 cd routerai-xfce-monitor-rs
 ./install.sh</pre>
@@ -289,14 +289,14 @@ cd routerai-xfce-monitor-rs
                     </table>
                 </div>
                 <p class="text-light fw-bold uk-margin-top">From source</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 cargo build --release
 install -Dm755 target/release/routerai-genmon ~/.local/bin/routerai-genmon
 ~/.local/bin/routerai-genmon --set-key
 ~/.local/bin/routerai-genmon --diagnose</pre>
                 <p class="text-light small uk-margin-top">Without Cargo: <code>rustc -O routerai-genmon.rs -o routerai-genmon</code>. Both produce the same program. <code>cargo test</code> runs the unit tests.</p>
                 <p class="text-light fw-bold uk-margin-top">Uninstall</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/routerai-xfce-monitor-rs/master/uninstall.sh | bash</pre>
                 <p class="text-light small uk-margin-top">The uninstaller detaches the genmon widget that points to the command, removes the binary and the state directory, and restarts the panel. <code>--panel N</code> selects the panel number, <code>--purge</code> removes the key and <code>~/.config/routerai-monitor</code> as well. By default the key is kept.</p>
                 </div>
@@ -380,9 +380,9 @@ curl -fsSL https://raw.githubusercontent.com/smartlegionlab/routerai-xfce-monito
                     </table>
                 </div>
                 <p class="text-light small uk-margin-top"><code>auth</code> is the answer of the API, not a local problem. Typical reasons are a revoked key, a key copied with missing characters, or a key from another account.</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 routerai-genmon --diagnose</pre>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 routerai-genmon 1.0.2
 endpoint: https://routerai.ru/api/v1/key
 timeout: 5s
@@ -400,7 +400,7 @@ name: main
 created: 2026-12-07 01:43 UTC
 disabled: false</pre>
                 <p class="text-light small uk-margin-top">If the length differs from the key in the RouterAI dashboard, replace the key with <code>routerai-genmon --set-key</code>. If the widget does not appear in the panel, install the plugin and repeat the installer:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 sudo apt install -y xfce4-genmon-plugin
 cd routerai-xfce-monitor-rs &amp;&amp; ./install.sh</pre>
                 </div>
@@ -410,7 +410,7 @@ cd routerai-xfce-monitor-rs &amp;&amp; ./install.sh</pre>
                 <div class="uk-accordion-content">
                 <p class="text-light small">The command calls <code>GET https://routerai.ru/api/v1/key</code>. This is a metadata endpoint, it does not invoke any model and consumes no credits. One request per minute stays below the rate limits.</p>
                 <p class="text-light small">A typical response:</p>
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 {"data":{"usage":26.15,"limit":100.0,"limit_reset":"daily","limit_remaining":95.98,"usage_monthly":26.15,"name":"main","hash":"...","disabled":false,"created_at":"2026-12-07T01:43:21.791Z","updated_at":"2026-12-07T01:43:21.791Z"}}</pre>
                 <p class="text-light small uk-margin-top">The widget parses every field except <code>hash</code>. The endpoint has no separate wallet balance field: the remaining daily limit is the value shown in the panel.</p>
                 </div>
@@ -446,7 +446,7 @@ cd routerai-xfce-monitor-rs &amp;&amp; ./install.sh</pre>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Project Layout</a>
                 <div class="uk-accordion-content">
-                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                <pre class="text-light small">
 routerai-xfce-monitor-rs/
 ├── Cargo.toml                 Package and binary definition, release profile
 ├── Cargo.lock
