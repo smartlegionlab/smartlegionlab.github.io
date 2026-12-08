@@ -30,18 +30,22 @@
         'fab.print': { en: 'Save as PDF', ru: 'Сохранить в PDF' },
 
         'hero.role': {
-            en: 'Systems architect · Full-stack developer · Independent researcher · Founder, Smart Legion Lab',
-            ru: 'Системный архитектор · Full-stack разработчик · Независимый исследователь · Основатель Smart Legion Lab'
+            en: 'Founder &amp; Chief Systems Architect, Smart Legion Lab · Full-Stack Developer · Researcher in Computer Security and Information Theory',
+            ru: 'Основатель и главный системный архитектор Smart Legion Lab · Full-stack разработчик · Исследователь в области компьютерной безопасности и теории информации'
         },
 
         'about.title': { en: 'About Me', ru: 'Обо мне' },
+        'about.p3': {
+            en: 'I work across the whole stack - backend services, desktop and mobile clients, web interfaces and terminal tooling - and I am responsible for the full delivery cycle: architecture, research, implementation, testing, packaging, CI and release.',
+            ru: 'Работаю на всём стеке: серверные сервисы, десктопные и мобильные клиенты, веб-интерфейсы и терминальные инструменты. Отвечаю за полный цикл поставки: архитектура, исследование, реализация, тестирование, пакетирование, CI и релиз.'
+        },
         'about.p1': {
-            en: 'Systems architect and full-stack developer, working alone across the whole delivery chain. I publish research with registered DOIs, then implement it as cross-language cores and libraries, and ship the clients that use them: CLI, TUI, desktop, web, Android and bots. Founder of <strong>Smart Legion Lab</strong>.',
-            ru: 'Системный архитектор и full-stack разработчик, работающий один на всём цикле поставки. Публикую исследования с зарегистрированными DOI, реализую их в кросс-языковых ядрах и библиотеках и довожу до клиентских приложений: CLI, TUI, десктоп, веб, Android и боты. Основатель <strong>Smart Legion Lab</strong>.'
+            en: 'Founder and Chief Systems Architect of <strong>Smart Legion Lab</strong>, a software laboratory that designs complete ecosystems: a research model, a cross-language core, libraries distributed to package registries and clients for desktop, web, mobile, CLI and automation. I own the architecture of the catalogue and the technical direction of every lineage in it.',
+            ru: 'Основатель и главный системный архитектор <strong>Smart Legion Lab</strong> — программной лаборатории, которая проектирует полные экосистемы: исследовательская модель, кросс-языковое ядро, библиотеки в реестрах пакетов и клиенты для десктопа, веба, мобильных платформ, CLI и автоматизации. Отвечаю за архитектуру каталога и техническое направление каждой линии проектов.'
         },
         'about.p2': {
-            en: 'Primary language: <strong>Python</strong> (49 repositories); the rest is <strong>Rust</strong>, <strong>JavaScript</strong>, <strong>C#</strong>, <strong>Kotlin</strong>, <strong>Go</strong>, Bash and LaTeX. 27 packages are published on PyPI under BSD-3-Clause. Every cross-language port is held to the same behaviour and test vectors as the reference implementation.',
-            ru: 'Основной язык: <strong>Python</strong> (49 репозиториев), остальное — <strong>Rust</strong>, <strong>JavaScript</strong>, <strong>C#</strong>, <strong>Kotlin</strong>, <strong>Go</strong>, Bash и LaTeX. 27 пакетов опубликованы на PyPI под BSD-3-Clause. Каждый кросс-языковой порт проверяется на то же поведение и те же тест-векторы, что и эталонная реализация.'
+            en: 'My research specialisation is <strong>computer security and information theory</strong>: four paradigms published with registered DOIs, each with a working reference implementation. <strong>Python</strong> is my primary language; the same systems are implemented in <strong>Rust, Go, C#, Kotlin and JavaScript</strong>, with libraries published on PyPI and crates.io under BSD-3-Clause.',
+            ru: 'Исследовательская специализация — <strong>компьютерная безопасность и теория информации</strong>: четыре парадигмы с зарегистрированными DOI, и у каждой есть работающая эталонная реализация. Основной язык — <strong>Python</strong>; те же системы реализованы на <strong>Rust, Go, C#, Kotlin и JavaScript</strong>, библиотеки опубликованы на PyPI и crates.io под BSD-3-Clause.'
         },
 
         'stats.title': { en: 'By the Numbers', ru: 'В цифрах' },
@@ -88,38 +92,61 @@
 
 
         'apps.title': { en: 'Applications', ru: 'Приложения' },
-        'apps.count': { en: '57 total', ru: 'всего 57' },
-        'apps.1': { en: '- a collection of interactive from-scratch neural networks covering classification, recognition, sequence decoding and generative tasks, with live training and visualization.', ru: '— набор интерактивных нейросетей с нуля: классификация, распознавание, декодирование последовательностей и генеративные задачи, с обучением в реальном времени и визуализацией.' },
-        'apps.2': { en: '- CLI, TUI, GUI (Rust); <a href="/projects/smart-password-manager-desktop.html">Desktop (PyQt5)</a>; <a href="/projects/smart-password-manager-android.html">Android (Kotlin)</a>; <a href="/projects/smart-password-manager-web.html">Web</a>; <a href="/projects/smart-password-manager-csharp-desktop.html">C# Desktop</a>; <a href="/projects/smart-password-manager-csharp-cli.html">C# CLI</a>. Deterministic generation, zero storage.', ru: '— CLI, TUI, GUI (Rust); <a href="/projects/smart-password-manager-desktop.html">десктоп (PyQt5)</a>; <a href="/projects/smart-password-manager-android.html">Android (Kotlin)</a>; <a href="/projects/smart-password-manager-web.html">веб</a>; <a href="/projects/smart-password-manager-csharp-desktop.html">десктоп на C#</a>; <a href="/projects/smart-password-manager-csharp-cli.html">CLI на C#</a>. Детерминированная генерация без хранения.' },
-        'apps.3': { en: '- C# CLI, Python console (<a href="/projects/clipassgen.html">CliPassGen</a>).', ru: '— CLI на C#, консоль на Python (<a href="/projects/clipassgen.html">CliPassGen</a>).' },
-        'apps.4': { en: '- <a href="/projects/smart-2fa-manager-android.html">Android (Kotlin)</a>, <a href="/projects/smart-2fa-manager-cli.html">CLI</a>, <a href="/projects/smart-2fa-manager-bash.html">Bash</a>. Offline TOTP.', ru: '— <a href="/projects/smart-2fa-manager-android.html">Android (Kotlin)</a>, <a href="/projects/smart-2fa-manager-cli.html">CLI</a>, <a href="/projects/smart-2fa-manager-bash.html">Bash</a>. Офлайн TOTP.' },
-        'apps.5': { en: '- GUI and CLI for GitHub repository management.', ru: '— GUI и CLI для управления репозиториями GitHub.' },
-        'apps.6': { en: '- GUI and CLI batch sync for Forgejo repositories.', ru: '— GUI и CLI для пакетной синхронизации репозиториев Forgejo.' },
-        'apps.7': { en: '- TUI (Rust), Desktop (PyQt5), Web, Telegram bot.', ru: '— TUI (Rust), десктоп (PyQt5), веб, Telegram-бот.' },
-        'apps.8': { en: '- grouped shell commands from TOML with confirmation modes and logging.', ru: '— сгруппированные shell-команды из TOML с режимами подтверждения и журналированием.' },
-        'apps.9': { en: '- GUI (PyQt) and <a href="/projects/smart-file-duplicate-manager-rs.html">Rust CLI</a>.', ru: '— GUI (PyQt) и <a href="/projects/smart-file-duplicate-manager-rs.html">CLI на Rust</a>.' },
-        'apps.10': { en: '- Django-powered platform with real-time messaging.', ru: '— платформа на Django с обменом сообщениями в реальном времени.' },
-        'apps.11': { en: '- async automation bots.', ru: '— асинхронные боты для автоматизации.' },
-        'apps.12': { en: '- automation and DevOps utilities.', ru: '— утилиты автоматизации и DevOps.' },
-        'apps.13': { en: '- console smart password manager and generator (Python).', ru: '— консольные менеджер и генератор умных паролей (Python).' },
+        'apps.count': { en: '57 products', ru: '57 продуктов' },
+        'apps.intro': {
+            en: 'The catalogue contains 57 released applications built on the published cores of the laboratory: command-line and terminal tools, desktop applications for Linux and Windows, web platforms, Android clients and automation bots. Each product is delivered with documentation, tests and a versioned release.',
+            ru: 'В каталоге 57 выпущенных приложений на опубликованных ядрах лаборатории: консольные и терминальные инструменты, десктопные приложения для Linux и Windows, веб-платформы, клиенты для Android и боты автоматизации. Каждый продукт поставляется с документацией, тестами и версионированным релизом.'
+        },
+        'apps.p1': {
+            en: '<strong>Terminal and CLI</strong> - command-line utilities and full-screen terminal applications for Linux, including password and 2FA managers, file and repository tooling.',
+            ru: '<strong>Терминал и CLI</strong> — консольные утилиты и полноэкранные терминальные приложения для Linux: менеджеры паролей и 2FA, работа с файлами и репозиториями.'
+        },
+        'apps.p2': {
+            en: '<strong>Desktop</strong> - native applications for Linux and Windows built with PyQt, WPF and WinForms.',
+            ru: '<strong>Десктоп</strong> — нативные приложения для Linux и Windows на PyQt, WPF и WinForms.'
+        },
+        'apps.p3': {
+            en: '<strong>Web</strong> - Django and Flask platforms with server-rendered interfaces and API backends.',
+            ru: '<strong>Веб</strong> — платформы на Django и Flask с серверным рендерингом интерфейсов и API-бэкендами.'
+        },
+        'apps.p4': {
+            en: '<strong>Mobile</strong> - Android clients in Kotlin built on the same security cores.',
+            ru: '<strong>Мобильные</strong> — клиенты для Android на Kotlin, построенные на тех же ядрах безопасности.'
+        },
+        'apps.p5': {
+            en: '<strong>Automation</strong> - Telegram bots, scheduled workers and repository synchronisation services.',
+            ru: '<strong>Автоматизация</strong> — Telegram-боты, фоновые воркеры по расписанию и сервисы синхронизации репозиториев.'
+        },
+        'apps.link': { en: 'Applications catalogue', ru: 'Каталог приложений' },
 
-        'sel.title': { en: 'Signature Projects', ru: 'Показательные проекты' },
-        'sel.count': { en: '94 total', ru: 'всего 94' },
-        'sel.1': { en: '- educational from-scratch neural networks with live in-browser training and visualization.', ru: '— учебные нейросети с нуля с обучением в браузере в реальном времени и визуализацией.' },
-        'sel.2': { en: '- cryptographic password generation without storage. Python, PyPI; ported to <a href="/projects/smartpasslib-rs.html">Rust</a>, <a href="/projects/smartpasslib-go.html">Go</a>, <a href="/projects/smartpasslib-csharp.html">C#</a>, <a href="/projects/smartpasslib-kotlin.html">Kotlin</a>, <a href="/projects/smartpasslib-js.html">JavaScript</a>.', ru: '— криптографическая генерация паролей без хранения. Python, PyPI; портирована на <a href="/projects/smartpasslib-rs.html">Rust</a>, <a href="/projects/smartpasslib-go.html">Go</a>, <a href="/projects/smartpasslib-csharp.html">C#</a>, <a href="/projects/smartpasslib-kotlin.html">Kotlin</a>, <a href="/projects/smartpasslib-js.html">JavaScript</a>.' },
-        'sel.3': { en: '- heuristic TSP solver, ~25% improvement over baseline; companion <a href="/projects/smart-tsp-benchmark.html">benchmark</a> &amp; <a href="/projects/smart-tsp-oracle.html">oracle</a>.', ru: '— эвристический решатель TSP, примерно на 25% лучше базового уровня; дополняют <a href="/projects/smart-tsp-benchmark.html">бенчмарк</a> и <a href="/projects/smart-tsp-oracle.html">оракул</a>.' },
-        'sel.4': { en: '- exact TSP solvers (Branch &amp; Bound) in Python, Go and Rust.', ru: '— точные решатели TSP (метод ветвей и границ) на Python, Go и Rust.' },
-        'sel.5': { en: '- high-performance Rust TSP implementations.', ru: '— производительные реализации TSP на Rust.' },
-        'sel.6': { en: '- advanced TOTP 2FA system; cross-platform client implementations.', ru: '— продвинутая система TOTP 2FA; кросс-платформенные клиентские реализации.' },
-        'sel.7': { en: '- repository management and batch sync cores.', ru: '— ядра управления репозиториями и пакетной синхронизации.' },
-        'sel.8': { en: '- deterministic infinite text and image generators.', ru: '— детерминированные бесконечные генераторы текста и изображений.' },
-        'sel.9': { en: '- self-updating technical portfolio, live data from GitHub.', ru: '— самообновляющееся техническое портфолио с данными из GitHub в реальном времени.' },
-        'sel.10': { en: '- neural networks implemented from scratch (no ML libraries).', ru: '— нейросети, реализованные с нуля (без ML-библиотек).' },
-        'sel.11': { en: '- CLI framework family.', ru: '— семейство CLI-фреймворков.' },
-        'sel.12': { en: '- utility library suite.', ru: '— набор утилитарных библиотек.' },
-        'sel.13': { en: '- deterministic time-based path generation and Django integration.', ru: '— детерминированная генерация путей на основе времени и интеграция с Django.' },
-        'sel.14': { en: '- educational implementations: Python blockchain and design-pattern collection.', ru: '— учебные реализации: блокчейн на Python и коллекция паттернов проектирования.' },
-        'sel.16': { en: "- XFCE panel widget with the daily limit, today's spend and the remaining balance of a RouterAI API key.", ru: '— виджет панели XFCE с дневным лимитом, расходом за сегодня и остатком по ключу API RouterAI.' },
+        'libs.title': { en: 'Libraries &amp; Languages', ru: 'Библиотеки и языки' },
+        'libs.count': { en: '35 libraries', ru: '35 библиотек' },
+        'libs.intro': {
+            en: 'Thirty-five libraries are published, twenty-seven of them on PyPI with Rust equivalents on crates.io. Each library exposes one stable specification, ships with documentation and tests, and is mirrored in the other languages of the stack so that a client written in any of them behaves identically.',
+            ru: 'Опубликовано 35 библиотек, из них 27 на PyPI и их аналоги на Rust на crates.io. Каждая библиотека следует одной стабильной спецификации, поставляется с документацией и тестами и повторена на остальных языках стека, чтобы клиент на любом из них вёл себя одинаково.'
+        },
+        'libs.1.title': { en: 'Python', ru: 'Python' },
+        'libs.1.desc': {
+            en: 'Twenty-eight libraries on PyPI: security and password primitives, two-factor authentication, TSP solvers and benchmarks, deterministic generators, CLI frameworks, path and executor utilities, storage adapters and repository cores.',
+            ru: 'Двадцать восемь библиотек на PyPI: примитивы безопасности и паролей, двухфакторная аутентификация, решатели TSP и бенчмарки, детерминированные генераторы, CLI-фреймворки, утилиты путей и исполнителей, адаптеры хранилищ и ядра работы с репозиториями.'
+        },
+        'libs.2.title': { en: 'Rust', ru: 'Rust' },
+        'libs.2.desc': {
+            en: 'Crates on crates.io: cryptographic password generation, TSP heuristics and improvers, command execution and file tooling, all with static musl builds and no runtime dependency beyond the standard library.',
+            ru: 'Крейты на crates.io: криптографическая генерация паролей, эвристики и улучшители TSP, запуск команд и файловые утилиты — со статическими musl-сборками и без зависимостей во время работы, кроме стандартной библиотеки.'
+        },
+        'libs.3.title': { en: 'Go, C#, Kotlin, JavaScript', ru: 'Go, C#, Kotlin, JavaScript' },
+        'libs.3.desc': {
+            en: 'Reference ports of the security and determinism cores, validated against the same test vectors as the Python and Rust implementations.',
+            ru: 'Эталонные порты ядер безопасности и детерминизма, проверенные на тех же тест-векторах, что и реализации на Python и Rust.'
+        },
+        'libs.4.title': { en: 'LaTeX and Bash', ru: 'LaTeX и Bash' },
+        'libs.4.desc': {
+            en: 'Typeset research publications and shell tooling distributed with the ecosystem releases.',
+            ru: 'Вёрстка исследовательских публикаций и shell-инструменты, поставляемые вместе с релизами экосистем.'
+        },
+        'libs.link': { en: 'Libraries catalogue', ru: 'Каталог библиотек' },
+
 
         'index.title': { en: 'Project Index', ru: 'Индекс проектов' },
         'index.count': { en: '94 projects', ru: '94 проекта' },

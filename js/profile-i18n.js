@@ -6,34 +6,33 @@
 
     var DICT = {
         'doc.title': {
-            en: 'Alexander Suvorov Sr. · Systems Architect, Full-Stack Developer, Researcher · Smart Legion Lab',
-            ru: 'Александр Суворов ст. · Системный архитектор, full-stack разработчик, исследователь · Smart Legion Lab'
+            en: 'Alexander Suvorov Sr. · Founder & Chief Systems Architect, Smart Legion Lab',
+            ru: 'Александр Суворов ст. · Основатель и главный системный архитектор Smart Legion Lab'
         },
         'doc.description': {
-            en: 'Profile of Alexander Suvorov Sr.: independent systems architect and full-stack developer. 94 public repositories in 7 languages, 27 PyPI packages, 8 ecosystems, 4 research publications with DOI. Remote, worldwide.',
-            ru: 'Профиль Александра Суворова ст.: независимый системный архитектор и full-stack разработчик. 94 публичных репозитория на 7 языках, 27 пакетов на PyPI, 8 экосистем, 4 научные публикации с DOI. Работает удалённо.'
+            en: 'Profile of Alexander Suvorov Sr.: founder and Chief Systems Architect of Smart Legion Lab, full-stack developer and researcher in computer security and information theory. 94 public repositories in 8 technologies, libraries on PyPI and crates.io, 8 ecosystems, 4 publications with DOI.',
+            ru: 'Профиль Александра Суворова ст.: основатель и главный системный архитектор Smart Legion Lab, full-stack разработчик и исследователь в области компьютерной безопасности и теории информации. 94 публичных репозитория, библиотеки на PyPI и crates.io, 8 экосистем, 4 публикации с DOI.'
         },
         'doc.ogTitle': {
-            en: 'Alexander Suvorov Sr. · Systems Architect, Full-Stack Developer, Researcher',
-            ru: 'Александр Суворов ст. · Системный архитектор, full-stack разработчик, исследователь'
+            en: 'Alexander Suvorov Sr. · Founder & Chief Systems Architect, Smart Legion Lab',
+            ru: 'Александр Суворов ст. · Основатель и главный системный архитектор Smart Legion Lab'
         },
         'doc.ogDescription': {
-            en: '94 public repositories in 7 languages, 27 PyPI packages, 8 ecosystems, 4 publications with DOI. Independent researcher and founder of Smart Legion Lab.',
-            ru: '94 публичных репозитория на 7 языках, 27 пакетов на PyPI, 8 экосистем, 4 публикации с DOI. Независимый исследователь, основатель Smart Legion Lab.'
+            en: 'Founder and Chief Systems Architect of Smart Legion Lab. 94 public repositories, libraries on PyPI and crates.io, 8 ecosystems, 4 publications with DOI.',
+            ru: 'Основатель и главный системный архитектор Smart Legion Lab. 94 публичных репозитория, библиотеки на PyPI и crates.io, 8 экосистем, 4 публикации с DOI.'
         },
         'doc.twitterDescription': {
-            en: '94 public repositories in 7 languages, 27 PyPI packages, 8 ecosystems, 4 publications with DOI.',
-            ru: '94 публичных репозитория на 7 языках, 27 пакетов на PyPI, 8 экосистем, 4 публикации с DOI.'
+            en: 'Founder of Smart Legion Lab. 94 repositories, libraries on PyPI and crates.io, 8 ecosystems, 4 DOI publications.',
+            ru: 'Основатель Smart Legion Lab. 94 репозитория, библиотеки на PyPI и crates.io, 8 экосистем, 4 публикации с DOI.'
         },
 
         'hero.role': {
-            en: 'Independent systems architect and full-stack developer. I design, build and publish complete software stacks - the research model, the cross-language core, the libraries and the clients - and I maintain them alone, from first commit to release.',
-            ru: 'Независимый системный архитектор и full-stack разработчик. Проектирую, собираю и публикую законченные программные стеки: исследовательская модель, кросс-языковое ядро, библиотеки и клиенты. Веду их один, от первого коммита до релиза.'
+            en: 'Founder and Chief Systems Architect of <strong>Smart Legion Lab</strong>. I design software ecosystems end to end and build them as full-stack products: research publications with DOIs, cross-language cores, libraries published to PyPI and crates.io, and client applications for desktop, web, mobile, CLI and automation.',
+            ru: 'Основатель и главный системный архитектор <strong>Smart Legion Lab</strong>. Проектирую программные экосистемы от начала до конца и довожу их до полноценных продуктов: публикации с DOI, кросс-языковые ядра, библиотеки в PyPI и crates.io и клиентские приложения для десктопа, веба, мобильных платформ, CLI и автоматизации.'
         },
-        'hero.badge.repos': { en: '94 public repositories', ru: '94 публичных репозитория' },
-        'hero.badge.langs': { en: '7 languages', ru: '7 языков' },
-        'hero.badge.pypi': { en: '27 PyPI packages', ru: '27 пакетов на PyPI' },
-        'hero.badge.doi': { en: '4 publications with DOI', ru: '4 публикации с DOI' },
+        'hero.badge.role1': { en: 'Founder &amp; Chief Systems Architect', ru: 'Основатель и главный системный архитектор' },
+        'hero.badge.role2': { en: 'Full-Stack Developer', ru: 'Full-stack разработчик' },
+        'hero.badge.role3': { en: 'Security &amp; Information Theory Researcher', ru: 'Исследователь в области безопасности и теории информации' },
         'hero.badge.remote': { en: 'Remote / worldwide', ru: 'Удалённо, по всему миру' },
         'hero.resume': { en: 'Resume / CV', ru: 'Резюме / CV' },
         'hero.email': { en: 'Email', ru: 'Почта' },
@@ -47,60 +46,60 @@
 
         'card.profile': { en: 'Profile', ru: 'Обо мне' },
         'about.1': {
-            en: 'I work alone and own the whole chain: a written idea, a model that holds up, a core with one implementation per language, libraries published to package registries, and client applications for desktop, web, Android, CLI and terminals. Nothing on this site is a mockup.',
-            ru: 'Работаю один и отвечаю за всю цепочку: сформулированная идея, работающая модель, ядро с отдельной реализацией на каждом языке, библиотеки в реестрах пакетов и клиентские приложения для десктопа, веба, Android, CLI и терминала. На этом сайте нет макетов.'
+            en: 'I founded <strong>Smart Legion Lab</strong> and lead its architecture. The laboratory designs software ecosystems in which one idea is carried through every layer: a published research model, a core with a reference implementation, libraries distributed to package registries, and client applications for the platforms the idea requires. As Chief Systems Architect I define the structure, the cross-language contracts and the release process of each ecosystem.',
+            ru: 'Я основал <strong>Smart Legion Lab</strong> и отвечаю за её архитектуру. Лаборатория проектирует программные экосистемы, в которых одна идея проходит через все слои: опубликованная исследовательская модель, ядро с эталонной реализацией, библиотеки в реестрах пакетов и клиентские приложения для нужных платформ. Как главный системный архитектор определяю структуру, кросс-языковые контракты и процесс релизов каждой экосистемы.'
         },
         'about.2': {
-            en: 'Around <strong>94 public repositories</strong> are published from this work, plus <strong>27 packages on PyPI</strong> and crates.io mirrors. Projects use <a href="https://github.com/smartlegionlab?tab=repositories&amp;language=Python">Python</a>, <a href="https://github.com/smartlegionlab?tab=repositories&amp;language=Rust">Rust</a>, <a href="https://github.com/smartlegionlab?tab=repositories&amp;language=JavaScript">JavaScript</a>, <a href="https://github.com/smartlegionlab?tab=repositories&amp;language=C%23">C#</a>, <a href="https://github.com/smartlegionlab?tab=repositories&amp;language=Kotlin">Kotlin</a>, <a href="https://github.com/smartlegionlab?tab=repositories&amp;language=Go">Go</a>, Bash and LaTeX.',
-            ru: 'Из этой работы опубликовано около <strong>94 публичных репозиториев</strong>, а также <strong>27 пакетов на PyPI</strong> и их зеркала на crates.io. Проекты написаны на <a href="https://github.com/smartlegionlab?tab=repositories&amp;language=Python">Python</a>, <a href="https://github.com/smartlegionlab?tab=repositories&amp;language=Rust">Rust</a>, <a href="https://github.com/smartlegionlab?tab=repositories&amp;language=JavaScript">JavaScript</a>, <a href="https://github.com/smartlegionlab?tab=repositories&amp;language=C%23">C#</a>, <a href="https://github.com/smartlegionlab?tab=repositories&amp;language=Kotlin">Kotlin</a>, <a href="https://github.com/smartlegionlab?tab=repositories&amp;language=Go">Go</a>, Bash и LaTeX.'
+            en: 'The result is a catalogue of <strong>94 public repositories</strong> across <strong>Python, Rust, Go, C#, Kotlin, JavaScript, Bash and LaTeX</strong>, with libraries published on <strong>PyPI</strong> and <strong>crates.io</strong>, and clients covering desktop, web, Android, CLI, TUI and terminal automation. The whole catalogue is released software with documentation, tests and version history.',
+            ru: 'Результат — каталог из <strong>94 публичных репозиториев</strong> на <strong>Python, Rust, Go, C#, Kotlin, JavaScript, Bash и LaTeX</strong>, с библиотеками в <strong>PyPI</strong> и <strong>crates.io</strong> и клиентами для десктопа, веба, Android, CLI, TUI и терминальной автоматизации. Весь каталог — это выпущенное ПО с документацией, тестами и историей версий.'
         },
         'about.3': {
-            en: 'Four original paradigms are published in open access on Zenodo with registered DOIs, each with a reference implementation shipping as working software. The site and the ecosystem pages are generated from the same repository data and API endpoints as the code itself.',
-            ru: 'Четыре авторские парадигмы опубликованы в открытом доступе на Zenodo с зарегистрированными DOI, и у каждой есть референсная реализация в виде работающего ПО. Сайт и страницы экосистем собираются из тех же данных репозиториев и API, что и сам код.'
+            en: 'My research specialisation is <strong>computer security and information theory</strong>. Four paradigms are published in open access on Zenodo with registered DOIs, and each of them is backed by a working reference implementation rather than a prototype.',
+            ru: 'Моя исследовательская специализация — <strong>компьютерная безопасность и теория информации</strong>. Четыре парадигмы опубликованы в открытом доступе на Zenodo с зарегистрированными DOI, и за каждой стоит работающая эталонная реализация, а не прототип.'
         },
         'about.4': {
-            en: 'Available for architecture work, research collaborations and full-cycle development. Remote, worldwide.',
-            ru: 'Открыт для работы над архитектурой, исследовательских коллабораций и разработки полного цикла. Удалённо, по всему миру.'
+            en: 'I work across the whole stack and take responsibility for the full cycle: architecture, research, implementation, quality assurance, packaging, CI and delivery.',
+            ru: 'Работаю на всём стеке и отвечаю за полный цикл: архитектура, исследование, реализация, контроль качества, пакетирование, CI и поставка.'
         },
 
         'card.what': { en: 'What I Work On', ru: 'Чем занимаюсь' },
         'what.1': {
-            en: '<strong>Applied research</strong> - paradigms for data storage, transfer and security, and a structural-statistical method for NP-complete problems. Each one ships as a library, not only as a paper.',
-            ru: '<strong>Прикладные исследования</strong> — парадигмы хранения, передачи и защиты данных и структурно-статистический метод для NP-полных задач. Каждая выходит не только статьёй, но и библиотекой.'
+            en: '<strong>Systems architecture</strong> - ecosystem design, cross-language contracts, modular cores and release pipelines that keep dozens of repositories consistent.',
+            ru: '<strong>Системная архитектура</strong> — проектирование экосистем, кросс-языковые контракты, модульные ядра и релизные пайплайны, которые держат десятки репозиториев в согласованном состоянии.'
         },
         'what.2': {
-            en: '<strong>Cross-language cores</strong> - one algorithm, one specification, identical behaviour and test vectors in Python, Rust, C#, Go, Kotlin and JavaScript.',
-            ru: '<strong>Кросс-языковые ядра</strong> — один алгоритм, одна спецификация, одинаковое поведение и общие тест-векторы на Python, Rust, C#, Go, Kotlin и JavaScript.'
+            en: '<strong>Security and information theory research</strong> - paradigms for data storage, transmission and protection, and a structural-statistical method for NP-complete problems, each published and implemented.',
+            ru: '<strong>Исследования в области безопасности и теории информации</strong> — парадигмы хранения, передачи и защиты данных и структурно-статистический метод для NP-полных задач: каждое направление опубликовано и реализовано.'
         },
         'what.3': {
-            en: '<strong>Security tooling</strong> - password systems with zero storage, TOTP authenticators, SSH key handling and repository access automation.',
-            ru: '<strong>Инструменты безопасности</strong> — парольные системы без хранения, TOTP-аутентификаторы, работа с SSH-ключами и автоматизация доступа к репозиториям.'
+            en: '<strong>Full-stack development</strong> - backends on Django and Flask with Redis-backed storage, desktop GUI applications, web interfaces, Android clients and terminal tools.',
+            ru: '<strong>Full-stack разработка</strong> — серверы на Django и Flask с хранилищем на Redis, десктопные GUI, веб-интерфейсы, клиенты для Android и терминальные инструменты.'
         },
         'what.4': {
-            en: '<strong>Optimization and generators</strong> - TSP solvers from exact branch and bound to heuristics, deterministic text and image generators.',
-            ru: '<strong>Оптимизация и генераторы</strong> — решатели TSP от точного метода ветвей и границ до эвристик, детерминированные генераторы текста и изображений.'
+            en: '<strong>Cross-language libraries</strong> - one specification and one set of test vectors implemented in Python, Rust, Go, C#, Kotlin and JavaScript, packaged for PyPI, crates.io and GitHub releases.',
+            ru: '<strong>Кросс-языковые библиотеки</strong> — одна спецификация и один набор тест-векторов, реализованные на Python, Rust, Go, C#, Kotlin и JavaScript и упакованные для PyPI, crates.io и GitHub releases.'
         },
         'what.5': {
-            en: '<strong>Machine learning from scratch</strong> - multilayer perceptrons in plain JavaScript that train in the browser, with Python and Rust ports.',
-            ru: '<strong>Машинное обучение с нуля</strong> — многослойные перцептроны на чистом JavaScript, обучающиеся в браузере, с портами на Python и Rust.'
+            en: '<strong>Security engineering</strong> - zero-storage password systems, TOTP two-factor authentication, SSH key management and automation of repository access.',
+            ru: '<strong>Инженерия безопасности</strong> — парольные системы без хранения, двухфакторная аутентификация TOTP, управление SSH-ключами и автоматизация доступа к репозиториям.'
         },
         'what.6': {
-            en: '<strong>Clients</strong> - CLI, TUI, desktop GUI, web, Android and Telegram bots on top of the same core.',
-            ru: '<strong>Клиенты</strong> — CLI, TUI, десктопные GUI, веб, Android и Telegram-боты поверх одного и того же ядра.'
+            en: '<strong>Algorithms and optimisation</strong> - exact branch and bound, heuristics and benchmark frameworks for NP-hard problems, plus deterministic data generators.',
+            ru: '<strong>Алгоритмы и оптимизация</strong> — точный метод ветвей и границ, эвристики и фреймворки бенчмарков для NP-сложных задач, а также детерминированные генераторы данных.'
         },
         'what.7': {
-            en: '<strong>Release engineering</strong> - CI pipelines, static builds, signed release artefacts and package publication across PyPI, crates.io and GitHub releases.',
-            ru: '<strong>Релизная инженерия</strong> — CI-пайплайны, статические сборки, артефакты релизов с контрольными суммами и публикация пакетов в PyPI, crates.io и GitHub releases.'
+            en: '<strong>Machine learning</strong> - multilayer perceptrons written from scratch that train in the browser and ship with Python and Rust ports.',
+            ru: '<strong>Машинное обучение</strong> — многослойные перцептроны, написанные с нуля, обучающиеся в браузере и поставляемые с портами на Python и Rust.'
         },
         'what.8': {
-            en: '<strong>Backend systems</strong> - Django and Flask services, Redis-backed storage, scheduled workers and API integrations.',
-            ru: '<strong>Серверные системы</strong> — сервисы на Django и Flask, хранилища на Redis, фоновые воркеры и интеграции с API.'
+            en: '<strong>Quality and delivery</strong> - automated test suites, static analysis, CI pipelines, reproducible builds and published release artefacts.',
+            ru: '<strong>Качество и поставка</strong> — автоматические тесты, статический анализ, CI-пайплайны, воспроизводимые сборки и опубликованные артефакты релизов.'
         },
 
-        'card.research': { en: 'Publications', ru: 'Публикации' },
+        'card.research': { en: 'Research &amp; Publications', ru: 'Исследования и публикации' },
         'research.intro': {
-            en: 'Open access on Zenodo under CC BY 4.0, with registered DOIs and a maintained implementation behind each result.',
-            ru: 'Открытый доступ на Zenodo под CC BY 4.0, зарегистрированные DOI и поддерживаемая реализация за каждым результатом.'
+            en: 'Open access on Zenodo with registered DOIs. The work covers deterministic data regeneration, security through non-storage, structural-statistical optimisation for NP-complete problems and their practical validation.',
+            ru: 'Открытый доступ на Zenodo с зарегистрированными DOI. Работы охватывают детерминированную регенерацию данных, безопасность через отказ от хранения, структурно-статистическую оптимизацию NP-полных задач и их практическую проверку.'
         },
         'research.1.title': { en: 'Local Data Regeneration Paradigm', ru: 'Парадигма локальной регенерации данных' },
         'research.1': { en: '- data transmission replaced by synchronous state discovery.', ru: '— передача данных заменена синхронным обнаружением состояния.' },
@@ -117,61 +116,18 @@
 
         'card.eco': { en: 'Ecosystems', ru: 'Экосистемы' },
         'eco.intro': {
-            en: 'An ecosystem here is one idea carried through the whole stack: paper, core, libraries, and every client the idea needs. Eight are published.',
-            ru: 'Экосистема здесь — одна идея, проведённая через весь стек: статья, ядро, библиотеки и все нужные идее клиенты. Опубликовано восемь.'
+            en: 'Eight ecosystems are in production, covering password systems, two-factor authentication, repository automation, project and task management, deterministic generators, NP-hard optimisation, machine learning and the research line itself.',
+            ru: 'Восемь экосистем находятся в работе: парольные системы, двухфакторная аутентификация, автоматизация репозиториев, управление проектами и задачами, детерминированные генераторы, NP-сложная оптимизация, машинное обучение и сама исследовательская линия.'
         },
-        'eco.1.title': { en: 'Smart Passwords', ru: 'Smart Passwords' },
-        'eco.1': { en: '- deterministic password generation and managers with zero storage of secrets.', ru: '— детерминированная генерация паролей и менеджеры без хранения секретов.' },
-        'eco.2.title': { en: 'NP Problems', ru: 'NP-задачи' },
-        'eco.2': { en: '- exact and heuristic TSP solvers with a benchmark framework.', ru: '— точные и эвристические решатели TSP с фреймворком бенчмарков.' },
-        'eco.3.title': { en: '2FA Management', ru: 'Управление 2FA' },
-        'eco.3': { en: '- offline TOTP managers for desktop, Android, CLI and Bash.', ru: '— офлайн TOTP-менеджеры для десктопа, Android, CLI и Bash.' },
-        'eco.4.title': { en: 'Repository Management', ru: 'Управление репозиториями' },
-        'eco.4': { en: '- GitHub and Forgejo sync, backup and SSH access automation.', ru: '— синхронизация, резервное копирование и автоматизация SSH-доступа для GitHub и Forgejo.' },
-        'eco.5.title': { en: 'Project Management', ru: 'Управление проектами' },
-        'eco.5': { en: '- task and project tools from terminal to desktop to web.', ru: '— инструменты задач и проектов от терминала до десктопа и веба.' },
-        'eco.6.title': { en: 'Deterministic Generators', ru: 'Детерминированные генераторы' },
-        'eco.6': { en: '- infinite text and image libraries regenerated from a seed.', ru: '— бесконечные библиотеки текста и изображений, восстанавливаемые из зерна.' },
-        'eco.7.title': { en: 'Neural Networks', ru: 'Нейросети' },
-        'eco.7': { en: '- ten from-scratch networks, ports in Python and Rust.', ru: '— десять сетей, написанных с нуля, с портами на Python и Rust.' },
-        'eco.8.title': { en: 'Research', ru: 'Исследования' },
-        'eco.8': { en: '- the paradigm papers and their reference implementations.', ru: '— статьи о парадигмах и их референсные реализации.' },
-        'eco.links': { en: 'All ecosystems', ru: 'Все экосистемы' },
+        'eco.2': {
+            en: 'The relation between repositories is structural, not editorial: clients sit on published cores, cores follow one specification, and ports in other languages share the same behaviour and test vectors. That is what keeps a catalogue of this size maintainable.',
+            ru: 'Связи между репозиториями структурные, а не декларативные: клиенты опираются на опубликованные ядра, ядра следуют одной спецификации, а порты на других языках имеют одинаковое поведение и общие тест-векторы. Именно это позволяет держать каталог такого размера в рабочем состоянии.'
+        },
+        'eco.links': {
+            en: '<a href="/ecosystems.html">All ecosystems</a> · <a href="/projects.html">All 94 projects</a> · <a href="/libraries.html">All libraries</a>',
+            ru: '<a href="/ecosystems.html">Все экосистемы</a> · <a href="/projects.html">Все 94 проекта</a> · <a href="/libraries.html">Все библиотеки</a>'
+        },
 
-        'card.arch': { en: 'Representative Systems', ru: 'Показательные системы' },
-        'arch.1': {
-            en: '- password generation from a secret with no stored data. Python package plus reference ports in Rust, Go, C#, Kotlin and JavaScript, all producing identical output for the same inputs and parameters.',
-            ru: '— генерация паролей из секрета без хранения данных. Пакет на Python и эталонные порты на Rust, Go, C#, Kotlin и JavaScript дают одинаковый результат при одинаковых входных данных и параметрах.'
-        },
-        'arch.2': {
-            en: '- a heuristic solver, an exact branch-and-bound solver, a benchmark harness and an oracle, in Python, Rust and Go, so heuristic results can be measured against proven optima.',
-            ru: '— эвристический решатель, точный решатель методом ветвей и границ, харнесс бенчмарков и оракул на Python, Rust и Go: результат эвристики можно сверить с доказанным оптимумом.'
-        },
-        'arch.3': {
-            en: '- TOTP system with clients for Android, desktop, CLI and Bash, plus a Django integration.',
-            ru: '— система TOTP с клиентами для Android, десктопа, CLI и Bash и интеграцией с Django.'
-        },
-        'arch.4': {
-            en: '- core libraries and GUIs for GitHub and Forgejo: batch clone, sync, backup and SSH key handling.',
-            ru: '— библиотеки-ядра и GUI для GitHub и Forgejo: пакетное клонирование, синхронизация, резервное копирование и работа с SSH-ключами.'
-        },
-        'arch.5': {
-            en: '- ten standalone pages that train perceptrons in the browser with live weights, loss and decision maps, exportable as JSON.',
-            ru: '— десять самодостаточных страниц, которые обучают перцептроны в браузере с живыми весами, функцией потерь и картами решений и выгружают их в JSON.'
-        },
-        'arch.6': {
-            en: '- coordinate-addressed text and image libraries where content is regenerated on demand instead of stored.',
-            ru: '— библиотеки текста и изображений с адресацией по координатам, где содержимое восстанавливается по запросу, а не хранится.'
-        },
-        'arch.7': {
-            en: '- a single-file Rust panel widget with a static musl build, backoff on API errors and no runtime dependency except curl.',
-            ru: '— виджет панели на одном файле Rust: статическая musl-сборка, откат при ошибках API и единственная зависимость во время работы — curl.'
-        },
-        'arch.8': {
-            en: '- this site: static pages generated from the repository and API data, with interactive demos and a searchable catalogue.',
-            ru: '— этот сайт: статические страницы, собираемые из данных репозиториев и API, с интерактивными демо и каталогом с поиском.'
-        },
-        'arch.links': { en: 'All 94 projects', ru: 'Все 94 проекта' },
 
         'card.stack': { en: 'Technical Stack', ru: 'Технологический стек' },
         'stack.languages': { en: 'Languages:', ru: 'Языки:' },
@@ -246,7 +202,7 @@
         'focus.a1': { en: 'Multilayer perceptrons', ru: 'Многослойные перцептроны' },
         'focus.a2': { en: 'In-browser training', ru: 'Обучение в браузере' },
         'focus.a3': { en: 'Policy networks', ru: 'Policy-сети' },
-        'focus.ar1': { en: 'Systems architecture', ru: 'Архитектура систем' },
+        'focus.ar1': { en: 'Chief Systems Architect', ru: 'Главный системный архитектор' },
         'focus.ar2': { en: 'Ecosystem design', ru: 'Проектирование экосистем' },
         'focus.ar3': { en: 'Library and CLI design', ru: 'Проектирование библиотек и CLI' },
         'focus.ar4': { en: 'Cross-language parity', ru: 'Паритет между языками' },
@@ -261,15 +217,15 @@
         'focus.o1': { en: 'CI / CD pipelines', ru: 'CI / CD пайплайны' },
         'focus.o2': { en: 'Linux and servers', ru: 'Linux и серверы' },
         'focus.o3': { en: 'Testing and QA', ru: 'Тестирование и QA' },
-        'focus.o4': { en: 'Solo delivery', ru: 'Полный цикл в одиночку' },
+        'focus.o4': { en: 'Release engineering', ru: 'Релизная инженерия' },
 
         'aside.open': { en: 'Open For', ru: 'Открыт для' },
-        'open.1': { en: 'Architecture and technical review', ru: 'Архитектура и технический аудит' },
+        'open.1': { en: 'Systems architecture and technical review', ru: 'Системная архитектура и технический аудит' },
         'open.2': { en: 'Research collaborations', ru: 'Исследовательские коллаборации' },
         'open.3': { en: 'Full-cycle development', ru: 'Разработка полного цикла' },
         'open.4': { en: 'Cross-language cores and libraries', ru: 'Кросс-языковые ядра и библиотеки' },
         'open.5': { en: 'Security tooling', ru: 'Инструменты безопасности' },
-        'open.6': { en: 'Release and CI engineering', ru: 'Релизы и CI-инженерия' },
+        'open.6': { en: 'Release engineering and CI', ru: 'Релизная инженерия и CI' },
         'open.location': { en: 'Remote / worldwide', ru: 'Удалённо, по всему миру' },
 
         'aside.back': { en: 'Back to About', ru: 'Вернуться на страницу About' }

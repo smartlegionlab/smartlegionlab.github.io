@@ -93,6 +93,8 @@
         .cv-stat { padding: 18px 8px; text-align: center; }
         .cv-stat-value { display: block; font-size: 1.6rem; font-weight: 800; color: var(--accent); line-height: 1; }
         .cv-stat-label { display: block; margin-top: 6px; color: var(--text-muted); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .cv-desc { font-size: 13px; color: #c9d1d9; margin: 0 0 8px; }
+        .cv-links { font-size: 12.5px; margin: 10px 0 0; }
         .cv-entry { padding: 12px 0; border-bottom: 1px dashed rgba(13, 110, 253, 0.15); }
         .cv-entry:last-child { border-bottom: none; }
         .cv-entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
@@ -188,7 +190,7 @@
             <div class="uk-text-center uk-text-left@m">
                 <h1 class="resume-name">Alexander Suvorov <sup>Sr.</sup></h1>
                 <p class="resume-role" data-i18n="hero.role">
-                    Chief Systems Architect · Full-Stack Developer · DevOps · Computer Science Researcher · Paradigm Creator · Neural Networks Engineer · Founder, Smart Legion Lab
+                    Founder &amp; Chief Systems Architect, Smart Legion Lab · Full-Stack Developer · Researcher in Computer Security and Information Theory
                 </p>
                 <p class="resume-contacts uk-margin-remove">
                     <a href="mailto:smartlegionlab@gmail.com">smartlegionlab@gmail.com</a><span class="sep">·</span>
@@ -214,8 +216,9 @@
         <div class="uk-card-body">
             <h2 class="cv-title"><i class="bi bi-person-vcard uk-margin-small-right"></i><span data-i18n="about.title">About Me</span></h2>
             <div class="cv-body">
-                <p class="uk-margin-remove" data-i18n="about.p1">Systems architect, independent researcher and <strong>neural-network engineer</strong>. I design and build multi-layer, cross-platform software ecosystems - from foundational paradigms with registered DOIs to fully working systems - and I develop <strong>machine learning</strong> from scratch: neural networks with live training and interactive implementations. As a <strong>DevOps</strong> engineer I run containerized deployment, CI/CD and server administration. Founder of <strong>Smart Legion Lab</strong>, where I own the full cycle: research, systems architecture, ecosystem design, development and publication.</p>
-                <p class="uk-margin-top" data-i18n="about.p2">Primary language: <strong>Python</strong>; also design and write in <strong>Rust, C#, Go, JavaScript, Kotlin</strong>, keeping one system logic consistent across the whole stack. Libraries are published on PyPI and crates.io under BSD-3-Clause; papers are published in open access on Zenodo with registered DOIs. I also build information systems - CRM, internal platforms and business-process automation. Open for architecture consulting, research collaborations, full-cycle development, DevOps and ML/neural prototyping.</p>
+                <p class="uk-margin-remove" data-i18n="about.p1">Founder and Chief Systems Architect of <strong>Smart Legion Lab</strong>, a software laboratory that designs complete ecosystems: a research model, a cross-language core, libraries distributed to package registries and clients for desktop, web, mobile, CLI and automation. I own the architecture of the catalogue and the technical direction of every lineage in it.</p>
+                <p class="uk-margin-top" data-i18n="about.p2">My research specialisation is <strong>computer security and information theory</strong>: four paradigms published with registered DOIs, each with a working reference implementation. <strong>Python</strong> is my primary language; the same systems are implemented in <strong>Rust, Go, C#, Kotlin and JavaScript</strong>, with libraries published on PyPI and crates.io under BSD-3-Clause.</p>
+                <p class="uk-margin-top" data-i18n="about.p3">I work across the whole stack - backend services, desktop and mobile clients, web interfaces and terminal tooling - and I am responsible for the full delivery cycle: architecture, research, implementation, testing, packaging, CI and release.</p>
             </div>
         </div>
     </div>
@@ -272,45 +275,28 @@
 
     <div class="uk-card uk-card-default uk-margin-top">
         <div class="uk-card-body">
-            <h2 class="cv-title"><i class="bi bi-grid-3x3-gap uk-margin-small-right"></i><span data-i18n="apps.title">Applications</span> <span class="uk-text-muted" data-i18n="apps.count">57 total</span></h2>
-            <ul class="cv-index cv-index-rich">
-                <li><a href="/projects/from-scratch-neural-networks.html">Neural Networks (from scratch)</a> <span data-i18n="apps.1">- a collection of interactive from-scratch neural networks covering classification, recognition, sequence decoding and generative tasks, with live training and visualization.</span></li>
-                <li><a href="/projects/smart-password-manager-cli-rs.html">Smart Password Manager</a> <span data-i18n="apps.2">- CLI, TUI, GUI (Rust); <a href="/projects/smart-password-manager-desktop.html" data-i18n-link="/projects/smart-password-manager-desktop.html">Desktop (PyQt5)</a>; <a href="/projects/smart-password-manager-android.html" data-i18n-link="/projects/smart-password-manager-android.html">Android (Kotlin)</a>; <a href="/projects/smart-password-manager-web.html" data-i18n-link="/projects/smart-password-manager-web.html">Web</a>; <a href="/projects/smart-password-manager-csharp-desktop.html" data-i18n-link="/projects/smart-password-manager-csharp-desktop.html">C# Desktop</a>; <a href="/projects/smart-password-manager-csharp-cli.html" data-i18n-link="/projects/smart-password-manager-csharp-cli.html">C# CLI</a>. Deterministic generation, zero storage.</span></li>
-                <li><a href="/projects/smart-password-generator-csharp-cli.html">Smart Password Generator</a> <span data-i18n="apps.3">- C# CLI, Python console (<a href="/projects/clipassgen.html" data-i18n-link="/projects/clipassgen.html">CliPassGen</a>).</span></li>
-                <li><a href="/projects/smart-2fa-manager-desktop.html">Smart 2FA Manager</a> <span data-i18n="apps.4">- <a href="/projects/smart-2fa-manager-android.html" data-i18n-link="/projects/smart-2fa-manager-android.html">Android (Kotlin)</a>, <a href="/projects/smart-2fa-manager-cli.html" data-i18n-link="/projects/smart-2fa-manager-cli.html">CLI</a>, <a href="/projects/smart-2fa-manager-bash.html" data-i18n-link="/projects/smart-2fa-manager-bash.html">Bash</a>. Offline TOTP.</span></li>
-                <li><a href="/projects/smart-repository-manager-gui.html">Smart Repository Manager</a> <span data-i18n="apps.5">- GUI and CLI for GitHub repository management.</span></li>
-                <li><a href="/projects/forgejo-sync-manager-gui.html">Forgejo Sync Manager</a> <span data-i18n="apps.6">- GUI and CLI batch sync for Forgejo repositories.</span></li>
-                <li><a href="/projects/smart-project-manager.html">Project Manager</a> / <a href="/projects/smart-todo-app-tui-rs.html" data-i18n-link="/projects/smart-todo-app-tui-rs.html">Smart TODO</a> / <a href="/projects/smart-task-manager.html" data-i18n-link="/projects/smart-task-manager.html">Task Manager</a> <span data-i18n="apps.7">- TUI (Rust), Desktop (PyQt5), Web, Telegram bot.</span></li>
-                <li><a href="/projects/smart-command-runner-rs.html">Smart Command Runner (Rust)</a> <span data-i18n="apps.8">- grouped shell commands from TOML with confirmation modes and logging.</span></li>
-                <li><a href="/projects/smart-file-duplicate-manager.html">Smart File Duplicate Manager</a> <span data-i18n="apps.9">- GUI (PyQt) and <a href="/projects/smart-file-duplicate-manager-rs.html" data-i18n-link="/projects/smart-file-duplicate-manager-rs.html">Rust CLI</a>.</span></li>
-                <li><a href="/projects/smart-social-network.html">Smart Social Network</a> <span data-i18n="apps.10">- Django-powered platform with real-time messaging.</span></li>
-                <li><a href="/projects/personal-telegram-bot.html">Personal Telegram Bot</a> / <a href="/projects/todo-app-tg-bot.html" data-i18n-link="/projects/todo-app-tg-bot.html">Todo TG Bot</a> <span data-i18n="apps.11">- async automation bots.</span></li>
-                <li><a href="/projects/github-repos-backup-tools.html">GitHub Repos Backup Tools</a> / <a href="/projects/github-ssh-key.html" data-i18n-link="/projects/github-ssh-key.html">GitHub SSH Key Manager</a> / <a href="/projects/smart-pip-collector.html" data-i18n-link="/projects/smart-pip-collector.html">Smart Pip Collector</a> <span data-i18n="apps.12">- automation and DevOps utilities.</span></li>
-                <li><a href="/projects/clipassman.html">CliPassMan</a> / <a href="/projects/clipassgen.html" data-i18n-link="/projects/clipassgen.html">CliPassGen</a> <span data-i18n="apps.13">- console smart password manager and generator (Python).</span></li>
+            <h2 class="cv-title"><i class="bi bi-grid-3x3-gap uk-margin-small-right"></i><span data-i18n="apps.title">Applications</span> <span class="uk-text-muted" data-i18n="apps.count">57 products</span></h2>
+            <p class="cv-desc" data-i18n="apps.intro">The catalogue contains 57 released applications built on the published cores of the laboratory: command-line and terminal tools, desktop applications for Linux and Windows, web platforms, Android clients and automation bots. Each product is delivered with documentation, tests and a versioned release.</p>
+            <ul class="cv-list">
+                <li data-i18n="apps.p1"><strong>Terminal and CLI</strong> - command-line utilities and full-screen terminal applications for Linux, including password and 2FA managers, file and repository tooling.</li>
+                <li data-i18n="apps.p2"><strong>Desktop</strong> - native applications for Linux and Windows built with PyQt, WPF and WinForms.</li>
+                <li data-i18n="apps.p3"><strong>Web</strong> - Django and Flask platforms with server-rendered interfaces and API backends.</li>
+                <li data-i18n="apps.p4"><strong>Mobile</strong> - Android clients in Kotlin built on the same security cores.</li>
+                <li data-i18n="apps.p5"><strong>Automation</strong> - Telegram bots, scheduled workers and repository synchronisation services.</li>
             </ul>
+            <p class="cv-links"><a href="/applications.html" data-i18n="apps.link">Applications catalogue</a></p>
         </div>
     </div>
 
     <div class="uk-card uk-card-default uk-margin-top">
         <div class="uk-card-body">
-            <h2 class="cv-title"><i class="bi bi-code-slash uk-margin-small-right"></i><span data-i18n="sel.title">Signature Projects</span> <span class="uk-text-muted" data-i18n="sel.count">94 total</span></h2>
-            <ul class="cv-list">
-                <li><a href="/projects/from-scratch-neural-networks.html">from-scratch-neural-networks</a> <span data-i18n="sel.1">- educational from-scratch neural networks with live in-browser training and visualization.</span></li>
-                <li><a href="/projects/smartpasslib.html">smartpasslib</a> <span data-i18n="sel.2">- cryptographic password generation without storage. Python, PyPI; ported to <a href="/projects/smartpasslib-rs.html">Rust</a>, <a href="/projects/smartpasslib-go.html">Go</a>, <a href="/projects/smartpasslib-csharp.html">C#</a>, <a href="/projects/smartpasslib-kotlin.html">Kotlin</a>, <a href="/projects/smartpasslib-js.html">JavaScript</a>.</span></li>
-                <li><a href="/projects/smart-tsp-solver.html">smart-tsp-solver</a> <span data-i18n="sel.3">- heuristic TSP solver, ~25% improvement over baseline; companion <a href="/projects/smart-tsp-benchmark.html">benchmark</a> &amp; <a href="/projects/smart-tsp-oracle.html">oracle</a>.</span></li>
-                <li><a href="/projects/smart-tsp-oracle.html">smart-tsp-oracle</a> / <a href="/projects/exact-tsp-solver.html">exact-tsp-solver</a> / <a href="/projects/exact-tsp-solver-rs.html">exact-tsp-solver-rs</a> <span data-i18n="sel.4">- exact TSP solvers (Branch &amp; Bound) in Python, Go and Rust.</span></li>
-                <li><a href="/projects/smart-pch-tsp-rs.html">smart-pch-tsp-rs</a> / <a href="/projects/smart-dynamic-gravity-tsp-rs.html">smart-dynamic-gravity-tsp-rs</a> <span data-i18n="sel.5">- high-performance Rust TSP implementations.</span></li>
-                <li><a href="/projects/smart-2fa-secure.html">smart-2fa-secure</a> <span data-i18n="sel.6">- advanced TOTP 2FA system; cross-platform client implementations.</span></li>
-                <li><a href="/projects/smart-repository-manager-core.html">smart-repository-manager-core</a> / <a href="/projects/forgejo-sync-manager-core.html">forgejo-sync-manager-core</a> <span data-i18n="sel.7">- repository management and batch sync cores.</span></li>
-                <li><a href="/projects/smart-babylon-library.html">smart-babylon-library</a> / <a href="/projects/babylonian-image-library.html">babylonian-image-library</a> <span data-i18n="sel.8">- deterministic infinite text and image generators.</span></li>
-                <li><a href="/projects/smartlegionlab.github.io.html">smartlegionlab.github.io</a> <span data-i18n="sel.9">- self-updating technical portfolio, live data from GitHub.</span></li>
-                <li><a href="/projects/name-gender-nn-rs.html">name-gender-nn-rs</a> / <a href="/projects/name-gender-nn-py.html">name-gender-nn-py</a> <span data-i18n="sel.10">- neural networks implemented from scratch (no ML libraries).</span></li>
-                <li><a href="/projects/routerai-xfce-monitor-rs.html">routerai-xfce-monitor-rs</a> <span data-i18n="sel.16">- XFCE panel widget with the daily limit, today's spend and the remaining balance of a RouterAI API key.</span></li>
-                <li><a href="/projects/commandex.html">commandex</a> / <a href="/projects/commandpack.html">commandpack</a> / <a href="/projects/commandman.html">commandman</a> / <a href="/projects/climan.html">climan</a> / <a href="/projects/smartcliapp.html">smartcliapp</a> <span data-i18n="sel.11">- CLI framework family.</span></li>
-                <li><a href="/projects/smartprinter.html">smartprinter</a> / <a href="/projects/smartpathlibrary.html">smartpathlibrary</a> / <a href="/projects/smartexecutorlib.html">smartexecutorlib</a> / <a href="/projects/smarttextdecorator.html">smarttextdecorator</a> / <a href="/projects/smartrandom.html">smartrandom</a> / <a href="/projects/smartauthen.html">smartauthen</a> <span data-i18n="sel.12">- utility library suite.</span></li>
-                <li><a href="/projects/smart-dynamic-path.html">smart-dynamic-path</a> / <a href="/projects/django-smart-dynamic-path.html">django-smart-dynamic-path</a> <span data-i18n="sel.13">- deterministic time-based path generation and Django integration.</span></li>
-                <li><a href="/projects/blockchain.html">blockchain</a> / <a href="/projects/python-patterns.html">python-patterns</a> <span data-i18n="sel.14">- educational implementations: Python blockchain and design-pattern collection.</span></li>
-            </ul>
+            <h2 class="cv-title"><i class="bi bi-code-slash uk-margin-small-right"></i><span data-i18n="libs.title">Libraries &amp; Languages</span> <span class="uk-text-muted" data-i18n="libs.count">35 libraries</span></h2>
+            <p class="cv-desc" data-i18n="libs.intro">Thirty-five libraries are published, twenty-seven of them on PyPI with Rust equivalents on crates.io. Each library exposes one stable specification, ships with documentation and tests, and is mirrored in the other languages of the stack so that a client written in any of them behaves identically.</p>
+            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><span data-i18n="libs.1.title">Python</span></p></div><p class="cv-entry-desc" data-i18n="libs.1.desc">Twenty-eight libraries on PyPI: security and password primitives, two-factor authentication, TSP solvers and benchmarks, deterministic generators, CLI frameworks, path and executor utilities, storage adapters and repository cores.</p></div>
+            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><span data-i18n="libs.2.title">Rust</span></p></div><p class="cv-entry-desc" data-i18n="libs.2.desc">Crates on crates.io: cryptographic password generation, TSP heuristics and improvers, command execution and file tooling, all with static musl builds and no runtime dependency beyond the standard library.</p></div>
+            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><span data-i18n="libs.3.title">Go, C#, Kotlin, JavaScript</span></p></div><p class="cv-entry-desc" data-i18n="libs.3.desc">Reference ports of the security and determinism cores, validated against the same test vectors as the Python and Rust implementations.</p></div>
+            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><span data-i18n="libs.4.title">LaTeX and Bash</span></p></div><p class="cv-entry-desc" data-i18n="libs.4.desc">Typeset research publications and shell tooling distributed with the ecosystem releases.</p></div>
+            <p class="cv-links"><a href="/libraries.html" data-i18n="libs.link">Libraries catalogue</a> · <a href="https://pypi.org/user/smartlegionlab">PyPI</a> · <a href="https://crates.io/users/smartlegionlab">crates.io</a></p>
         </div>
     </div>
 
