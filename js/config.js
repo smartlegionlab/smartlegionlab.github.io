@@ -1294,6 +1294,86 @@ const CONFIG = {
             description: "XFCE panel widget that shows the daily limit, today's spend and the remaining balance of a RouterAI API key through xfce4-genmon-plugin. One Rust source file, standard library only, static musl binary",
             tags: ["xfce", "panel-widget", "linux"],
             viewLink: "/articles/project-routerai-xfce-monitor-rs.html"
+        },
+        {
+            title: "Smart Passwords Ecosystem",
+            type: "Ecosystem notes",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            owner: "smartlegionlab",
+            description: "Passwords derived deterministically from a secret, with zero storage.",
+            tags: ["ecosystem", "architecture"],
+            viewLink: "/articles/ecosystem-smart-passwords.html"
+        },
+        {
+            title: "NP Problem Ecosystem",
+            type: "Ecosystem notes",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            owner: "smartlegionlab",
+            description: "Exact and heuristic solvers for NP-complete problems.",
+            tags: ["ecosystem", "architecture"],
+            viewLink: "/articles/ecosystem-np-problems.html"
+        },
+        {
+            title: "2FA Management Ecosystem",
+            type: "Ecosystem notes",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            owner: "smartlegionlab",
+            description: "Offline, cross-platform tools for time-based one-time passcodes.",
+            tags: ["ecosystem", "architecture"],
+            viewLink: "/articles/ecosystem-two-factor-authentication.html"
+        },
+        {
+            title: "Repository Management Ecosystem",
+            type: "Ecosystem notes",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            owner: "smartlegionlab",
+            description: "Automation for source repositories: sync, backup, and secure access.",
+            tags: ["ecosystem", "architecture"],
+            viewLink: "/articles/ecosystem-repository-management.html"
+        },
+        {
+            title: "Project Management Ecosystem",
+            type: "Ecosystem notes",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            owner: "smartlegionlab",
+            description: "An ecosystem of solutions for project and task management.",
+            tags: ["ecosystem", "architecture"],
+            viewLink: "/articles/ecosystem-project-management.html"
+        },
+        {
+            title: "Deterministic Ecosystem",
+            type: "Ecosystem notes",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            owner: "smartlegionlab",
+            description: "On-demand regeneration of data from a seed, with zero storage.",
+            tags: ["ecosystem", "architecture"],
+            viewLink: "/articles/ecosystem-deterministic-generators.html"
+        },
+        {
+            title: "Research Ecosystem",
+            type: "Ecosystem notes",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            owner: "smartlegionlab",
+            description: "Fundamental paradigms and research artifacts with DOI publications.",
+            tags: ["ecosystem", "architecture"],
+            viewLink: "/articles/ecosystem-research.html"
+        },
+        {
+            title: "Neural Networks Ecosystem",
+            type: "Ecosystem notes",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            owner: "smartlegionlab",
+            description: "A collection of neural network projects, each training its own network.",
+            tags: ["ecosystem", "architecture"],
+            viewLink: "/articles/ecosystem-neural-networks.html"
         }
     ],
     RESEARCH: [
