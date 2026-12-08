@@ -4,23 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alexander Suvorov Sr. - Chief Systems Architect &amp; Full-Stack Developer · DevOps · Resume / CV</title>
-    <meta name="description" content="Resume of Alexander Suvorov Sr. - Chief Systems Architect, Full-Stack Developer, DevOps, Computer Science Researcher, Paradigm Creator, Neural Networks Engineer, Founder of Smart Legion Lab. 8+ ecosystems, 93+ projects, 50+ applications, 35+ libraries, 15+ years, 4+ paradigms with registered DOIs.">
+    <meta name="description" content="Resume of Alexander Suvorov Sr. - Chief Systems Architect, Full-Stack Developer, DevOps, Computer Science Researcher, Paradigm Creator, Neural Networks Engineer, Founder of Smart Legion Lab. 8+ ecosystems, 94+ projects, 50+ applications, 35+ libraries, 15+ years, 4+ paradigms with registered DOIs.">
     <meta name="author" content="Alexander Suvorov Sr.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://smartlegionlab.com/profiles/alexander-suvorov-sr-resume.html">
+    <link rel="alternate" hreflang="en" href="https://smartlegionlab.com/profiles/alexander-suvorov-sr-resume.html">
+    <link rel="alternate" hreflang="ru" href="https://smartlegionlab.com/profiles/alexander-suvorov-sr-resume.html?lang=ru">
+    <link rel="alternate" hreflang="x-default" href="https://smartlegionlab.com/profiles/alexander-suvorov-sr-resume.html">
     <link rel="author" href="https://github.com/smartlegionlab">
     <meta property="og:type" content="profile">
     <meta property="og:title" content="Alexander Suvorov Sr. - Chief Systems Architect &amp; Full-Stack Developer · DevOps">
-    <meta property="og:description" content="Systems Architect, Full-Stack Developer, DevOps, Researcher, Paradigm Creator, Neural Networks Engineer, Founder of Smart Legion Lab. 8+ ecosystems, 93+ projects, 50+ applications, 4+ paradigms with DOI.">
+    <meta property="og:description" content="Systems Architect, Full-Stack Developer, DevOps, Researcher, Paradigm Creator, Neural Networks Engineer, Founder of Smart Legion Lab. 8+ ecosystems, 94+ projects, 50+ applications, 4+ paradigms with DOI.">
     <meta property="og:url" content="https://smartlegionlab.com/profiles/alexander-suvorov-sr-resume.html">
     <meta property="og:image" content="https://smartlegionlab.com/data/images/avatars/smartlegionlab.jpeg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:alt" content="Alexander Suvorov Sr.">
     <meta property="og:site_name" content="Smart Legion Lab">
     <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="ru_RU">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Alexander Suvorov Sr. - Chief Systems Architect &amp; Full-Stack Developer · DevOps">
-    <meta name="twitter:description" content="Founder of Smart Legion Lab. Systems Architect, DevOps, researcher and neural networks from scratch. 8+ ecosystems, 93+ projects, 50+ applications, 4+ paradigms with DOI.">
+    <meta name="twitter:description" content="Founder of Smart Legion Lab. Systems Architect, DevOps, researcher and neural networks from scratch. 8+ ecosystems, 94+ projects, 50+ applications, 4+ paradigms with DOI.">
     <meta name="twitter:image" content="https://smartlegionlab.com/data/images/avatars/smartlegionlab.jpeg">
     <meta name="theme-color" content="#0d1117">
     <link href="/uikit/css/uikit.min.css" rel="stylesheet">
@@ -75,11 +79,13 @@
         .resume-contacts { font-size: 12.5px; line-height: 1.7; }
         .resume-contacts a { color: #58a6ff; }
         .resume-contacts .sep { color: #484f58; margin: 0 4px; }
+        .resume-lang { margin-top: 12px; }
         .cv-title {
             font-size: 12.5px; text-transform: uppercase; letter-spacing: 1.3px;
             color: var(--accent); font-weight: 700; margin: 0 0 16px;
             padding-bottom: 10px; border-bottom: 1px solid var(--border);
         }
+        .cv-title .uk-text-muted { text-transform: none; letter-spacing: 0; font-weight: 500; }
         .cv-body { font-size: 13px; line-height: 1.6; color: var(--text-light); }
         .cv-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
         @media (min-width: 640px) { .cv-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -151,7 +157,7 @@
             .cv-list li { font-size: 9pt; margin-bottom: 2.5px; }
             .smart-tag { background: #f0f0f0 !important; border: 1px solid #ccc !important; color: #222 !important; font-size: 7.5pt; }
             .smart-tag a { color: #222 !important; }
-            .back-fab, .print-fab { display: none !important; }
+            .back-fab, .print-fab, .resume-lang { display: none !important; }
             .uk-column-1-2@l { column-count: 2; column-gap: 28px; }
         }
     </style>
@@ -160,12 +166,12 @@
 
 <a class="back-fab" href="/profiles/smartlegionlab.html">
     <i class="bi bi-arrow-left"></i>
-    <span class="fab-label">Back</span>
+    <span class="fab-label" data-i18n="fab.back">Back</span>
 </a>
 
-<button class="print-fab" type="button" onclick="window.print()">
+<button class="print-fab" type="button" id="printBtn">
     <i class="bi bi-printer"></i>
-    <span class="fab-label">Save as PDF</span>
+    <span class="fab-label" data-i18n="fab.print">Save as PDF</span>
 </button>
 
 <main class="resume">
@@ -175,7 +181,7 @@
             <img src="/data/images/avatars/smartlegionlab.jpeg" alt="Alexander Suvorov Sr." class="resume-avatar">
             <div class="uk-text-center uk-text-left@m">
                 <h1 class="resume-name">Alexander Suvorov <sup>Sr.</sup></h1>
-                <p class="resume-role">
+                <p class="resume-role" data-i18n="hero.role">
                     Chief Systems Architect · Full-Stack Developer · DevOps · Computer Science Researcher · Paradigm Creator · Neural Networks Engineer · Founder, Smart Legion Lab
                 </p>
                 <p class="resume-contacts uk-margin-remove">
@@ -190,117 +196,122 @@
                     <a href="https://zenodo.org/communities/smartlegionlab">Zenodo</a><span class="sep">·</span>
                     <a href="https://dev.to/smartlegionlab">Dev.to</a>
                 </p>
+                <div class="app-lang-switch resume-lang" role="group" aria-label="Language / Язык">
+                    <button type="button" class="app-lang-btn" data-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" class="app-lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+                </div>
             </div>
         </div>
     </div>
 
     <div class="uk-card uk-card-default uk-margin-top">
         <div class="uk-card-body">
-            <h2 class="cv-title"><i class="bi bi-person-vcard uk-margin-small-right"></i>About Me</h2>
+            <h2 class="cv-title"><i class="bi bi-person-vcard uk-margin-small-right"></i><span data-i18n="about.title">About Me</span></h2>
             <div class="cv-body">
-                <p class="uk-margin-remove">Systems architect, independent researcher and <strong>neural-network engineer</strong>. I design and build multi-layer, cross-platform software ecosystems - from foundational paradigms with registered DOIs to fully working systems - and I develop <strong>machine learning</strong> from scratch: neural networks with live training and interactive implementations. As a <strong>DevOps</strong> engineer I run containerized deployment, CI/CD and server administration. Founder of <strong>Smart Legion Lab</strong>, where I own the full cycle: research, systems architecture, ecosystem design, development and publication.</p>
-                <p class="uk-margin-top">Primary language: <strong>Python</strong>; also design and write in <strong>Rust, C#, Go, JavaScript, Kotlin</strong>, keeping one system logic consistent across the whole stack. Libraries are published on PyPI and crates.io under BSD-3-Clause; papers are published in open access on Zenodo with registered DOIs. I also build information systems - CRM, internal platforms and business-process automation. Open for architecture consulting, research collaborations, full-cycle development, DevOps and ML/neural prototyping.</p>
+                <p class="uk-margin-remove" data-i18n="about.p1">Systems architect, independent researcher and <strong>neural-network engineer</strong>. I design and build multi-layer, cross-platform software ecosystems - from foundational paradigms with registered DOIs to fully working systems - and I develop <strong>machine learning</strong> from scratch: neural networks with live training and interactive implementations. As a <strong>DevOps</strong> engineer I run containerized deployment, CI/CD and server administration. Founder of <strong>Smart Legion Lab</strong>, where I own the full cycle: research, systems architecture, ecosystem design, development and publication.</p>
+                <p class="uk-margin-top" data-i18n="about.p2">Primary language: <strong>Python</strong>; also design and write in <strong>Rust, C#, Go, JavaScript, Kotlin</strong>, keeping one system logic consistent across the whole stack. Libraries are published on PyPI and crates.io under BSD-3-Clause; papers are published in open access on Zenodo with registered DOIs. I also build information systems - CRM, internal platforms and business-process automation. Open for architecture consulting, research collaborations, full-cycle development, DevOps and ML/neural prototyping.</p>
             </div>
         </div>
     </div>
 
     <div class="uk-card uk-card-default uk-margin-top">
         <div class="uk-card-body">
-            <h2 class="cv-title"><i class="bi bi-graph-up uk-margin-small-right"></i>By the Numbers</h2>
+            <h2 class="cv-title"><i class="bi bi-graph-up uk-margin-small-right"></i><span data-i18n="stats.title">By the Numbers</span></h2>
             <div class="cv-stats">
-                <div class="cv-stat"><span class="cv-stat-value">93+</span><span class="cv-stat-label">Projects</span></div>
-                <div class="cv-stat"><span class="cv-stat-value">8+</span><span class="cv-stat-label">Ecosystems</span></div>
-                <div class="cv-stat"><span class="cv-stat-value">50+</span><span class="cv-stat-label">Applications</span></div>
-                <div class="cv-stat"><span class="cv-stat-value">13+</span><span class="cv-stat-label">Interactive</span></div>
-                <div class="cv-stat"><span class="cv-stat-value">35+</span><span class="cv-stat-label">Libraries</span></div>
-                <div class="cv-stat"><span class="cv-stat-value">15+</span><span class="cv-stat-label">Years</span></div>
+                <div class="cv-stat"><span class="cv-stat-value">94+</span><span class="cv-stat-label" data-i18n="stats.projects">Projects</span></div>
+                <div class="cv-stat"><span class="cv-stat-value">8+</span><span class="cv-stat-label" data-i18n="stats.ecosystems">Ecosystems</span></div>
+                <div class="cv-stat"><span class="cv-stat-value">50+</span><span class="cv-stat-label" data-i18n="stats.applications">Applications</span></div>
+                <div class="cv-stat"><span class="cv-stat-value">13+</span><span class="cv-stat-label" data-i18n="stats.interactive">Interactive</span></div>
+                <div class="cv-stat"><span class="cv-stat-value">35+</span><span class="cv-stat-label" data-i18n="stats.libraries">Libraries</span></div>
+                <div class="cv-stat"><span class="cv-stat-value">15+</span><span class="cv-stat-label" data-i18n="stats.years">Years</span></div>
             </div>
         </div>
     </div>
 
     <div class="uk-card uk-card-default uk-margin-top">
         <div class="uk-card-body">
-            <h2 class="cv-title"><i class="bi bi-lightbulb uk-margin-small-right"></i>Research &amp; Author's Paradigms <span class="uk-text-muted">4 with DOI</span></h2>
+            <h2 class="cv-title"><i class="bi bi-lightbulb uk-margin-small-right"></i><span data-i18n="research.title">Research &amp; Author's Paradigms</span> <span class="uk-text-muted" data-i18n="research.count">4 with DOI</span></h2>
             <div class="cv-entry">
-                <div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/research/local-data-regeneration-paradigm.html">Local Data Regeneration Paradigm</a></p><span class="doi"><a href="https://doi.org/10.5281/zenodo.17264327">DOI: 10.5281/zenodo.17264327</a></span></div>
-                <p class="cv-entry-desc">Data transmission → synchronous state discovery.</p>
+                <div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/research/local-data-regeneration-paradigm.html" data-i18n="research.p1.title">Local Data Regeneration Paradigm</a></p><span class="doi"><a href="https://doi.org/10.5281/zenodo.17264327">DOI: 10.5281/zenodo.17264327</a></span></div>
+                <p class="cv-entry-desc" data-i18n="research.p1.desc">Data transmission to synchronous state discovery.</p>
             </div>
             <div class="cv-entry">
-                <div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/research/pointer-based-security-paradigm.html">Pointer-Based Security Paradigm</a></p><span class="doi"><a href="https://doi.org/10.5281/zenodo.17204738">DOI: 10.5281/zenodo.17204738</a></span></div>
-                <p class="cv-entry-desc">Architectural shift from data protection to data non-existence.</p>
+                <div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/research/pointer-based-security-paradigm.html" data-i18n="research.p2.title">Pointer-Based Security Paradigm</a></p><span class="doi"><a href="https://doi.org/10.5281/zenodo.17204738">DOI: 10.5281/zenodo.17204738</a></span></div>
+                <p class="cv-entry-desc" data-i18n="research.p2.desc">Architectural shift from data protection to data non-existence.</p>
             </div>
             <div class="cv-entry">
-                <div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/research/position-candidate-hypothesis-paradigm.html">Position-Candidate-Hypothesis (PCH) Paradigm</a></p><span class="doi"><a href="https://doi.org/10.5281/zenodo.17614888">DOI: 10.5281/zenodo.17614888</a></span></div>
-                <p class="cv-entry-desc">Structural-statistical approach to NP-complete problems.</p>
+                <div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/research/position-candidate-hypothesis-paradigm.html" data-i18n="research.p3.title">Position-Candidate-Hypothesis (PCH) Paradigm</a></p><span class="doi"><a href="https://doi.org/10.5281/zenodo.17614888">DOI: 10.5281/zenodo.17614888</a></span></div>
+                <p class="cv-entry-desc" data-i18n="research.p3.desc">Structural-statistical approach to NP-complete problems.</p>
             </div>
             <div class="cv-entry">
-                <div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/research/deterministic-game-engine-tech-report.html">Deterministic Game Engine - Tech Report</a></p><span class="doi"><a href="https://doi.org/10.5281/zenodo.17383447">DOI: 10.5281/zenodo.17383447</a></span></div>
-                <p class="cv-entry-desc">Practical validation of theoretical paradigms - 2.8M elements/sec, O(1) state access.</p>
+                <div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/research/deterministic-game-engine-tech-report.html" data-i18n="research.p4.title">Deterministic Game Engine - Tech Report</a></p><span class="doi"><a href="https://doi.org/10.5281/zenodo.17383447">DOI: 10.5281/zenodo.17383447</a></span></div>
+                <p class="cv-entry-desc" data-i18n="research.p4.desc">Practical validation of theoretical paradigms - 2.8M elements/sec, O(1) state access.</p>
             </div>
         </div>
     </div>
 
     <div class="uk-card uk-card-default uk-margin-top">
         <div class="uk-card-body">
-            <h2 class="cv-title"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems <span class="uk-text-muted">8 total</span></h2>
-            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/smart-passwords-ecosystem.html">Smart Passwords Ecosystem</a></p></div><p class="cv-entry-desc">Deterministic smart password generators, managers and libraries - no storage, no cloud. Full vertical stack: theory → core → CLI, TUI, GUI, web, Android, C#.</p></div>
-            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/np-problem-ecosystem.html">NP Problem Ecosystem</a></p></div><p class="cv-entry-desc">TSP solvers, benchmarks and exact Branch &amp; Bound implementations across Python, Rust and Go.</p></div>
-            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/2fa-management-ecosystem.html">2FA Management Ecosystem</a></p></div><p class="cv-entry-desc">Cross-platform TOTP managers - desktop, Android, CLI and Bash.</p></div>
-            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/repository-management-ecosystem.html">Repository Management Ecosystem</a></p></div><p class="cv-entry-desc">Smart repository managers, Forgejo sync cores, GitHub backup automation.</p></div>
-            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/project-management-ecosystem.html">Project Management Ecosystem</a></p></div><p class="cv-entry-desc">An ecosystem of solutions for project and task management.</p></div>
-            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/deterministic-ecosystem.html">Deterministic Ecosystem</a></p></div><p class="cv-entry-desc">Deterministic infinite generators - text, image and library generators.</p></div>
-            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/neural-networks-ecosystem.html">Neural Networks Ecosystem</a></p></div><p class="cv-entry-desc">From-scratch neural networks in pure JavaScript with live training, plus Python and Rust ports.</p></div>
-            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/research-ecosystem.html">Research Ecosystem</a></p></div><p class="cv-entry-desc">4 paradigms with DOI and working reference implementations.</p></div>
+            <h2 class="cv-title"><i class="bi bi-diagram-3 uk-margin-small-right"></i><span data-i18n="eco.title">Ecosystems</span> <span class="uk-text-muted"><span data-i18n="eco.count">8 total</span></span></h2>
+            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/smart-passwords-ecosystem.html" data-i18n="eco.1.title">Smart Passwords Ecosystem</a></p></div><p class="cv-entry-desc" data-i18n="eco.1.desc">Deterministic smart password generators, managers and libraries - no storage, no cloud. Full vertical stack: theory → core → CLI, TUI, GUI, web, Android, C#.</p></div>
+            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/np-problem-ecosystem.html" data-i18n="eco.2.title">NP Problem Ecosystem</a></p></div><p class="cv-entry-desc" data-i18n="eco.2.desc">TSP solvers, benchmarks and exact Branch &amp; Bound implementations across Python, Rust and Go.</p></div>
+            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/2fa-management-ecosystem.html" data-i18n="eco.3.title">2FA Management Ecosystem</a></p></div><p class="cv-entry-desc" data-i18n="eco.3.desc">Cross-platform TOTP managers - desktop, Android, CLI and Bash.</p></div>
+            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/repository-management-ecosystem.html" data-i18n="eco.4.title">Repository Management Ecosystem</a></p></div><p class="cv-entry-desc" data-i18n="eco.4.desc">Smart repository managers, Forgejo sync cores, GitHub backup automation.</p></div>
+            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/project-management-ecosystem.html" data-i18n="eco.5.title">Project Management Ecosystem</a></p></div><p class="cv-entry-desc" data-i18n="eco.5.desc">An ecosystem of solutions for project and task management.</p></div>
+            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/deterministic-ecosystem.html" data-i18n="eco.6.title">Deterministic Ecosystem</a></p></div><p class="cv-entry-desc" data-i18n="eco.6.desc">Deterministic infinite generators - text, image and library generators.</p></div>
+            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/neural-networks-ecosystem.html" data-i18n="eco.7.title">Neural Networks Ecosystem</a></p></div><p class="cv-entry-desc" data-i18n="eco.7.desc">From-scratch neural networks in pure JavaScript with live training, plus Python and Rust ports.</p></div>
+            <div class="cv-entry"><div class="cv-entry-head"><p class="cv-entry-title"><a href="https://smartlegionlab.com/ecosystems/research-ecosystem.html" data-i18n="eco.8.title">Research Ecosystem</a></p></div><p class="cv-entry-desc" data-i18n="eco.8.desc">4 paradigms with DOI and working reference implementations.</p></div>
         </div>
     </div>
 
     <div class="uk-card uk-card-default uk-margin-top">
         <div class="uk-card-body">
-            <h2 class="cv-title"><i class="bi bi-grid-3x3-gap uk-margin-small-right"></i>Applications <span class="uk-text-muted">50+ total</span></h2>
+            <h2 class="cv-title"><i class="bi bi-grid-3x3-gap uk-margin-small-right"></i><span data-i18n="apps.title">Applications</span> <span class="uk-text-muted" data-i18n="apps.count">50+ total</span></h2>
             <ul class="cv-list">
-                <li><a href="/projects/from-scratch-neural-networks.html">Neural Networks (from scratch)</a> - a collection of interactive from-scratch neural networks covering classification, recognition, sequence decoding and generative tasks, with live training and visualization.</li>
-                <li><a href="/projects/smart-password-manager-cli-rs.html">Smart Password Manager</a> - CLI, TUI, GUI (Rust); <a href="/projects/smart-password-manager-desktop.html">Desktop (PyQt5)</a>; <a href="/projects/smart-password-manager-android.html">Android (Kotlin)</a>; <a href="/projects/smart-password-manager-web.html">Web</a>; <a href="/projects/smart-password-manager-csharp-desktop.html">C# Desktop</a>; <a href="/projects/smart-password-manager-csharp-cli.html">C# CLI</a>. Deterministic generation, zero storage.</li>
-                <li><a href="/projects/smart-password-generator-csharp-cli.html">Smart Password Generator</a> - C# CLI, Python console (<a href="/projects/clipassgen.html">CliPassGen</a>).</li>
-                <li><a href="/projects/smart-2fa-manager-desktop.html">Smart 2FA Manager</a> - <a href="/projects/smart-2fa-manager-android.html">Android (Kotlin)</a>, <a href="/projects/smart-2fa-manager-cli.html">CLI</a>, <a href="/projects/smart-2fa-manager-bash.html">Bash</a>. Offline TOTP.</li>
-                <li><a href="/projects/smart-repository-manager-gui.html">Smart Repository Manager</a> - GUI and CLI for GitHub repository management.</li>
-                <li><a href="/projects/forgejo-sync-manager-gui.html">Forgejo Sync Manager</a> - GUI and CLI batch sync for Forgejo repositories.</li>
-                <li><a href="/projects/smart-project-manager.html">Project Manager</a> / <a href="/projects/smart-todo-app-tui-rs.html">Smart TODO</a> / <a href="/projects/smart-task-manager.html">Task Manager</a> - TUI (Rust), Desktop (PyQt5), Web, Telegram bot.</li>
-                <li><a href="/projects/smart-command-runner-rs.html">Smart Command Runner (Rust)</a> - grouped shell commands from TOML with confirmation modes and logging.</li>
-                <li><a href="/projects/smart-file-duplicate-manager.html">Smart File Duplicate Manager</a> - GUI (PyQt) and <a href="/projects/smart-file-duplicate-manager-rs.html">Rust CLI</a>.</li>
-                <li><a href="/projects/smart-social-network.html">Smart Social Network</a> - Django-powered platform with real-time messaging.</li>
-                <li><a href="/projects/personal-telegram-bot.html">Personal Telegram Bot</a> / <a href="/projects/todo-app-tg-bot.html">Todo TG Bot</a> - async automation bots.</li>
-                <li><a href="/projects/github-repos-backup-tools.html">GitHub Repos Backup Tools</a> / <a href="/projects/github-ssh-key.html">GitHub SSH Key Manager</a> / <a href="/projects/smart-pip-collector.html">Smart Pip Collector</a> - automation and DevOps utilities.</li>
-                <li><a href="/projects/clipassman.html">CliPassMan</a> / <a href="/projects/clipassgen.html">CliPassGen</a> - console smart password manager and generator (Python).</li>
+                <li><a href="/projects/from-scratch-neural-networks.html">Neural Networks (from scratch)</a> <span data-i18n="apps.1">- a collection of interactive from-scratch neural networks covering classification, recognition, sequence decoding and generative tasks, with live training and visualization.</span></li>
+                <li><a href="/projects/smart-password-manager-cli-rs.html">Smart Password Manager</a> <span data-i18n="apps.2">- CLI, TUI, GUI (Rust); <a href="/projects/smart-password-manager-desktop.html">Desktop (PyQt5)</a>; <a href="/projects/smart-password-manager-android.html">Android (Kotlin)</a>; <a href="/projects/smart-password-manager-web.html">Web</a>; <a href="/projects/smart-password-manager-csharp-desktop.html">C# Desktop</a>; <a href="/projects/smart-password-manager-csharp-cli.html">C# CLI</a>. Deterministic generation, zero storage.</span></li>
+                <li><a href="/projects/smart-password-generator-csharp-cli.html">Smart Password Generator</a> <span data-i18n="apps.3">- C# CLI, Python console (<a href="/projects/clipassgen.html">CliPassGen</a>).</span></li>
+                <li><a href="/projects/smart-2fa-manager-desktop.html">Smart 2FA Manager</a> <span data-i18n="apps.4">- <a href="/projects/smart-2fa-manager-android.html">Android (Kotlin)</a>, <a href="/projects/smart-2fa-manager-cli.html">CLI</a>, <a href="/projects/smart-2fa-manager-bash.html">Bash</a>. Offline TOTP.</span></li>
+                <li><a href="/projects/smart-repository-manager-gui.html">Smart Repository Manager</a> <span data-i18n="apps.5">- GUI and CLI for GitHub repository management.</span></li>
+                <li><a href="/projects/forgejo-sync-manager-gui.html">Forgejo Sync Manager</a> <span data-i18n="apps.6">- GUI and CLI batch sync for Forgejo repositories.</span></li>
+                <li><a href="/projects/smart-project-manager.html">Project Manager</a> / <a href="/projects/smart-todo-app-tui-rs.html">Smart TODO</a> / <a href="/projects/smart-task-manager.html">Task Manager</a> <span data-i18n="apps.7">- TUI (Rust), Desktop (PyQt5), Web, Telegram bot.</span></li>
+                <li><a href="/projects/smart-command-runner-rs.html">Smart Command Runner (Rust)</a> <span data-i18n="apps.8">- grouped shell commands from TOML with confirmation modes and logging.</span></li>
+                <li><a href="/projects/smart-file-duplicate-manager.html">Smart File Duplicate Manager</a> <span data-i18n="apps.9">- GUI (PyQt) and <a href="/projects/smart-file-duplicate-manager-rs.html">Rust CLI</a>.</span></li>
+                <li><a href="/projects/smart-social-network.html">Smart Social Network</a> <span data-i18n="apps.10">- Django-powered platform with real-time messaging.</span></li>
+                <li><a href="/projects/personal-telegram-bot.html">Personal Telegram Bot</a> / <a href="/projects/todo-app-tg-bot.html">Todo TG Bot</a> <span data-i18n="apps.11">- async automation bots.</span></li>
+                <li><a href="/projects/github-repos-backup-tools.html">GitHub Repos Backup Tools</a> / <a href="/projects/github-ssh-key.html">GitHub SSH Key Manager</a> / <a href="/projects/smart-pip-collector.html">Smart Pip Collector</a> <span data-i18n="apps.12">- automation and DevOps utilities.</span></li>
+                <li><a href="/projects/clipassman.html">CliPassMan</a> / <a href="/projects/clipassgen.html">CliPassGen</a> <span data-i18n="apps.13">- console smart password manager and generator (Python).</span></li>
             </ul>
         </div>
     </div>
 
     <div class="uk-card uk-card-default uk-margin-top">
         <div class="uk-card-body">
-            <h2 class="cv-title"><i class="bi bi-code-slash uk-margin-small-right"></i>Selected Projects <span class="uk-text-muted">93+ total</span></h2>
+            <h2 class="cv-title"><i class="bi bi-code-slash uk-margin-small-right"></i><span data-i18n="sel.title">Selected Projects</span> <span class="uk-text-muted" data-i18n="sel.count">94+ total</span></h2>
             <ul class="cv-list">
-                <li><a href="/projects/from-scratch-neural-networks.html">from-scratch-neural-networks</a> - educational from-scratch neural networks with live in-browser training and visualization.</li>
-                <li><a href="/projects/smartpasslib.html">smartpasslib</a> - cryptographic password generation without storage. Python, PyPI; ported to <a href="/projects/smartpasslib-rs.html">Rust</a>, <a href="/projects/smartpasslib-go.html">Go</a>, <a href="/projects/smartpasslib-csharp.html">C#</a>, <a href="/projects/smartpasslib-kotlin.html">Kotlin</a>, <a href="/projects/smartpasslib-js.html">JavaScript</a>.</li>
-                <li><a href="/projects/smart-tsp-solver.html">smart-tsp-solver</a> - heuristic TSP solver, ~25% improvement over baseline; companion <a href="/projects/smart-tsp-benchmark.html">benchmark</a> &amp; <a href="/projects/smart-tsp-oracle.html">exact solver</a>.</li>
-                <li><a href="/projects/smart-tsp-oracle.html">smart-tsp-oracle</a> / <a href="/projects/exact-tsp-solver.html">exact-tsp-solver</a> / <a href="/projects/exact-tsp-solver-rs.html">exact-tsp-solver-rs</a> - exact TSP solvers (Branch &amp; Bound) in Python, Go and Rust.</li>
-                <li><a href="/projects/smart-pch-tsp-rs.html">smart-pch-tsp-rs</a> / <a href="/projects/smart-dynamic-gravity-tsp-rs.html">smart-dynamic-gravity-tsp-rs</a> - high-performance Rust TSP implementations.</li>
-                <li><a href="/projects/smart-2fa-secure.html">smart-2fa-secure</a> - advanced TOTP 2FA system; cross-platform client implementations.</li>
-                <li><a href="/projects/smart-repository-manager-core.html">smart-repository-manager-core</a> / <a href="/projects/forgejo-sync-manager-core.html">forgejo-sync-manager-core</a> - repository management and batch sync cores.</li>
-                <li><a href="/projects/smart-babylon-library.html">smart-babylon-library</a> / <a href="/projects/babylonian-image-library.html">babylonian-image-library</a> - deterministic infinite text and image generators.</li>
-                <li><a href="/projects/smartlegionlab.github.io.html">smartlegionlab.github.io</a> - self-updating technical portfolio, live data from GitHub.</li>
-                <li><a href="/projects/name-gender-nn-rs.html">name-gender-nn-rs</a> / <a href="/projects/name-gender-nn-py.html">name-gender-nn-py</a> - neural networks implemented from scratch (no ML libraries).</li>
-                <li><a href="/projects/commandex.html">commandex</a> / <a href="/projects/commandpack.html">commandpack</a> / <a href="/projects/commandman.html">commandman</a> / <a href="/projects/climan.html">climan</a> / <a href="/projects/smartcliapp.html">smartcliapp</a> - CLI framework family.</li>
-                <li><a href="/projects/smartprinter.html">smartprinter</a> / <a href="/projects/smartpathlibrary.html">smartpathlibrary</a> / <a href="/projects/smartexecutorlib.html">smartexecutorlib</a> / <a href="/projects/smarttextdecorator.html">smarttextdecorator</a> / <a href="/projects/smartrandom.html">smartrandom</a> / <a href="/projects/smartauthen.html">smartauthen</a> - utility library suite.</li>
-                <li><a href="/projects/smart-dynamic-path.html">smart-dynamic-path</a> / <a href="/projects/django-smart-dynamic-path.html">django-smart-dynamic-path</a> - deterministic time-based path generation and Django integration.</li>
-                <li><a href="/projects/blockchain.html">blockchain</a> / <a href="/projects/python-patterns.html">python-patterns</a> - educational implementations: Python blockchain and design-pattern collection.</li>
+                <li><a href="/projects/from-scratch-neural-networks.html">from-scratch-neural-networks</a> <span data-i18n="sel.1">- educational from-scratch neural networks with live in-browser training and visualization.</span></li>
+                <li><a href="/projects/smartpasslib.html">smartpasslib</a> <span data-i18n="sel.2">- cryptographic password generation without storage. Python, PyPI; ported to <a href="/projects/smartpasslib-rs.html">Rust</a>, <a href="/projects/smartpasslib-go.html">Go</a>, <a href="/projects/smartpasslib-csharp.html">C#</a>, <a href="/projects/smartpasslib-kotlin.html">Kotlin</a>, <a href="/projects/smartpasslib-js.html">JavaScript</a>.</span></li>
+                <li><a href="/projects/smart-tsp-solver.html">smart-tsp-solver</a> <span data-i18n="sel.3">- heuristic TSP solver, ~25% improvement over baseline; companion <a href="/projects/smart-tsp-benchmark.html">benchmark</a> &amp; <a href="/projects/smart-tsp-oracle.html">oracle</a>.</span></li>
+                <li><a href="/projects/smart-tsp-oracle.html">smart-tsp-oracle</a> / <a href="/projects/exact-tsp-solver.html">exact-tsp-solver</a> / <a href="/projects/exact-tsp-solver-rs.html">exact-tsp-solver-rs</a> <span data-i18n="sel.4">- exact TSP solvers (Branch &amp; Bound) in Python, Go and Rust.</span></li>
+                <li><a href="/projects/smart-pch-tsp-rs.html">smart-pch-tsp-rs</a> / <a href="/projects/smart-dynamic-gravity-tsp-rs.html">smart-dynamic-gravity-tsp-rs</a> <span data-i18n="sel.5">- high-performance Rust TSP implementations.</span></li>
+                <li><a href="/projects/smart-2fa-secure.html">smart-2fa-secure</a> <span data-i18n="sel.6">- advanced TOTP 2FA system; cross-platform client implementations.</span></li>
+                <li><a href="/projects/smart-repository-manager-core.html">smart-repository-manager-core</a> / <a href="/projects/forgejo-sync-manager-core.html">forgejo-sync-manager-core</a> <span data-i18n="sel.7">- repository management and batch sync cores.</span></li>
+                <li><a href="/projects/smart-babylon-library.html">smart-babylon-library</a> / <a href="/projects/babylonian-image-library.html">babylonian-image-library</a> <span data-i18n="sel.8">- deterministic infinite text and image generators.</span></li>
+                <li><a href="/projects/smartlegionlab.github.io.html">smartlegionlab.github.io</a> <span data-i18n="sel.9">- self-updating technical portfolio, live data from GitHub.</span></li>
+                <li><a href="/projects/name-gender-nn-rs.html">name-gender-nn-rs</a> / <a href="/projects/name-gender-nn-py.html">name-gender-nn-py</a> <span data-i18n="sel.10">- neural networks implemented from scratch (no ML libraries).</span></li>
+                <li><a href="/projects/routerai-xfce-monitor-rs.html">routerai-xfce-monitor-rs</a> <span data-i18n="sel.16">- XFCE panel widget with the daily limit, today's spend and the remaining balance of a RouterAI API key.</span></li>
+                <li><a href="/projects/commandex.html">commandex</a> / <a href="/projects/commandpack.html">commandpack</a> / <a href="/projects/commandman.html">commandman</a> / <a href="/projects/climan.html">climan</a> / <a href="/projects/smartcliapp.html">smartcliapp</a> <span data-i18n="sel.11">- CLI framework family.</span></li>
+                <li><a href="/projects/smartprinter.html">smartprinter</a> / <a href="/projects/smartpathlibrary.html">smartpathlibrary</a> / <a href="/projects/smartexecutorlib.html">smartexecutorlib</a> / <a href="/projects/smarttextdecorator.html">smarttextdecorator</a> / <a href="/projects/smartrandom.html">smartrandom</a> / <a href="/projects/smartauthen.html">smartauthen</a> <span data-i18n="sel.12">- utility library suite.</span></li>
+                <li><a href="/projects/smart-dynamic-path.html">smart-dynamic-path</a> / <a href="/projects/django-smart-dynamic-path.html">django-smart-dynamic-path</a> <span data-i18n="sel.13">- deterministic time-based path generation and Django integration.</span></li>
+                <li><a href="/projects/blockchain.html">blockchain</a> / <a href="/projects/python-patterns.html">python-patterns</a> <span data-i18n="sel.14">- educational implementations: Python blockchain and design-pattern collection.</span></li>
             </ul>
         </div>
     </div>
 
     <div class="uk-card uk-card-default uk-margin-top">
         <div class="uk-card-body">
-            <h2 class="cv-title"><i class="bi bi-list-ul uk-margin-small-right"></i>Extended Project Index <span class="uk-text-muted">93+ projects</span></h2>
-            <p class="uk-text-muted uk-margin-remove" style="font-size: 12.5px;">Complete machine-readable index of all public repositories. Every name links to its project page.</p>
+            <h2 class="cv-title"><i class="bi bi-list-ul uk-margin-small-right"></i><span data-i18n="index.title">Extended Project Index</span> <span class="uk-text-muted" data-i18n="index.count">94+ projects</span></h2>
+            <p class="uk-text-muted uk-margin-remove" style="font-size: 12.5px;" data-i18n="index.intro">Complete machine-readable index of all public repositories. Every name links to its project page.</p>
             <ul class="cv-list uk-column-1-2@l" style="font-size: 11.5px;">
                 <li><a href="/projects/from-scratch-neural-networks.html">from-scratch-neural-networks</a></li>
                 <li><a href="/projects/smart-project-manager.html">smart-project-manager</a></li>
@@ -319,6 +330,7 @@
                 <li><a href="/projects/smart-password-manager-gui-rs.html">smart-password-manager-gui-rs</a></li>
                 <li><a href="/projects/smart-todo-app-tui-rs.html">smart-todo-app-tui-rs</a></li>
                 <li><a href="/projects/smart-pch-tsp-rs.html">smart-pch-tsp-rs</a></li>
+                <li><a href="/projects/routerai-xfce-monitor-rs.html">routerai-xfce-monitor-rs</a></li>
                 <li><a href="/projects/smartlegionlab.github.io.html">smartlegionlab.github.io</a></li>
                 <li><a href="/projects/django-smart-dynamic-path.html">django-smart-dynamic-path</a></li>
                 <li><a href="/projects/smart-dynamic-path.html">smart-dynamic-path</a></li>
@@ -392,8 +404,8 @@
 
     <div class="uk-card uk-card-default uk-margin-top">
         <div class="uk-card-body">
-            <h2 class="cv-title"><i class="bi bi-box-seam uk-margin-small-right"></i>Open Source &amp; Libraries <span class="uk-text-muted">35+ total</span></h2>
-            <p class="uk-text-muted" style="font-size: 13px;">Author of <strong>35+ BSD-3-Clause packages</strong> on <a href="https://pypi.org/user/smartlegionlab">PyPI</a> and <a href="https://crates.io/users/smartlegionlab">crates.io</a> - with real usage in industrial and open-source development.</p>
+            <h2 class="cv-title"><i class="bi bi-box-seam uk-margin-small-right"></i><span data-i18n="oss.title">Open Source &amp; Libraries</span> <span class="uk-text-muted"><span data-i18n="oss.count">35+ total</span></span></h2>
+            <p class="uk-text-muted" style="font-size: 13px;" data-i18n="oss.lead">Author of <strong>35+ BSD-3-Clause packages</strong> on <a href="https://pypi.org/user/smartlegionlab">PyPI</a> and <a href="https://crates.io/users/smartlegionlab">crates.io</a> - with real usage in industrial and open-source development.</p>
             <div>
                 <span class="smart-tag"><a href="/projects/smartpasslib.html">smartpasslib (Py)</a></span>
                 <span class="smart-tag"><a href="/projects/smartpasslib-rs.html">smartpasslib-rs</a></span>
@@ -438,75 +450,77 @@
 
     <div class="uk-card uk-card-default uk-margin-top">
         <div class="uk-card-body">
-            <h2 class="cv-title"><i class="bi bi-stack uk-margin-small-right"></i>Technical Stack</h2>
+            <h2 class="cv-title"><i class="bi bi-stack uk-margin-small-right"></i><span data-i18n="stack.title">Technical Stack</span></h2>
             <ul class="cv-list uk-column-1-2@l">
-                <li><strong>Languages:</strong> Python (primary) · Rust · C# · Go · JavaScript · Kotlin · Bash · LaTeX · HTML/CSS</li>
-                <li><strong>Neural Networks:</strong> from-scratch neural networks · MLP architectures · backpropagation · SGD / Adam · live in-browser training</li>
-                <li><strong>Backend &amp; API:</strong> Django · DRF · FastAPI · Flask · ASP.NET Core · Celery · REST · Async I/O · WebSockets/SSE</li>
-                <li><strong>Frontend:</strong> HTML5 · CSS3 · Bootstrap · JavaScript · HTMX · Alpine.js</li>
-                <li><strong>Desktop / Mobile:</strong> PyQt5/6 · Flet · WinForms · WPF · Tkinter · Pygame · Android SDK (Kotlin) · Jetpack Compose</li>
-                <li><strong>Databases &amp; Caching:</strong> PostgreSQL · Redis · MariaDB · SQLite · Django ORM · SQLAlchemy</li>
-                <li><strong>Data &amp; Imaging:</strong> NumPy · Pillow · Matplotlib · Pandas</li>
-                <li><strong>DevOps &amp; Infra:</strong> Docker · Kubernetes · Linux (Arch) · Nginx · Gunicorn/Uvicorn · GitHub Actions · Terraform · Ansible · systemd</li>
-                <li><strong>Security &amp; Crypto:</strong> Zero-Knowledge · Zero-Storage Cryptography · TOTP/HOTP · 2FA · AES-256-GCM · SHA-256 · CSPRNG · GPG · SSH</li>
-                <li><strong>Algorithms:</strong> Heuristic Optimization · TSP · 2-opt/3-opt · Christofides · Branch &amp; Bound · Dynamic Gravity · Angular-Radial · PCH Improver</li>
-                <li><strong>CLI Frameworks:</strong> Click · argparse · smartcliapp · climan · commandex · commandpack · commandman</li>
-                <li><strong>Bots &amp; Async:</strong> aiogram · python-telegram-bot · asyncio · Celery workers · Telegram/VK automation</li>
-                <li><strong>Packaging:</strong> PyPI · Cargo/Crates.io · NuGet · npm · Maven/Gradle · pyproject.toml</li>
-                <li><strong>QA &amp; Tooling:</strong> pytest · mypy · flake8 · black · ruff · pre-commit · Coverage</li>
-                <li><strong>Academic:</strong> Zenodo · ORCID · DOI Registration · LaTeX/BibTeX · TikZ</li>
-                <li><strong>Information Systems:</strong> CRM · internal platforms · business-process automation</li>
+                <li><span data-i18n="stack.languages"><strong>Languages:</strong> Python (primary) · Rust · C# · Go · JavaScript · Kotlin · Bash · LaTeX · HTML/CSS</span></li>
+                <li><span data-i18n="stack.nn"><strong>Neural Networks:</strong> from-scratch neural networks · MLP architectures · backpropagation · SGD / Adam · live in-browser training</span></li>
+                <li><span data-i18n="stack.backend"><strong>Backend &amp; API:</strong> Django · DRF · FastAPI · Flask · ASP.NET Core · Celery · REST · Async I/O · WebSockets/SSE</span></li>
+                <li><span data-i18n="stack.frontend"><strong>Frontend:</strong> HTML5 · CSS3 · UIkit · JavaScript · HTMX · Alpine.js</span></li>
+                <li><span data-i18n="stack.desktop"><strong>Desktop / Mobile:</strong> PyQt5/6 · Flet · WinForms · WPF · Tkinter · Pygame · Android SDK (Kotlin) · Jetpack Compose</span></li>
+                <li><span data-i18n="stack.db"><strong>Databases &amp; Caching:</strong> PostgreSQL · Redis · MariaDB · SQLite · Django ORM · SQLAlchemy</span></li>
+                <li><span data-i18n="stack.data"><strong>Data &amp; Imaging:</strong> NumPy · Pillow · Matplotlib · Pandas</span></li>
+                <li><span data-i18n="stack.devops"><strong>DevOps &amp; Infra:</strong> Docker · Kubernetes · Linux (Arch) · Nginx · Gunicorn/Uvicorn · GitHub Actions · Terraform · Ansible · systemd</span></li>
+                <li><span data-i18n="stack.security"><strong>Security &amp; Crypto:</strong> Zero-Knowledge · Zero-Storage Cryptography · TOTP/HOTP · 2FA · AES-256-GCM · SHA-256 · CSPRNG · GPG · SSH</span></li>
+                <li><span data-i18n="stack.algorithms"><strong>Algorithms:</strong> Heuristic Optimization · TSP · 2-opt/3-opt · Christofides · Branch &amp; Bound · Dynamic Gravity · Angular-Radial · PCH Improver</span></li>
+                <li><span data-i18n="stack.cli"><strong>CLI Frameworks:</strong> Click · argparse · smartcliapp · climan · commandex · commandpack · commandman</span></li>
+                <li><span data-i18n="stack.bots"><strong>Bots &amp; Async:</strong> aiogram · python-telegram-bot · asyncio · Celery workers · Telegram/VK automation</span></li>
+                <li><span data-i18n="stack.packaging"><strong>Packaging:</strong> PyPI · Cargo/Crates.io · NuGet · npm · Maven/Gradle · pyproject.toml</span></li>
+                <li><span data-i18n="stack.qa"><strong>QA &amp; Tooling:</strong> pytest · mypy · flake8 · black · ruff · pre-commit · Coverage</span></li>
+                <li><span data-i18n="stack.academic"><strong>Academic:</strong> Zenodo · ORCID · DOI Registration · LaTeX/BibTeX · TikZ</span></li>
+                <li><span data-i18n="stack.infosys"><strong>Information Systems:</strong> CRM · internal platforms · business-process automation</span></li>
             </ul>
-            <p class="uk-text-muted uk-margin-top uk-margin-remove"><i class="bi bi-arrow-right"></i> Native Development Environment: Arch Linux</p>
+            <p class="uk-text-muted uk-margin-top uk-margin-remove"><i class="bi bi-arrow-right"></i> <span data-i18n="stack.env">Native Development Environment: Arch Linux</span></p>
         </div>
     </div>
 
     <div class="uk-card uk-card-default uk-margin-top">
         <div class="uk-card-body">
-            <h2 class="cv-title"><i class="bi bi-bullseye uk-margin-small-right"></i>Core Competencies</h2>
+            <h2 class="cv-title"><i class="bi bi-bullseye uk-margin-small-right"></i><span data-i18n="comp.title">Core Competencies</span></h2>
             <div>
-                <span class="smart-tag">Systems Architecture</span>
-                <span class="smart-tag">Paradigm Creation (R&amp;D)</span>
-                <span class="smart-tag">Neural Networks / ML From Scratch</span>
-                <span class="smart-tag">Cryptography</span>
-                <span class="smart-tag">Zero-Storage Architecture</span>
-                <span class="smart-tag">NP-Hard Optimization</span>
-                <span class="smart-tag">Multi-Language Development</span>
-                <span class="smart-tag">Full-Stack</span>
-                <span class="smart-tag">Cross-Platform Porting</span>
-                <span class="smart-tag">Deterministic Systems</span>
-                <span class="smart-tag">Information Security</span>
-                <span class="smart-tag">Ecosystem Engineering</span>
-                <span class="smart-tag">Academic Publishing</span>
-                <span class="smart-tag">R&amp;D Leadership</span>
-                <span class="smart-tag">High-Load &amp; Performance</span>
-                <span class="smart-tag">DevOps &amp; Infrastructure</span>
-                <span class="smart-tag">Repository Management (Git/Forgejo)</span>
-                <span class="smart-tag">Information Systems / CRM</span>
+                <span class="smart-tag" data-i18n="comp.1">Systems Architecture</span>
+                <span class="smart-tag" data-i18n="comp.2">Paradigm Creation (R&amp;D)</span>
+                <span class="smart-tag" data-i18n="comp.3">Neural Networks / ML From Scratch</span>
+                <span class="smart-tag" data-i18n="comp.4">Cryptography</span>
+                <span class="smart-tag" data-i18n="comp.5">Zero-Storage Architecture</span>
+                <span class="smart-tag" data-i18n="comp.6">NP-Hard Optimization</span>
+                <span class="smart-tag" data-i18n="comp.7">Multi-Language Development</span>
+                <span class="smart-tag" data-i18n="comp.8">Full-Stack</span>
+                <span class="smart-tag" data-i18n="comp.9">Cross-Platform Porting</span>
+                <span class="smart-tag" data-i18n="comp.10">Deterministic Systems</span>
+                <span class="smart-tag" data-i18n="comp.11">Information Security</span>
+                <span class="smart-tag" data-i18n="comp.12">Ecosystem Engineering</span>
+                <span class="smart-tag" data-i18n="comp.13">Academic Publishing</span>
+                <span class="smart-tag" data-i18n="comp.14">R&amp;D Leadership</span>
+                <span class="smart-tag" data-i18n="comp.15">High-Load &amp; Performance</span>
+                <span class="smart-tag" data-i18n="comp.16">DevOps &amp; Infrastructure</span>
+                <span class="smart-tag" data-i18n="comp.17">Repository Management (Git/Forgejo)</span>
+                <span class="smart-tag" data-i18n="comp.18">Information Systems / CRM</span>
             </div>
         </div>
     </div>
 
     <div class="uk-card uk-card-default uk-margin-top">
         <div class="uk-card-body">
-            <h2 class="cv-title"><i class="bi bi-journal-text uk-margin-small-right"></i>Publications (Zenodo)</h2>
+            <h2 class="cv-title"><i class="bi bi-journal-text uk-margin-small-right"></i><span data-i18n="pub.title">Publications (Zenodo)</span></h2>
             <ul class="cv-list">
-                <li>Suvorov, A. <em>Local Data Regeneration Paradigm.</em> Zenodo. <span class="doi">doi:10.5281/zenodo.17264327</span></li>
-                <li>Suvorov, A. <em>Pointer-Based Security Paradigm.</em> Zenodo. <span class="doi">doi:10.5281/zenodo.17204738</span></li>
-                <li>Suvorov, A. <em>Position-Candidate-Hypothesis (PCH) Paradigm.</em> Zenodo. <span class="doi">doi:10.5281/zenodo.17614888</span></li>
-                <li>Suvorov, A. <em>Deterministic Game Engine - Tech Report.</em> Zenodo. <span class="doi">doi:10.5281/zenodo.17383447</span></li>
+                <li><span data-i18n="pub.1">Suvorov, A. <em>Local Data Regeneration Paradigm.</em> Zenodo.</span> <span class="doi">doi:10.5281/zenodo.17264327</span></li>
+                <li><span data-i18n="pub.2">Suvorov, A. <em>Pointer-Based Security Paradigm.</em> Zenodo.</span> <span class="doi">doi:10.5281/zenodo.17204738</span></li>
+                <li><span data-i18n="pub.3">Suvorov, A. <em>Position-Candidate-Hypothesis (PCH) Paradigm.</em> Zenodo.</span> <span class="doi">doi:10.5281/zenodo.17614888</span></li>
+                <li><span data-i18n="pub.4">Suvorov, A. <em>Deterministic Game Engine - Tech Report.</em> Zenodo.</span> <span class="doi">doi:10.5281/zenodo.17383447</span></li>
             </ul>
         </div>
     </div>
 
     <div class="uk-card uk-card-default uk-margin-top uk-margin-bottom">
         <div class="uk-card-body">
-            <h2 class="cv-title"><i class="bi bi-arrow-repeat uk-margin-small-right"></i>Availability</h2>
-            <p class="uk-margin-remove" style="font-size: 13px;">Open for: architecture consulting · research collaborations · full-cycle software development · neural networks &amp; ML prototyping · DevOps &amp; infrastructure · multi-language cores and ecosystems.<br><strong>Location:</strong> Remote / Worldwide.</p>
+            <h2 class="cv-title"><i class="bi bi-arrow-repeat uk-margin-small-right"></i><span data-i18n="avail.title">Availability</span></h2>
+            <p class="uk-margin-remove" style="font-size: 13px;" data-i18n="avail.body">Open for: architecture consulting · research collaborations · full-cycle software development · neural networks &amp; ML prototyping · DevOps &amp; infrastructure · multi-language cores and ecosystems.<br><strong>Location:</strong> Remote / Worldwide.</p>
         </div>
     </div>
 
 </main>
+
+<script src="/js/resume-i18n.js"></script>
 
 </body>
 </html>
