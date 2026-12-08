@@ -10,47 +10,47 @@
             ru: 'Александр Суворов ст. - Главный системный архитектор и full-stack разработчик · DevOps · Резюме / CV'
         },
         'doc.description': {
-            en: 'Resume of Alexander Suvorov Sr. - Chief Systems Architect, Full-Stack Developer, DevOps, Computer Science Researcher, Paradigm Creator, Neural Networks Engineer, Founder of Smart Legion Lab. 8+ ecosystems, 94+ projects, 50+ applications, 35+ libraries, 15+ years, 4+ paradigms with registered DOIs.',
-            ru: 'Резюме Александра Суворова ст.: главный системный архитектор, full-stack разработчик, DevOps, исследователь, автор парадигм, инженер нейросетей, основатель Smart Legion Lab. 8+ экосистем, 94+ проекта, 50+ приложений, 35+ библиотек, 15+ лет опыта, 4+ парадигмы с зарегистрированными DOI.'
+            en: 'Resume of Alexander Suvorov Sr. - systems architect, full-stack developer and independent researcher. 94 public repositories in 7 languages, 27 PyPI packages, 8 ecosystems, 4 publications with DOIs, 15+ years in software.',
+            ru: 'Резюме Александра Суворова ст.: системный архитектор, full-stack разработчик и независимый исследователь. 94 публичных репозитория на 7 языках, 27 пакетов на PyPI, 8 экосистем, 4 публикации с DOI, 15+ лет в разработке.'
         },
         'doc.ogTitle': {
             en: 'Alexander Suvorov Sr. - Chief Systems Architect &amp; Full-Stack Developer · DevOps',
             ru: 'Александр Суворов ст. - Главный системный архитектор и full-stack разработчик · DevOps'
         },
         'doc.ogDescription': {
-            en: 'Systems Architect, Full-Stack Developer, DevOps, Researcher, Paradigm Creator, Neural Networks Engineer, Founder of Smart Legion Lab. 8+ ecosystems, 94+ projects, 50+ applications, 4+ paradigms with DOI.',
-            ru: 'Системный архитектор, full-stack разработчик, DevOps, исследователь, автор парадигм, инженер нейросетей, основатель Smart Legion Lab. 8+ экосистем, 94+ проекта, 50+ приложений, 4+ парадигмы с DOI.'
+            en: 'Systems architect, full-stack developer and independent researcher. 94 public repositories in 7 languages, 27 PyPI packages, 8 ecosystems, 4 publications with DOI.',
+            ru: 'Системный архитектор, full-stack разработчик и независимый исследователь. 94 публичных репозитория на 7 языках, 27 пакетов на PyPI, 8 экосистем, 4 публикации с DOI.'
         },
         'doc.twitterDescription': {
-            en: 'Founder of Smart Legion Lab. Systems Architect, DevOps, researcher and neural networks from scratch. 8+ ecosystems, 94+ projects, 50+ applications, 4+ paradigms with DOI.',
-            ru: 'Основатель Smart Legion Lab. Системный архитектор, DevOps, исследователь и нейросети с нуля. 8+ экосистем, 94+ проекта, 50+ приложений, 4+ парадигмы с DOI.'
+            en: 'Independent systems architect and full-stack developer. 94 repositories, 27 PyPI packages, 8 ecosystems, 4 publications with DOI.',
+            ru: 'Независимый системный архитектор и full-stack разработчик. 94 репозитория, 27 пакетов на PyPI, 8 экосистем, 4 публикации с DOI.'
         },
 
         'fab.back': { en: 'Back', ru: 'Назад' },
         'fab.print': { en: 'Save as PDF', ru: 'Сохранить в PDF' },
 
         'hero.role': {
-            en: 'Chief Systems Architect · Full-Stack Developer · DevOps · Computer Science Researcher · Paradigm Creator · Neural Networks Engineer · Founder, Smart Legion Lab',
-            ru: 'Главный системный архитектор · Full-stack разработчик · DevOps · Исследователь в области информатики · Автор парадигм · Инженер нейросетей · Основатель Smart Legion Lab'
+            en: 'Systems architect · Full-stack developer · Independent researcher · Founder, Smart Legion Lab',
+            ru: 'Системный архитектор · Full-stack разработчик · Независимый исследователь · Основатель Smart Legion Lab'
         },
 
         'about.title': { en: 'About Me', ru: 'Обо мне' },
         'about.p1': {
-            en: 'Systems architect, independent researcher and <strong>neural-network engineer</strong>. I design and build multi-layer, cross-platform software ecosystems - from foundational paradigms with registered DOIs to fully working systems - and I develop <strong>machine learning</strong> from scratch: neural networks with live training and interactive implementations. As a <strong>DevOps</strong> engineer I run containerized deployment, CI/CD and server administration. Founder of <strong>Smart Legion Lab</strong>, where I own the full cycle: research, systems architecture, ecosystem design, development and publication.',
-            ru: 'Системный архитектор, независимый исследователь и <strong>инженер нейросетей</strong>. Проектирую и строю многослойные кросс-платформенные программные экосистемы: от основополагающих парадигм с зарегистрированными DOI до полностью работающих систем. Разрабатываю <strong>машинное обучение</strong> с нуля: нейросети с обучением в реальном времени и интерактивными реализациями. Как <strong>DevOps</strong>-инженер отвечаю за контейнерное развёртывание, CI/CD и администрирование серверов. Основатель <strong>Smart Legion Lab</strong>, где веду полный цикл: исследование, системная архитектура, проектирование экосистем, разработка и публикация.'
+            en: 'Systems architect and full-stack developer, working alone across the whole delivery chain. I publish research with registered DOIs, then implement it as cross-language cores and libraries, and ship the clients that use them: CLI, TUI, desktop, web, Android and bots. Founder of <strong>Smart Legion Lab</strong>.',
+            ru: 'Системный архитектор и full-stack разработчик, работающий один на всём цикле поставки. Публикую исследования с зарегистрированными DOI, реализую их в кросс-языковых ядрах и библиотеках и довожу до клиентских приложений: CLI, TUI, десктоп, веб, Android и боты. Основатель <strong>Smart Legion Lab</strong>.'
         },
         'about.p2': {
-            en: 'Primary language: <strong>Python</strong>; also design and write in <strong>Rust, C#, Go, JavaScript, Kotlin</strong>, keeping one system logic consistent across the whole stack. Libraries are published on PyPI and crates.io under BSD-3-Clause; papers are published in open access on Zenodo with registered DOIs. I also build information systems - CRM, internal platforms and business-process automation. Open for architecture consulting, research collaborations, full-cycle development, DevOps and ML/neural prototyping.',
-            ru: 'Основной язык: <strong>Python</strong>. Также проектирую и пишу на <strong>Rust, C#, Go, JavaScript, Kotlin</strong>, сохраняя единую логику системы на всём стеке. Библиотеки публикуются в PyPI и crates.io под лицензией BSD-3-Clause, статьи выходят в открытом доступе на Zenodo с зарегистрированными DOI. Отдельно делаю информационные системы: CRM, внутренние платформы и автоматизацию бизнес-процессов. Открыт для консультаций по архитектуре, исследовательских коллабораций, разработки полного цикла, DevOps и прототипирования ML и нейросетей.'
+            en: 'Primary language: <strong>Python</strong> (49 repositories); the rest is <strong>Rust</strong>, <strong>JavaScript</strong>, <strong>C#</strong>, <strong>Kotlin</strong>, <strong>Go</strong>, Bash and LaTeX. 27 packages are published on PyPI under BSD-3-Clause. Every cross-language port is held to the same behaviour and test vectors as the reference implementation.',
+            ru: 'Основной язык: <strong>Python</strong> (49 репозиториев), остальное — <strong>Rust</strong>, <strong>JavaScript</strong>, <strong>C#</strong>, <strong>Kotlin</strong>, <strong>Go</strong>, Bash и LaTeX. 27 пакетов опубликованы на PyPI под BSD-3-Clause. Каждый кросс-языковой порт проверяется на то же поведение и те же тест-векторы, что и эталонная реализация.'
         },
 
         'stats.title': { en: 'By the Numbers', ru: 'В цифрах' },
-        'stats.projects': { en: 'Projects', ru: 'Проекты' },
+        'stats.projects': { en: 'Repositories', ru: 'Репозитории' },
         'stats.ecosystems': { en: 'Ecosystems', ru: 'Экосистемы' },
         'stats.applications': { en: 'Applications', ru: 'Приложения' },
         'stats.interactive': { en: 'Interactive', ru: 'Интерактив' },
         'stats.libraries': { en: 'Libraries', ru: 'Библиотеки' },
-        'stats.years': { en: 'Years', ru: 'Лет опыта' },
+        'stats.years': { en: 'Years in software', ru: 'Лет в разработке' },
 
         'research.title': { en: "Research &amp; Author's Paradigms", ru: 'Исследования и авторские парадигмы' },
         'research.count': { en: '4 with DOI', ru: '4 с DOI' },
@@ -85,8 +85,10 @@
         'eco.8.title': { en: 'Research Ecosystem', ru: 'Экосистема исследований' },
         'eco.8.desc': { en: '4 paradigms with DOI and working reference implementations.', ru: '4 парадигмы с DOI и рабочими референсными реализациями.' },
 
+
+
         'apps.title': { en: 'Applications', ru: 'Приложения' },
-        'apps.count': { en: '50+ total', ru: 'всего 50+' },
+        'apps.count': { en: '57 total', ru: 'всего 57' },
         'apps.1': { en: '- a collection of interactive from-scratch neural networks covering classification, recognition, sequence decoding and generative tasks, with live training and visualization.', ru: '— набор интерактивных нейросетей с нуля: классификация, распознавание, декодирование последовательностей и генеративные задачи, с обучением в реальном времени и визуализацией.' },
         'apps.2': { en: '- CLI, TUI, GUI (Rust); <a href="/projects/smart-password-manager-desktop.html">Desktop (PyQt5)</a>; <a href="/projects/smart-password-manager-android.html">Android (Kotlin)</a>; <a href="/projects/smart-password-manager-web.html">Web</a>; <a href="/projects/smart-password-manager-csharp-desktop.html">C# Desktop</a>; <a href="/projects/smart-password-manager-csharp-cli.html">C# CLI</a>. Deterministic generation, zero storage.', ru: '— CLI, TUI, GUI (Rust); <a href="/projects/smart-password-manager-desktop.html">десктоп (PyQt5)</a>; <a href="/projects/smart-password-manager-android.html">Android (Kotlin)</a>; <a href="/projects/smart-password-manager-web.html">веб</a>; <a href="/projects/smart-password-manager-csharp-desktop.html">десктоп на C#</a>; <a href="/projects/smart-password-manager-csharp-cli.html">CLI на C#</a>. Детерминированная генерация без хранения.' },
         'apps.3': { en: '- C# CLI, Python console (<a href="/projects/clipassgen.html">CliPassGen</a>).', ru: '— CLI на C#, консоль на Python (<a href="/projects/clipassgen.html">CliPassGen</a>).' },
@@ -101,8 +103,8 @@
         'apps.12': { en: '- automation and DevOps utilities.', ru: '— утилиты автоматизации и DevOps.' },
         'apps.13': { en: '- console smart password manager and generator (Python).', ru: '— консольные менеджер и генератор умных паролей (Python).' },
 
-        'sel.title': { en: 'Selected Projects', ru: 'Избранные проекты' },
-        'sel.count': { en: '94+ total', ru: 'всего 94+' },
+        'sel.title': { en: 'Signature Projects', ru: 'Показательные проекты' },
+        'sel.count': { en: '94 total', ru: 'всего 94' },
         'sel.1': { en: '- educational from-scratch neural networks with live in-browser training and visualization.', ru: '— учебные нейросети с нуля с обучением в браузере в реальном времени и визуализацией.' },
         'sel.2': { en: '- cryptographic password generation without storage. Python, PyPI; ported to <a href="/projects/smartpasslib-rs.html">Rust</a>, <a href="/projects/smartpasslib-go.html">Go</a>, <a href="/projects/smartpasslib-csharp.html">C#</a>, <a href="/projects/smartpasslib-kotlin.html">Kotlin</a>, <a href="/projects/smartpasslib-js.html">JavaScript</a>.', ru: '— криптографическая генерация паролей без хранения. Python, PyPI; портирована на <a href="/projects/smartpasslib-rs.html">Rust</a>, <a href="/projects/smartpasslib-go.html">Go</a>, <a href="/projects/smartpasslib-csharp.html">C#</a>, <a href="/projects/smartpasslib-kotlin.html">Kotlin</a>, <a href="/projects/smartpasslib-js.html">JavaScript</a>.' },
         'sel.3': { en: '- heuristic TSP solver, ~25% improvement over baseline; companion <a href="/projects/smart-tsp-benchmark.html">benchmark</a> &amp; <a href="/projects/smart-tsp-oracle.html">oracle</a>.', ru: '— эвристический решатель TSP, примерно на 25% лучше базового уровня; дополняют <a href="/projects/smart-tsp-benchmark.html">бенчмарк</a> и <a href="/projects/smart-tsp-oracle.html">оракул</a>.' },
@@ -119,18 +121,18 @@
         'sel.14': { en: '- educational implementations: Python blockchain and design-pattern collection.', ru: '— учебные реализации: блокчейн на Python и коллекция паттернов проектирования.' },
         'sel.16': { en: "- XFCE panel widget with the daily limit, today's spend and the remaining balance of a RouterAI API key.", ru: '— виджет панели XFCE с дневным лимитом, расходом за сегодня и остатком по ключу API RouterAI.' },
 
-        'index.title': { en: 'Extended Project Index', ru: 'Расширенный индекс проектов' },
-        'index.count': { en: '94+ projects', ru: '94+ проекта' },
+        'index.title': { en: 'Project Index', ru: 'Индекс проектов' },
+        'index.count': { en: '94 projects', ru: '94 проекта' },
         'index.intro': {
-            en: 'Complete machine-readable index of all public repositories. Every name links to its project page.',
-            ru: 'Полный машиночитаемый индекс всех публичных репозиториев. Каждое название ведёт на страницу проекта.'
+            en: 'All 94 public repositories with the primary language of each. Every name links to its project page.',
+            ru: 'Все 94 публичных репозитория с указанием основного языка. Каждое название ведёт на страницу проекта.'
         },
 
         'oss.title': { en: 'Open Source &amp; Libraries', ru: 'Open source и библиотеки' },
-        'oss.count': { en: '35+ total', ru: 'всего 35+' },
+        'oss.count': { en: '35 total', ru: 'всего 35' },
         'oss.lead': {
-            en: 'Author of <strong>35+ BSD-3-Clause packages</strong> on <a href="https://pypi.org/user/smartlegionlab">PyPI</a> and <a href="https://crates.io/users/smartlegionlab">crates.io</a> - with real usage in industrial and open-source development.',
-            ru: 'Автор <strong>более 35 пакетов под BSD-3-Clause</strong> в <a href="https://pypi.org/user/smartlegionlab">PyPI</a> и <a href="https://crates.io/users/smartlegionlab">crates.io</a>, которые используются в промышленной и open-source разработке.'
+            en: 'Author of <strong>35 BSD-3-Clause packages</strong>, 27 of them published on <a href="https://pypi.org/user/smartlegionlab">PyPI</a>, with Rust equivalents on <a href="https://crates.io/users/smartlegionlab">crates.io</a>. Each package ships with documentation, tests and a published version history.',
+            ru: 'Автор <strong>35 пакетов под BSD-3-Clause</strong>, из них 27 опубликованы на <a href="https://pypi.org/user/smartlegionlab">PyPI</a>, а их аналоги на Rust — на <a href="https://crates.io/users/smartlegionlab">crates.io</a>. Каждый пакет выходит с документацией, тестами и историей версий.'
         },
 
         'stack.title': { en: 'Technical Stack', ru: 'Технологический стек' },
