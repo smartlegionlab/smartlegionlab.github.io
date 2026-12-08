@@ -230,8 +230,22 @@ select option { background: var(--secondary); color: var(--text-light); }
 .uk-accordion-title { color: var(--text-light); }
 .uk-accordion-title:hover { color: var(--accent); }
 .uk-accordion-content { color: var(--text-light); }
-.uk-table th { color: var(--text-muted); border-bottom: 1px solid var(--border-soft); }
-.uk-table td { border-bottom: 1px solid var(--border-soft); }
+.uk-table { color: var(--text-light); }
+.uk-table th { color: var(--text-muted); border-bottom: 1px solid var(--border); }
+.uk-table td { color: var(--text-light); border-bottom: 1px solid var(--border-soft); }
+.uk-table tbody tr { background: transparent; }
+.uk-table tfoot td { color: var(--text-muted); }
+.uk-table-striped tbody tr:nth-of-type(odd) {
+    background: rgba(255, 255, 255, 0.03);
+    border-top: 1px solid transparent;
+    border-bottom: 1px solid transparent;
+}
+.uk-table-striped tbody tr:nth-of-type(2n) { background: transparent; }
+.uk-table-divider > :not(:first-child) > :first-child,
+.uk-table-divider > tr:not(:first-child) {
+    border-top: 1px solid var(--border-soft);
+}
+.uk-table-hover tbody tr:hover { background: rgba(13, 110, 253, 0.08); }
 
 /* 5. Fixed top nav */
 .fixed-top-nav {
@@ -599,6 +613,13 @@ select option { background: var(--secondary); color: var(--text-light); }
     box-shadow: 0 0 0 3px var(--accent-soft);
 }
 .smart-search-input.uk-input::placeholder { color: var(--text-muted); opacity: 1; }
+
+#projectsStatusBar {
+    margin-top: 18px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+#projectsStatusBar .smart-cursor { margin-left: 2px; }
 
 /* 15. Catalog cards */
 .smart-tag {
