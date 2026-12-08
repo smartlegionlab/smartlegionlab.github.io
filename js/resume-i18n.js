@@ -1,7 +1,6 @@
 (function () {
     'use strict';
 
-    var STORAGE_KEY = 'sll-resume-lang';
     var DEFAULT_LANG = 'en';
 
     var DICT = {
@@ -227,17 +226,7 @@
             param = new URLSearchParams(window.location.search).get('lang') || '';
         } catch (e) {}
         if (param === 'ru' || param === 'en') return param;
-        try {
-            var saved = window.localStorage.getItem(STORAGE_KEY);
-            if (saved === 'ru' || saved === 'en') return saved;
-        } catch (e) {}
         return DEFAULT_LANG;
-    }
-
-    function saveLang(lang) {
-        try {
-            window.localStorage.setItem(STORAGE_KEY, lang);
-        } catch (e) {}
     }
 
     function pick(entry, lang) {
@@ -288,8 +277,7 @@
             buttons.forEach(function (btn) {
                 btn.addEventListener('click', function () {
                     var lang = btn.getAttribute('data-lang') || DEFAULT_LANG;
-                    saveLang(lang);
-                    apply(lang);
+                        apply(lang);
                 });
             });
         }
