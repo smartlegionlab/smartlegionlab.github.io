@@ -1012,6 +1012,17 @@ const CONFIG = {
             tags: ["blockchain", "flask", "web"],
             viewLink: "/projects/blockchain.html",
             github: "https://github.com/smartlegionlab/blockchain"
+        },
+        {
+            owner: "smartlegionlab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            lang: "Desktop",
+            title: "RouterAI XFCE Monitor",
+            description: "XFCE panel widget that shows the daily limit, today's spend and the remaining balance of a RouterAI API key through xfce4-genmon-plugin. One Rust source file, standard library only, static musl binary, JSON output, failure backoff and a tooltip with the full API response.",
+            tags: ["xfce", "panel-widget", "linux"],
+            viewLink: "/projects/routerai-xfce-monitor-rs.html",
+            github: "https://github.com/smartlegionlab/routerai-xfce-monitor-rs"
         }
     ],
     LIBRARIES: [
@@ -2695,6 +2706,20 @@ const CONFIG = {
             viewLink: "/projects/deterministic-game-engine-report.html",
             github: "https://github.com/smartlegionlab/deterministic-game-engine-report",
             links: [{ label: "DOI", href: "https://doi.org/10.5281/zenodo.17383447" }]
+        },
+        {
+            owner: "smartlegionlab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            lang: "Rust",
+            langColor: "#f1e05a",
+            langDark: true,
+            title: "routerai-xfce-monitor-rs",
+            description: "XFCE panel widget that shows the daily limit, today's spend and the remaining balance of a RouterAI API key through xfce4-genmon-plugin. One Rust source file, standard library only, static musl binary, JSON output, failure backoff and a tooltip with the full API response.",
+            tags: ["xfce", "panel-widget", "linux"],
+            viewLink: "/projects/routerai-xfce-monitor-rs.html",
+            github: "https://github.com/smartlegionlab/routerai-xfce-monitor-rs",
+            links: [{ label: "Crates", href: "https://crates.io/crates/routerai-xfce-monitor" }]
         }
     ],
     PROFILES: [

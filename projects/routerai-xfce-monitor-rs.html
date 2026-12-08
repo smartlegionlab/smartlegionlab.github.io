@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RouterAI XFCE Monitor · Alexander Suvorov Sr.</title>
+    <meta name="description" content="routerai-xfce-monitor-rs - An XFCE panel widget that shows the daily limit, today's spend and the remaining balance of a RouterAI API key through xfce4-genmon-plugin. Single Rust file, no dependencies except curl.">
+    <meta name="author" content="Alexander Suvorov Sr.">
+    <meta name="copyright" content="Smart Legion Lab">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://smartlegionlab.com/projects/routerai-xfce-monitor-rs.html">
+    <link rel="author" href="https://github.com/smartlegionlab">
+    <meta property="og:title" content="RouterAI XFCE Monitor · Alexander Suvorov Sr.">
+    <meta property="og:description" content="An XFCE panel widget that shows the daily limit, today's spend and the remaining balance of a RouterAI API key. Single Rust file, static musl binary, no runtime dependencies except curl.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://smartlegionlab.com/projects/routerai-xfce-monitor-rs.html">
+    <meta property="og:site_name" content="Smart Legion Lab">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="RouterAI XFCE Monitor · Alexander Suvorov Sr.">
+    <meta name="twitter:description" content="An XFCE panel widget that shows the daily limit, today's spend and the remaining balance of a RouterAI API key.">
+    <meta name="theme-color" content="#0d1117">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
+    <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=5">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=5">
+    <link rel="manifest" href="/site.webmanifest?v=5">
+</head>
+<body>
+
+
+<nav class="fixed-top-nav">
+    <div class="nav-container">
+        <div class="nav-left">
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
+            <a href="/" class="nav-logo" aria-label="View Home page">
+                <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
+                <span class="logo-text">Smart Legion Lab</span>
+            </a>
+        </div>
+        <div class="main-links uk-visible@m">
+            <a href="/" class="small text-light" aria-label="View Home">Home</a>
+            <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
+            <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
+            <a href="/ecosystems.html" class="small text-light" aria-label="View Ecosystems">Ecosystems</a>
+            <a href="/applications.html" class="small text-light" aria-label="View Applications">Applications</a>
+            <a href="/interactive.html" class="small text-light" aria-label="View Interactive">Interactive</a>
+            <a href="/libraries.html" class="small text-light" aria-label="View Libraries">Libraries</a>
+            <a href="/articles.html" class="small text-light" aria-label="View Articles">Articles</a>
+            <a href="/about.html" class="small text-light" aria-label="View About">About</a>
+        </div>
+    </div>
+    <div class="nav-progress">
+        <div class="nav-progress-bar"></div>
+        <div class="nav-progress-ball">0%</div>
+    </div>
+</nav>
+
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <nav class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
+    </nav>
+</div>
+
+<div class="scroll-progress"><div class="scroll-progress-bar"></div></div>
+<button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top"><i class="bi bi-chevron-up" aria-hidden="true"></i></button>
+
+
+<main class="container custom-margin-top">
+
+
+        <div class="uk-text-center uk-margin-bottom">
+            <h1 class="text-primary">RouterAI XFCE Monitor</h1>
+            <p class="text-light">An XFCE panel widget that shows the daily limit, today's spend and the remaining balance of a <span class="text-primary">RouterAI</span> API key</p>
+            <p class="text-light">Single Rust file. Standard library only. <span class="text-primary">Static binary, no runtime dependencies except curl.</span></p>
+            <hr>
+            <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+                <a target="_blank" href="https://github.com/smartlegionlab/routerai-xfce-monitor-rs" class="uk-button uk-button-default app-pill">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://crates.io/crates/routerai-xfce-monitor" class="uk-button uk-button-default app-pill">crates.io <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/routerai-xfce-monitor-rs/releases/latest" class="uk-button uk-button-default app-pill">Latest release <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/routerai-xfce-monitor-rs/blob/master/LICENSE" class="uk-button uk-button-default app-pill">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://routerai.ru" class="uk-button uk-button-default app-pill">RouterAI <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+            </div>
+        </div>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light">
+                    <strong>routerai-xfce-monitor-rs</strong> is an XFCE panel widget for monitoring the balance of a <a href="https://routerai.ru" class="text-primary" target="_blank">RouterAI</a> API key. It renders the daily limit, today's spend and the remaining amount directly in the panel through the standard <code>xfce4-genmon-plugin</code>, and shows the full API response in the tooltip on hover.
+                </p>
+                <p class="text-light">
+                    The program is a single Rust source file with no dependencies outside the standard library and <code>curl</code>. The key is passed to <code>curl</code> on stdin, so it never appears in the process list, and it is stored in a <code>600</code> file.
+                </p>
+                <p class="text-light">
+                    <strong>Non-intrusive by design:</strong> the widget reads a metadata endpoint that invokes no models, consumes no credits and works on a 60 second refresh period.
+                </p>
+            </div>
+        </div>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Panel output</strong></p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+RouterAI: 100₽ - 4.02₽ = 95.98₽</pre>
+                <ul class="uk-list text-light small">
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i><code>100₽</code> is the daily key limit</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i><code>4.02₽</code> is the spend for the current UTC day, computed as <code>limit - limit_remaining</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i><code>95.98₽</code> is the limit left for today</li>
+                </ul>
+                <p class="text-light small">The <code>RouterAI:</code> prefix comes from the widget label in the panel properties, the numbers are printed by the command. With <code>--bar</code> the text becomes a block bar plus the remaining amount.</p>
+                <p class="text-light small">Errors replace the numbers with a short label: <code>no key</code>, <code>auth</code>, <code>net</code>, <code>rate</code>, <code>api</code>. Clicking the widget pauses monitoring and clicking again resumes it.</p>
+            </div>
+        </div>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Tooltip</strong></p>
+                <p class="text-light small">Hovering the widget shows every field the endpoint returns. The <code>hash</code> field is skipped because it is derived from the key.</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+RouterAI
+Key: main
+Limit: 100.00 ₽ (reset: daily)
+Spent today: 4.02 ₽
+Remaining today: 95.98 ₽ (96%)
+Usage total: 26.15 ₽
+Usage this month: 26.15 ₽
+Key created: 2026-12-07 01:43 UTC
+Updated: 2026-12-08 02:20 UTC
+click to pause</pre>
+                <p class="text-light small uk-margin-top"><code>usage</code> is the cumulative usage reported by the API, <code>usage_monthly</code> the usage for the current month. The endpoint has no separate wallet balance field; the remaining daily limit is the value shown in the panel. <code>Status: disabled</code> appears in the tooltip when the API reports the key as disabled.</p>
+            </div>
+        </div>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Core Principles</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Single File</strong> - one Rust source file, no dependencies outside the standard library and curl</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Key Never in argv</strong> - the key is passed to curl on stdin, so it never appears in the process list</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Restrictive Permissions</strong> - the key file is written with <code>600</code>, its directory with <code>700</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>No Credits Consumed</strong> - only a metadata endpoint is called, no models are invoked</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Failure Tolerance</strong> - the panel never blanks and never shows a traceback, only a short label</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Idempotent Installer</strong> - a second run updates the existing widget instead of adding another one</li>
+                </ul>
+            </div>
+        </div>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Key Features</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Panel Widget</strong> - daily limit, today's spend and remaining amount through <code>xfce4-genmon-plugin</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Full Tooltip</strong> - key name, limit and reset period, today's spend, remaining amount, total and monthly usage, key creation date</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Click to Pause</strong> - one click pauses monitoring, the next resumes it; requires plugin 4.1 or newer</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Block Bar Mode</strong> - <code>--bar</code> renders a block bar plus the remaining amount</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>JSON Output</strong> - <code>--json</code> for scripts and other widgets</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Terminal Watch Mode</strong> - <code>--watch SEC</code> refreshes the monitor in a terminal</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Keep Last Numbers</strong> - <code>--keep-last</code> shows the last known values while the API is unreachable</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Backoff</strong> - no request is made after a failure until the backoff ends, so the widget does not hammer the API on <code>429</code> or without a network</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Diagnostics</strong> - <code>--diagnose</code> prints the endpoint, the key source, the masked key, the HTTP status and the reply</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Flexible Key Sources</strong> - argument, environment, config file or the legacy key file</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Backups</strong> - panel and widget files are backed up before any change</li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Clean Uninstall</strong> - the widget is detached and the key is kept unless <code>--purge</code> is given</li>
+                </ul>
+            </div>
+        </div>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Requirements</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>Linux with XFCE</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>Rust 1.85 or newer (edition 2024) with <code>cargo</code> or <code>rustc</code>, only for building and <code>cargo install</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i><code>curl</code> at runtime</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i><code>xfce4-genmon-plugin</code> for the panel widget</li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i><code>xfce4-panel</code> and <code>xfconf-query</code> for the automatic panel setup</li>
+                </ul>
+            </div>
+        </div>
+
+
+        <ul class="uk-accordion" uk-accordion>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-terminal uk-margin-small-right text-primary"></i> Command Line</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+routerai-genmon                      # panel line
+routerai-genmon --format genmon      # genmon markup: text, tooltip, click
+routerai-genmon --bar                # block bar plus the remaining amount
+routerai-genmon --json               # machine readable metrics
+routerai-genmon --keep-last          # on an error show the last known numbers
+routerai-genmon --watch 10           # refresh in the terminal every 10s
+routerai-genmon --set-key            # save or replace the key, reads stdin
+routerai-genmon --set-key --key ...  # same, key as an argument
+routerai-genmon --key ...            # key for a single call
+routerai-genmon --toggle             # pause or resume, called by a click
+routerai-genmon --diagnose           # endpoint, key source, HTTP status, reply
+routerai-genmon --version
+routerai-genmon --help</pre>
+                <p class="text-light fw-bold uk-margin-top">JSON output</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+{"paused":false,"limit":100.00,"used":4.02,"remaining":95.98,"total":26.15,"monthly":26.15,"reset":"daily","name":"main","created":"2026-12-07 01:43 UTC","disabled":false,"updated":"2026-12-07T07:49:21Z"}</pre>
+                <p class="text-light small uk-margin-top"><code>used</code> is the spend for the current day. The optional fields <code>total</code>, <code>monthly</code>, <code>reset</code>, <code>name</code>, <code>created</code> and <code>disabled</code> are present only when the response contains them, <code>updated</code> is the time of the last successful call. While paused the cached values are printed without the optional fields.</p>
+                <p class="text-light small">On errors <code>--json</code> prints <code>{"paused":false,"error":"auth","detail":"HTTP 401"}</code> and exits with <code>1</code>. Text and genmon modes always exit with <code>0</code>, so a failure never blanks the panel.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-hourglass-split uk-margin-small-right text-primary"></i> Backoff &amp; Watch Mode</a>
+                <div class="uk-accordion-content">
+                <p class="text-light">After a failed call the widget waits before the next attempt instead of repeating the request on every refresh.</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Error</th><th>Backoff</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>rate</code></td><td>300s</td></tr>
+                            <tr><td><code>auth</code></td><td>300s</td></tr>
+                            <tr><td><code>net</code></td><td>120s</td></tr>
+                            <tr><td><code>api</code></td><td>120s</td></tr>
+                            <tr><td><code>no key</code></td><td>none</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-top">During the backoff the command prints the error label, or the last known numbers with <code>--keep-last</code>, and never touches the network. The tooltip shows the last data time and the remaining wait. Calling with <code>--key</code> bypasses the backoff, <code>--set-key</code> clears it, <code>--diagnose</code> always calls the API.</p>
+                <p class="text-light fw-bold uk-margin-top">JSON while the backoff lasts</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+{"paused":false,"limit":100.00,"used":4.02,"remaining":95.98,"error":"rate","retry":240,"updated":"2026-12-07T07:49:21Z"}</pre>
+                <p class="text-light fw-bold uk-margin-top">Watch mode</p>
+                <p class="text-light small"><code>routerai-genmon --watch SEC</code> repaints the terminal every <code>SEC</code> seconds (default <code>5</code>) with the panel line and the tooltip content. <code>--watch 0</code> is clamped to <code>1</code>, a non-numeric value falls back to the default. Useful for checking a key without touching the panel.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation</a>
+                <div class="uk-accordion-content">
+                <p class="text-light fw-bold">From crates.io</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+cargo install routerai-xfce-monitor
+~/.cargo/bin/routerai-genmon --set-key
+~/.cargo/bin/routerai-genmon --diagnose</pre>
+                <p class="text-light small uk-margin-top">Requires Rust 1.85 or newer. <code>cargo install</code> builds from source and puts the binary in <code>~/.cargo/bin</code>, so that directory has to be in <code>PATH</code>. The crate is published as <code>routerai-xfce-monitor</code>, the binary inside it is <code>routerai-genmon</code>.</p>
+                <p class="text-light fw-bold uk-margin-top">Prebuilt binary (Linux, static musl)</p>
+                <p class="text-light small">Prebuilt binaries are attached to the <a href="https://github.com/smartlegionlab/routerai-xfce-monitor-rs/releases/latest" class="text-primary" target="_blank">latest release</a>. Every <code>v*</code> tag builds a static <code>x86_64-unknown-linux-musl</code> binary, so neither Rust nor a glibc version match is needed.</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+mkdir -p ~/.local/bin
+curl -fsSL -o ~/.local/bin/routerai-genmon \
+  https://github.com/smartlegionlab/routerai-xfce-monitor-rs/releases/latest/download/routerai-genmon
+chmod +x ~/.local/bin/routerai-genmon
+~/.local/bin/routerai-genmon --set-key
+~/.local/bin/routerai-genmon --diagnose</pre>
+                <p class="text-light small uk-margin-top"><code>curl</code> is still required at runtime, the binary uses it for the HTTP request. Checksums are in <code>routerai-genmon-X.Y.Z-linux-x86_64-musl.sha256</code> on the release page.</p>
+                <p class="text-light fw-bold uk-margin-top">Installer from a clone</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+git clone https://github.com/smartlegionlab/routerai-xfce-monitor-rs.git
+cd routerai-xfce-monitor-rs
+./install.sh</pre>
+                <p class="text-light small uk-margin-top">The installer checks <code>curl</code> and the Rust toolchain, builds the binary with <code>cargo build --release</code> (or <code>rustc</code> when Cargo is unavailable), installs it to <code>~/.local/bin/routerai-genmon</code>, asks for the key and saves it with <code>600</code> permissions, verifies the API call, then adds the Generic Monitor widget to the panel and restarts it.</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Option</th><th>Meaning</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>-k, --key KEY</code></td><td>API key, skips the prompt</td></tr>
+                            <tr><td><code>--binary PATH</code></td><td>install an already built binary, no toolchain needed</td></tr>
+                            <tr><td><code>--panel N</code></td><td>panel number to attach the widget to (default <code>1</code>)</td></tr>
+                            <tr><td><code>--period SEC</code></td><td>refresh period in seconds (default <code>60</code>)</td></tr>
+                            <tr><td><code>--no-panel</code></td><td>install the command only, do not touch the panel</td></tr>
+                            <tr><td><code>-h, --help</code></td><td>usage</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light fw-bold uk-margin-top">From source</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+cargo build --release
+install -Dm755 target/release/routerai-genmon ~/.local/bin/routerai-genmon
+~/.local/bin/routerai-genmon --set-key
+~/.local/bin/routerai-genmon --diagnose</pre>
+                <p class="text-light small uk-margin-top">Without Cargo: <code>rustc -O routerai-genmon.rs -o routerai-genmon</code>. Both produce the same program. <code>cargo test</code> runs the unit tests.</p>
+                <p class="text-light fw-bold uk-margin-top">Uninstall</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+curl -fsSL https://raw.githubusercontent.com/smartlegionlab/routerai-xfce-monitor-rs/master/uninstall.sh | bash</pre>
+                <p class="text-light small uk-margin-top">The uninstaller detaches the genmon widget that points to the command, removes the binary and the state directory, and restarts the panel. <code>--panel N</code> selects the panel number, <code>--purge</code> removes the key and <code>~/.config/routerai-monitor</code> as well. By default the key is kept.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-panel-left uk-margin-small-right text-primary"></i> Panel Setup</a>
+                <div class="uk-accordion-content">
+                <p class="text-light fw-bold">Automatic</p>
+                <p class="text-light small">A normal installer run does this. It reuses a Generic Monitor widget that already points to RouterAI, including a leftover <code>genmon-N.rc</code> whose plugin is no longer registered, otherwise it adds a new one. Then it writes the command, the label and the refresh period and restarts the panel.</p>
+                <p class="text-light fw-bold uk-margin-top">Manual</p>
+                <ol class="text-light small">
+                    <li>Right-click the XFCE panel -&gt; <strong>Panel</strong> -&gt; <strong>Add New Items</strong></li>
+                    <li>Search for <strong>Generic Monitor</strong> and click <strong>Add</strong></li>
+                    <li>Right-click the added widget -&gt; <strong>Properties</strong>:
+                        <ul class="text-light small">
+                            <li><strong>Command:</strong> <code>~/.local/bin/routerai-genmon --format genmon</code></li>
+                            <li><strong>Label:</strong> <code>RouterAI:</code></li>
+                            <li><strong>Period (s):</strong> <code>60</code></li>
+                        </ul>
+                    </li>
+                    <li>Click <strong>Close</strong></li>
+                </ol>
+                <p class="text-light small uk-margin-top">Without <code>--format genmon</code> the widget shows the numbers but has no tooltip and no click action.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-folder uk-margin-small-right text-primary"></i> Configuration &amp; Files</a>
+                <div class="uk-accordion-content">
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Path</th><th>Purpose</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>~/.local/bin/routerai-genmon</code></td><td>the command</td></tr>
+                            <tr><td><code>~/.config/routerai-monitor/key</code></td><td>API key, <code>600</code></td></tr>
+                            <tr><td><code>~/.config/routerai-monitor/backup</code></td><td>copies of <code>xfce4-panel.xml</code> and <code>genmon-N.rc</code> made by the scripts</td></tr>
+                            <tr><td><code>~/.cache/routerai-monitor/state</code></td><td>pause flag, last values, backoff state</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-top"><code>XDG_CONFIG_HOME</code> and <code>XDG_CACHE_HOME</code> are respected.</p>
+                <p class="text-light small">The key is resolved in this order: <code>--key</code>, <code>ROUTERAI_API_KEY</code>, <code>~/.config/routerai-monitor/key</code>, <code>api_key</code> from <code>~/.config/routerai-monitor/config.json</code>, <code>~/.config/routerai_key</code>.</p>
+                <p class="text-light fw-bold uk-margin-top">Environment</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>ROUTERAI_API_KEY</code></td><td>key without a config file</td></tr>
+                            <tr><td><code>ROUTERAI_API_URL</code></td><td>override the endpoint, default <code>https://routerai.ru/api/v1/key</code></td></tr>
+                            <tr><td><code>ROUTERAI_TIMEOUT</code></td><td>request timeout in seconds, default <code>5</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-shield-lock uk-margin-small-right text-primary"></i> Key Storage</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small">The key is a plain <code>600</code> file, not encrypted. The widget runs unattended every 60 seconds, so whatever decrypts the key must be available without a prompt.</p>
+                <ul class="text-light small">
+                    <li>A keyring entry unlocked with the login session is readable by any process of the same user, exactly like a <code>600</code> file, and adds a daemon to keep alive</li>
+                    <li>Exporting <code>ROUTERAI_API_KEY</code> instead is equally readable by processes of the same user</li>
+                    <li>The key is passed to <code>curl</code> on stdin, so it never appears in the process list</li>
+                    <li>Do not copy the key file into a repository, a shared folder or a chat</li>
+                    <li>If the key leaked, rotate it in the RouterAI dashboard and run <code>routerai-genmon --set-key</code> again</li>
+                </ul>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-wrench-adjustable uk-margin-small-right text-primary"></i> Troubleshooting</a>
+                <div class="uk-accordion-content">
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Panel text</th><th>Reason</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>no key</code></td><td>no key in the arguments, the environment, the config file or the legacy file</td></tr>
+                            <tr><td><code>auth</code></td><td>the key was rejected, <code>HTTP 401</code> or <code>403</code></td></tr>
+                            <tr><td><code>rate</code></td><td>rate limit hit, <code>HTTP 429</code>, increase the period</td></tr>
+                            <tr><td><code>net</code></td><td>no network, DNS failure, timeout or <code>HTTP 5xx</code></td></tr>
+                            <tr><td><code>api</code></td><td>the response is not the expected JSON</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-top"><code>auth</code> is the answer of the API, not a local problem. Typical reasons are a revoked key, a key copied with missing characters, or a key from another account.</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+routerai-genmon --diagnose</pre>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+routerai-genmon 1.0.2
+endpoint: https://routerai.ru/api/v1/key
+timeout: 5s
+key source: config
+key: sk-1...cdef (35 characters)
+http status: 200
+response: {"data":{"usage":26.15,"limit":100.0,"limit_reset":"daily", ...}}
+result: ok
+limit: 100.00 (reset: daily)
+used today: 4.02
+remaining: 95.98
+usage total: 26.15
+usage monthly: 26.15
+name: main
+created: 2026-12-07 01:43 UTC
+disabled: false</pre>
+                <p class="text-light small uk-margin-top">If the length differs from the key in the RouterAI dashboard, replace the key with <code>routerai-genmon --set-key</code>. If the widget does not appear in the panel, install the plugin and repeat the installer:</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+sudo apt install -y xfce4-genmon-plugin
+cd routerai-xfce-monitor-rs &amp;&amp; ./install.sh</pre>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-hdd-network uk-margin-small-right text-primary"></i> API Usage</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small">The command calls <code>GET https://routerai.ru/api/v1/key</code>. This is a metadata endpoint, it does not invoke any model and consumes no credits. One request per minute stays below the rate limits.</p>
+                <p class="text-light small">A typical response:</p>
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+{"data":{"usage":26.15,"limit":100.0,"limit_reset":"daily","limit_remaining":95.98,"usage_monthly":26.15,"name":"main","hash":"...","disabled":false,"created_at":"2026-12-07T01:43:21.791Z","updated_at":"2026-12-07T01:43:21.791Z"}}</pre>
+                <p class="text-light small uk-margin-top">The widget parses every field except <code>hash</code>. The endpoint has no separate wallet balance field: the remaining daily limit is the value shown in the panel.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-cpu uk-margin-small-right text-primary"></i> Technical Foundation</a>
+                <div class="uk-accordion-content">
+                <ul class="text-light small">
+                    <li><strong>Language:</strong> Rust, edition 2024, minimum version 1.85</li>
+                    <li><strong>Dependencies:</strong> none outside the standard library, <code>curl</code> at runtime</li>
+                    <li><strong>HTTP:</strong> <code>curl</code> with the key streamed through stdin</li>
+                    <li><strong>Parsing:</strong> built-in JSON field extraction, no serde</li>
+                    <li><strong>Output:</strong> genmon XML markup, plain text or JSON</li>
+                    <li><strong>State:</strong> simple <code>key=value</code> file in the XDG cache directory</li>
+                    <li><strong>Time:</strong> UTC formatting without external crates</li>
+                    <li><strong>Build:</strong> static <code>x86_64-unknown-linux-musl</code> release binary</li>
+                    <li><strong>Tests:</strong> <code>cargo test</code> runs the unit tests</li>
+                    <li><strong>CI:</strong> rustfmt, clippy, tests and shellcheck on every push and pull request</li>
+                </ul>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-box-arrow-up-right uk-margin-small-right text-primary"></i> Releases &amp; CI</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small">Two workflows run on every <code>v*</code> tag:</p>
+                <ul class="text-light small">
+                    <li><strong>release</strong> - builds a static <code>x86_64-unknown-linux-musl</code> binary and attaches it to the GitHub release together with a <code>.sha256</code> checksum</li>
+                    <li><strong>publish</strong> - publishes the crate to crates.io on a <code>v*</code> tag</li>
+                </ul>
+                <p class="text-light small">A third workflow, <strong>ci</strong>, runs rustfmt, clippy, tests and shellcheck on every push and pull request.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Project Layout</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+routerai-xfce-monitor-rs/
+├── Cargo.toml                 Package and binary definition, release profile
+├── Cargo.lock
+├── .gitignore
+├── LICENSE                    BSD 3-Clause License
+├── README.md
+├── routerai-genmon.rs         The monitor itself, installed as routerai-genmon
+├── install.sh                 Installer: build, key, verification, panel widget
+├── uninstall.sh               Removes the widget, the command and the state
+└── .github/workflows/
+    ├── ci.yml                 Format, clippy, tests and shellcheck on push
+    ├── release.yml            Static musl binary and GitHub release on a v* tag
+    └── publish.yml            crates.io publication on a v* tag</pre>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-2 uk-margin-small-right text-primary"></i> Ecosystem</a>
+                <div class="uk-accordion-content">
+                <p class="text-light fw-bold">Smart Legion Lab tools</p>
+                <ul class="text-light small">
+                    <li><a href="https://github.com/smartlegionlab/smart-password-manager-tui-rs" class="text-primary" target="_blank">Smart Password Manager TUI</a> - Rust, terminal</li>
+                    <li><a href="https://github.com/smartlegionlab/smart-password-manager-cli-rs" class="text-primary" target="_blank">Smart Password Manager CLI</a> - Rust, command line</li>
+                    <li><a href="https://github.com/smartlegionlab/smart-password-manager-gui-rs" class="text-primary" target="_blank">Smart Password Manager GUI</a> - Rust, desktop</li>
+                    <li><a href="https://github.com/smartlegionlab/smartlegionlab.github.io" class="text-primary" target="_blank">Smart Legion Lab website</a></li>
+                </ul>
+                <p class="text-light fw-bold uk-margin-top">Related</p>
+                <ul class="text-light small">
+                    <li><a href="https://routerai.ru" class="text-primary" target="_blank">RouterAI</a> - the API whose balance this widget monitors</li>
+                    <li><a href="https://www.xfce.org" class="text-primary" target="_blank">XFCE</a> - the desktop environment the widget runs on</li>
+                    <li><a href="https://docs.xfce.org/panel-plugins/xfce4-genmon-plugin/start" class="text-primary" target="_blank">xfce4-genmon-plugin</a> - the panel plugin used for the output</li>
+                </ul>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Disclaimer</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
+                <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
+                <p class="text-light small">The widget displays data returned by the RouterAI API. It does not modify the account, does not consume credits and does not act on your behalf beyond a single read-only request per refresh period.</p>
+                <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/routerai-xfce-monitor-rs/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
+                </div>
+            </li>
+        </ul>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-text-center">
+                    <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
+                    <hr>
+                    <p class="text-light">
+                        <i class="bi bi-person-circle text-primary"></i> Created by
+                        <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+</main>
+
+
+<footer class="content-section">
+    <div class="sidebar-footer">
+        <p>©
+            <span id="currentYear">2026</span>
+            <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">
+                Smart Legion Lab
+            </a> |
+            <a href="https://github.com/smartlegionlab/smartlegionlab.github.io" target="_blank">
+                <span data-smart-version>v7.9.6</span>
+            </a> |
+            <a href="/smartlegionlab-map.html" target="_blank">
+                Site Map
+            </a>
+        </p>
+    </div>
+</footer>
+
+<button id="consoleToggle" class="smart-console-toggle" aria-label="Toggle console">
+    <i class="bi bi-terminal" aria-hidden="true"></i>
+</button>
+
+<div id="devConsole" class="smart-dev-console" style="display: none;">
+    <div style="padding: 8px 12px; background: rgba(13,110,253,0.15); border-bottom: 1px solid #0d6efd;">
+        <span style="color: #7ab3ff; font-size: 12px;">╭─[Smart Legion Lab Console]</span>
+        <button id="consoleClose" aria-label="Close console" style="float: right; background: none; border: none; color: #ff4444; cursor: pointer; font-size: 16px;"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+    <div id="consoleOutput" style="height: 300px; overflow-y: auto; padding: 8px; color: #7ab3ff; font-size: 11px; line-height: 1.4;">
+        <div style="color: #666;">╰─$ Type 'help' for commands</div>
+    </div>
+    <div style="padding: 6px 10px; border-top: 1px solid #0d6efd;">
+        <span style="color: #7ab3ff; font-size: 11px;">$</span>
+        <input type="text" id="consoleInput" placeholder="command" class="smart-console-input">
+    </div>
+</div>
+
+
+<div id="background-trigger" hidden></div>
+
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/stats-manager.js"></script>
+<script src="../js/background-dispatcher.js"></script>
+<script src="../js/scroll-manager.js"></script>
+
+<script src="../js/console.js"></script>
+
+</body>
+</html>
