@@ -3915,5 +3915,5 @@ const CONFIG = {
             }
         }
     },
-    VERSION: "v7.11.1"
+    VERSION: "v7.12.0"
 };
