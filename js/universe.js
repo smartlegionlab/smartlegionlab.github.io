@@ -61,7 +61,8 @@
                     { label: 'smart-text-randomizer', url: 'https://smartlegionlab.com/projects/smart-text-randomizer.html' },
                     { label: 'name-gender-nn-py', url: 'https://smartlegionlab.com/projects/name-gender-nn-py.html' },
                     { label: 'name-gender-nn-rs', url: 'https://smartlegionlab.com/projects/name-gender-nn-rs.html' },
-                    { label: 'routerai-xfce-monitor-rs', url: 'https://smartlegionlab.com/projects/routerai-xfce-monitor-rs.html' }
+                    { label: 'routerai-xfce-monitor-rs', url: 'https://smartlegionlab.com/projects/routerai-xfce-monitor-rs.html' },
+                    { label: 'smart-token-manager', url: 'https://smartlegionlab.com/projects/smart-token-manager.html' }
                 ]
             },
             {

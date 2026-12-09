@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Token Manager · Alexander Suvorov Sr.</title>
+    <meta name="description" content="smart-token-manager - Linux desktop application for storing API tokens and similar secrets without storing the tokens themselves. A record keeps a description, a SHA-256 verification key and coordinates; the token is rebuilt from the secret phrase on demand. Python, PyQt5.">
+    <meta name="author" content="Alexander Suvorov Sr.">
+    <meta name="copyright" content="Smart Legion Lab">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://smartlegionlab.com/projects/smart-token-manager.html">
+    <link rel="author" href="https://github.com/smartlegionlab">
+    <meta property="og:title" content="Smart Token Manager · Alexander Suvorov Sr.">
+    <meta property="og:description" content="Linux desktop application for storing API tokens without storing the tokens themselves. Records keep only the public key and coordinates, the token is restored from the secret phrase on demand.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://smartlegionlab.com/projects/smart-token-manager.html">
+    <meta property="og:site_name" content="Smart Legion Lab">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://raw.githubusercontent.com/smartlegionlab/smart-token-manager/master/data/images/smart-token-manager.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Smart Token Manager">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Smart Token Manager · Alexander Suvorov Sr.">
+    <meta name="twitter:description" content="Linux desktop application for storing API tokens without storing the tokens themselves. The token is rebuilt from the secret phrase on demand.">
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/smartlegionlab/smart-token-manager/master/data/images/smart-token-manager.png">
+    <meta name="theme-color" content="#0d1117">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
+    <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=5">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=5">
+    <link rel="manifest" href="/site.webmanifest?v=5">
+</head>
+<body>
+
+
+<nav class="fixed-top-nav">
+    <div class="nav-container">
+        <div class="nav-left">
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
+            <a href="/" class="nav-logo" aria-label="View Home page">
+                <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
+                <span class="logo-text">Smart Legion Lab</span>
+            </a>
+        </div>
+        <div class="main-links uk-visible@m">
+            <a href="/" class="small text-light" aria-label="View Home">Home</a>
+            <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
+            <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
+            <a href="/ecosystems.html" class="small text-light" aria-label="View Ecosystems">Ecosystems</a>
+            <a href="/applications.html" class="small text-light" aria-label="View Applications">Applications</a>
+            <a href="/interactive.html" class="small text-light" aria-label="View Interactive">Interactive</a>
+            <a href="/libraries.html" class="small text-light" aria-label="View Libraries">Libraries</a>
+            <a href="/articles.html" class="small text-light" aria-label="View Articles">Articles</a>
+            <a href="/about.html" class="small text-light" aria-label="View About">About</a>
+        </div>
+    </div>
+    <div class="nav-progress">
+        <div class="nav-progress-bar"></div>
+        <div class="nav-progress-ball">0%</div>
+    </div>
+</nav>
+
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <nav class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
+    </nav>
+</div>
+
+<div class="scroll-progress"><div class="scroll-progress-bar"></div></div>
+<button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top"><i class="bi bi-chevron-up" aria-hidden="true"></i></button>
+
+
+<main class="container custom-margin-top">
+
+
+        <div class="uk-text-center uk-margin-bottom">
+            <h1 class="text-primary">Smart Token Manager</h1>
+            <p class="text-light">Linux desktop application for storing API tokens and similar secrets <span class="text-primary">without storing the tokens themselves</span></p>
+            <p class="text-light">A record keeps a description, a public verification key and a list of coordinates. <span class="text-primary">The token is rebuilt from the secret phrase when it is needed.</span></p>
+            <hr>
+            <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-token-manager" class="uk-button uk-button-default app-pill">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-token-manager/releases/latest" class="uk-button uk-button-default app-pill">Latest release <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-token-manager/blob/master/LICENSE" class="uk-button uk-button-default app-pill">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-token-manager/blob/master/DISCLAIMER.md" class="uk-button uk-button-default app-pill">Disclaimer <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a href="/research/pointer-based-security-paradigm.html" class="uk-button uk-button-default app-pill">Pointer-Based Security</a>
+            </div>
+        </div>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light">
+                    <strong>Smart Token Manager</strong> is a desktop application for API tokens and similar secrets. A record keeps the description, a public verification key and a list of coordinates. The token itself is not stored: it is rebuilt from the secret phrase on demand, verified against the stored key and decoded from the coordinates.
+                </p>
+                <p class="text-light">
+                    The storage file, the export file and the QR payload contain no token, no secret phrase and no private key. They contain the public key, the coordinates and the description.
+                </p>
+                <p class="text-light">
+                    <strong>Registration is verified:</strong> record creation always ends with a full restoration check. The record is stored only if the restored token is equal to the original, so a stored record is always restorable.
+                </p>
+            </div>
+        </div>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-grid-small uk-flex-center" uk-grid>
+                    <div class="uk-width-1-1 uk-text-center">
+                        <a href="https://raw.githubusercontent.com/smartlegionlab/smart-token-manager/master/data/images/smart-token-manager.png" target="_blank">
+                            <img src="https://raw.githubusercontent.com/smartlegionlab/smart-token-manager/master/data/images/smart-token-manager.png" class="uk-width-1-1 uk-margin-auto" alt="Smart Token Manager" referrerpolicy="no-referrer">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Storage model</strong></p>
+                <p class="text-light small">A record contains only metadata.</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Field</th><th>Content</th></tr></thead>
+                        <tbody>
+                            <tr><td>Description</td><td>human readable name, up to 255 characters</td></tr>
+                            <tr><td>Public key</td><td>SHA-256 derived verification key of the secret phrase</td></tr>
+                            <tr><td>Coordinates</td><td>one counter value per token character, base36, <code>:</code> separated</td></tr>
+                            <tr><td>Algorithm</td><td>fingerprint of the encoding algorithm the record was made with</td></tr>
+                            <tr><td>Created at</td><td>creation timestamp</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-top">The token length is not a separate field. It is the number of coordinates and is derived from them on every load.</p>
+                <p class="text-light small"><strong>Not stored:</strong> the token, the secret phrase, the private key.</p>
+                <p class="text-light small">Records are immutable except the description. Supported operations: create, restore, edit the description, delete. A record with the same public key and the same coordinates cannot be added twice; the storage layer rejects the duplicate, and import skips it. Metadata transfer is done with export/import, with the QR payload or by copying the storage file.</p>
+            </div>
+        </div>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Core Principles</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Zero Storage</strong> - the token, the secret phrase and the private key exist only in memory</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Verified Before Use</strong> - the public key is derived and compared with constant time comparison before any restoration</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Platform Independent</strong> - SHA-256, UTF-8, the character set and the mapping table are fixed constants</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Immutable Coordinates</strong> - only the description can change; coordinates, public key and creation time are kept</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Algorithm Fingerprint</strong> - restoration refuses records made by a different encoder instead of returning a wrong token</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Basic Access Rules</strong> - the storage file is written with mode <code>0600</code>, writes are atomic</li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>No Recovery Mechanism</strong> - no recovery code, no reset, no master password escrow</li>
+                </ul>
+            </div>
+        </div>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Key Features</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Add</strong> - description, token and secret phrase; the record is stored only after a successful restoration check</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Get</strong> - select a row, enter the secret phrase, the token is rebuilt and can be copied</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Edit</strong> - change the description only; the token is restored exactly as before</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Delete</strong> - remove the record; the token stays restorable while the secret phrase and the record data are available</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Export and Import</strong> - move records between devices as JSON</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>QR Payload</strong> - a single record as a compact payload, with <code>Copy Payload</code> and <code>File -&gt; Import payload</code> for long records</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Duplicate Rejection</strong> - identical public key and identical coordinates are rejected by storage and skipped on import</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Headless Core</strong> - the encoding core has no GUI dependencies and is callable from scripts</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Menu Integration</strong> - optional <code>install.sh</code> and <code>uninstall.sh</code> for a desktop entry; records are never touched</li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Isolated Tests</strong> - the suite replaces the storage path per test and never reads or writes the real configuration directory</li>
+                </ul>
+            </div>
+        </div>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Limits</strong></p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
+                        <tbody>
+                            <tr><td>Secret phrase</td><td>minimum 12 characters, no upper limit, case sensitive</td></tr>
+                            <tr><td>Token</td><td>1 to 1024 characters, printable ASCII, space allowed</td></tr>
+                            <tr><td>Description</td><td>1 to 255 characters</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-top">Tokens longer than 1024 characters are not supported. The limit is defined by <code>TokenAlphabet.MAX_TOKEN_LENGTH</code> and applies to the application as a whole.</p>
+            </div>
+        </div>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Requirements</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>Python 3.8 or newer</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>PyQt5 and <code>qrcode</code> for the desktop interface</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>X11 or Wayland session for the desktop interface</li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>Linux only: the storage path and the menu integration follow Linux conventions</li>
+                </ul>
+            </div>
+        </div>
+
+
+        <ul class="uk-accordion" uk-accordion>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-cpu uk-margin-small-right text-primary"></i> How It Works</a>
+                <div class="uk-accordion-content">
+                <p class="text-light fw-bold">Character set</p>
+                <p class="text-light small">95 printable ASCII characters (<code>0x20</code> to <code>0x7E</code>), including the space character.</p>
+                <p class="text-light fw-bold uk-margin-top">Encoding</p>
+                <ol class="text-light small">
+                    <li>The secret phrase is expanded into a private key and a public key with SHA-256 chaining. Private key iterations: 15 to 30, public key iterations: 45 to 60, dynamic per secret.</li>
+                    <li>For token position <code>i</code> the application computes <code>seed = SHA-256(private_key : i)</code> and unfolds it into an infinite deterministic character stream: <code>SHA-256(seed : 0)</code>, <code>SHA-256(seed : 1)</code>, and so on. Bytes below 190 are mapped to the character set through a fixed uniform table (each of the 95 characters appears exactly twice) and the other bytes are skipped. This keeps the output uniform and identical on every platform.</li>
+                    <li>The position is matched against that stream: repeated symbols are skipped, the first occurrences of the remaining symbols are counted. The counter value at which the needed token character appears is the coordinate of the position. Every position starts its own stream, so positions are independent.</li>
+                    <li>Example: token <code>token_1234</code> gives 10 coordinates such as <code>2i:15:2m:1z:p:1k:5:26:2j:13</code>.</li>
+                </ol>
+                <p class="text-light fw-bold uk-margin-top">Decoding</p>
+                <ol class="text-light small">
+                    <li>The public key is derived again from the entered secret phrase and compared with the stored one.</li>
+                    <li>If the keys match, the private key rebuilds the stream of each position.</li>
+                    <li>The coordinate of the position counts the stream forward to the same occurrence and reveals the character.</li>
+                </ol>
+                <p class="text-light fw-bold uk-margin-top">Properties of this matching</p>
+                <ul class="text-light small">
+                    <li>A stream is never exhausted: every printable character appears at some counter value.</li>
+                    <li>A coordinate is the number of accepted symbols before the character, not a distance in the raw byte stream. With 95 symbols the expected counter is about 4.2 and the memoryless cost is <code>log2(95)</code>, about 6.57 bits per coordinate.</li>
+                    <li>The token length does not affect the coordinate of a position: every position has its own stream. A coordinate is always below 95, the size of the character set. In practice the counter stays small: median around 4, 99th percentile around 40, observed maximum near 1000.</li>
+                    <li>The same secret phrase, the same position and the same stream give the same coordinate, so the token is restored exactly.</li>
+                    <li>Every record stores the algorithm fingerprint. Restoration refuses records created by a different encoder instead of returning a wrong token.</li>
+                    <li>The result does not depend on the platform: SHA-256, UTF-8 encoding of the internal strings, the character set, the mapping table and the iteration bounds are fixed constants. The same secret phrase, the same token and the same position give the same coordinates on any machine, and the same coordinates with the same secret phrase restore the same token.</li>
+                </ul>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-terminal uk-margin-small-right text-primary"></i> Installation</a>
+                <div class="uk-accordion-content">
+                <p class="text-light fw-bold">From source</p>
+                <pre class="text-light small">
+git clone https://github.com/smartlegionlab/smart-token-manager.git
+cd smart-token-manager
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt</pre>
+                <p class="text-light small uk-margin-top">This is a desktop application, not a library: it is not meant to be installed with <code>pip install .</code> and is not published to PyPI. Use the source tree above, or <code>./install.sh</code> for a menu entry.</p>
+                <p class="text-light fw-bold uk-margin-top">Application menu integration</p>
+                <pre class="text-light small">
+./install.sh
+./uninstall.sh</pre>
+                <p class="text-light small uk-margin-top"><code>install.sh</code> copies the sources to <code>~/.local/share/smart-token-manager</code>, creates a virtual environment and registers a menu entry. Token records are not touched by either script.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-play-circle uk-margin-small-right text-primary"></i> Running</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small">
+python app.py</pre>
+                <p class="text-light small uk-margin-top">The storage file is created on first write.</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Platform</th><th>Storage path</th></tr></thead>
+                        <tbody>
+                            <tr><td>Linux</td><td><code>~/.config/smart_token_manager/tokens.json</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-top">The file has mode <code>0600</code>. Writes are atomic: data is written to a temporary file, flushed and renamed over the target.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-mouse uk-margin-small-right text-primary"></i> Usage</a>
+                <div class="uk-accordion-content">
+                <ol class="text-light small">
+                    <li><strong>Add</strong> - enter a description, the token and the secret phrase.</li>
+                    <li><strong>Get</strong> - select a row, enter the secret phrase, the token is rebuilt and can be copied.</li>
+                    <li><strong>Edit</strong> - change the description. The coordinates, the public key and the creation time are kept, so the token is restored exactly as before.</li>
+                    <li><strong>Delete</strong> - remove the record. The token stays restorable as long as the secret phrase and the record data are available.</li>
+                    <li><strong>Export</strong> and <strong>Import</strong> - move records between devices as JSON.</li>
+                    <li><strong>QR</strong> - show a single record as a compact payload. The QR code fits short records; for long records use <code>Copy Payload</code> and <code>File -&gt; Import payload</code>.</li>
+                </ol>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-braces uk-margin-small-right text-primary"></i> Core Usage</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small">The encoding core has no GUI dependencies and can be used from scripts.</p>
+                <pre class="text-light small">
+from smart_token_manager import TokenMaster, TokenManager
+
+record = TokenMaster.create_record(
+    description="GitHub personal access token",
+    token="ghp_0123456789abcdefghijklmnopqrstuvwxyz",
+    secret="RiverStone-Lantern-42",
+)
+
+manager = TokenManager()
+manager.add(record)
+
+token = TokenMaster.restore_token(record, "RiverStone-Lantern-42")</pre>
+                <p class="text-light fw-bold uk-margin-top">Encoding of the separate layers</p>
+                <pre class="text-light small">
+from smart_token_manager import TokenCodec, CoordinateCodec, KeyDerivation
+
+public_key, coordinates = TokenCodec.encode("token_1234", "RiverStone-Lantern-42")
+text = CoordinateCodec.to_text(coordinates)
+token = TokenCodec.decode("RiverStone-Lantern-42", public_key, CoordinateCodec.from_text(text))
+
+public_key = KeyDerivation.derive_public_key("RiverStone-Lantern-42")
+assert KeyDerivation.verify_public_key("RiverStone-Lantern-42", public_key)</pre>
+                <p class="text-light fw-bold uk-margin-top">Transfer payloads</p>
+                <pre class="text-light small">
+from smart_token_manager import TokenPayload
+
+payload = TokenPayload.encode(record)
+restored = TokenPayload.decode(payload)</pre>
+                <p class="text-light small uk-margin-top">Payload format: <code>STM1:</code> followed by URL-safe base64 of zlib compressed JSON of the record.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-patch-check uk-margin-small-right text-primary"></i> Verification Rules</a>
+                <div class="uk-accordion-content">
+                <ul class="text-light small">
+                    <li>The public key is derived and compared with constant time comparison before any restoration.</li>
+                    <li>A mismatch raises <code>VerificationError</code>; no partial output is produced.</li>
+                    <li>The encoded coordinates are decoded once at creation time and compared with the source token. If the result differs, the record is not created.</li>
+                    <li>Duplicate records with identical public key and identical coordinates are rejected by the storage layer and skipped on import.</li>
+                    <li>Only the description can be changed. Coordinates, public key and creation time are never updated for an existing record.</li>
+                    <li>Coordinates are validated against the character set size on every load.</li>
+                </ul>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-shield-lock uk-margin-small-right text-primary"></i> Security Notes</a>
+                <div class="uk-accordion-content">
+                <ul class="text-light small">
+                    <li>There is no recovery mechanism. A lost secret phrase means a lost token.</li>
+                    <li>A single secret phrase can protect many records; coordinates are independent per record.</li>
+                    <li>The storage file, the export file and the QR payload contain no secret phrase, no private key and no token. They contain the public key, the coordinates and the description.</li>
+                    <li>Without the secret phrase the token cannot be rebuilt: the character stream of every position needs the private key, which is derived from the phrase. The metadata still reveals the token length (the number of coordinates) and, for each position, the counter at which the character appears in the stream of that position. A reader of the metadata can recompute that part of the stream, so treat the storage file as private metadata, not as public data.</li>
+                    <li>A weak secret phrase allows offline verification of guesses against the public key. Use a long phrase, never a dictionary word.</li>
+                    <li>Test restoration on a non essential token before production use.</li>
+                    <li>An out of range coordinate is always rejected. A coordinate that is valid but wrong restores a different token (probability 0.021 to hit the original character by chance with alphabet size 95), so integrity of the pointer matters. Export the storage file as a backup.</li>
+                </ul>
+                <p class="text-light fw-bold uk-margin-top">Related research</p>
+                <ul class="text-light small">
+                    <li><a href="/research/pointer-based-security-paradigm.html" class="text-primary">Pointer-Based Security Paradigm</a> - from data protection to data non-existence</li>
+                    <li><a href="/research/local-data-regeneration-paradigm.html" class="text-primary">Local Data Regeneration Paradigm</a> - transmission replaced by synchronous state discovery</li>
+                    <li><a href="/research/position-candidate-hypothesis-paradigm.html" class="text-primary">Position-Candidate-Hypothesis Paradigm</a> - structural-statistical approach to NP-complete problems</li>
+                </ul>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-clipboard-check uk-margin-small-right text-primary"></i> Development &amp; Tests</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small">
+pip install -r requirements.txt
+pip install -r requirements-dev.txt
+python -m pytest -q</pre>
+                <p class="text-light fw-bold uk-margin-top">Coverage report</p>
+                <pre class="text-light small">
+python -m pytest -q --cov=smart_token_manager --cov-report=term-missing</pre>
+                <p class="text-light small uk-margin-top">Coverage of the encoding core, the storage layer and the record model is 87 to 100 percent per module. The interface is covered by smoke tests for the dialogs and the record table.</p>
+                <p class="text-light small">The GUI tests run headless with <code>QT_QPA_PLATFORM=offscreen</code>. All tests use temporary directories: the storage path is replaced for every test, so the real <code>~/.config/smart_token_manager</code> is never read, written or removed. A dedicated test checks this isolation. The suite covers the key derivation, the character streams, the coordinate codec, the payload, the storage with its error paths, the record model, the description update, duplicate rejection, export, import and the interface dialogs.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Project Layout</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small">
+smart-token-manager/
+├── app.py                     Entry point of the desktop application
+├── requirements.txt
+├── requirements-dev.txt
+├── pytest.ini
+├── install.sh                 Sources, virtual environment, menu entry
+├── uninstall.sh               Removes the installed copy, keeps records
+├── LICENSE                    BSD 3-Clause License
+├── DISCLAIMER.md
+├── README.md
+├── smart_token_manager/
+│   ├── api.py                 Public facade of the core
+│   ├── master.py              Record creation and token restoration
+│   ├── core/
+│   │   ├── alphabet.py        Character set and length limits
+│   │   ├── codec.py           Token to coordinates and back
+│   │   ├── coordinates.py     Text form of the coordinate list
+│   │   ├── errors.py
+│   │   ├── keygen.py          SHA-256 key derivation
+│   │   ├── payload.py         STM1 transfer payload
+│   │   └── stream.py          Deterministic character stream
+│   ├── managers/
+│   │   └── token_manager.py   Storage layer, duplicate rejection
+│   ├── models/
+│   │   └── token_record.py    Record model and validation
+│   └── ui/                    Main window, dialogs, styles, assets
+└── tests/
+    ├── conftest.py
+    ├── test_paradigm_properties.py
+    ├── test_storage_isolation.py
+    └── ...                    Codec, streams, payload, storage, UI</pre>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-2 uk-margin-small-right text-primary"></i> Ecosystem</a>
+                <div class="uk-accordion-content">
+                <p class="text-light fw-bold">Smart Legion Lab</p>
+                <ul class="text-light small">
+                    <li><a href="/projects/smart-password-manager-desktop.html" class="text-primary">Smart Password Manager Desktop</a> - deterministic passwords without storage</li>
+                    <li><a href="/projects/smart-2fa-manager-desktop.html" class="text-primary">Smart 2FA Manager Desktop</a> - local TOTP management</li>
+                    <li><a href="/projects/smart-file-duplicate-manager.html" class="text-primary">Smart File Duplicate Manager</a> - duplicate detection and cleanup</li>
+                    <li><a href="/projects/smartpasslib.html" class="text-primary">smartpasslib</a> - the deterministic password core</li>
+                </ul>
+                <p class="text-light fw-bold uk-margin-top">Research</p>
+                <ul class="text-light small">
+                    <li><a href="https://smartlegionlab.github.io/research/pointer-based-security-paradigm.html" class="text-primary" target="_blank">Pointer-Based Security Paradigm</a></li>
+                    <li><a href="https://smartlegionlab.github.io/research/local-data-regeneration-paradigm.html" class="text-primary" target="_blank">Local Data Regeneration Paradigm</a></li>
+                    <li><a href="https://smartlegionlab.github.io/research/position-candidate-hypothesis-paradigm.html" class="text-primary" target="_blank">Position-Candidate-Hypothesis Paradigm</a></li>
+                </ul>
+                <p class="text-light fw-bold uk-margin-top">Related</p>
+                <ul class="text-light small">
+                    <li><a href="https://www.riverbankcomputing.com/software/pyqt/" class="text-primary" target="_blank">PyQt5</a> - the interface toolkit</li>
+                    <li><a href="https://github.com/lincolnloop/python-qrcode" class="text-primary" target="_blank">qrcode</a> - QR payload rendering</li>
+                </ul>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Disclaimer</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
+                <p class="text-light small">Software is provided "AS IS" without warranty. You assume all risks.</p>
+                <p class="text-light small">There is no recovery mechanism: a lost secret phrase means a lost token. Test restoration on a non essential token before production use.</p>
+                <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/smart-token-manager/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
+                </div>
+            </li>
+        </ul>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-text-center">
+                    <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
+                    <hr>
+                    <p class="text-light">
+                        <i class="bi bi-person-circle text-primary"></i> Created by
+                        <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+</main>
+
+
+<footer class="content-section">
+    <div class="sidebar-footer">
+        <p>©
+            <span id="currentYear">2026</span>
+            <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">
+                Smart Legion Lab
+            </a> |
+            <a href="https://github.com/smartlegionlab/smartlegionlab.github.io" target="_blank">
+                <span data-smart-version>v7.12.0</span>
+            </a> |
+            <a href="/smartlegionlab-map.html" target="_blank">
+                Site Map
+            </a>
+        </p>
+    </div>
+</footer>
+
+<button id="consoleToggle" class="smart-console-toggle" aria-label="Toggle console">
+    <i class="bi bi-terminal" aria-hidden="true"></i>
+</button>
+
+<div id="devConsole" class="smart-dev-console" style="display: none;">
+    <div style="padding: 8px 12px; background: rgba(13,110,253,0.15); border-bottom: 1px solid #0d6efd;">
+        <span style="color: #7ab3ff; font-size: 12px;">╭─[Smart Legion Lab Console]</span>
+        <button id="consoleClose" aria-label="Close console" style="float: right; background: none; border: none; color: #ff4444; cursor: pointer; font-size: 16px;"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+    <div id="consoleOutput" style="height: 300px; overflow-y: auto; padding: 8px; color: #7ab3ff; font-size: 11px; line-height: 1.4;">
+        <div style="color: #666;">╰─$ Type 'help' for commands</div>
+    </div>
+    <div style="padding: 6px 10px; border-top: 1px solid #0d6efd;">
+        <span style="color: #7ab3ff; font-size: 11px;">$</span>
+        <input type="text" id="consoleInput" placeholder="command" class="smart-console-input">
+    </div>
+</div>
+
+
+<div id="background-trigger" hidden></div>
+
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/stats-manager.js"></script>
+<script src="../js/background-dispatcher.js"></script>
+<script src="../js/scroll-manager.js"></script>
+
+<script src="../js/console.js"></script>
+
+</body>
+</html>

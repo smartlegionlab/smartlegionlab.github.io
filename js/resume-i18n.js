@@ -9,20 +9,20 @@
             ru: 'Александр Суворов ст. - Главный системный архитектор и full-stack разработчик · DevOps · Резюме / CV'
         },
         'doc.description': {
-            en: 'Resume of Alexander Suvorov Sr. - systems architect, full-stack developer and independent researcher. 94 public repositories in 7 languages, 27 PyPI packages, 8 ecosystems, 4 publications with DOIs, 15+ years in software.',
-            ru: 'Резюме Александра Суворова ст.: системный архитектор, full-stack разработчик и независимый исследователь. 94 публичных репозитория на 7 языках, 27 пакетов на PyPI, 8 экосистем, 4 публикации с DOI, 15+ лет в разработке.'
+            en: 'Resume of Alexander Suvorov Sr. - systems architect, full-stack developer and independent researcher. 95 public repositories in 7 languages, 27 PyPI packages, 8 ecosystems, 4 publications with DOIs, 15+ years in software.',
+            ru: 'Резюме Александра Суворова ст.: системный архитектор, full-stack разработчик и независимый исследователь. 95 публичных репозиториев на 7 языках, 27 пакетов на PyPI, 8 экосистем, 4 публикации с DOI, 15+ лет в разработке.'
         },
         'doc.ogTitle': {
             en: 'Alexander Suvorov Sr. - Chief Systems Architect &amp; Full-Stack Developer · DevOps',
             ru: 'Александр Суворов ст. - Главный системный архитектор и full-stack разработчик · DevOps'
         },
         'doc.ogDescription': {
-            en: 'Systems architect, full-stack developer and independent researcher. 94 public repositories in 7 languages, 27 PyPI packages, 8 ecosystems, 4 publications with DOI.',
-            ru: 'Системный архитектор, full-stack разработчик и независимый исследователь. 94 публичных репозитория на 7 языках, 27 пакетов на PyPI, 8 экосистем, 4 публикации с DOI.'
+            en: 'Systems architect, full-stack developer and independent researcher. 95 public repositories in 7 languages, 27 PyPI packages, 8 ecosystems, 4 publications with DOI.',
+            ru: 'Системный архитектор, full-stack разработчик и независимый исследователь. 95 публичных репозиториев на 7 языках, 27 пакетов на PyPI, 8 экосистем, 4 публикации с DOI.'
         },
         'doc.twitterDescription': {
-            en: 'Independent systems architect and full-stack developer. 94 repositories, 27 PyPI packages, 8 ecosystems, 4 publications with DOI.',
-            ru: 'Независимый системный архитектор и full-stack разработчик. 94 репозитория, 27 пакетов на PyPI, 8 экосистем, 4 публикации с DOI.'
+            en: 'Independent systems architect and full-stack developer. 95 repositories, 27 PyPI packages, 8 ecosystems, 4 publications with DOI.',
+            ru: 'Независимый системный архитектор и full-stack разработчик. 95 репозиториев, 27 пакетов на PyPI, 8 экосистем, 4 публикации с DOI.'
         },
 
         'fab.back': { en: 'Back', ru: 'Назад' },
@@ -91,10 +91,10 @@
 
 
         'apps.title': { en: 'Applications', ru: 'Приложения' },
-        'apps.count': { en: '57 products', ru: '57 продуктов' },
+        'apps.count': { en: '58 products', ru: '58 продуктов' },
         'apps.intro': {
-            en: 'The catalogue contains 57 released applications built on the published cores of the laboratory: command-line and terminal tools, desktop applications for Linux and Windows, web platforms, Android clients and automation bots. Each product is delivered with documentation, tests and a versioned release.',
-            ru: 'В каталоге 57 выпущенных приложений на опубликованных ядрах лаборатории: консольные и терминальные инструменты, десктопные приложения для Linux и Windows, веб-платформы, клиенты для Android и боты автоматизации. Каждый продукт поставляется с документацией, тестами и версионированным релизом.'
+            en: 'The catalogue contains 58 released applications built on the published cores of the laboratory: command-line and terminal tools, desktop applications for Linux and Windows, web platforms, Android clients and automation bots. Each product is delivered with documentation, tests and a versioned release.',
+            ru: 'В каталоге 58 выпущенных приложений на опубликованных ядрах лаборатории: консольные и терминальные инструменты, десктопные приложения для Linux и Windows, веб-платформы, клиенты для Android и боты автоматизации. Каждый продукт поставляется с документацией, тестами и версионированным релизом.'
         },
         'apps.p1': {
             en: '<strong>Terminal and CLI</strong> - command-line utilities and full-screen terminal applications for Linux, including password and 2FA managers, file and repository tooling.',
@@ -148,10 +148,10 @@
 
 
         'index.title': { en: 'Project Index', ru: 'Индекс проектов' },
-        'index.count': { en: '94 projects', ru: '94 проекта' },
+        'index.count': { en: '95 projects', ru: '95 проектов' },
         'index.intro': {
-            en: 'All 94 public repositories with the primary language of each. Every name links to its project page.',
-            ru: 'Все 94 публичных репозитория с указанием основного языка. Каждое название ведёт на страницу проекта.'
+            en: 'All 95 public repositories with the primary language of each. Every name links to its project page.',
+            ru: 'Все 95 публичных репозиториев с указанием основного языка. Каждое название ведёт на страницу проекта.'
         },
 
         'oss.title': { en: 'Open Source &amp; Libraries', ru: 'Open source и библиотеки' },

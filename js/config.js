@@ -1296,6 +1296,17 @@ const CONFIG = {
             viewLink: "/articles/project-routerai-xfce-monitor-rs.html"
         },
         {
+            title: "smart-token-manager",
+            type: "Project notes",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            owner: "smartlegionlab",
+            lang: "Python",
+            description: "Linux desktop application for storing API tokens and similar secrets without storing the tokens themselves. A record keeps a description, a public verification key and a list of coordinates",
+            tags: ["secrets-management", "desktop", "linux"],
+            viewLink: "/articles/project-smart-token-manager.html"
+        },
+        {
             title: "Smart Passwords Ecosystem",
             type: "Ecosystem notes",
             author: "Alexander Suvorov Sr.",
@@ -2137,6 +2148,17 @@ const CONFIG = {
             tags: ["xfce", "panel-widget", "linux"],
             viewLink: "/projects/routerai-xfce-monitor-rs.html",
             github: "https://github.com/smartlegionlab/routerai-xfce-monitor-rs"
+        },
+        {
+            owner: "smartlegionlab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            lang: "Desktop",
+            title: "Smart Token Manager",
+            description: "Linux desktop application for storing API tokens and similar secrets without storing the tokens themselves. A record keeps a description, a public verification key and a list of coordinates; the token is rebuilt from the secret phrase on demand. Python, PyQt5, QR payload transfer.",
+            tags: ["secrets-management", "desktop", "linux"],
+            viewLink: "/projects/smart-token-manager.html",
+            github: "https://github.com/smartlegionlab/smart-token-manager"
         }
     ],
     LIBRARIES: [
@@ -3834,6 +3856,20 @@ const CONFIG = {
             viewLink: "/projects/routerai-xfce-monitor-rs.html",
             github: "https://github.com/smartlegionlab/routerai-xfce-monitor-rs",
             links: [{ label: "Crates", href: "https://crates.io/crates/routerai-xfce-monitor" }]
+        },
+        {
+            owner: "smartlegionlab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            lang: "Python",
+            langColor: "#3572A5",
+            langDark: false,
+            title: "smart-token-manager",
+            description: "Linux desktop application for storing API tokens and similar secrets without storing the tokens themselves. A record keeps a description, a public verification key and a list of coordinates; the token is rebuilt from the secret phrase on demand. Python, PyQt5, QR payload transfer, atomic writes with mode 0600.",
+            tags: ["secrets-management", "desktop", "linux"],
+            viewLink: "/projects/smart-token-manager.html",
+            github: "https://github.com/smartlegionlab/smart-token-manager",
+            links: [{ label: "Release", href: "https://github.com/smartlegionlab/smart-token-manager/releases/latest" }]
         }
     ],
     PROFILES: [
