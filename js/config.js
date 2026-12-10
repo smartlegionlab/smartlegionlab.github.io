@@ -1285,17 +1285,6 @@ const CONFIG = {
             viewLink: "/articles/project-deterministic-game-engine-report.html"
         },
         {
-            title: "routerai-xfce-monitor-rs",
-            type: "Project notes",
-            author: "Alexander Suvorov Sr.",
-            authorLink: "/profiles/smartlegionlab.html",
-            owner: "smartlegionlab",
-            lang: "Rust",
-            description: "XFCE panel widget that shows the daily limit, today's spend and the remaining balance of a RouterAI API key through xfce4-genmon-plugin. One Rust source file, standard library only, static musl binary",
-            tags: ["xfce", "panel-widget", "linux"],
-            viewLink: "/articles/project-routerai-xfce-monitor-rs.html"
-        },
-        {
             title: "smart-token-manager",
             type: "Project notes",
             author: "Alexander Suvorov Sr.",
@@ -1305,6 +1294,17 @@ const CONFIG = {
             description: "Linux desktop application for storing API tokens and similar secrets without storing the tokens themselves. A record keeps a description, a public verification key and a list of coordinates",
             tags: ["secrets-management", "desktop", "linux"],
             viewLink: "/articles/project-smart-token-manager.html"
+        },
+        {
+            title: "smart-limit-monitor-py",
+            type: "Project notes",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            owner: "smartlegionlab",
+            lang: "Python",
+            description: "Linux system tray application that reads the API key state and shows the limit, the spent amount and the remaining balance, with balance history, statistics, notifications and per-key",
+            tags: ["api-monitor", "desktop", "linux"],
+            viewLink: "/articles/project-smart-limit-monitor-py.html"
         },
         {
             title: "Smart Passwords Ecosystem",
@@ -2143,22 +2143,22 @@ const CONFIG = {
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             lang: "Desktop",
-            title: "RouterAI XFCE Monitor",
-            description: "XFCE panel widget that shows the daily limit, today's spend and the remaining balance of a RouterAI API key through xfce4-genmon-plugin. One Rust source file, standard library only, static musl binary, JSON output, failure backoff and a tooltip with the full API response.",
-            tags: ["xfce", "panel-widget", "linux"],
-            viewLink: "/projects/routerai-xfce-monitor-rs.html",
-            github: "https://github.com/smartlegionlab/routerai-xfce-monitor-rs"
+            title: "Smart Token Manager",
+            description: "Linux desktop application for storing API tokens and similar secrets without storing the tokens themselves. A record keeps a description, a public verification key and a list of coordinates; the token is rebuilt from the secret phrase on demand. Python, PyQt5, QR payload transfer.",
+            tags: ["secrets-management", "desktop", "linux"],
+            viewLink: "/projects/smart-token-manager.html",
+            github: "https://github.com/smartlegionlab/smart-token-manager"
         },
         {
             owner: "smartlegionlab",
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
             lang: "Desktop",
-            title: "Smart Token Manager",
-            description: "Linux desktop application for storing API tokens and similar secrets without storing the tokens themselves. A record keeps a description, a public verification key and a list of coordinates; the token is rebuilt from the secret phrase on demand. Python, PyQt5, QR payload transfer.",
-            tags: ["secrets-management", "desktop", "linux"],
-            viewLink: "/projects/smart-token-manager.html",
-            github: "https://github.com/smartlegionlab/smart-token-manager"
+            title: "Smart Limit Monitor",
+            description: "Linux system tray application that reads the API key state and shows the limit, the spent amount and the remaining balance. Balance history, statistics, pause and resume, backoff per error class, dark or system theme, menu entry, desktop shortcut and autostart. Python, PyQt5.",
+            tags: ["api-monitor", "desktop", "linux"],
+            viewLink: "/projects/smart-limit-monitor-py.html",
+            github: "https://github.com/smartlegionlab/smart-limit-monitor-py"
         }
     ],
     LIBRARIES: [
@@ -3847,20 +3847,6 @@ const CONFIG = {
             owner: "smartlegionlab",
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
-            lang: "Rust",
-            langColor: "#f1e05a",
-            langDark: true,
-            title: "routerai-xfce-monitor-rs",
-            description: "XFCE panel widget that shows the daily limit, today's spend and the remaining balance of a RouterAI API key through xfce4-genmon-plugin. One Rust source file, standard library only, static musl binary, JSON output, failure backoff and a tooltip with the full API response.",
-            tags: ["xfce", "panel-widget", "linux"],
-            viewLink: "/projects/routerai-xfce-monitor-rs.html",
-            github: "https://github.com/smartlegionlab/routerai-xfce-monitor-rs",
-            links: [{ label: "Crates", href: "https://crates.io/crates/routerai-xfce-monitor" }]
-        },
-        {
-            owner: "smartlegionlab",
-            author: "Alexander Suvorov Sr.",
-            authorLink: "/profiles/smartlegionlab.html",
             lang: "Python",
             langColor: "#3572A5",
             langDark: false,
@@ -3870,6 +3856,20 @@ const CONFIG = {
             viewLink: "/projects/smart-token-manager.html",
             github: "https://github.com/smartlegionlab/smart-token-manager",
             links: [{ label: "Release", href: "https://github.com/smartlegionlab/smart-token-manager/releases/latest" }]
+        },
+        {
+            owner: "smartlegionlab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            lang: "Python",
+            langColor: "#3572A5",
+            langDark: false,
+            title: "smart-limit-monitor-py",
+            description: "Linux system tray application that reads the API key state and shows the limit, the spent amount and the remaining balance. Balance history, statistics, pause and resume, backoff per error class, dark or system theme, menu entry, desktop shortcut and autostart. Python, PyQt5.",
+            tags: ["api-monitor", "desktop", "linux"],
+            viewLink: "/projects/smart-limit-monitor-py.html",
+            github: "https://github.com/smartlegionlab/smart-limit-monitor-py",
+            links: [{ label: "Release", href: "https://github.com/smartlegionlab/smart-limit-monitor-py/releases/latest" }]
         }
     ],
     PROFILES: [

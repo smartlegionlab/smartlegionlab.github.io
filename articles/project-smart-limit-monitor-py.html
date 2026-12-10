@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>routerai-xfce-monitor-rs - XFCE panel widget that shows the daily limit, today&#x27;s spend and the re · Smart Legion Lab</title>
-    <meta name="description" content="XFCE panel widget that shows the daily limit, today&#x27;s spend and the remaining balance of a RouterAI API key through xfce4-genmon-plugin. One Rust source file, standard..">
+    <title>smart-limit-monitor-py - project notes · Smart Legion Lab</title>
+    <meta name="description" content="Linux system tray application that reads the API key state and shows the limit, the spent amount and the remaining balance, with balance history, statistics and per-key profiles.">
     <meta name="author" content="Alexander Suvorov Sr.">
     <meta name="copyright" content="Smart Legion Lab">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="https://smartlegionlab.com/articles/project-routerai-xfce-monitor-rs.html">
+    <link rel="canonical" href="https://smartlegionlab.com/articles/project-smart-limit-monitor-py.html">
     <link rel="author" href="https://github.com/smartlegionlab">
-    <meta property="og:title" content="routerai-xfce-monitor-rs - project notes">
-    <meta property="og:description" content="XFCE panel widget that shows the daily limit, today&#x27;s spend and the remaining balance of a RouterAI API key through xfce4-genmon-plugin. One Rust source file, standard..">
+    <meta property="og:title" content="smart-limit-monitor-py - project notes">
+    <meta property="og:description" content="Linux system tray application that shows the limit, the spent amount and the remaining balance of an API key.">
     <meta property="og:type" content="article">
-    <meta property="og:url" content="https://smartlegionlab.com/articles/project-routerai-xfce-monitor-rs.html">
+    <meta property="og:url" content="https://smartlegionlab.com/articles/project-smart-limit-monitor-py.html">
     <meta property="og:site_name" content="Smart Legion Lab">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="routerai-xfce-monitor-rs - project notes">
-    <meta name="twitter:description" content="XFCE panel widget that shows the daily limit, today&#x27;s spend and the remaining balance of a RouterAI API key through xfce4-genmon-plugin. One Rust source file, standard..">
+    <meta name="twitter:title" content="smart-limit-monitor-py - project notes">
+    <meta name="twitter:description" content="Linux system tray application that shows the limit, the spent amount and the remaining balance of an API key.">
     <meta name="theme-color" content="#0d1117">
     <link href="/uikit/css/uikit.min.css" rel="stylesheet">
     <link href="/css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
@@ -32,12 +32,12 @@
     {
         "@context": "https://schema.org",
         "@type": "TechArticle",
-        "headline": "routerai-xfce-monitor-rs - project notes",
-        "description": "XFCE panel widget that shows the daily limit, today's spend and the remaining balance of a RouterAI API key through xfce4-genmon-plugin. One Rust source file, standard..",
+        "headline": "smart-limit-monitor-py - project notes",
+        "description": "Linux system tray application that reads the API key state and shows the limit, the spent amount and the remaining balance, with balance history, statistics and per-key profiles.",
         "author": { "@type": "Person", "name": "Alexander Suvorov Sr.", "url": "https://smartlegionlab.com/profiles/smartlegionlab.html" },
         "publisher": { "@type": "Organization", "name": "Smart Legion Lab", "url": "https://smartlegionlab.com" },
-        "mainEntityOfPage": "https://smartlegionlab.com/articles/project-routerai-xfce-monitor-rs.html",
-        "about": "Rust"
+        "mainEntityOfPage": "https://smartlegionlab.com/articles/project-smart-limit-monitor-py.html",
+        "about": "Python"
     }
     </script>
     <style>
@@ -57,6 +57,7 @@
     </style>
 </head>
 <body>
+
 
 <nav class="fixed-top-nav">
     <div class="nav-container">
@@ -113,12 +114,12 @@
 
         <div class="uk-text-center">
             <span class="uk-label uk-margin-bottom">Project notes</span>
-            <h1 class="uk-article-title uk-text-bold uk-margin-small-top">routerai-xfce-monitor-rs</h1>
-            <p class="uk-text-muted uk-margin-small-top">XFCE panel widget that shows the daily limit, today's spend and the remaining balance of a RouterAI API key through xfce4-genmon-plugin. One Rust source file, standard..</p>
+            <h1 class="uk-article-title uk-text-bold uk-margin-small-top">smart-limit-monitor-py</h1>
+            <p class="uk-text-muted uk-margin-small-top">Linux system tray application that reads the API key state and shows the limit, the spent amount and the remaining balance, with balance history, statistics and per-key profiles.</p>
             <p class="note-meta uk-margin-small-top">
-                By <a href="/profiles/smartlegionlab.html">Alexander Suvorov Sr.</a> · Rust · <a href="/articles.html">All articles</a>
+                By <a href="/profiles/smartlegionlab.html">Alexander Suvorov Sr.</a> · Python · <a href="/articles.html">All articles</a>
             </p>
-            <p class="note-tags"># xfce · # panel-widget · # linux</p>
+            <p class="note-tags"># api-monitor · # desktop · # linux</p>
         </div>
 
         <hr class="uk-divider uk-margin-large-top">
@@ -127,29 +128,56 @@
 
 
             <h2>What it is</h2>
-            <p>XFCE panel widget that shows the daily limit, today's spend and the remaining balance of a RouterAI API key through xfce4-genmon-plugin. One Rust source file, standard library only, static musl binary, JSON output, failure backoff and a tooltip with the full API response.</p>
+            <p>Smart Limit Monitor is a system tray application for Linux. It reads the API key state from <code>https://routerai.ru/api/v1/key</code> and shows the limit, the spent amount and the remaining balance in the tray tooltip, in the tray menu and in the main window.</p>
+            <p>The application name does not use the upstream brand. The service is named only where it is technical information: the API endpoint and the description. The project is unaffiliated with the service.</p>
 
             <h2>At a glance</h2>
             <ul>
-                <li><strong>Language:</strong> Rust</li>
-                <li><strong>Project page:</strong> <a href="/projects/routerai-xfce-monitor-rs.html">/projects/routerai-xfce-monitor-rs.html</a></li>
-                <li><strong>Repository:</strong> <a href="https://github.com/smartlegionlab/routerai-xfce-monitor-rs" target="_blank" rel="noopener">smartlegionlab/routerai-xfce-monitor-rs</a></li>
+                <li><strong>Language:</strong> Python 3.10 or newer</li>
+                <li><strong>Interface:</strong> PyQt5 5.15, system tray</li>
+                <li><strong>Platforms:</strong> Linux</li>
+                <li><strong>Dependencies:</strong> PyQt5, requests</li>
+                <li><strong>Project page:</strong> <a href="/projects/smart-limit-monitor-py.html">/projects/smart-limit-monitor-py.html</a></li>
+                <li><strong>Repository:</strong> <a href="https://github.com/smartlegionlab/smart-limit-monitor-py" target="_blank" rel="noopener">smartlegionlab/smart-limit-monitor-py</a></li>
             </ul>
 
+            <h2>Interface</h2>
+            <p>The tray icon carries <code>ON</code> for monitoring, <code>OFF</code> for paused, <code>X</code> for error and <code>?</code> for no data. The tooltip is plain text, because tray hosts such as <code>xfce4-panel</code> do not render markup:</p>
+            <pre>Smart Limit Monitor | LIVE
+Limit: 100₽ | Spent: 4.02₽ | Left: 95.98₽
+|==       | 4.0% used
+This month: 4.02₽
+Total for the key: 37.50₽</pre>
+            <p>The main window carries four sections: Overview with a usage progress bar, History with the balance changes, Statistics with totals and top ups, and the Key tab with every field the endpoint returns. Pause and Resume, the poll interval, Refresh now and the countdown sit in the control panel. The interval field accepts 10 to 3600 seconds.</p>
+
             <h2>Install</h2>
-            <p>The repository can be cloned directly. It builds with the standard toolchain of the language and keeps its tests next to the source.</p>
-            <pre>git clone https://github.com/smartlegionlab/routerai-xfce-monitor-rs.git
-cd routerai-xfce-monitor-rs</pre>
+            <pre>curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-limit-monitor-py/master/install.sh | bash</pre>
+            <p>The installer clones the repository into a temporary directory, copies the application to <code>~/.local/share/smart-limit-monitor</code>, creates a virtual environment, installs the dependencies, adds the launcher <code>~/.local/bin/smart-limit-monitor</code>, registers the menu entry and removes the temporary clone. Your data is not touched.</p>
+
+            <h2>Run</h2>
+            <pre>smart-limit-monitor</pre>
+            <p>From a source tree the application starts with <code>python3 -m smart_limit_monitor</code>. The API key is entered in Settings on the first start and stored in <code>~/.config/smart-limit-monitor/key</code> with mode 600.</p>
+
+            <h2>Data</h2>
+            <ul>
+                <li><code>~/.config/smart-limit-monitor/settings.json</code> - poll interval, history mode, notifications, autostart, theme</li>
+                <li><code>~/.cache/smart-limit-monitor/profiles/&lt;id&gt;/history.json</code> - balance history of one key, <code>&lt;id&gt;</code> is a SHA-256 prefix of the key</li>
+                <li><code>~/.cache/smart-limit-monitor/state.json</code> - pause state, last known values, key fingerprint, window size</li>
+            </ul>
+            <p>The raw key is used only in the <code>Authorization</code> header. It is never written to history, state or logs, and a changed or removed key switches to an empty profile so that values of the previous key never appear.</p>
+
+            <h2>Errors and backoff</h2>
+            <p>Failures are classified as <code>no_key</code>, <code>auth</code>, <code>rate</code>, <code>net</code> or <code>api</code>. The first three wait 300 seconds before the next request, the last two 120 seconds. On error the last known values stay on screen and no history record is written.</p>
 
             <h2>Search keywords</h2>
-            <p>xfce, panel widget, linux</p>
+            <p>API monitor, balance monitor, system tray, Linux desktop, Python, PyQt5</p>
 
             <h2>Related entries</h2>
             <ul>
-                <li><a href="/projects/clipassgen.html">clipassgen</a></li>
-                <li><a href="/projects/clipassman.html">clipassman</a></li>
-                <li><a href="/projects/clitodo.html">clitodo</a></li>
-                <li><a href="/projects/exact-tsp-solver-rs.html">exact-tsp-solver-rs</a></li>
+                <li><a href="/projects/smart-token-manager.html">smart-token-manager</a></li>
+                <li><a href="/projects/smart-file-duplicate-manager.html">smart-file-duplicate-manager</a></li>
+                <li><a href="/projects/smart-password-manager-desktop.html">smart-password-manager-desktop</a></li>
+                <li><a href="/projects/smart-project-manager.html">smart-project-manager</a></li>
             </ul>
 
         </div>
@@ -157,7 +185,7 @@ cd routerai-xfce-monitor-rs</pre>
         <hr class="uk-divider">
 
         <div class="note-nav uk-flex uk-flex-between uk-flex-wrap">
-            <a href="/articles/project-deterministic-game-engine-report.html"><i class="bi bi-arrow-left"></i> deterministic-game-engine-report</a> <a href="/articles/project-smart-token-manager.html">smart-token-manager <i class="bi bi-arrow-right"></i></a>
+            <a href="/articles/project-smart-token-manager.html"><i class="bi bi-arrow-left"></i> smart-token-manager</a> <a href="/articles/ecosystem-smart-passwords.html">ecosystem-smart-passwords <i class="bi bi-arrow-right"></i></a>
         </div>
 
         <div class="uk-text-center uk-margin-top uk-margin-large-bottom">

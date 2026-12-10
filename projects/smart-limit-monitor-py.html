@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Limit Monitor · Alexander Suvorov Sr.</title>
+    <meta name="description" content="smart-limit-monitor-py - Linux system tray application that reads the API key state and shows the limit, the spent amount and the remaining balance, with balance history, statistics, notifications and per-key profiles. Python, PyQt5.">
+    <meta name="author" content="Alexander Suvorov Sr.">
+    <meta name="copyright" content="Smart Legion Lab">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://smartlegionlab.com/projects/smart-limit-monitor-py.html">
+    <link rel="author" href="https://github.com/smartlegionlab">
+    <meta property="og:title" content="Smart Limit Monitor · Alexander Suvorov Sr.">
+    <meta property="og:description" content="Linux system tray application that shows the limit, the spent amount and the remaining balance of an API key, with balance history and statistics.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://smartlegionlab.com/projects/smart-limit-monitor-py.html">
+    <meta property="og:site_name" content="Smart Legion Lab">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Smart Limit Monitor · Alexander Suvorov Sr.">
+    <meta name="twitter:description" content="Linux system tray application that shows the limit, the spent amount and the remaining balance of an API key.">
+    <meta name="theme-color" content="#0d1117">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
+    <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=5">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=5">
+    <link rel="manifest" href="/site.webmanifest?v=5">
+</head>
+<body>
+
+
+<nav class="fixed-top-nav">
+    <div class="nav-container">
+        <div class="nav-left">
+            <a class="uk-navbar-toggle uk-hidden@m app-burger" href="#offcanvas-menu" uk-toggle aria-label="Toggle navigation menu">
+                <span uk-navbar-toggle-icon></span>
+            </a>
+            <a href="/" class="nav-logo" aria-label="View Home page">
+                <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
+                <span class="logo-text">Smart Legion Lab</span>
+            </a>
+        </div>
+        <div class="main-links uk-visible@m">
+            <a href="/" class="small text-light" aria-label="View Home">Home</a>
+            <a href="/projects.html" class="small text-primary" aria-label="View Projects">Projects</a>
+            <a href="/research.html" class="small text-light" aria-label="View Research">Research</a>
+            <a href="/ecosystems.html" class="small text-light" aria-label="View Ecosystems">Ecosystems</a>
+            <a href="/applications.html" class="small text-light" aria-label="View Applications">Applications</a>
+            <a href="/interactive.html" class="small text-light" aria-label="View Interactive">Interactive</a>
+            <a href="/libraries.html" class="small text-light" aria-label="View Libraries">Libraries</a>
+            <a href="/articles.html" class="small text-light" aria-label="View Articles">Articles</a>
+            <a href="/about.html" class="small text-light" aria-label="View About">About</a>
+        </div>
+    </div>
+    <div class="nav-progress">
+        <div class="nav-progress-bar"></div>
+        <div class="nav-progress-ball">0%</div>
+    </div>
+</nav>
+
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <nav class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
+    </nav>
+</div>
+
+<div class="scroll-progress"><div class="scroll-progress-bar"></div></div>
+<button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top"><i class="bi bi-chevron-up" aria-hidden="true"></i></button>
+
+
+<main class="container custom-margin-top">
+
+
+        <div class="uk-text-center uk-margin-bottom">
+            <h1 class="text-primary">Smart Limit Monitor</h1>
+            <p class="text-light">Linux system tray application that reads the API key state and shows <span class="text-primary">the limit, the spent amount and the remaining balance</span></p>
+            <p class="text-light">Tray badge and tooltip, main window with history and statistics, per-key profiles. <span class="text-primary">Python 3.10 and PyQt5.</span></p>
+            <hr>
+            <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-limit-monitor-py" class="uk-button uk-button-default app-pill">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-limit-monitor-py/releases/latest" class="uk-button uk-button-default app-pill">Latest release <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-limit-monitor-py/blob/master/LICENSE" class="uk-button uk-button-default app-pill">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-limit-monitor-py/blob/master/DISCLAIMER.md" class="uk-button uk-button-default app-pill">Disclaimer <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a href="/projects/smart-token-manager.html" class="uk-button uk-button-default app-pill">Smart Token Manager</a>
+            </div>
+        </div>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light">
+                    <strong>Smart Limit Monitor</strong> is a system tray application for Linux. It reads the API key state from <code>https://routerai.ru/api/v1/key</code> and shows the limit, the spent amount and the remaining balance in the tray tooltip, in the tray menu and in the main window.
+                </p>
+                <p class="text-light">
+                    The application name does not use the upstream brand. The service is named only where it is technical information: the API endpoint and the description. The project is unaffiliated with the service and its terms apply to the use of the API.
+                </p>
+                <p class="text-light">
+                    <strong>The key stays out of the data:</strong> the raw key is used only in the <code>Authorization</code> header. History paths carry a truncated SHA-256 digest of the key, the Key tab shows a mask, and the key is never written to history, state or logs.
+                </p>
+            </div>
+        </div>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Core Principles</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Non-blocking</strong> - all network work runs in a worker thread, window updates are coalesced to at most one repaint per five seconds</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Key Isolation</strong> - a changed or removed key switches to an empty profile, values of the previous key never appear</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Failure Tolerance</strong> - on error the last known values stay on screen and no history record is written</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Plain Text Tooltip</strong> - no HTML, because tray hosts such as <code>xfce4-panel</code> do not render markup</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Atomic Writes</strong> - data goes to a temporary file, is flushed and renamed over the target</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Single Instance</strong> - a second start shows a tray notification, the running instance keeps working</li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Isolated Tests</strong> - headless run with <code>QT_QPA_PLATFORM=offscreen</code>, temporary configuration and cache directories, no access to real user data</li>
+                </ul>
+            </div>
+        </div>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Key Features</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Tray Badge</strong> - <code>ON</code> for monitoring, <code>OFF</code> for paused, <code>X</code> for error, <code>?</code> for no data</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Multiline Tooltip</strong> - limit, spent, remaining, usage bar, monthly and lifetime totals, key name and state, reset period, last update and the countdown to the next request</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Tray Menu</strong> - status with a colored dot, balance line, polling line, then Show, Settings, Pause or Resume monitoring and Exit</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Overview</strong> - limit, spent today, remaining, usage percent with a progress bar, low balance and over limit notices</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>History</strong> - time, previous balance, new balance, difference, clear with confirmation</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Statistics</strong> - total, current month, last 7 days, top ups, record range</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Key Tab</strong> - mask, name, status, hash, creation and update time, reset period, free tier, limit, spent this month, remaining, spent in total, last request</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>History Modes</strong> - limit and rotate, keep until cleared, or do not record; a minimum gap filter is configurable</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Backoff</strong> - per-error delay before the next request, so a failure does not hammer the API</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Themes</strong> - dark by default, system theme read over D-Bus or from the KDE color scheme, applied while running</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Launchers</strong> - menu entry, desktop shortcut and autostart, created and removed by the application itself</li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Keyboard Control</strong> - refresh, pause, settings, help, about and exit without the mouse</li>
+                </ul>
+            </div>
+        </div>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Requirements</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>Linux with a system tray</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>Python 3.10 or newer</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>PyQt5 5.15</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i><code>requests</code></li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i><code>libxcb-cursor0</code> on Qt 5.15 or newer X11 sessions</li>
+                </ul>
+            </div>
+        </div>
+
+
+        <ul class="uk-accordion" uk-accordion>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-box-arrow-down uk-margin-small-right text-primary"></i> Installation</a>
+                <div class="uk-accordion-content">
+                <p class="text-light fw-bold">One command</p>
+                <pre class="text-light small">
+curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-limit-monitor-py/master/install.sh | bash</pre>
+                <p class="text-light small uk-margin-top">The installer clones the repository into a temporary directory, copies the application to <code>~/.local/share/smart-limit-monitor</code>, creates a virtual environment, installs the dependencies, adds the launcher <code>~/.local/bin/smart-limit-monitor</code>, registers the application menu entry and removes the temporary clone. Your data is not touched.</p>
+                <pre class="text-light small">
+smart-limit-monitor</pre>
+                <p class="text-light small uk-margin-top">To create the desktop shortcut during installation:</p>
+                <pre class="text-light small">
+export SMART_LIMIT_MONITOR_CREATE_DESKTOP_SHORTCUT=1
+curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-limit-monitor-py/master/install.sh | bash</pre>
+                <p class="text-light fw-bold uk-margin-top">From source</p>
+                <pre class="text-light small">
+git clone https://github.com/smartlegionlab/smart-limit-monitor-py.git
+cd smart-limit-monitor-py
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python3 -m smart_limit_monitor</pre>
+                <p class="text-light small uk-margin-top"><code>./install.sh</code> works from a local checkout as well: the script detects its own directory and installs from it instead of cloning. The package directory is copied as is, so new modules need no installer changes.</p>
+                <p class="text-light fw-bold uk-margin-top">Removal</p>
+                <pre class="text-light small">
+curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-limit-monitor-py/master/uninstall.sh | bash</pre>
+                <p class="text-light small uk-margin-top">The uninstaller stops running instances and removes the application directory, the launcher, the menu entry, the desktop shortcut and the autostart entry. Add <code>--purge</code> to remove the API key, the settings and the history as well.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-panel-top uk-margin-small-right text-primary"></i> Tray and Window</a>
+                <div class="uk-accordion-content">
+                <p class="text-light fw-bold">Tooltip</p>
+                <p class="text-light small">The tooltip is plain text, no HTML. The first line carries the application name and the state, and the state follows the window, not the last request: pausing switches it to <code>PAUSED</code>, a failed request switches it to <code>ERROR</code> until the next snapshot.</p>
+                <pre class="text-light small">
+Smart Limit Monitor | LIVE
+Limit: 100₽ | Spent: 4.02₽ | Left: 95.98₽
+|==       | 4.0% used
+This month: 4.02₽
+Total for the key: 37.50₽
+Key: prod | Active
+Reset: Monthly
+Updated: 10.10.2026 21:47:12
+Next poll in 47 s</pre>
+                <p class="text-light small uk-margin-top"><code>Limit</code> and <code>Spent</code> are <code>limit</code> and <code>usage_monthly</code>, <code>Left</code> is <code>limit_remaining</code>. <code>This month</code> and <code>Total for the key</code> are <code>usage_monthly</code> and <code>usage</code>: the monthly figure resets with the limit, the total accumulates over the whole key lifetime. Missing fields are omitted, the last line shows the countdown to the next request or <code>Paused</code>, and a failed request appends <code>Error: &lt;message&gt;</code> while the last known values stay visible.</p>
+                <p class="text-light small">Left click opens the main window. A second instance shows a tray notification instead of a hidden warning.</p>
+                <p class="text-light fw-bold uk-margin-top">Menu</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Row</th><th>Content</th></tr></thead>
+                        <tbody>
+                            <tr><td>Title</td><td>application name, bold</td></tr>
+                            <tr><td>Status</td><td><code>Monitoring</code>, <code>Paused</code>, <code>Connection error</code> or <code>Waiting for data</code>, with a dot: green, amber, red, grey</td></tr>
+                            <tr><td>Balance</td><td><code>Left: 82₽ of 100₽ (18.0% used)</code>, <code>Spent: 12₽</code> for an unlimited key</td></tr>
+                            <tr><td>Polling</td><td><code>Polling: next in 47 s</code> or <code>Polling: paused</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-top">Then <code>Show</code>, <code>Settings</code>, <code>Pause</code> or <code>Resume monitoring</code>, <code>Exit</code>. Menu text is disabled so it cannot be selected; the dot is drawn as a menu icon because Qt menu items cannot carry a text color.</p>
+                <p class="text-light fw-bold uk-margin-top">Main window</p>
+                <p class="text-light small">The window opens at 1040x720 and can be reduced to 640x480. The version is shown in About only.</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Section</th><th>Content</th></tr></thead>
+                        <tbody>
+                            <tr><td>Overview</td><td>limit, spent today, remaining, usage percent with a progress bar, low balance and over limit notices</td></tr>
+                            <tr><td>History</td><td>time, previous balance, new balance, difference, Clear history</td></tr>
+                            <tr><td>Statistics</td><td>total, current month, last 7 days, top ups, record range</td></tr>
+                            <tr><td>Key</td><td>mask, name, status, hash, creation and update time, reset period, free tier, limit, spent this month, remaining, spent in total, last request</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-top">The Key tab scrolls when the window is smaller than its content. The control panel carries Pause or Resume with a state indicator, the interval field with Apply, Refresh now, the connection indicator and the countdown. On pause the header badge changes to PAUSED, the window title gets the paused suffix, the button turns green with a Resume label, the countdown shows Paused and the tray icon and menu show the paused state. The interval field accepts 10 to 3600 seconds.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Configuration &amp; Files</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small">The API key is entered in Settings on the first start. It is stored with mode <code>600</code>.</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>File</th><th>Content</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>~/.config/smart-limit-monitor/key</code></td><td>API key, mode 600</td></tr>
+                            <tr><td><code>~/.config/smart-limit-monitor/settings.json</code></td><td>poll interval, history mode, notifications, autostart, theme</td></tr>
+                            <tr><td><code>~/.cache/smart-limit-monitor/profiles/&lt;id&gt;/history.json</code></td><td>balance history of one key, <code>&lt;id&gt;</code> is a SHA-256 prefix of the key</td></tr>
+                            <tr><td><code>~/.cache/smart-limit-monitor/state.json</code></td><td>pause state, last known values, key fingerprint, window size</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-top"><code>SMART_LIMIT_MONITOR_CONFIG_DIR</code> and <code>SMART_LIMIT_MONITOR_CACHE_DIR</code> override the directories, they are used by the tests.</p>
+                <p class="text-light fw-bold uk-margin-top">Settings</p>
+                <p class="text-light small">API key with a password mask and a Remove button, poll interval, notifications, autostart, history persistence, history length limit and the theme. Dark is the default, the theme is applied immediately after saving. <code>System</code> reads the freedesktop appearance setting over D-Bus, or the KDE color scheme file, and follows the switch while the application is running.</p>
+                <p class="text-light fw-bold uk-margin-top">History</p>
+                <p class="text-light small">Records are written when the remaining balance changes between two requests.</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Mode</th><th>Behaviour</th></tr></thead>
+                        <tbody>
+                            <tr><td>Limit and rotate</td><td>keeps the newest <code>Maximum length</code> records, default 500, oldest records are dropped</td></tr>
+                            <tr><td>Keep until cleared</td><td>stores every change without trimming</td></tr>
+                            <tr><td>Do not record</td><td>keeps records in memory only until exit, nothing is written to disk</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-top"><code>Minimum gap</code> skips records that arrive sooner than the configured number of minutes after the previous one; <code>every change</code> disables the filter. Clearing the history asks for confirmation and removes the history file of the active key.</p>
+                <p class="text-light fw-bold uk-margin-top">Keyboard shortcuts</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>F5</code></td><td>Refresh now</td></tr>
+                            <tr><td><code>Ctrl+P</code></td><td>Pause or Resume</td></tr>
+                            <tr><td><code>Ctrl+,</code></td><td>Settings</td></tr>
+                            <tr><td><code>F1</code></td><td>Help</td></tr>
+                            <tr><td><code>Ctrl+Alt+A</code></td><td>About</td></tr>
+                            <tr><td><code>Ctrl+Q</code></td><td>Exit</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-top">The window close button hides the window to the tray, monitoring continues. Exit from the tray menu or <code>File -&gt; Exit</code> stops the worker and quits.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-hdd-network uk-margin-small-right text-primary"></i> API</a>
+                <div class="uk-accordion-content">
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Item</th><th>Value</th></tr></thead>
+                        <tbody>
+                            <tr><td>Endpoint</td><td><code>GET https://routerai.ru/api/v1/key</code></td></tr>
+                            <tr><td>Header</td><td><code>Authorization: Bearer &lt;key&gt;</code></td></tr>
+                            <tr><td>Timeout</td><td>5 seconds</td></tr>
+                            <tr><td>Spent</td><td><code>usage_monthly</code>, falling back to <code>limit - limit_remaining</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-top">Response fields according to the upstream schema:</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Field</th><th>Use</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>usage</code></td><td>total spent over the whole key lifetime</td></tr>
+                            <tr><td><code>usage_monthly</code></td><td>spent in the current month, used as the spent value</td></tr>
+                            <tr><td><code>limit</code></td><td>monthly spending limit</td></tr>
+                            <tr><td><code>limit_remaining</code></td><td>remaining limit, shown as the balance</td></tr>
+                            <tr><td><code>limit_reset</code></td><td>limit reset period</td></tr>
+                            <tr><td><code>name</code></td><td>key name</td></tr>
+                            <tr><td><code>hash</code></td><td>key hash identifier</td></tr>
+                            <tr><td><code>disabled</code></td><td>key state</td></tr>
+                            <tr><td><code>created_at</code>, <code>updated_at</code></td><td>creation and last modification time</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-top">The balance is <code>limit_remaining</code>. A key without <code>limit</code> is treated as unlimited. The Key tab shows every field above, the history and the tooltip use <code>limit_remaining</code>.</p>
+                <p class="text-light small">A positive difference in the history appears when the balance grows: the monthly limit reset, the key limit was raised or a payment was returned. Normal requests only decrease <code>limit_remaining</code>.</p>
+                <p class="text-light fw-bold uk-margin-top">Errors and backoff</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Error</th><th>Condition</th><th>Next request</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>no_key</code></td><td>no key stored</td><td>300 s</td></tr>
+                            <tr><td><code>auth</code></td><td>401 or 403</td><td>300 s</td></tr>
+                            <tr><td><code>rate</code></td><td>429</td><td>300 s</td></tr>
+                            <tr><td><code>net</code></td><td>timeout or 5xx</td><td>120 s</td></tr>
+                            <tr><td><code>api</code></td><td>invalid JSON or unexpected payload</td><td>120 s</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-top">On error the last known values stay on screen, in the tray tooltip and in the status bar message. No history record is written for a failed request.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-app-indicator uk-margin-small-right text-primary"></i> Launchers</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small"><code>Tools -&gt; Create menu entry</code> writes <code>~/.local/share/applications/smart-limit-monitor.desktop</code>. <code>Tools -&gt; Create desktop shortcut</code> writes the same entry to the desktop. <code>Tools -&gt; Remove launchers</code> removes only entries created by the application.</p>
+                <p class="text-light small">The Settings switch <code>Start with the system</code> writes <code>~/.config/autostart/smart-limit-monitor.desktop</code> that starts the application minimized with <code>--minimized</code>.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-clipboard-check uk-margin-small-right text-primary"></i> Development &amp; Tests</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small">
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt -r requirements-dev.txt
+python3 -m smart_limit_monitor
+python3 -m pytest</pre>
+                <p class="text-light small uk-margin-top">All network work runs in a worker thread. The window updates are coalesced to at most one repaint per five seconds, so a slow request never blocks the interface and dialogs open without waiting for the poll cycle.</p>
+                <p class="text-light small">Tests run headless with <code>QT_QPA_PLATFORM=offscreen</code>, use <code>tmp_path</code> for the configuration and cache directories and never read or write the real user data. Modal dialogs are not opened in tests.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Project Layout</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small">
+smart-limit-monitor-py/
+├── app.py                      Entry point
+├── requirements.txt
+├── requirements-dev.txt
+├── pytest.ini
+├── install.sh                  Clone, install, launcher, menu entry
+├── uninstall.sh                Stops instances, removes launchers, keeps data unless --purge
+├── LICENSE                     BSD 3-Clause License
+├── DISCLAIMER.md
+├── README.md
+├── smart_limit_monitor/
+│   ├── __main__.py             python3 -m smart_limit_monitor
+│   ├── run.py
+│   ├── app.py                  Application bootstrap and single instance
+│   ├── api_client.py           Endpoint call, error classes, backoff
+│   ├── monitor.py              Poll worker and snapshot handling
+│   ├── storage.py              Key, settings, state and history paths
+│   ├── history_tracker.py      Change detection and history modes
+│   ├── main_window.py          Overview, History, Statistics, Key tabs
+│   ├── tray_icon.py            Icon, badge, tooltip and menu
+│   ├── dialogs.py              Help and About
+│   ├── settings_dialog.py      Key, interval, notifications, theme
+│   ├── desktop_entry.py        Menu entry, desktop shortcut, autostart
+│   ├── theme.py                Dark and system theme
+│   ├── widgets.py
+│   ├── icons.py
+│   ├── meta.py
+│   ├── utils.py
+│   └── data/icons/icon.png
+└── tests/
+    ├── conftest.py
+    ├── test_api_client.py
+    ├── test_history_tracker.py
+    ├── test_monitor.py
+    ├── test_monitor_ticks.py
+    ├── test_storage.py
+    ├── test_ui_smoke.py
+    └── test_utils.py</pre>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-2 uk-margin-small-right text-primary"></i> Ecosystem</a>
+                <div class="uk-accordion-content">
+                <p class="text-light fw-bold">Smart Legion Lab desktop tools</p>
+                <ul class="text-light small">
+                    <li><a href="/projects/smart-token-manager.html" class="text-primary">Smart Token Manager</a> - API tokens without stored tokens</li>
+                    <li><a href="/projects/smart-file-duplicate-manager.html" class="text-primary">Smart File Duplicate Manager</a> - duplicate detection and cleanup</li>
+                    <li><a href="/projects/smart-password-manager-desktop.html" class="text-primary">Smart Password Manager Desktop</a> - deterministic passwords without storage</li>
+                    <li><a href="/projects/smart-project-manager.html" class="text-primary">Smart Project Manager</a> - local project and task management</li>
+                </ul>
+                <p class="text-light fw-bold uk-margin-top">Links</p>
+                <ul class="text-light small">
+                    <li><a href="https://github.com/smartlegionlab/smart-limit-monitor-py" class="text-primary" target="_blank">Repository</a></li>
+                    <li><a href="https://github.com/smartlegionlab" class="text-primary" target="_blank">Author</a></li>
+                    <li><a href="https://www.riverbankcomputing.com/software/pyqt/" class="text-primary" target="_blank">PyQt5</a></li>
+                    <li><a href="https://docs.python-requests.org" class="text-primary" target="_blank">requests</a></li>
+                </ul>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Disclaimer</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong></p>
+                <p class="text-light small">Software is provided "AS IS" without warranty. You assume all risks.</p>
+                <p class="text-light small">The project is unaffiliated with the service behind the API. The service is named only where it is technical information: the endpoint and the description. The terms of the service apply to the use of the API.</p>
+                <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/smart-limit-monitor-py/blob/master/LICENSE" class="text-primary" target="_blank">BSD 3-Clause License</a></p>
+                </div>
+            </li>
+        </ul>
+
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-text-center">
+                    <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
+                    <hr>
+                    <p class="text-light">
+                        <i class="bi bi-person-circle text-primary"></i> Created by
+                        <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+</main>
+
+
+<footer class="content-section">
+    <div class="sidebar-footer">
+        <p>©
+            <span id="currentYear">2026</span>
+            <a class="author-link" target="_blank" href="https://github.com/smartlegionlab">
+                Smart Legion Lab
+            </a> |
+            <a href="https://github.com/smartlegionlab/smartlegionlab.github.io" target="_blank">
+                <span data-smart-version>v7.12.0</span>
+            </a> |
+            <a href="/smartlegionlab-map.html" target="_blank">
+                Site Map
+            </a>
+        </p>
+    </div>
+</footer>
+
+<button id="consoleToggle" class="smart-console-toggle" aria-label="Toggle console">
+    <i class="bi bi-terminal" aria-hidden="true"></i>
+</button>
+
+<div id="devConsole" class="smart-dev-console" style="display: none;">
+    <div style="padding: 8px 12px; background: rgba(13,110,253,0.15); border-bottom: 1px solid #0d6efd;">
+        <span style="color: #7ab3ff; font-size: 12px;">╭─[Smart Legion Lab Console]</span>
+        <button id="consoleClose" aria-label="Close console" style="float: right; background: none; border: none; color: #ff4444; cursor: pointer; font-size: 16px;"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+    <div id="consoleOutput" style="height: 300px; overflow-y: auto; padding: 8px; color: #7ab3ff; font-size: 11px; line-height: 1.4;">
+        <div style="color: #666;">╰─$ Type 'help' for commands</div>
+    </div>
+    <div style="padding: 6px 10px; border-top: 1px solid #0d6efd;">
+        <span style="color: #7ab3ff; font-size: 11px;">$</span>
+        <input type="text" id="consoleInput" placeholder="command" class="smart-console-input">
+    </div>
+</div>
+
+
+<div id="background-trigger" hidden></div>
+
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/stats-manager.js"></script>
+<script src="../js/background-dispatcher.js"></script>
+<script src="../js/scroll-manager.js"></script>
+
+<script src="../js/console.js"></script>
+
+</body>
+</html>
