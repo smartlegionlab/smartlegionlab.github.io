@@ -254,19 +254,29 @@
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-terminal uk-margin-small-right text-primary"></i> Installation</a>
                 <div class="uk-accordion-content">
-                <p class="text-light fw-bold">From source</p>
+                <p class="text-light fw-bold">One command</p>
+                <pre class="text-light small">
+curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-token-manager/master/install.sh | bash</pre>
+                <p class="text-light small uk-margin-top">The installer clones the repository into a temporary directory, copies the application to <code>~/.local/share/smart-token-manager</code>, creates a virtual environment, installs the dependencies, adds the launcher <code>~/.local/bin/smart-token-manager</code>, registers the application menu entry and removes the temporary clone. Your token records are not touched.</p>
+                <pre class="text-light small">
+smart-token-manager</pre>
+                <p class="text-light small uk-margin-top">To create the desktop shortcut during installation:</p>
+                <pre class="text-light small">
+export STTM_CREATE_DESKTOP_SHORTCUT=1
+curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-token-manager/master/install.sh | bash</pre>
+                <p class="text-light fw-bold uk-margin-top">From source</p>
                 <pre class="text-light small">
 git clone https://github.com/smartlegionlab/smart-token-manager.git
 cd smart-token-manager
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt</pre>
-                <p class="text-light small uk-margin-top">This is a desktop application, not a library: it is not meant to be installed with <code>pip install .</code> and is not published to PyPI. Use the source tree above, or <code>./install.sh</code> for a menu entry.</p>
-                <p class="text-light fw-bold uk-margin-top">Application menu integration</p>
+pip install -r requirements.txt
+python app.py</pre>
+                <p class="text-light small uk-margin-top">This is a desktop application, not a library: it is not installed with <code>pip install .</code> and is not published to PyPI. <code>./install.sh</code> works from a local checkout as well and installs a copy into <code>~/.local/share/smart-token-manager</code>.</p>
+                <p class="text-light fw-bold uk-margin-top">Removal</p>
                 <pre class="text-light small">
-./install.sh
-./uninstall.sh</pre>
-                <p class="text-light small uk-margin-top"><code>install.sh</code> copies the sources to <code>~/.local/share/smart-token-manager</code>, creates a virtual environment and registers a menu entry. Token records are not touched by either script.</p>
+curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-token-manager/master/uninstall.sh | bash</pre>
+                <p class="text-light small uk-margin-top">The uninstaller removes the application directory, the launcher, the menu entry and the desktop shortcut. Token records in <code>~/.config/smart_token_manager</code> are kept.</p>
                 </div>
             </li>
             <li>
@@ -297,6 +307,8 @@ python app.py</pre>
                     <li><strong>Export</strong> and <strong>Import</strong> - move records between devices as JSON.</li>
                     <li><strong>QR</strong> - show a single record as a compact payload. The QR code fits short records; for long records use <code>Copy Payload</code> and <code>File -&gt; Import payload</code>.</li>
                 </ol>
+                <p class="text-light fw-bold uk-margin-top">Application menu and desktop launcher</p>
+                <p class="text-light small"><code>Tools -&gt; Create desktop shortcut</code> (<code>Ctrl+Alt+S</code>) creates a <code>.desktop</code> launcher for the application menu, for the desktop or for both. The dialog can also remove a launcher created by the application. Token records are not touched.</p>
                 </div>
             </li>
             <li>
@@ -361,6 +373,7 @@ restored = TokenPayload.decode(payload)</pre>
                     <li>An out of range coordinate is always rejected. A coordinate that is valid but wrong restores a different token (probability 0.021 to hit the original character by chance with alphabet size 95), so integrity of the pointer matters. Export the storage file as a backup.</li>
                 </ul>
                 <p class="text-light fw-bold uk-margin-top">Related research</p>
+                <p class="text-light small">The implementation confirms three research paradigms by the same author.</p>
                 <ul class="text-light small">
                     <li><a href="/research/pointer-based-security-paradigm.html" class="text-primary">Pointer-Based Security Paradigm</a> - from data protection to data non-existence</li>
                     <li><a href="/research/local-data-regeneration-paradigm.html" class="text-primary">Local Data Regeneration Paradigm</a> - transmission replaced by synchronous state discovery</li>
@@ -380,6 +393,14 @@ python -m pytest -q</pre>
 python -m pytest -q --cov=smart_token_manager --cov-report=term-missing</pre>
                 <p class="text-light small uk-margin-top">Coverage of the encoding core, the storage layer and the record model is 87 to 100 percent per module. The interface is covered by smoke tests for the dialogs and the record table.</p>
                 <p class="text-light small">The GUI tests run headless with <code>QT_QPA_PLATFORM=offscreen</code>. All tests use temporary directories: the storage path is replaced for every test, so the real <code>~/.config/smart_token_manager</code> is never read, written or removed. A dedicated test checks this isolation. The suite covers the key derivation, the character streams, the coordinate codec, the payload, the storage with its error paths, the record model, the description update, duplicate rejection, export, import and the interface dialogs.</p>
+                <p class="text-light fw-bold uk-margin-top">Documentation of sources</p>
+                <p class="text-light small">Every source file starts with the same block:</p>
+                <pre class="text-light small">
+# Smart Token Manager
+# Copyright (c) 2026, Alexander Suvorov. All rights reserved.
+# https://github.com/smartlegionlab/smart-token-manager
+# Licensed under the BSD 3-Clause License. See LICENSE.</pre>
+                <p class="text-light small uk-margin-top">Data formats, limits, verification rules and security notes on this page describe the current release. Property numbers come from <code>tests/test_paradigm_properties.py</code>.</p>
                 </div>
             </li>
             <li>
