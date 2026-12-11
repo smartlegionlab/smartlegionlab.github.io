@@ -1,4 +1,4 @@
-# Smart Legion Lab Website <sup>v7.12.0</sup>
+# Smart Legion Lab Website <sup>v7.13.0</sup>
 
 The official website of Smart Legion Lab, a software research and development laboratory founded by Alexander Suvorov. It collects the lab's work in software architecture, open-source projects, cross-platform ecosystems and theoretical computer science research.
 
@@ -129,7 +129,28 @@ The whole site as a solar system: the home page is the sun, sections are planets
 
 ![3D site map](https://github.com/smartlegionlab/smartlegionlab.github.io/blob/master/data/images/universe.png)
 
-Drag rotates the camera, scroll zooms, click sends the ship to an object, double-click opens details with a direct link. A history panel tracks the journeys of three visitors. Node counts come from the `UNIVERSE_DATA` manifest in `js/universe.js`; `sitemap.xml` is not fetched.
+Drag rotates the camera, scroll zooms, click sends the ship to an object, double-click opens details with a direct link. A history panel tracks the journeys of three visitors. Sections and pages are generated from `CONFIG` in `js/config.js`: every entry of `PROJECTS`, `LIBRARIES`, `ECOSYSTEMS`, `APPLICATIONS`, `INTERACTIVE`, `ARTICLES` and `RESEARCH` becomes a moon, and `PROFILES` yields the profile and resume pages. `sitemap.xml` is not fetched. Section links and labels live in `SECTION_DEFS` in the same file; adding an entry to `CONFIG` adds it to the map without further edits.
+
+### Image galleries
+
+Every project page with screenshots uses UIkit Lightbox: a click opens the image in an overlay with arrow navigation, a counter, thumbnails for three or more images, captions taken from the `alt` attribute and a permanent control hint. A single image opens without arrows.
+
+| File                  | Role                                                                    |
+|-----------------------|-------------------------------------------------------------------------|
+| `css/gallery.css`     | Overlay layout, round close and navigation buttons, counter, hint       |
+| `js/lightbox.js`      | Adds the control hint to each created overlay, marks single-image views |
+
+Markup pattern:
+
+```html
+<div uk-lightbox="animation: scale; counter: true; nav: thumbnav">
+    <a href="/data/images/example.png" data-type="image" data-caption="Main window">
+        <img src="/data/images/example.png" alt="Main window">
+    </a>
+</div>
+```
+
+Keyboard: `Esc` closes, `←` and `→` change the image, a click on the background closes the overlay.
 
 ### Adaptive backgrounds
 
@@ -165,6 +186,7 @@ Nothing else changes.
 | UIkit 3              | `uikit/css/uikit.min.css`, `uikit/js/uikit.min.js`, `uikit/js/uikit-icons.min.js` |
 | Bootstrap Icons      | `css/bootstrap/bootstrap_icons/`                                                  |
 | Site styles          | `css/styles.css`                                                                  |
+| Gallery styles       | `css/gallery.css`                                                                 |
 | Page-specific styles | `css/<page>.css`                                                                  |
 | Site scripts         | `js/`                                                                             |
 
@@ -190,7 +212,9 @@ interactive/                Browser demos (neural networks, games, tools)
 profiles/                   Profile and resume pages
 
 css/                        Global and per-page styles
+css/gallery.css             Image gallery overlay styles
 js/                         Site scripts
+js/lightbox.js              Image gallery control hint
 data/                       JSON data sources
 scripts/                    Data fetch scripts
 uikit/                      UIkit distribution
