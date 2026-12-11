@@ -113,7 +113,7 @@
                     The application name does not use the upstream brand. The service is named only where it is technical information: the API endpoint and the description. The project is unaffiliated with the service and its terms apply to the use of the API.
                 </p>
                 <p class="text-light">
-                    <strong>The key stays out of the data:</strong> the raw key is used only in the <code>Authorization</code> header. History paths carry a truncated SHA-256 digest of the key, the Key tab shows a mask, and the key is never written to history, state or logs.
+                    <strong>The key stays out of the data:</strong> the key itself is never written to history, state or logs. The history path uses a truncated SHA-256 digest, the Key tab shows a mask, and the only place the raw key is used is the <code>Authorization</code> header of the API request.
                 </p>
             </div>
         </div>
@@ -168,12 +168,13 @@
                 <p class="text-light"><strong>Key Features</strong></p>
                 <ul class="uk-list">
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Tray Badge</strong> - <code>ON</code> for monitoring, <code>OFF</code> for paused, <code>X</code> for error, <code>?</code> for no data</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Multiline Tooltip</strong> - limit, spent, remaining, usage bar, monthly and lifetime totals, key name and state, reset period, last update and the countdown to the next request</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Multiline Tooltip</strong> - limit, spent in the current reset period, remaining, usage bar, key name and state, reset period, last update and the countdown to the next request</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Tray Menu</strong> - status with a colored dot, balance line, polling line, then Show, Settings, Pause or Resume monitoring and Exit</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Overview</strong> - limit, spent today, remaining, usage percent with a progress bar, low balance and over limit notices</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Overview</strong> - limit, spent in the current reset period, remaining, usage percent with a progress bar, low balance and over limit notices</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>History</strong> - time, previous balance, new balance, difference, clear with confirmation</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Statistics</strong> - total, current month, last 7 days, top ups, record range</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Key Tab</strong> - mask, name, status, hash, creation and update time, reset period, free tier, limit, spent this month, remaining, spent in total, last request</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Statistics</strong> - today, last 7 days, last 30 days, total observed spending, record range</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Key Tab</strong> - mask, name, status, hash, creation and update time, reset period, free tier, limit, spent in the current period, remaining, spent in total, last request</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Reset Aware</strong> - the spent value follows <code>limit_reset</code>, the stored snapshot is restored only while it belongs to the current reset period</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>History Modes</strong> - limit and rotate, keep until cleared, or do not record; a minimum gap filter is configurable</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Backoff</strong> - per-error delay before the next request, so a failure does not hammer the API</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Themes</strong> - dark by default, system theme read over D-Bus or from the KDE color scheme, applied while running</li>
@@ -231,19 +232,17 @@ curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-limit-monitor-
                 <a class="uk-accordion-title" href="#"><i class="bi bi-panel-top uk-margin-small-right text-primary"></i> Tray and Window</a>
                 <div class="uk-accordion-content">
                 <p class="text-light fw-bold">Tooltip</p>
-                <p class="text-light small">The tooltip is plain text, no HTML. The first line carries the application name and the state, and the state follows the window, not the last request: pausing switches it to <code>PAUSED</code>, a failed request switches it to <code>ERROR</code> until the next snapshot.</p>
+                <p class="text-light small">The tooltip is plain text, no HTML: tray hosts such as <code>xfce4-panel</code> do not render markup. The first line carries the application name and the state, and the state follows the window, not the last request: pausing switches it to <code>PAUSED</code>, a failed request switches it to <code>ERROR</code> until the next snapshot.</p>
                 <pre class="text-light small">
 Smart Limit Monitor | LIVE
+Key: prod | Active
 Limit: 100₽ | Spent: 4.02₽ | Left: 95.98₽
 |==       | 4.0% used
-This month: 4.02₽
-Total for the key: 37.50₽
-Key: prod | Active
 Reset: Monthly
 Updated: 10.10.2026 21:47:12
 Next poll in 47 s</pre>
-                <p class="text-light small uk-margin-top"><code>Limit</code> and <code>Spent</code> are <code>limit</code> and <code>usage_monthly</code>, <code>Left</code> is <code>limit_remaining</code>. <code>This month</code> and <code>Total for the key</code> are <code>usage_monthly</code> and <code>usage</code>: the monthly figure resets with the limit, the total accumulates over the whole key lifetime. Missing fields are omitted, the last line shows the countdown to the next request or <code>Paused</code>, and a failed request appends <code>Error: &lt;message&gt;</code> while the last known values stay visible.</p>
-                <p class="text-light small">Left click opens the main window. A second instance shows a tray notification instead of a hidden warning.</p>
+                <p class="text-light small uk-margin-top">The key name and status come right under the application name. <code>Limit</code> and <code>Spent</code> are <code>limit</code> and the spent value of the current reset period, <code>Left</code> is <code>limit_remaining</code>. The key lifetime total is not shown in the tooltip: it is in the Overview and Key tabs. Missing fields are omitted, the last line shows the countdown to the next request or <code>Paused</code>, and a failed request appends <code>Error: &lt;message&gt;</code> while the last known values stay visible.</p>
+                <p class="text-light small">Left click opens the main window. A second instance shows a tray notification instead of a hidden warning, the running instance keeps working.</p>
                 <p class="text-light fw-bold uk-margin-top">Menu</p>
                 <div class="uk-overflow-auto">
                     <table class="uk-table uk-table-small">
@@ -251,7 +250,7 @@ Next poll in 47 s</pre>
                         <tbody>
                             <tr><td>Title</td><td>application name, bold</td></tr>
                             <tr><td>Status</td><td><code>Monitoring</code>, <code>Paused</code>, <code>Connection error</code> or <code>Waiting for data</code>, with a dot: green, amber, red, grey</td></tr>
-                            <tr><td>Balance</td><td><code>Left: 82₽ of 100₽ (18.0% used)</code>, <code>Spent: 12₽</code> for an unlimited key</td></tr>
+                            <tr><td>Balance</td><td><code>Limit: 100₽ | Spent: 4.02₽ | Left: 95.98₽</code>, <code>Limit: unlimited | Spent: 12₽</code> for an unlimited key, grey dot</td></tr>
                             <tr><td>Polling</td><td><code>Polling: next in 47 s</code> or <code>Polling: paused</code></td></tr>
                         </tbody>
                     </table>
@@ -263,20 +262,22 @@ Next poll in 47 s</pre>
                     <table class="uk-table uk-table-small">
                         <thead><tr><th>Section</th><th>Content</th></tr></thead>
                         <tbody>
-                            <tr><td>Overview</td><td>limit, spent today, remaining, usage percent with a progress bar, low balance and over limit notices</td></tr>
-                            <tr><td>History</td><td>time, previous balance, new balance, difference, Clear history</td></tr>
-                            <tr><td>Statistics</td><td>total, current month, last 7 days, top ups, record range</td></tr>
-                            <tr><td>Key</td><td>mask, name, status, hash, creation and update time, reset period, free tier, limit, spent this month, remaining, spent in total, last request</td></tr>
+                            <tr><td>Overview</td><td>limit, spent in the current reset period, remaining, usage percent with a progress bar, low balance and over limit notices, footer panel with the reset period, the update time and the total usage</td></tr>
+                            <tr><td>History</td><td>time, previous balance, new balance, difference, Clear history, footer panel with the total observed in these records and the difference hint</td></tr>
+                            <tr><td>Statistics</td><td>today, last 7 days, last 30 days, total observed spending, footer panel with the record range and the server spent value</td></tr>
+                            <tr><td>Key</td><td>key mask, name, status, short hash (<code>ab12...1234</code>), creation and update time, reset period, free tier, limit, spent in the current period, remaining, spent in total, last request, storage note</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <p class="text-light small uk-margin-top">The Key tab scrolls when the window is smaller than its content. The control panel carries Pause or Resume with a state indicator, the interval field with Apply, Refresh now, the connection indicator and the countdown. On pause the header badge changes to PAUSED, the window title gets the paused suffix, the button turns green with a Resume label, the countdown shows Paused and the tray icon and menu show the paused state. The interval field accepts 10 to 3600 seconds.</p>
+                <p class="text-light small uk-margin-top">The header of the window is a panel: the application name and the key name with its status stay on the left, the <code>LIVE</code> or <code>PAUSED</code> badge, the state dot and the connection state stay on the right. Below the header the balance bar is a panel with three equal blocks, <code>BALANCE</code>, <code>SPENT</code> and <code>USAGE</code>, separated by dividers.</p>
+                <p class="text-light small">Every tab is scrollable and keeps its natural minimum height: when the window is reduced, the content scrolls instead of being squeezed, text wraps and is never clipped on the right.</p>
+                <p class="text-light small">The control panel carries Pause or Resume with a state indicator, the interval field with Apply, Refresh now, the connection indicator and the countdown. On pause the header badge changes to PAUSED, the window title gets the paused suffix, the button turns green with a Resume label, the countdown shows Paused and the tray icon and menu show the paused state. The interval field accepts 10 to 3600 seconds.</p>
                 </div>
             </li>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Configuration &amp; Files</a>
                 <div class="uk-accordion-content">
-                <p class="text-light small">The API key is entered in Settings on the first start. It is stored with mode <code>600</code>.</p>
+                <p class="text-light small">The API key is entered in Settings on the first start. It is stored in <code>~/.config/smart-limit-monitor/key</code> with mode <code>600</code>.</p>
                 <div class="uk-overflow-auto">
                     <table class="uk-table uk-table-small">
                         <thead><tr><th>File</th><th>Content</th></tr></thead>
@@ -289,6 +290,7 @@ Next poll in 47 s</pre>
                     </table>
                 </div>
                 <p class="text-light small uk-margin-top"><code>SMART_LIMIT_MONITOR_CONFIG_DIR</code> and <code>SMART_LIMIT_MONITOR_CACHE_DIR</code> override the directories, they are used by the tests.</p>
+                <p class="text-light small">Writes are atomic: data goes to a temporary file, is flushed and renamed over the target.</p>
                 <p class="text-light fw-bold uk-margin-top">Settings</p>
                 <p class="text-light small">API key with a password mask and a Remove button, poll interval, notifications, autostart, history persistence, history length limit and the theme. Dark is the default, the theme is applied immediately after saving. <code>System</code> reads the freedesktop appearance setting over D-Bus, or the KDE color scheme file, and follows the switch while the application is running.</p>
                 <p class="text-light fw-bold uk-margin-top">History</p>
@@ -303,7 +305,8 @@ Next poll in 47 s</pre>
                         </tbody>
                     </table>
                 </div>
-                <p class="text-light small uk-margin-top"><code>Minimum gap</code> skips records that arrive sooner than the configured number of minutes after the previous one; <code>every change</code> disables the filter. Clearing the history asks for confirmation and removes the history file of the active key.</p>
+                <p class="text-light small uk-margin-top"><code>Minimum gap</code> skips records that arrive sooner than the configured number of minutes after the previous one; <code>every change</code> disables the filter.</p>
+                <p class="text-light small">History is stored per API key in <code>~/.cache/smart-limit-monitor/profiles/&lt;sha256 prefix&gt;/history.json</code>. Changing or removing the key switches to an empty profile and clears the last snapshot, so values of the previous key never appear in the window. Profiles of previous keys stay on disk and can be removed with the cache directory. Clearing the history asks for confirmation and removes the history file of the active key.</p>
                 <p class="text-light fw-bold uk-margin-top">Keyboard shortcuts</p>
                 <div class="uk-overflow-auto">
                     <table class="uk-table uk-table-small">
@@ -331,7 +334,7 @@ Next poll in 47 s</pre>
                             <tr><td>Endpoint</td><td><code>GET https://routerai.ru/api/v1/key</code></td></tr>
                             <tr><td>Header</td><td><code>Authorization: Bearer &lt;key&gt;</code></td></tr>
                             <tr><td>Timeout</td><td>5 seconds</td></tr>
-                            <tr><td>Spent</td><td><code>usage_monthly</code>, falling back to <code>limit - limit_remaining</code></td></tr>
+                            <tr><td>Spent</td><td>value of the current <code>limit_reset</code> period, see below</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -341,10 +344,11 @@ Next poll in 47 s</pre>
                         <thead><tr><th>Field</th><th>Use</th></tr></thead>
                         <tbody>
                             <tr><td><code>usage</code></td><td>total spent over the whole key lifetime</td></tr>
-                            <tr><td><code>usage_monthly</code></td><td>spent in the current month, used as the spent value</td></tr>
-                            <tr><td><code>limit</code></td><td>monthly spending limit</td></tr>
+                            <tr><td><code>usage_daily</code></td><td>spent in the current day</td></tr>
+                            <tr><td><code>usage_monthly</code></td><td>spent in the current month</td></tr>
+                            <tr><td><code>limit</code></td><td>spending limit of the current period</td></tr>
                             <tr><td><code>limit_remaining</code></td><td>remaining limit, shown as the balance</td></tr>
-                            <tr><td><code>limit_reset</code></td><td>limit reset period</td></tr>
+                            <tr><td><code>limit_reset</code></td><td>limit reset period: <code>daily</code>, <code>weekly</code>, <code>monthly</code>, <code>yearly</code></td></tr>
                             <tr><td><code>name</code></td><td>key name</td></tr>
                             <tr><td><code>hash</code></td><td>key hash identifier</td></tr>
                             <tr><td><code>disabled</code></td><td>key state</td></tr>
@@ -352,15 +356,28 @@ Next poll in 47 s</pre>
                         </tbody>
                     </table>
                 </div>
+                <p class="text-light small uk-margin-top">The spent value follows <code>limit_reset</code>, so a daily key reports the spending of today and starts from zero after the reset:</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th><code>limit_reset</code></th><th>Spent source</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>daily</code></td><td><code>usage_daily</code>, then <code>limit - limit_remaining</code></td></tr>
+                            <tr><td><code>weekly</code></td><td><code>limit - limit_remaining</code>, then <code>usage_daily</code></td></tr>
+                            <tr><td><code>monthly</code></td><td><code>usage_monthly</code>, then <code>limit - limit_remaining</code></td></tr>
+                            <tr><td><code>yearly</code>, <code>annual</code></td><td><code>usage</code>, then <code>limit - limit_remaining</code></td></tr>
+                            <tr><td>missing or unknown</td><td><code>limit - limit_remaining</code>, then <code>usage_daily</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
                 <p class="text-light small uk-margin-top">The balance is <code>limit_remaining</code>. A key without <code>limit</code> is treated as unlimited. The Key tab shows every field above, the history and the tooltip use <code>limit_remaining</code>.</p>
-                <p class="text-light small">A positive difference in the history appears when the balance grows: the monthly limit reset, the key limit was raised or a payment was returned. Normal requests only decrease <code>limit_remaining</code>.</p>
+                <p class="text-light small">A positive difference in the history appears when the balance grows: the limit reset, the key limit was raised or a payment was returned. Normal requests only decrease <code>limit_remaining</code>.</p>
                 <p class="text-light fw-bold uk-margin-top">Errors and backoff</p>
                 <div class="uk-overflow-auto">
                     <table class="uk-table uk-table-small">
                         <thead><tr><th>Error</th><th>Condition</th><th>Next request</th></tr></thead>
                         <tbody>
                             <tr><td><code>no_key</code></td><td>no key stored</td><td>300 s</td></tr>
-                            <tr><td><code>auth</code></td><td>401 or 403</td><td>300 s</td></tr>
+                            <tr><td><code>auth</code></td><td>401 or 403, the message carries the status and the server text</td><td>300 s</td></tr>
                             <tr><td><code>rate</code></td><td>429</td><td>300 s</td></tr>
                             <tr><td><code>net</code></td><td>timeout or 5xx</td><td>120 s</td></tr>
                             <tr><td><code>api</code></td><td>invalid JSON or unexpected payload</td><td>120 s</td></tr>
@@ -368,6 +385,7 @@ Next poll in 47 s</pre>
                     </table>
                 </div>
                 <p class="text-light small uk-margin-top">On error the last known values stay on screen, in the tray tooltip and in the status bar message. No history record is written for a failed request.</p>
+                <p class="text-light small">The values stored in <code>state.json</code> are restored on start only while they belong to the current reset period: a snapshot taken on a previous day is dropped for a daily key, one taken in a previous month for a monthly key, and a snapshot without a reset period is dropped after 24 hours.</p>
                 </div>
             </li>
             <li>
