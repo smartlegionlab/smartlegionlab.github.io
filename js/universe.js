@@ -12,235 +12,115 @@
     const helpModalClose = document.getElementById('helpModalClose');
     const helpModalCloseBtn = document.getElementById('helpModalCloseBtn');
 
-    const UNIVERSE_DATA = {
-        sun: {
-            label: 'Smart Legion Lab',
-            url: 'https://smartlegionlab.com/',
-            description: 'Smart Legion Lab home page. Start your journey through the universe of projects, libraries and research.'
+    const BASE_URL = 'https://smartlegionlab.com/';
+
+    const SECTION_DEFS = [
+        {
+            key: 'PROJECTS', name: 'projects', label: 'Projects', path: 'projects.html', link: 'viewLink',
+            description: 'All projects: apps, CLI tools, desktop programs and experiments.'
         },
-        planets: [
-            {
-                name: 'projects',
-                label: 'Projects',
-                url: 'https://smartlegionlab.com/projects.html',
-                description: 'All projects: apps, CLI tools, desktop programs and experiments.',
-                moons: [
-                    { label: 'smartpasslib', url: 'https://smartlegionlab.com/projects/smartpasslib.html' },
-                    { label: 'clipassman', url: 'https://smartlegionlab.com/projects/clipassman.html' },
-                    { label: 'clipassgen', url: 'https://smartlegionlab.com/projects/clipassgen.html' },
-                    { label: 'smart-2fa-secure', url: 'https://smartlegionlab.com/projects/smart-2fa-secure.html' },
-                    { label: 'smart-babylon-library', url: 'https://smartlegionlab.com/projects/smart-babylon-library.html' },
-                    { label: 'babylonian-image-library', url: 'https://smartlegionlab.com/projects/babylonian-image-library.html' },
-                    { label: 'smart-tsp-solver', url: 'https://smartlegionlab.com/projects/smart-tsp-solver.html' },
-                    { label: 'smart-tsp-benchmark', url: 'https://smartlegionlab.com/projects/smart-tsp-benchmark.html' },
-                    { label: 'smart-tsp-oracle', url: 'https://smartlegionlab.com/projects/smart-tsp-oracle.html' },
-                    { label: 'smart-dynamic-path', url: 'https://smartlegionlab.com/projects/smart-dynamic-path.html' },
-                    { label: 'django-smart-dynamic-path', url: 'https://smartlegionlab.com/projects/django-smart-dynamic-path.html' },
-                    { label: 'github-ssh-key', url: 'https://smartlegionlab.com/projects/github-ssh-key.html' },
-                    { label: 'smartauthen', url: 'https://smartlegionlab.com/projects/smartauthen.html' },
-                    { label: 'smartcliapp', url: 'https://smartlegionlab.com/projects/smartcliapp.html' },
-                    { label: 'smartrandom', url: 'https://smartlegionlab.com/projects/smartrandom.html' },
-                    { label: 'smarttextdecorator', url: 'https://smartlegionlab.com/projects/smarttextdecorator.html' },
-                    { label: 'smartprinter', url: 'https://smartlegionlab.com/projects/smartprinter.html' },
-                    { label: 'smartpathlibrary', url: 'https://smartlegionlab.com/projects/smartpathlibrary.html' },
-                    { label: 'smartexecutorlib', url: 'https://smartlegionlab.com/projects/smartexecutorlib.html' },
-                    { label: 'smart-redis-storage', url: 'https://smartlegionlab.com/projects/smart-redis-storage.html' },
-                    { label: 'commandex', url: 'https://smartlegionlab.com/projects/commandex.html' },
-                    { label: 'commandman', url: 'https://smartlegionlab.com/projects/commandman.html' },
-                    { label: 'commandpack', url: 'https://smartlegionlab.com/projects/commandpack.html' },
-                    { label: 'climan', url: 'https://smartlegionlab.com/projects/climan.html' },
-                    { label: 'smart-pch-tsp-rs', url: 'https://smartlegionlab.com/projects/smart-pch-tsp-rs.html' },
-                    { label: 'smart-dynamic-gravity-tsp-rs', url: 'https://smartlegionlab.com/projects/smart-dynamic-gravity-tsp-rs.html' },
-                    { label: 'smartpasslib-rs', url: 'https://smartlegionlab.com/projects/smartpasslib-rs.html' },
-                    { label: 'smartpasslib-csharp', url: 'https://smartlegionlab.com/projects/smartpasslib-csharp.html' },
-                    { label: 'smartpasslib-go', url: 'https://smartlegionlab.com/projects/smartpasslib-go.html' },
-                    { label: 'smartpasslib-js', url: 'https://smartlegionlab.com/projects/smartpasslib-js.html' },
-                    { label: 'smartpasslib-kotlin', url: 'https://smartlegionlab.com/projects/smartpasslib-kotlin.html' },
-                    { label: 'forgejo-sync-manager-core', url: 'https://smartlegionlab.com/projects/forgejo-sync-manager-core.html' },
-                    { label: 'smart-repository-manager-core', url: 'https://smartlegionlab.com/projects/smart-repository-manager-core.html' },
-                    { label: 'smart-text-randomizer', url: 'https://smartlegionlab.com/projects/smart-text-randomizer.html' },
-                    { label: 'name-gender-nn-py', url: 'https://smartlegionlab.com/projects/name-gender-nn-py.html' },
-                    { label: 'name-gender-nn-rs', url: 'https://smartlegionlab.com/projects/name-gender-nn-rs.html' },
-                    { label: 'smart-token-manager', url: 'https://smartlegionlab.com/projects/smart-token-manager.html' },
-                    { label: 'smart-limit-monitor-py', url: 'https://smartlegionlab.com/projects/smart-limit-monitor-py.html' }
-                ]
-            },
-            {
-                name: 'libraries',
-                label: 'Libraries',
-                url: 'https://smartlegionlab.com/libraries.html',
-                description: 'Reusable libraries and core modules.',
-                moons: [
-                    { label: 'smartpasslib', url: 'https://smartlegionlab.com/projects/smartpasslib.html' },
-                    { label: 'smartpasslib-rs', url: 'https://smartlegionlab.com/projects/smartpasslib-rs.html' },
-                    { label: 'smartpasslib-csharp', url: 'https://smartlegionlab.com/projects/smartpasslib-csharp.html' },
-                    { label: 'smartpasslib-go', url: 'https://smartlegionlab.com/projects/smartpasslib-go.html' },
-                    { label: 'smartpasslib-js', url: 'https://smartlegionlab.com/projects/smartpasslib-js.html' },
-                    { label: 'smartpasslib-kotlin', url: 'https://smartlegionlab.com/projects/smartpasslib-kotlin.html' },
-                    { label: 'smartcliapp', url: 'https://smartlegionlab.com/projects/smartcliapp.html' },
-                    { label: 'smartprinter', url: 'https://smartlegionlab.com/projects/smartprinter.html' },
-                    { label: 'smartpathlibrary', url: 'https://smartlegionlab.com/projects/smartpathlibrary.html' },
-                    { label: 'smartexecutorlib', url: 'https://smartlegionlab.com/projects/smartexecutorlib.html' },
-                    { label: 'smartrandom', url: 'https://smartlegionlab.com/projects/smartrandom.html' },
-                    { label: 'smarttextdecorator', url: 'https://smartlegionlab.com/projects/smarttextdecorator.html' },
-                    { label: 'smart-redis-storage', url: 'https://smartlegionlab.com/projects/smart-redis-storage.html' },
-                    { label: 'smart-babylon-library', url: 'https://smartlegionlab.com/projects/smart-babylon-library.html' },
-                    { label: 'babylonian-image-library', url: 'https://smartlegionlab.com/projects/babylonian-image-library.html' },
-                    { label: 'commandex', url: 'https://smartlegionlab.com/projects/commandex.html' },
-                    { label: 'commandman', url: 'https://smartlegionlab.com/projects/commandman.html' },
-                    { label: 'commandpack', url: 'https://smartlegionlab.com/projects/commandpack.html' },
-                    { label: 'climan', url: 'https://smartlegionlab.com/projects/climan.html' },
-                    { label: 'smartauthen', url: 'https://smartlegionlab.com/projects/smartauthen.html' },
-                    { label: 'django-smart-dynamic-path', url: 'https://smartlegionlab.com/projects/django-smart-dynamic-path.html' },
-                    { label: 'smart-dynamic-path', url: 'https://smartlegionlab.com/projects/smart-dynamic-path.html' },
-                    { label: 'smart-2fa-secure', url: 'https://smartlegionlab.com/projects/smart-2fa-secure.html' },
-                    { label: 'smart-tsp-solver', url: 'https://smartlegionlab.com/projects/smart-tsp-solver.html' },
-                    { label: 'smart-tsp-benchmark', url: 'https://smartlegionlab.com/projects/smart-tsp-benchmark.html' },
-                    { label: 'smart-tsp-oracle', url: 'https://smartlegionlab.com/projects/smart-tsp-oracle.html' },
-                    { label: 'smart-pch-tsp-rs', url: 'https://smartlegionlab.com/projects/smart-pch-tsp-rs.html' },
-                    { label: 'smart-dynamic-gravity-tsp-rs', url: 'https://smartlegionlab.com/projects/smart-dynamic-gravity-tsp-rs.html' },
-                    { label: 'forgejo-sync-manager-core', url: 'https://smartlegionlab.com/projects/forgejo-sync-manager-core.html' },
-                    { label: 'smart-repository-manager-core', url: 'https://smartlegionlab.com/projects/smart-repository-manager-core.html' },
-                    { label: 'github-ssh-key', url: 'https://smartlegionlab.com/projects/github-ssh-key.html' },
-                    { label: 'smart-text-randomizer', url: 'https://smartlegionlab.com/projects/smart-text-randomizer.html' }
-                ]
-            },
-            {
-                name: 'ecosystems',
-                label: 'Ecosystems',
-                url: 'https://smartlegionlab.com/ecosystems.html',
-                description: 'Groups of projects that work together.',
-                moons: [
-                    { label: 'Smart Passwords Ecosystem', url: 'https://smartlegionlab.com/ecosystems/smart-passwords-ecosystem.html' },
-                    { label: 'NP Problem Ecosystem', url: 'https://smartlegionlab.com/ecosystems/np-problem-ecosystem.html' },
-                    { label: '2FA Management Ecosystem', url: 'https://smartlegionlab.com/ecosystems/2fa-management-ecosystem.html' },
-                    { label: 'Repository Management Ecosystem', url: 'https://smartlegionlab.com/ecosystems/repository-management-ecosystem.html' },
-                    { label: 'Project Management Ecosystem', url: 'https://smartlegionlab.com/ecosystems/project-management-ecosystem.html' },
-                    { label: 'Deterministic Ecosystem', url: 'https://smartlegionlab.com/ecosystems/deterministic-ecosystem.html' },
-                    { label: 'Research Ecosystem', url: 'https://smartlegionlab.com/ecosystems/research-ecosystem.html' },
-                    { label: 'Neural Networks Ecosystem', url: 'https://smartlegionlab.com/ecosystems/neural-networks-ecosystem.html' }
-                ]
-            },
-            {
-                name: 'applications',
-                label: 'Applications',
-                url: 'https://smartlegionlab.com/applications.html',
-                description: 'Ready-to-use applications for desktop, mobile and web.',
-                moons: [
-                    { label: 'From Scratch Neural Networks', url: 'https://smartlegionlab.com/projects/from-scratch-neural-networks.html' },
-                    { label: 'Boolean-Logic Neural Network', url: 'https://smartlegionlab.com/projects/logic-gates-neural-network.html' },
-                    { label: 'Handwritten-Digit Recognition', url: 'https://smartlegionlab.com/projects/digit-recognition-neural-network.html' },
-                    { label: 'Melody Generator', url: 'https://smartlegionlab.com/projects/melody-generator-neural-network.html' },
-                    { label: 'X / O Shape Recognition', url: 'https://smartlegionlab.com/projects/x-o-recognition-neural-network.html' },
-                    { label: 'Name Gender Classifier', url: 'https://smartlegionlab.com/projects/name-gender-classifier-neural-network.html' },
-                    { label: 'Chiptune Composer Neural Network', url: 'https://smartlegionlab.com/projects/chiptune-composer-neural-network.html' },
-                    { label: 'RGB Color Name Guesser', url: 'https://smartlegionlab.com/projects/rgb-color-name-guesser-neural-network.html' },
-                    { label: 'Morse Decoder Neural Network', url: 'https://smartlegionlab.com/projects/morse-decoder-neural-network.html' },
-                    { label: 'Tic-Tac-Toe Brain', url: 'https://smartlegionlab.com/projects/tic-tac-toe-brain-neural-network.html' },
-                    { label: 'Smart Project Manager', url: 'https://smartlegionlab.com/projects/smart-project-manager.html' },
-                    { label: 'Smart Password Manager (Desktop)', url: 'https://smartlegionlab.com/projects/smart-password-manager-desktop.html' },
-                    { label: 'Smart Social Network', url: 'https://smartlegionlab.com/projects/smart-social-network.html' },
-                    { label: 'Smart File Duplicate Manager', url: 'https://smartlegionlab.com/projects/smart-file-duplicate-manager-rs.html' },
-                    { label: 'Smart 2FA Manager (Android)', url: 'https://smartlegionlab.com/projects/smart-2fa-manager-android.html' },
-                    { label: 'Smart Password Manager (Web)', url: 'https://smartlegionlab.com/projects/smart-password-manager-web.html' },
-                    { label: 'Smart Repository Manager (GUI)', url: 'https://smartlegionlab.com/projects/smart-repository-manager-gui.html' },
-                    { label: 'Smart Password Manager (C# Desktop)', url: 'https://smartlegionlab.com/projects/smart-password-manager-csharp-desktop.html' },
-                    { label: 'Smart Markdown Converter (C#)', url: 'https://smartlegionlab.com/projects/smart-markdown-converter-cs.html' },
-                    { label: 'Smart File Duplicate Manager (Desktop)', url: 'https://smartlegionlab.com/projects/smart-file-duplicate-manager.html' },
-                    { label: 'Smart 2FA Manager (Desktop)', url: 'https://smartlegionlab.com/projects/smart-2fa-manager-desktop.html' },
-                    { label: 'Smart Task Manager', url: 'https://smartlegionlab.com/projects/smart-task-manager.html' },
-                    { label: 'Forgejo Sync Manager (GUI)', url: 'https://smartlegionlab.com/projects/forgejo-sync-manager-gui.html' },
-                    { label: 'Smart Password Manager (Android)', url: 'https://smartlegionlab.com/projects/smart-password-manager-android.html' },
-                    { label: 'Smart Command Runner', url: 'https://smartlegionlab.com/projects/smart-command-runner-rs.html' },
-                    { label: 'Smart TODO TUI', url: 'https://smartlegionlab.com/projects/smart-todo-app-tui-rs.html' },
-                    { label: 'Smart 2FA Manager TUI', url: 'https://smartlegionlab.com/projects/smart-2fa-manager-tui-rs.html' },
-                    { label: 'Smart Password Manager TUI (Rust)', url: 'https://smartlegionlab.com/projects/smart-password-manager-tui-rs.html' },
-                    { label: 'Smart Password Manager CLI (Rust)', url: 'https://smartlegionlab.com/projects/smart-password-manager-cli-rs.html' },
-                    { label: 'Smart Password Manager (Rust, GUI)', url: 'https://smartlegionlab.com/projects/smart-password-manager-gui-rs.html' },
-                    { label: 'Smart Repository Manager (CLI)', url: 'https://smartlegionlab.com/projects/smart-repository-manager-cli.html' },
-                    { label: 'CliPassGen', url: 'https://smartlegionlab.com/projects/clipassgen.html' },
-                    { label: 'CliPassMan', url: 'https://smartlegionlab.com/projects/clipassman.html' },
-                    { label: 'GitHub Repos Backup Tools', url: 'https://smartlegionlab.com/projects/github-repos-backup-tools.html' },
-                    { label: 'Smart Password Manager (C# CLI)', url: 'https://smartlegionlab.com/projects/smart-password-manager-csharp-cli.html' },
-                    { label: 'Smart Password Generator', url: 'https://smartlegionlab.com/projects/smart-password-generator-csharp-cli.html' },
-                    { label: 'Smart 2FA Manager (CLI)', url: 'https://smartlegionlab.com/projects/smart-2fa-manager-cli.html' },
-                    { label: 'Smart 2FA Manager (Bash)', url: 'https://smartlegionlab.com/projects/smart-2fa-manager-bash.html' },
-                    { label: 'GitHub Ssh Key Manager', url: 'https://smartlegionlab.com/projects/github-ssh-key.html' },
-                    { label: 'TODO App', url: 'https://smartlegionlab.com/projects/todo-app-cli.html' },
-                    { label: 'Smart Pip Collector', url: 'https://smartlegionlab.com/projects/smart-pip-collector.html' },
-                    { label: 'Forgejo Sync Manager (CLI)', url: 'https://smartlegionlab.com/projects/forgejo-sync-manager-cli.html' },
-                    { label: 'Personal Telegram Bot', url: 'https://smartlegionlab.com/projects/personal-telegram-bot.html' },
-                    { label: 'Todo App Telegram Bot', url: 'https://smartlegionlab.com/projects/todo-app-tg-bot.html' },
-                    { label: 'smartlegionlab.github.io', url: 'https://smartlegionlab.com/projects/smartlegionlab.github.io.html' },
-                    { label: 'TODO manager', url: 'https://smartlegionlab.com/projects/clitodo.html' },
-                    { label: 'QR Codes Generator', url: 'https://smartlegionlab.com/projects/qr-codes-generator.html' },
-                    { label: 'Commands Manager', url: 'https://smartlegionlab.com/projects/commandman.html' },
-                    { label: 'Smart Todo App', url: 'https://smartlegionlab.com/projects/smart-todo-app-desktop.html' },
-                    { label: 'Smart Todo App Local', url: 'https://smartlegionlab.com/projects/smart-todo-app-local.html' },
-                    { label: 'Smart Password Generator (Legacy)', url: 'https://smartlegionlab.com/projects/smart-password-generator.html' },
-                    { label: 'Name Gender NN (Python)', url: 'https://smartlegionlab.com/projects/name-gender-nn-py.html' },
-                    { label: 'Name Gender NN (Rust)', url: 'https://smartlegionlab.com/projects/name-gender-nn-rs.html' },
-                    { label: 'Exact TSP Solver', url: 'https://smartlegionlab.com/projects/exact-tsp-solver.html' },
-                    { label: 'Exact TSP Solver (Rust)', url: 'https://smartlegionlab.com/projects/exact-tsp-solver-rs.html' },
-                    { label: 'Blockchain', url: 'https://smartlegionlab.com/projects/blockchain.html' }
-                ]
-            },
-            {
-                name: 'interactive',
-                label: 'Interactive',
-                url: 'https://smartlegionlab.com/interactive.html',
-                description: 'Browser demos: neural networks, games and tools that run entirely in the browser.',
-                moons: [
-                    { label: 'Morse Decoder', url: 'https://smartlegionlab.com/interactive/morse-decoder-neural-network.html' },
-                    { label: 'Tic-Tac-Toe Brain', url: 'https://smartlegionlab.com/interactive/tic-tac-toe-brain-neural-network.html' },
-                    { label: 'Name Gender Classifier', url: 'https://smartlegionlab.com/interactive/name-gender-classifier-neural-network.html' },
-                    { label: 'Handwritten-Digit Recognition', url: 'https://smartlegionlab.com/interactive/digit-recognition-neural-network.html' },
-                    { label: 'Melody Generator', url: 'https://smartlegionlab.com/interactive/melody-generator-neural-network.html' },
-                    { label: 'Chiptune Composer Neural Network', url: 'https://smartlegionlab.com/interactive/chiptune-composer-neural-network.html' },
-                    { label: 'Boolean-Logic Neural Network', url: 'https://smartlegionlab.com/interactive/logic-gates-neural-network.html' },
-                    { label: 'X / O Shape Recognition', url: 'https://smartlegionlab.com/interactive/x-o-recognition-neural-network.html' },
-                    { label: 'RGB Color Name Guesser', url: 'https://smartlegionlab.com/interactive/rgb-color-name-guesser-neural-network.html' },
-                    { label: 'SmartPassLib', url: 'https://smartlegionlab.com/interactive/smartpasslib.html' },
-                    { label: 'Tanks', url: 'https://smartlegionlab.com/interactive/tanks.html' },
-                    { label: 'Tetris', url: 'https://smartlegionlab.com/interactive/tetris.html' },
-                    { label: 'Linux Quest', url: 'https://smartlegionlab.com/interactive/linux-quest.html' }
-                ]
-            },
-            {
-                name: 'about',
-                label: 'About',
-                url: 'https://smartlegionlab.com/about.html',
-                description: 'People behind Smart Legion Lab.',
-                moons: [
-                    { label: 'Smart Legion Lab profile', url: 'https://smartlegionlab.com/profiles/smartlegionlab.html' }
-                ]
-            },
-            {
-                name: 'articles',
-                label: 'Articles',
-                url: 'https://smartlegionlab.com/articles.html',
-                description: 'Articles and essays.',
-                moons: [
-                    { label: 'Pointer-Based Security Paradigm', url: 'https://smartlegionlab.com/articles/pointer-based-security-paradigm-article.html' },
-                    { label: 'Local Data Regeneration Paradigm', url: 'https://smartlegionlab.com/articles/local-data-regeneration-paradigm-article.html' },
-                    { label: 'Deterministic Game Engine', url: 'https://smartlegionlab.com/articles/deterministic-game-engine-tech-report-article.html' },
-                    { label: 'Position-Candidate-Hypothesis', url: 'https://smartlegionlab.com/articles/position-candidate-hypothesis-paradigm-article.html' }
-                ]
-            },
-            {
-                name: 'research',
-                label: 'Research',
-                url: 'https://smartlegionlab.com/research.html',
-                description: 'Research papers and paradigms.',
-                moons: [
-                    { label: 'Pointer-Based Security Paradigm', url: 'https://smartlegionlab.com/research/pointer-based-security-paradigm.html' },
-                    { label: 'Local Data Regeneration Paradigm', url: 'https://smartlegionlab.com/research/local-data-regeneration-paradigm.html' },
-                    { label: 'Deterministic Game Engine', url: 'https://smartlegionlab.com/research/deterministic-game-engine-tech-report.html' },
-                    { label: 'Position-Candidate-Hypothesis', url: 'https://smartlegionlab.com/research/position-candidate-hypothesis-paradigm.html' }
-                ]
+        {
+            key: 'LIBRARIES', name: 'libraries', label: 'Libraries', path: 'libraries.html', link: 'viewLink',
+            description: 'Reusable libraries and core modules.'
+        },
+        {
+            key: 'ECOSYSTEMS', name: 'ecosystems', label: 'Ecosystems', path: 'ecosystems.html', link: 'viewLink',
+            description: 'Groups of projects that work together.'
+        },
+        {
+            key: 'APPLICATIONS', name: 'applications', label: 'Applications', path: 'applications.html', link: 'viewLink',
+            description: 'Ready-to-use applications for desktop, mobile and web.'
+        },
+        {
+            key: 'INTERACTIVE', name: 'interactive', label: 'Interactive', path: 'interactive.html', link: 'tryLink',
+            description: 'Browser demos: neural networks, games and tools that run entirely in the browser.'
+        },
+        {
+            key: 'PROFILES', name: 'about', label: 'About', path: 'about.html', profiles: true,
+            description: 'People behind Smart Legion Lab.'
+        },
+        {
+            key: 'ARTICLES', name: 'articles', label: 'Articles', path: 'articles.html', link: 'viewLink',
+            description: 'Articles and essays.'
+        },
+        {
+            key: 'RESEARCH', name: 'research', label: 'Research', path: 'research.html', link: 'viewLink',
+            description: 'Research papers and paradigms.'
+        }
+    ];
+
+    function siteUrl(path) {
+        const value = String(path || '').trim();
+        if (!value) return '';
+        if (/^https?:\/\//i.test(value)) return value;
+        return BASE_URL + value.replace(/^\/+/, '');
+    }
+
+    function plainText(markup) {
+        const text = String(markup || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!text) return '';
+        return text.length > 240 ? text.slice(0, 237) + '...' : text;
+    }
+
+    function configList(key) {
+        if (typeof CONFIG === 'undefined' || !CONFIG) return [];
+        return Array.isArray(CONFIG[key]) ? CONFIG[key] : [];
+    }
+
+    function profileMoons() {
+        const moons = [];
+        const seen = {};
+        configList('PROFILES').forEach(profile => {
+            const name = profile.name || profile.github || profile.id || 'Profile';
+            const page = siteUrl('profiles/' + (profile.github || profile.id) + '.html');
+            if (page && !seen[page]) {
+                seen[page] = true;
+                moons.push({ label: name, url: page, description: 'Profile of ' + name });
             }
-        ]
-    };
+            const resume = profile.id ? siteUrl('profiles/' + profile.id + '-resume.html') : '';
+            if (resume && !seen[resume]) {
+                seen[resume] = true;
+                moons.push({ label: name + ' - Resume', url: resume, description: 'Curriculum vitae of ' + name });
+            }
+        });
+        return moons;
+    }
+
+    function sectionMoons(section) {
+        if (section.profiles) return profileMoons();
+        const moons = [];
+        const seen = {};
+        configList(section.key).forEach(item => {
+            const url = siteUrl(item[section.link] || item.viewLink || item.tryLink);
+            if (!url || seen[url]) return;
+            seen[url] = true;
+            moons.push({
+                label: item.plainTitle || item.title || item.name || url,
+                url: url,
+                description: plainText(item.description)
+            });
+        });
+        return moons;
+    }
+
+    function buildUniverseData() {
+        return {
+            sun: {
+                label: 'Smart Legion Lab',
+                url: BASE_URL,
+                description: 'Smart Legion Lab home page. Start your journey through the universe of projects, libraries and research.'
+            },
+            planets: SECTION_DEFS.map(section => ({
+                name: section.name,
+                label: section.label,
+                url: siteUrl(section.path),
+                description: section.description,
+                moons: sectionMoons(section)
+            }))
+        };
+    }
+
+    const UNIVERSE_DATA = buildUniverseData();
 
     function openHelpModal() { helpModalOverlay.classList.add('active'); if (controls) controls.autoRotate = false; }
     function closeHelpModal() { helpModalOverlay.classList.remove('active'); if (controls && !isPaused) controls.autoRotate = true; }
@@ -875,7 +755,7 @@
 
             const sectionPages = graph.edges.filter(e => e.from === section.id).map(e => graph.nodes.find(n => n.id === e.to)).filter(n => n && n.group === 'page');
             sectionPages.forEach((page, pIdx) => {
-                const pageOrbitRadius = 1.7 + (pIdx / Math.max(sectionPages.length, 1)) * 1.6;
+                const pageOrbitRadius = 1.4 + Math.sqrt((pIdx + 0.5) / Math.max(sectionPages.length, 1)) * 2.2;
                 const incl = 0.45 + Math.random() * 0.6;
                 const pageAngle = (pIdx / Math.max(sectionPages.length, 1)) * Math.PI * 2 + Math.random() * 0.3;
                 const pageSize = size * 0.04 + Math.random() * (size * 0.06);
@@ -883,7 +763,12 @@
                 const pageGroup = createPageMesh(pageColor, pageSize, size);
                 pageGroup.userData = { nodeId: page.id, label: page.label, url: page.url, fullLabel: page.fullLabel || page.label, group: 'page', type: 'Page', description: page.description || ('Page ' + page.label), section: sectionGroup, angle: pageAngle, radius: pageOrbitRadius, incl, speed: 0.12 + Math.random() * 0.15, orbitY: y };
                 scene.add(pageGroup); sectionObjects.push(pageGroup); pageData.push(pageGroup); clickableObjects.push(pageGroup); allPages.push(pageGroup);
-                const pageLabel = createLabel(page.label, '#6c8cba', 0.5); pageLabel.scale.set(2.5, 0.6, 1); pageLabel.position.set(0, pageSize * 4 + 0.3, 0); pageGroup.add(pageLabel); labelObjects.push(pageLabel);
+                const dense = sectionPages.length > 30;
+                const pageLabel = createLabel(page.label, '#6c8cba', dense ? 0.35 : 0.5);
+                pageLabel.scale.set(dense ? 1.8 : 2.5, dense ? 0.45 : 0.6, 1);
+                pageLabel.position.set(0, pageSize * 4 + 0.3, 0);
+                pageLabel.visible = sectionPages.length <= 60;
+                pageGroup.add(pageLabel); labelObjects.push(pageLabel);
             });
         });
 
