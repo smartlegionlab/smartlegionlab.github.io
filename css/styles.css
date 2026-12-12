@@ -382,9 +382,9 @@ select option { background: var(--secondary); color: var(--text-light); }
 }
 .explore-block-style {
     padding: 22px 24px;
-    background-color: rgba(16, 23, 34, 0.72);
-    background-image: linear-gradient(165deg, rgba(13, 110, 253, 0.10), rgba(13, 110, 253, 0.02) 60%, rgba(255, 255, 255, 0.01));
-    border: 1px solid rgba(13, 110, 253, 0.18);
+    background-color: var(--secondary);
+    background-image: none;
+    border: 1px solid var(--border);
     border-radius: 18px;
 }
 .explore-block-style::before {
@@ -395,7 +395,7 @@ select option { background: var(--secondary); color: var(--text-light); }
     right: 20px;
     height: 2px;
     border-radius: 2px;
-    background: linear-gradient(90deg, transparent, rgba(13, 110, 253, 0.55), transparent);
+    background: linear-gradient(90deg, transparent, rgba(48, 54, 61, 0.9), transparent);
     pointer-events: none;
 }
 .smart-badge {
@@ -443,8 +443,8 @@ select option { background: var(--secondary); color: var(--text-light); }
     justify-content: flex-end;
     gap: 8px 12px;
     padding: 10px 14px;
-    border-top: 1px solid rgba(122, 179, 255, 0.2);
-    background: rgba(3, 6, 16, 0.62);
+    border-top: 1px solid var(--border-soft);
+    background: rgba(22, 27, 34, 0.6);
 }
 .app-card-footer .uk-button {
     border-color: rgba(122, 179, 255, 0.22);
@@ -765,8 +765,8 @@ select option { background: var(--secondary); color: var(--text-light); }
 .app-sheet .uk-card-body p { margin-bottom: 12px; }
 .app-sheet .uk-card-body p:last-child { margin-bottom: 0; }
 .app-sheet {
-    background: rgba(13, 110, 253, 0.05);
-    border: 1px solid rgba(13, 110, 253, 0.15);
+    background: var(--secondary);
+    border: 1px solid var(--border-soft);
     border-radius: 16px;
 }
 .app-phero { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
@@ -886,9 +886,9 @@ select option { background: var(--secondary); color: var(--text-light); }
 .app-lang-switch {
     display: inline-flex;
     padding: 3px;
-    border: 1px solid rgba(13, 110, 253, 0.3);
+    border: 1px solid var(--border);
     border-radius: 999px;
-    background: rgba(13, 110, 253, 0.06);
+    background: var(--secondary);
 }
 .app-lang-btn {
     padding: 3px 12px;
@@ -914,22 +914,22 @@ select option { background: var(--secondary); color: var(--text-light); }
 }
 .app-pill {
     color: var(--text-light);
-    border: 1px solid rgba(13, 110, 253, 0.3);
-    background: rgba(13, 110, 253, 0.06);
+    border: 1px solid var(--border);
+    background: var(--secondary);
     transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
 }
 .app-pill:hover {
     border-color: var(--accent);
     color: var(--accent);
-    background: rgba(13, 110, 253, 0.1);
+    background: #1c2128;
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(13, 110, 253, 0.22);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 .app-stat {
     padding: 20px;
     text-align: center;
-    background: rgba(13, 110, 253, 0.05);
-    border: 1px solid rgba(13, 110, 253, 0.15);
+    background: var(--secondary);
+    border: 1px solid var(--border-soft);
     border-radius: 14px;
     transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -960,8 +960,8 @@ select option { background: var(--secondary); color: var(--text-light); }
     align-items: center;
     gap: 12px;
     padding: 14px 16px;
-    background: rgba(13, 110, 253, 0.05);
-    border: 1px solid rgba(13, 110, 253, 0.15);
+    background: var(--secondary);
+    border: 1px solid var(--border-soft);
     border-radius: 10px;
     transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
