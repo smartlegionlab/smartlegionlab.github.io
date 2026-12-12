@@ -9,20 +9,20 @@
             ru: 'Александр Суворов ст. · Основатель и главный системный архитектор Smart Legion Lab'
         },
         'doc.description': {
-            en: 'Profile of Alexander Suvorov Sr.: founder and Chief Systems Architect of Smart Legion Lab, full-stack developer and researcher in computer security and information theory. 94 public repositories in 8 technologies, libraries on PyPI and crates.io, 8 ecosystems, 4 publications with DOI.',
-            ru: 'Профиль Александра Суворова ст.: основатель и главный системный архитектор Smart Legion Lab, full-stack разработчик и исследователь в области компьютерной безопасности и теории информации. 94 публичных репозитория, библиотеки на PyPI и crates.io, 8 экосистем, 4 публикации с DOI.'
+            en: 'Profile of Alexander Suvorov Sr.: founder and Chief Systems Architect of Smart Legion Lab, full-stack developer and researcher in computer security and information theory. 95 public repositories in 8 languages, libraries on PyPI and crates.io, 8 ecosystems, 4 publications with DOI.',
+            ru: 'Профиль Александра Суворова ст.: основатель и главный системный архитектор Smart Legion Lab, full-stack разработчик и исследователь в области компьютерной безопасности и теории информации. 95 публичных репозиториев на 8 языках, библиотеки на PyPI и crates.io, 8 экосистем, 4 публикации с DOI.'
         },
         'doc.ogTitle': {
             en: 'Alexander Suvorov Sr. · Founder & Chief Systems Architect, Smart Legion Lab',
             ru: 'Александр Суворов ст. · Основатель и главный системный архитектор Smart Legion Lab'
         },
         'doc.ogDescription': {
-            en: 'Founder and Chief Systems Architect of Smart Legion Lab. 94 public repositories, libraries on PyPI and crates.io, 8 ecosystems, 4 publications with DOI.',
-            ru: 'Основатель и главный системный архитектор Smart Legion Lab. 94 публичных репозитория, библиотеки на PyPI и crates.io, 8 экосистем, 4 публикации с DOI.'
+            en: 'Founder and Chief Systems Architect of Smart Legion Lab. 95 public repositories, libraries on PyPI and crates.io, 8 ecosystems, 4 publications with DOI.',
+            ru: 'Основатель и главный системный архитектор Smart Legion Lab. 95 публичных репозиториев, библиотеки на PyPI и crates.io, 8 экосистем, 4 публикации с DOI.'
         },
         'doc.twitterDescription': {
-            en: 'Founder of Smart Legion Lab. 94 repositories, libraries on PyPI and crates.io, 8 ecosystems, 4 DOI publications.',
-            ru: 'Основатель Smart Legion Lab. 94 репозитория, библиотеки на PyPI и crates.io, 8 экосистем, 4 публикации с DOI.'
+            en: 'Founder of Smart Legion Lab. 95 repositories, libraries on PyPI and crates.io, 8 ecosystems, 4 DOI publications.',
+            ru: 'Основатель Smart Legion Lab. 95 репозиториев, библиотеки на PyPI и crates.io, 8 экосистем, 4 публикации с DOI.'
         },
 
         'hero.role': {
@@ -49,8 +49,8 @@
             ru: 'Я основал <strong>Smart Legion Lab</strong> и отвечаю за её архитектуру. Лаборатория проектирует программные экосистемы, в которых одна идея проходит через все слои: опубликованная исследовательская модель, ядро с эталонной реализацией, библиотеки в реестрах пакетов и клиентские приложения для нужных платформ. Как главный системный архитектор определяю структуру, кросс-языковые контракты и процесс релизов каждой экосистемы.'
         },
         'about.2': {
-            en: 'The result is a catalogue of <strong>94 public repositories</strong> across <strong>Python, Rust, Go, C#, Kotlin, JavaScript, Bash and LaTeX</strong>, with libraries published on <strong>PyPI</strong> and <strong>crates.io</strong>, and clients covering desktop, web, Android, CLI, TUI and terminal automation. The whole catalogue is released software with documentation, tests and version history.',
-            ru: 'Результат — каталог из <strong>94 публичных репозиториев</strong> на <strong>Python, Rust, Go, C#, Kotlin, JavaScript, Bash и LaTeX</strong>, с библиотеками в <strong>PyPI</strong> и <strong>crates.io</strong> и клиентами для десктопа, веба, Android, CLI, TUI и терминальной автоматизации. Весь каталог — это выпущенное ПО с документацией, тестами и историей версий.'
+            en: 'The result is a catalogue of <strong>95 public repositories</strong> across <strong>Python, Rust, JavaScript, C#, Kotlin, Go, Bash and LaTeX</strong>, with libraries published on <strong>PyPI</strong> and <strong>crates.io</strong>, and clients covering desktop, web, Android, CLI, TUI and terminal automation. Cross-language ports share one specification and identical test vectors, and the whole catalogue is released software with documentation, tests and version history.',
+            ru: 'Результат — каталог из <strong>95 публичных репозиториев</strong> на <strong>Python, Rust, JavaScript, C#, Kotlin, Go, Bash и LaTeX</strong>, с библиотеками в <strong>PyPI</strong> и <strong>crates.io</strong> и клиентами для десктопа, веба, Android, CLI, TUI и терминальной автоматизации. Кросс-языковые порты опираются на единую спецификацию и общие тестовые векторы, а весь каталог — это выпущенное ПО с документацией, тестами и историей версий.'
         },
         'about.3': {
             en: 'My research specialisation is <strong>computer security and information theory</strong>. Four paradigms are published in open access on Zenodo with registered DOIs, and each of them is backed by a working reference implementation rather than a prototype.',
@@ -123,8 +123,8 @@
             ru: 'Связи между репозиториями структурные, а не декларативные: клиенты опираются на опубликованные ядра, ядра следуют одной спецификации, а порты на других языках имеют одинаковое поведение и общие тест-векторы. Именно это позволяет держать каталог такого размера в рабочем состоянии.'
         },
         'eco.links': {
-            en: '<a href="/ecosystems.html">All ecosystems</a> · <a href="/projects.html">All 94 projects</a> · <a href="/libraries.html">All libraries</a>',
-            ru: '<a href="/ecosystems.html">Все экосистемы</a> · <a href="/projects.html">Все 94 проекта</a> · <a href="/libraries.html">Все библиотеки</a>'
+            en: '<a href="/ecosystems.html">All ecosystems</a> · <a href="/projects.html">All 95 projects</a> · <a href="/libraries.html">All libraries</a>',
+            ru: '<a href="/ecosystems.html">Все экосистемы</a> · <a href="/projects.html">Все 95 проектов</a> · <a href="/libraries.html">Все библиотеки</a>'
         },
 
 

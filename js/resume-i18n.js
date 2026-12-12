@@ -9,8 +9,8 @@
             ru: 'Александр Суворов ст. - Главный системный архитектор и full-stack разработчик · DevOps · Резюме / CV'
         },
         'doc.description': {
-            en: 'Resume of Alexander Suvorov Sr. - systems architect, full-stack developer and independent researcher. 95 public repositories in 7 languages, 27 PyPI packages, 8 ecosystems, 4 publications with DOIs, 15+ years in software.',
-            ru: 'Резюме Александра Суворова ст.: системный архитектор, full-stack разработчик и независимый исследователь. 95 публичных репозиториев на 7 языках, 27 пакетов на PyPI, 8 экосистем, 4 публикации с DOI, 15+ лет в разработке.'
+            en: 'Resume of Alexander Suvorov Sr. - systems architect, full-stack developer and independent researcher. 95 public repositories in 8 languages, 27 PyPI packages, 8 ecosystems, 4 publications with DOIs, 15+ years in software.',
+            ru: 'Резюме Александра Суворова ст.: системный архитектор, full-stack разработчик и независимый исследователь. 95 публичных репозиториев на 8 языках, 27 пакетов на PyPI, 8 экосистем, 4 публикации с DOI, 15+ лет в разработке.'
         },
         'doc.ogTitle': {
             en: 'Alexander Suvorov Sr. - Chief Systems Architect &amp; Full-Stack Developer · DevOps',
@@ -37,6 +37,28 @@
         'about.p3': {
             en: 'I work across the whole stack - backend services, desktop and mobile clients, web interfaces and terminal tooling - and I am responsible for the full delivery cycle: architecture, research, implementation, testing, packaging, CI and release.',
             ru: 'Работаю на всём стеке: серверные сервисы, десктопные и мобильные клиенты, веб-интерфейсы и терминальные инструменты. Отвечаю за полный цикл поставки: архитектура, исследование, реализация, тестирование, пакетирование, CI и релиз.'
+        },
+
+        'outcomes.title': { en: 'Key Engineering Outcomes', ru: 'Ключевые инженерные результаты' },
+        'about.o1': {
+            en: '<strong>Ecosystem Architecture:</strong> designed and shipped 8 production ecosystems comprising 95 repositories, 58 standalone applications and 35 open-source libraries on PyPI and crates.io under BSD-3-Clause.',
+            ru: '<strong>Архитектура экосистем:</strong> спроектировал и выпустил 8 работающих экосистем: 95 репозиториев, 58 прикладных приложений и 35 open-source библиотек в PyPI и crates.io под лицензией BSD-3-Clause.'
+        },
+        'about.o2': {
+            en: '<strong>Security &amp; Cryptography:</strong> engineered zero-storage password generation, TOTP/HOTP 2FA managers and automated SSH and repository governance tools for Linux, Windows, Android, web and CLI.',
+            ru: '<strong>Безопасность и криптография:</strong> реализовал генерацию паролей без хранения секретов, менеджеры 2FA (TOTP/HOTP) и инструменты автоматизации SSH-ключей и управления репозиториями для Linux, Windows, Android, веба и CLI.'
+        },
+        'about.o3': {
+            en: '<strong>Applied Research &amp; Algorithms:</strong> authored 4 research publications with registered DOIs on Zenodo - Local Data Regeneration, Pointer-Based Security, Position-Candidate-Hypothesis (PCH) for NP-hard TSP, and a deterministic engine at 2.8M elements/sec with O(1) state access.',
+            ru: '<strong>Исследования и алгоритмы:</strong> автор 4 научных публикаций с DOI на Zenodo: локальная регенерация данных, указательная безопасность (Pointer-Based Security), парадигма Position-Candidate-Hypothesis (PCH) для NP-трудной задачи TSP и детерминированный движок с производительностью 2.8 млн элементов в секунду и доступом к состоянию за O(1).'
+        },
+        'about.o4': {
+            en: '<strong>Neural Networks &amp; Web ML:</strong> implemented multilayer perceptrons, backpropagation, SGD and Adam optimisers from scratch in pure JavaScript with live in-browser training, plus Python and Rust ports.',
+            ru: '<strong>Нейронные сети без фреймворков:</strong> реализовал многослойные перцептроны, обратное распространение ошибки и оптимизаторы SGD и Adam с нуля на чистом JavaScript с обучением прямо в браузере, а также порты на Python и Rust.'
+        },
+        'about.o5': {
+            en: '<strong>Multi-Stack Delivery:</strong> production engineering in Python (Django, DRF, FastAPI, PyQt), Rust (Tokio, static musl builds), Go, C#, Kotlin (Android, Jetpack Compose) and the frontend stack (HTML5, CSS3, UIkit, Canvas, WebGL).',
+            ru: '<strong>Разработка на нескольких стеках:</strong> продакшн-код на Python (Django, DRF, FastAPI, PyQt), Rust (Tokio, статические сборки musl), Go, C#, Kotlin (Android, Jetpack Compose) и фронтенд-стеке (HTML5, CSS3, UIkit, Canvas, WebGL).'
         },
         'about.p1': {
             en: 'Founder and Chief Systems Architect of <strong>Smart Legion Lab</strong>, a software laboratory that designs complete ecosystems: a research model, a cross-language core, libraries distributed to package registries and clients for desktop, web, mobile, CLI and automation. I own the architecture of the catalogue and the technical direction of every lineage in it.',
