@@ -26,8 +26,8 @@
         },
 
         'hero.role': {
-            en: 'Founder and Chief Systems Architect of <strong>Smart Legion Lab</strong>. I design software ecosystems end to end and build them as full-stack products: research publications with DOIs, cross-language cores, libraries published to PyPI and crates.io, and client applications for desktop, web, mobile, CLI and automation.',
-            ru: 'Основатель и главный системный архитектор <strong>Smart Legion Lab</strong>. Проектирую программные экосистемы от начала до конца и довожу их до полноценных продуктов: публикации с DOI, кросс-языковые ядра, библиотеки в PyPI и crates.io и клиентские приложения для десктопа, веба, мобильных платформ, CLI и автоматизации.'
+            en: 'Founder and Chief Systems Architect of <strong>Smart Legion Lab</strong>. I take an idea through architecture and a deterministic core to cross-language packages on PyPI and crates.io and to client applications for desktop, web, mobile, CLI and automation. Research is the instrument: it answers what engineering cannot settle by testing alone.',
+            ru: 'Основатель и главный системный архитектор <strong>Smart Legion Lab</strong>. Провожу идею через архитектуру и детерминированное ядро к кросс-языковым пакетам в PyPI и crates.io и клиентским приложениям для десктопа, веба, мобильных платформ, CLI и автоматизации. Исследование здесь — инструмент: оно отвечает на вопросы, которые нельзя решить одним тестированием.'
         },
         'hero.badge.role1': { en: 'Founder &amp; Chief Systems Architect', ru: 'Основатель и главный системный архитектор' },
         'hero.badge.role2': { en: 'Full-Stack Developer', ru: 'Full-stack разработчик' },
@@ -45,16 +45,16 @@
 
         'card.profile': { en: 'Profile', ru: 'Обо мне' },
         'about.1': {
-            en: 'I founded <strong>Smart Legion Lab</strong> and lead its architecture. The laboratory designs software ecosystems in which one idea is carried through every layer: a published research model, a core with a reference implementation, libraries distributed to package registries, and client applications for the platforms the idea requires. As Chief Systems Architect I define the structure, the cross-language contracts and the release process of each ecosystem.',
-            ru: 'Я основал <strong>Smart Legion Lab</strong> и отвечаю за её архитектуру. Лаборатория проектирует программные экосистемы, в которых одна идея проходит через все слои: опубликованная исследовательская модель, ядро с эталонной реализацией, библиотеки в реестрах пакетов и клиентские приложения для нужных платформ. Как главный системный архитектор определяю структуру, кросс-языковые контракты и процесс релизов каждой экосистемы.'
+            en: 'I founded <strong>Smart Legion Lab</strong> and lead its engineering. A project starts from an idea: what a system, an algorithm or a security model should do better. Then comes the architecture - the structure, the cross-language contracts, the data model and the boundaries of the system - and only after that the code: a deterministic core with tests, packages for other languages and client applications. Research is not the starting point but the instrument of this process, the way to answer questions that engineering alone cannot settle.',
+            ru: 'Я основал <strong>Smart Legion Lab</strong> и отвечаю за инженерию в ней. Проект начинается с идеи: что именно система, алгоритм или модель безопасности должны делать лучше. Затем идёт архитектура: структура, кросс-языковые контракты, модель данных и границы системы. И только после этого код: детерминированное ядро с тестами, пакеты для других языков и клиентские приложения. Исследование здесь не отправная точка, а инструмент процесса — способ ответить на вопросы, которые нельзя закрыть одним тестированием.'
         },
         'about.2': {
             en: 'The result is a catalogue of <strong>95 public repositories</strong> across <strong>Python, Rust, JavaScript, C#, Kotlin, Go, Bash and LaTeX</strong>, with libraries published on <strong>PyPI</strong> and <strong>crates.io</strong>, and clients covering desktop, web, Android, CLI, TUI and terminal automation. Cross-language ports share one specification and identical test vectors, and the whole catalogue is released software with documentation, tests and version history.',
             ru: 'Результат — каталог из <strong>95 публичных репозиториев</strong> на <strong>Python, Rust, JavaScript, C#, Kotlin, Go, Bash и LaTeX</strong>, с библиотеками в <strong>PyPI</strong> и <strong>crates.io</strong> и клиентами для десктопа, веба, Android, CLI, TUI и терминальной автоматизации. Кросс-языковые порты опираются на единую спецификацию и общие тестовые векторы, а весь каталог — это выпущенное ПО с документацией, тестами и историей версий.'
         },
         'about.3': {
-            en: 'My research specialisation is <strong>computer security and information theory</strong>. Four paradigms are published in open access on Zenodo with registered DOIs, and each of them is backed by a working reference implementation rather than a prototype.',
-            ru: 'Моя исследовательская специализация — <strong>компьютерная безопасность и теория информации</strong>. Четыре парадигмы опубликованы в открытом доступе на Zenodo с зарегистрированными DOI, и за каждой стоит работающая эталонная реализация, а не прототип.'
+            en: 'Research follows the same path and supports engineering rather than replacing it. An idea is studied and formalised, the validated result is published in open access on Zenodo with a registered DOI, and the paradigm is delivered as a working reference implementation. Four paradigms are published this way, each with a running implementation in this catalogue.',
+            ru: 'Исследование идёт тем же путём и поддерживает инженерию, а не заменяет её. Идея изучается и формализуется, проверенный результат публикуется в открытом доступе на Zenodo с зарегистрированным DOI, а парадигма доводится до работающей эталонной реализации. Так опубликованы четыре парадигмы, и у каждой есть работающая реализация в этом каталоге.'
         },
         'about.4': {
             en: 'I work across the whole stack and take responsibility for the full cycle: architecture, research, implementation, quality assurance, packaging, CI and delivery.',
