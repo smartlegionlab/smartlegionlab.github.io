@@ -71,7 +71,24 @@ class ScrollManager {
         initScrollManager();
     }
 
+    function ensureChrome() {
+        if (typeof document === 'undefined' || !document.body) return;
+        if (!document.querySelector('.scroll-progress')) {
+            document.body.insertAdjacentHTML('beforeend',
+                '<div class="scroll-progress">' +
+                '<div class="scroll-progress-bar"></div>' +
+                '</div>');
+        }
+        if (!document.getElementById('scrollToTop')) {
+            document.body.insertAdjacentHTML('beforeend',
+                '<button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">' +
+                '<i class="bi bi-chevron-up" aria-hidden="true"></i>' +
+                '</button>');
+        }
+    }
+
     function initScrollManager() {
+        ensureChrome();
         if (typeof ScrollManager !== 'undefined' && !window._scrollManagerInitialized) {
             new ScrollManager();
             window._scrollManagerInitialized = true;

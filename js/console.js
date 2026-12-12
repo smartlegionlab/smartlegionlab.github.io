@@ -1,3 +1,25 @@
+(function () {
+    if (typeof document === 'undefined' || !document.body) return;
+    if (document.getElementById('devConsole')) return;
+    document.body.insertAdjacentHTML('beforeend',
+        '<button id="consoleToggle" class="smart-console-toggle" aria-label="Toggle console">' +
+        '<i class="bi bi-terminal" aria-hidden="true"></i>' +
+        '</button>' +
+        '<div id="devConsole" class="smart-dev-console" style="display: none;">' +
+        '<div style="padding: 8px 12px; background: rgba(13,110,253,0.15); border-bottom: 1px solid #0d6efd;">' +
+        '<span style="color: #7ab3ff; font-size: 12px;">\u256d\u2500[Smart Legion Lab Console]</span>' +
+        '<button id="consoleClose" aria-label="Close console" style="float: right; background: none; border: none; color: #ff4444; cursor: pointer; font-size: 16px;"><i class="bi bi-x-lg" aria-hidden="true"></i></button>' +
+        '</div>' +
+        '<div id="consoleOutput" style="height: 300px; overflow-y: auto; padding: 8px; color: #7ab3ff; font-size: 11px; line-height: 1.4;">' +
+        '<div style="color: #666;">\u2570\u2500$ Type &#39;help&#39; for commands</div>' +
+        '</div>' +
+        '<div style="padding: 6px 10px; border-top: 1px solid #0d6efd;">' +
+        '<span style="color: #7ab3ff; font-size: 11px;">$</span>' +
+        '<input type="text" id="consoleInput" placeholder="command" class="smart-console-input">' +
+        '</div>' +
+        '</div>');
+})();
+
 let commandHistory = [];
 let historyIndex = -1;
 let mapAnimationInterval = null;
