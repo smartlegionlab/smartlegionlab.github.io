@@ -282,8 +282,7 @@ select option { background: var(--secondary); color: var(--text-light); }
 .nav-logo:hover { color: var(--accent); text-decoration: none; }
 .nav-logo:hover .logo-text { text-decoration: none; }
 .logo-text {
-    font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
-    letter-spacing: 0.005em;
+    letter-spacing: 0.01em;
     font-weight: 600;
 }
 .main-links { display: flex; gap: 20px; margin: 0 auto; }
@@ -520,6 +519,96 @@ select option { background: var(--secondary); color: var(--text-light); }
 @media (max-width: 560px) {
     .site-footer { padding: 32px 0 18px; }
     .site-footer-grid { grid-template-columns: 1fr; gap: 22px; }
+}
+
+/* 7c. Home page blocks */
+.app-home-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    padding: 22px 24px;
+    text-decoration: none;
+    color: inherit;
+}
+.app-home-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 1.15rem;
+    margin-bottom: 2px;
+}
+.app-home-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-light);
+    line-height: 1.3;
+}
+.app-home-text {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #aab6c8;
+}
+.app-home-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.app-home-meta i { opacity: 0.7; }
+.app-home-step {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+}
+.app-home-panel {
+    background: rgba(16, 23, 34, 0.72);
+    border: 1px solid rgba(13, 110, 253, 0.18);
+    border-radius: 18px;
+    padding: 6px 20px;
+}
+.app-home-list { margin: 0; }
+.app-home-list li { padding: 0; border-color: var(--border-soft) !important; }
+.app-home-list-link {
+    display: grid;
+    grid-template-columns: minmax(180px, 240px) 1fr auto;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 0;
+    text-decoration: none;
+    color: inherit;
+}
+.app-home-list-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 600;
+    color: var(--text-light);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88rem;
+}
+.app-home-list-name i { color: var(--accent); opacity: 0.9; }
+.app-home-list-desc { font-size: 0.85rem; color: #aab6c8; line-height: 1.5; }
+.app-home-list-tag {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: nowrap;
+}
+.app-home-list-link:hover .app-home-list-name { color: var(--accent); }
+.app-home-list-link:hover .app-home-list-desc { color: var(--text-light); }
+@media (max-width: 760px) {
+    .app-home-list-link { grid-template-columns: 1fr; gap: 4px; }
+    .app-home-list-tag { margin-top: 2px; }
 }
 
 /* 8. Console */
