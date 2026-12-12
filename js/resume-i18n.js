@@ -71,50 +71,50 @@
 
         'process.title': { en: 'How I Work', ru: 'Как я работаю' },
         'process.intro': {
-            en: 'Engineering is the main line and research is its instrument. The same sequence runs from the first idea to a released product.',
-            ru: 'Инженерия — основная линия, исследование — её инструмент. Одна и та же последовательность ведёт от идеи до выпущенного продукта.'
+            en: 'Engineering turns an idea into a product; research produces the paradigms that engineering can build on.',
+            ru: 'Инженерия превращает идею в продукт; исследование создаёт парадигмы, на которых эта инженерия строится.'
         },
         'process.eng.title': { en: 'From idea to release', ru: 'От идеи до релиза' },
         'process.eng.1': {
-            en: '<strong>Idea.</strong> A problem or a hypothesis: a system, an algorithm or a security model can be built better than today.',
-            ru: '<strong>Идея.</strong> Проблема или гипотеза: систему, алгоритм или модель безопасности можно построить лучше, чем сейчас.'
+            en: '<strong>Idea.</strong> What the project is, why it is needed and which problem it changes: purpose, scope and expected outcome.',
+            ru: '<strong>Идея.</strong> Что это за проект, зачем он нужен и какую проблему меняет: назначение, границы и ожидаемый результат.'
         },
         'process.eng.2': {
-            en: '<strong>Architecture.</strong> The structure, the cross-language contracts, the data model and the boundaries of the future system.',
-            ru: '<strong>Архитектура.</strong> Структура, кросс-языковые контракты, модель данных и границы будущей системы.'
+            en: '<strong>Architecture.</strong> Universal design for any project: components, interfaces, data model, cross-language contracts and platform boundaries.',
+            ru: '<strong>Архитектура.</strong> Универсальный проект для любой задачи: компоненты, интерфейсы, модель данных, кросс-языковые контракты и границы платформ.'
         },
         'process.eng.3': {
-            en: '<strong>Core.</strong> A deterministic reference implementation with tests, released under BSD-3-Clause.',
-            ru: '<strong>Ядро.</strong> Детерминированная эталонная реализация с тестами под лицензией BSD-3-Clause.'
+            en: '<strong>Core.</strong> One implementation of the shared logic, independent of language and platform, so it can be ported and reused.',
+            ru: '<strong>Ядро.</strong> Единая реализация общей логики, независимая от языка и платформы, чтобы её можно было переносить и переиспользовать.'
         },
         'process.eng.4': {
-            en: '<strong>Packages.</strong> Cross-language ports published to PyPI and crates.io, sharing one specification and identical test vectors.',
-            ru: '<strong>Пакеты.</strong> Кросс-языковые порты в PyPI и crates.io на основе единой спецификации и общих тестовых векторов.'
+            en: '<strong>Packages.</strong> Reusable libraries for PyPI, crates.io and other registries, built from one specification and identical test vectors.',
+            ru: '<strong>Пакеты.</strong> Переиспользуемые библиотеки для PyPI, crates.io и других реестров на основе единой спецификации и общих тестовых векторов.'
         },
         'process.eng.5': {
-            en: '<strong>Clients.</strong> Desktop, web, Android, CLI and TUI applications built on the published cores.',
-            ru: '<strong>Клиенты.</strong> Приложения для десктопа, веба, Android, CLI и TUI на опубликованных ядрах.'
+            en: '<strong>Clients.</strong> Applications on top of the core, or standalone implementations of the same idea for desktop, web, Android, CLI and TUI.',
+            ru: '<strong>Клиенты.</strong> Приложения на основе ядра или самостоятельные реализации той же идеи для десктопа, веба, Android, CLI и TUI.'
         },
         'process.eng.6': {
-            en: '<strong>Release.</strong> Documentation, CI, versioning and signed releases that keep the whole catalogue reproducible.',
-            ru: '<strong>Релиз.</strong> Документация, CI, версионирование и подписанные релизы, которые делают весь каталог воспроизводимым.'
+            en: '<strong>Release.</strong> Ready-to-use products: installable applications, published packages, documentation, versioning, CI and signed artefacts.',
+            ru: '<strong>Релиз.</strong> Готовые к применению продукты: устанавливаемые приложения, опубликованные пакеты, документация, версионирование, CI и подписанные артефакты.'
         },
         'process.res.title': { en: 'How research is carried out', ru: 'Как ведётся исследование' },
         'process.res.1': {
-            en: '<strong>Idea.</strong> A problem or a hypothesis that deserves a formal answer rather than a quick patch.',
-            ru: '<strong>Идея.</strong> Проблема или гипотеза, которая заслуживает формального ответа, а не быстрой заплатки.'
+            en: '<strong>Paradigm.</strong> A new approach that replaces the established one: what the current model cannot do and how the new paradigm changes the result.',
+            ru: '<strong>Парадигма.</strong> Новый подход, заменяющий принятый: чего не может текущая модель и как новая парадигма меняет результат.'
         },
         'process.res.2': {
-            en: '<strong>Research.</strong> The idea is studied and formalised: models, proofs, measurements and reference experiments.',
-            ru: '<strong>Исследование.</strong> Идея изучается и формализуется: модели, доказательства, измерения и эталонные эксперименты.'
+            en: '<strong>Research and experiments.</strong> The paradigm is formalised and tested on real implementations: models, proofs, measurements and comparison with existing approaches.',
+            ru: '<strong>Исследование и эксперименты.</strong> Парадигма формализуется и проверяется на реальных реализациях: модели, доказательства, измерения и сравнение с существующими подходами.'
         },
         'process.res.3': {
-            en: '<strong>Publication.</strong> The validated result is published in open access on Zenodo with a registered DOI.',
-            ru: '<strong>Публикация.</strong> Проверенный результат публикуется в открытом доступе на Zenodo с зарегистрированным DOI.'
+            en: '<strong>Preprint and DOI.</strong> The result is published as an open-access preprint on Zenodo with a registered DOI before the work is finished.',
+            ru: '<strong>Препринт и DOI.</strong> Результат публикуется как препринт в открытом доступе на Zenodo с зарегистрированным DOI до завершения работы.'
         },
         'process.res.4': {
-            en: '<strong>Reference implementation.</strong> A working implementation proves the result instead of leaving it as a prototype on paper.',
-            ru: '<strong>Эталонная реализация.</strong> Работающая реализация подтверждает результат, а не оставляет его прототипом на бумаге.'
+            en: '<strong>Implementations.</strong> Working projects built on the new paradigm, published in the catalogue and showing better results than the approaches they replace.',
+            ru: '<strong>Реализации.</strong> Работающие проекты на новой парадигме, опубликованные в каталоге и показывающие лучшие результаты, чем подходы, которые они заменяют.'
         },
 
         'stats.title': { en: 'By the Numbers', ru: 'В цифрах' },
