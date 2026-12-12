@@ -54,6 +54,27 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
 
 /* 4. UIkit overrides */
 .uk-button { border-radius: 10px; transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
+
+.uk-button, .uk-button-small, .app-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 38px;
+    min-width: 108px;
+    padding: 0 18px;
+    font-size: 0.85rem;
+    line-height: 1;
+    border-radius: 999px;
+    white-space: nowrap;
+    text-decoration: none;
+}
+.app-card-footer .uk-button, .app-card-footer .app-pill {
+    height: 34px;
+    min-width: 0;
+    padding: 0 16px;
+    font-size: 0.8rem;
+}
 .uk-button-default { background: var(--secondary); color: var(--text-light); border: 1px solid var(--border); }
 .uk-button-default:hover { background: #1c2128; color: var(--text-light); border-color: var(--accent); transform: translateY(-1px); }
 .uk-button-primary { background: var(--accent); color: #fff; font-weight: 600; }
@@ -426,9 +447,6 @@ select option { background: var(--secondary); color: var(--text-light); }
     background: rgba(3, 6, 16, 0.62);
 }
 .app-card-footer .uk-button {
-    font-size: 0.76rem;
-    line-height: 26px;
-    padding: 0 14px;
     border-color: rgba(122, 179, 255, 0.22);
     background: rgba(255, 255, 255, 0.03);
 }
@@ -444,6 +462,9 @@ select option { background: var(--secondary); color: var(--text-light); }
     .app-card-footer .app-btn-row { justify-content: flex-start; }
 }
 .card-custom .uk-button { border-radius: 999px; }
+@media (max-width: 639px) {
+    .uk-button, .uk-button-small, .app-pill { min-width: 0; }
+}
 .card-custom .author { font-size: 0.8rem; }
 .card-custom .uk-h4 { font-size: 1.05rem; font-weight: 700; line-height: 1.35; margin-top: 4px; }
 .card-custom .uk-h4 a { color: inherit; }
@@ -892,13 +913,6 @@ select option { background: var(--secondary); color: var(--text-light); }
     white-space: nowrap;
 }
 .app-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    border-radius: 999px;
-    padding: 8px 16px;
-    font-size: 0.85rem;
     color: var(--text-light);
     border: 1px solid rgba(13, 110, 253, 0.3);
     background: rgba(13, 110, 253, 0.06);
