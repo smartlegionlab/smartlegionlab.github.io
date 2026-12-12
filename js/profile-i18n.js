@@ -67,20 +67,20 @@
             ru: '<strong>Системная архитектура</strong> — проектирование экосистем, кросс-языковые контракты, модульные ядра и релизные пайплайны, которые держат десятки репозиториев в согласованном состоянии.'
         },
         'what.2': {
-            en: '<strong>Security and information theory research</strong> - paradigms for data storage, transmission and protection, and a structural-statistical method for NP-complete problems, each published and implemented.',
-            ru: '<strong>Исследования в области безопасности и теории информации</strong> — парадигмы хранения, передачи и защиты данных и структурно-статистический метод для NP-полных задач: каждое направление опубликовано и реализовано.'
-        },
-        'what.3': {
             en: '<strong>Full-stack development</strong> - backends on Django and Flask with Redis-backed storage, desktop GUI applications, web interfaces, Android clients and terminal tools.',
             ru: '<strong>Full-stack разработка</strong> — серверы на Django и Flask с хранилищем на Redis, десктопные GUI, веб-интерфейсы, клиенты для Android и терминальные инструменты.'
         },
-        'what.4': {
+        'what.3': {
             en: '<strong>Cross-language libraries</strong> - one specification and one set of test vectors implemented in Python, Rust, Go, C#, Kotlin and JavaScript, packaged for PyPI, crates.io and GitHub releases.',
             ru: '<strong>Кросс-языковые библиотеки</strong> — одна спецификация и один набор тест-векторов, реализованные на Python, Rust, Go, C#, Kotlin и JavaScript и упакованные для PyPI, crates.io и GitHub releases.'
         },
+        'what.4': {
+            en: '<strong>Quality and delivery</strong> - automated test suites, static analysis, CI pipelines, reproducible builds and published release artefacts.',
+            ru: '<strong>Качество и поставка</strong> — автоматические тесты, статический анализ, CI-пайплайны, воспроизводимые сборки и опубликованные артефакты релизов.'
+        },
         'what.5': {
-            en: '<strong>Security engineering</strong> - zero-storage password systems, TOTP two-factor authentication, SSH key management and automation of repository access.',
-            ru: '<strong>Инженерия безопасности</strong> — парольные системы без хранения, двухфакторная аутентификация TOTP, управление SSH-ключами и автоматизация доступа к репозиториям.'
+            en: '<strong>Security and information theory research</strong> - paradigms for data storage, transmission and protection, and a structural-statistical method for NP-complete problems, each published and implemented.',
+            ru: '<strong>Исследования в области безопасности и теории информации</strong> — парадигмы хранения, передачи и защиты данных и структурно-статистический метод для NP-полных задач: каждое направление опубликовано и реализовано.'
         },
         'what.6': {
             en: '<strong>Algorithms and optimisation</strong> - exact branch and bound, heuristics and benchmark frameworks for NP-hard problems, plus deterministic data generators.',
@@ -91,8 +91,8 @@
             ru: '<strong>Машинное обучение</strong> — многослойные перцептроны, написанные с нуля, обучающиеся в браузере и поставляемые с портами на Python и Rust.'
         },
         'what.8': {
-            en: '<strong>Quality and delivery</strong> - automated test suites, static analysis, CI pipelines, reproducible builds and published release artefacts.',
-            ru: '<strong>Качество и поставка</strong> — автоматические тесты, статический анализ, CI-пайплайны, воспроизводимые сборки и опубликованные артефакты релизов.'
+            en: '<strong>Security engineering</strong> - zero-storage password systems, TOTP two-factor authentication, SSH key management and automation of repository access.',
+            ru: '<strong>Инженерия безопасности</strong> — парольные системы без хранения, двухфакторная аутентификация TOTP, управление SSH-ключами и автоматизация доступа к репозиториям.'
         },
 
         'card.research': { en: 'Research &amp; Publications', ru: 'Исследования и публикации' },
