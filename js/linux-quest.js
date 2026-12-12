@@ -797,7 +797,7 @@
         document.getElementById('winUser').textContent = state.userName;
         document.getElementById('winXp').textContent = state.xp;
         document.getElementById('winBest').textContent = readBest();
-        document.getElementById('winTime').textContent = state.startedAt ? fmtTime(Date.now() - state.startedAt) : '—';
+        document.getElementById('winTime').textContent = state.startedAt ? fmtTime(Date.now() - state.startedAt) : '-';
         document.getElementById('winOverlay').classList.add('active');
         const chars = ['▓', '▒', '█', '●', '◆', '★', '✦'], cols = ['#48ff8b', '#ffe27a', '#5fd0ff', '#ff8ae2', '#ffab5c'];
         for (let i = 0; i < 90; i++) {

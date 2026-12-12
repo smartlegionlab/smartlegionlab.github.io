@@ -28,10 +28,10 @@ def fetch_record_stats(record_id):
                 'total_downloads': stats.get('downloads', 0)
             }
         else:
-            print(f"  ⚠️ Record {record_id} returned {response.status_code}")
+            print(f"  [WARN] Record {record_id} returned {response.status_code}")
             return None
     except Exception as e:
-        print(f"  ❌ Error fetching {record_id}: {e}")
+        print(f"  [ERROR] Error fetching {record_id}: {e}")
         return None
 
 
@@ -57,4 +57,4 @@ if __name__ == "__main__":
     with open('data/zenodo.json', 'w', encoding='utf-8') as f:
         json.dump(stats, f, indent=2, ensure_ascii=False)
     
-    print(f"✅ Zenodo stats saved to data/zenodo.json")
+    print(f"[OK] Zenodo stats saved to data/zenodo.json")

@@ -1067,7 +1067,7 @@ if (isTouch) app.classList.add('tank-touch-on');
 if (isTouch) {
     const twoBtn = document.getElementById('twoBtn');
     if (twoBtn) {
-        twoBtn.textContent = '🕹🕹 2 PLAYERS — PC only';
+        twoBtn.textContent = '2 PLAYERS - PC only';
         twoBtn.disabled = true;
     }
 }

@@ -62,11 +62,11 @@
         },
         'about.p1': {
             en: 'Founder and Chief Systems Architect of <strong>Smart Legion Lab</strong>, a software laboratory that designs complete ecosystems: a research model, a cross-language core, libraries distributed to package registries and clients for desktop, web, mobile, CLI and automation. I own the architecture of the catalogue and the technical direction of every lineage in it.',
-            ru: 'Основатель и главный системный архитектор <strong>Smart Legion Lab</strong> — программной лаборатории, которая проектирует полные экосистемы: исследовательская модель, кросс-языковое ядро, библиотеки в реестрах пакетов и клиенты для десктопа, веба, мобильных платформ, CLI и автоматизации. Отвечаю за архитектуру каталога и техническое направление каждой линии проектов.'
+            ru: 'Основатель и главный системный архитектор <strong>Smart Legion Lab</strong> - программной лаборатории, которая проектирует полные экосистемы: исследовательская модель, кросс-языковое ядро, библиотеки в реестрах пакетов и клиенты для десктопа, веба, мобильных платформ, CLI и автоматизации. Отвечаю за архитектуру каталога и техническое направление каждой линии проектов.'
         },
         'about.p2': {
             en: 'My research specialisation is <strong>computer security and information theory</strong>: four paradigms published with registered DOIs, each with a working reference implementation. <strong>Python</strong> is my primary language; the same systems are implemented in <strong>Rust, Go, C#, Kotlin and JavaScript</strong>, with libraries published on PyPI and crates.io under BSD-3-Clause.',
-            ru: 'Исследовательская специализация — <strong>компьютерная безопасность и теория информации</strong>: четыре парадигмы с зарегистрированными DOI, и у каждой есть работающая эталонная реализация. Основной язык — <strong>Python</strong>; те же системы реализованы на <strong>Rust, Go, C#, Kotlin и JavaScript</strong>, библиотеки опубликованы на PyPI и crates.io под BSD-3-Clause.'
+            ru: 'Исследовательская специализация - <strong>компьютерная безопасность и теория информации</strong>: четыре парадигмы с зарегистрированными DOI, и у каждой есть работающая эталонная реализация. Основной язык - <strong>Python</strong>; те же системы реализованы на <strong>Rust, Go, C#, Kotlin и JavaScript</strong>, библиотеки опубликованы на PyPI и crates.io под BSD-3-Clause.'
         },
 
         'process.title': { en: 'How I Work', ru: 'Как я работаю' },
@@ -168,23 +168,23 @@
         },
         'apps.p1': {
             en: '<strong>Terminal and CLI</strong> - command-line utilities and full-screen terminal applications for Linux, including password and 2FA managers, file and repository tooling.',
-            ru: '<strong>Терминал и CLI</strong> — консольные утилиты и полноэкранные терминальные приложения для Linux: менеджеры паролей и 2FA, работа с файлами и репозиториями.'
+            ru: '<strong>Терминал и CLI</strong> - консольные утилиты и полноэкранные терминальные приложения для Linux: менеджеры паролей и 2FA, работа с файлами и репозиториями.'
         },
         'apps.p2': {
             en: '<strong>Desktop</strong> - native applications for Linux and Windows built with PyQt, WPF and WinForms.',
-            ru: '<strong>Десктоп</strong> — нативные приложения для Linux и Windows на PyQt, WPF и WinForms.'
+            ru: '<strong>Десктоп</strong> - нативные приложения для Linux и Windows на PyQt, WPF и WinForms.'
         },
         'apps.p3': {
             en: '<strong>Web</strong> - Django and Flask platforms with server-rendered interfaces and API backends.',
-            ru: '<strong>Веб</strong> — платформы на Django и Flask с серверным рендерингом интерфейсов и API-бэкендами.'
+            ru: '<strong>Веб</strong> - платформы на Django и Flask с серверным рендерингом интерфейсов и API-бэкендами.'
         },
         'apps.p4': {
             en: '<strong>Mobile</strong> - Android clients in Kotlin built on the same security cores.',
-            ru: '<strong>Мобильные</strong> — клиенты для Android на Kotlin, построенные на тех же ядрах безопасности.'
+            ru: '<strong>Мобильные</strong> - клиенты для Android на Kotlin, построенные на тех же ядрах безопасности.'
         },
         'apps.p5': {
             en: '<strong>Automation</strong> - Telegram bots, scheduled workers and repository synchronisation services.',
-            ru: '<strong>Автоматизация</strong> — Telegram-боты, фоновые воркеры по расписанию и сервисы синхронизации репозиториев.'
+            ru: '<strong>Автоматизация</strong> - Telegram-боты, фоновые воркеры по расписанию и сервисы синхронизации репозиториев.'
         },
         'apps.link': { en: 'Applications catalogue', ru: 'Каталог приложений' },
 
@@ -202,7 +202,7 @@
         'libs.2.title': { en: 'Rust', ru: 'Rust' },
         'libs.2.desc': {
             en: 'Crates on crates.io: cryptographic password generation, TSP heuristics and improvers, command execution and file tooling, all with static musl builds and no runtime dependency beyond the standard library.',
-            ru: 'Крейты на crates.io: криптографическая генерация паролей, эвристики и улучшители TSP, запуск команд и файловые утилиты — со статическими musl-сборками и без зависимостей во время работы, кроме стандартной библиотеки.'
+            ru: 'Крейты на crates.io: криптографическая генерация паролей, эвристики и улучшители TSP, запуск команд и файловые утилиты - со статическими musl-сборками и без зависимостей во время работы, кроме стандартной библиотеки.'
         },
         'libs.3.title': { en: 'Go, C#, Kotlin, JavaScript', ru: 'Go, C#, Kotlin, JavaScript' },
         'libs.3.desc': {
@@ -228,7 +228,7 @@
         'oss.count': { en: '35 total', ru: 'всего 35' },
         'oss.lead': {
             en: 'Author of <strong>35 BSD-3-Clause packages</strong>, 27 of them published on <a href="https://pypi.org/user/smartlegionlab">PyPI</a>, with Rust equivalents on <a href="https://crates.io/users/smartlegionlab">crates.io</a>. Each package ships with documentation, tests and a published version history.',
-            ru: 'Автор <strong>35 пакетов под BSD-3-Clause</strong>, из них 27 опубликованы на <a href="https://pypi.org/user/smartlegionlab">PyPI</a>, а их аналоги на Rust — на <a href="https://crates.io/users/smartlegionlab">crates.io</a>. Каждый пакет выходит с документацией, тестами и историей версий.'
+            ru: 'Автор <strong>35 пакетов под BSD-3-Clause</strong>, из них 27 опубликованы на <a href="https://pypi.org/user/smartlegionlab">PyPI</a>, а их аналоги на Rust - на <a href="https://crates.io/users/smartlegionlab">crates.io</a>. Каждый пакет выходит с документацией, тестами и историей версий.'
         },
 
         'stack.title': { en: 'Technical Stack', ru: 'Технологический стек' },

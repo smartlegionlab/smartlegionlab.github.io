@@ -420,7 +420,7 @@ function startCMatrix() {
         host.overlay.appendChild(back);
     } else {
         const hint = document.createElement('div');
-        hint.textContent = 'Q — exit';
+        hint.textContent = 'Q - exit';
         hint.style.cssText = 'position:absolute;bottom:12px;right:14px;z-index:60000;' +
             'color:#7ab3ff;font-family:monospace;font-size:12px;opacity:.8;';
         host.overlay.appendChild(hint);
@@ -518,7 +518,7 @@ function startSl() {
         host.overlay.appendChild(back);
     } else {
         const hint = document.createElement('div');
-        hint.textContent = 'Q — exit';
+        hint.textContent = 'Q - exit';
         hint.style.cssText = 'position:absolute;bottom:12px;right:14px;z-index:60000;' +
             'color:#7ab3ff;font-family:monospace;font-size:12px;opacity:.8;';
         host.overlay.appendChild(hint);
@@ -1038,7 +1038,7 @@ function startRocketAnimation() {
         host.overlay.appendChild(back);
     } else {
         const hint = document.createElement('div');
-        hint.textContent = 'Q — skip';
+        hint.textContent = 'Q - skip';
         hint.style.cssText = 'position:absolute;bottom:12px;right:14px;z-index:60000;' +
             'color:#7ab3ff;font-family:monospace;font-size:12px;opacity:.8;';
         host.overlay.appendChild(hint);

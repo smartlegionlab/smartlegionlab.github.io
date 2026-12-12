@@ -912,7 +912,7 @@
         modalIcon.textContent = '•'; modalIcon.style.color = data.group === 'root' ? '#4d96ff' : '#0d6efd';
         modalType.textContent = typeMap[data.group] || 'Object';
         modalTitle.textContent = data.fullLabel || data.label || 'Untitled';
-        modalUrl.textContent = data.url || '—';
+        modalUrl.textContent = data.url || '-';
         modalDesc.textContent = data.description || 'Smart Legion Lab page.';
         modalGoBtn.href = data.url || '#'; modalGoBtn.textContent = 'Visit Page';
         modalOverlay.classList.add('active');
@@ -961,7 +961,7 @@
                     if (top + 100 > window.innerHeight) top = window.innerHeight - 110;
                     tooltip.style.left = left + 'px'; tooltip.style.top = top + 'px';
                     tooltipLabel.textContent = obj.userData.fullLabel || obj.userData.label;
-                    tooltipUrl.textContent = obj.userData.url || '—';
+                    tooltipUrl.textContent = obj.userData.url || '-';
                     tooltipType.textContent = obj.userData.type || '';
                     if (hoveredObject && hoveredObject !== obj) {
                         if (hoveredObject.children) hoveredObject.children.forEach(ch => { if (ch.material && ch.material.emissiveIntensity !== undefined) ch.material.emissiveIntensity = 0.15; });

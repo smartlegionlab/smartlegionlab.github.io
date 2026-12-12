@@ -10,7 +10,7 @@
 
     const accordion = document.getElementById('profileAccordion');
     const profileKey = accordion ? accordion.getAttribute('data-profile') : '';
-    let attempts = 0;
+    let filled = false;
 
     function esc(str) {
         return String(str)
@@ -32,14 +32,11 @@
     }
 
     function doFill() {
+        if (filled) return;
         const data = (typeof CONFIG !== 'undefined' && profileKey && CONFIG.PROFILES_DATA && CONFIG.PROFILES_DATA[profileKey])
             ? CONFIG.PROFILES_DATA[profileKey] : {};
-        const ready = !!(data && Object.keys(data).length);
-        if (!ready && attempts < 6) {
-            attempts++;
-            setTimeout(doFill, 160);
-            return;
-        }
+        if (!data || !Object.keys(data).length) return;
+        filled = true;
         SECTIONS.forEach(function (section) {
             const items = data[section.key];
             if (!items || !items.length) return;
@@ -55,6 +52,8 @@
             }
         }, 60);
     }
+
+    document.addEventListener('sll:profiles-ready', doFill);
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', doFill);

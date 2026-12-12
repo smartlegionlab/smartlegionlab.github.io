@@ -233,23 +233,20 @@ Then open `http://localhost:8000/`.
 
 ## Data
 
-| File               | Source                           | Script                    |
-|--------------------|----------------------------------|---------------------------|
-| `data/user.json`   | GitHub API user endpoint         | `scripts/fetch_github.py` |
-| `data/repos.json`  | GitHub API repositories endpoint | `scripts/fetch_github.py` |
-| `data/pypi.json`   | PyPI JSON API                    | `scripts/fetch_pypi.py`   |
-| `data/zenodo.json` | Zenodo records API               | `scripts/fetch_zenodo.py` |
+| File               | Source             | Script                    | Read by the site                |
+|--------------------|--------------------|---------------------------|---------------------------------|
+| `data/zenodo.json` | Zenodo records API | `scripts/fetch_zenodo.py` | `js/stats-manager.js`           |
+
+The catalogue itself lives in `js/config.js` and is maintained by hand. Publication view and download counters are fetched from the Zenodo API and stored in `data/zenodo.json`; `stats-manager.js` loads that file at runtime and falls back to `CONFIG.DEFAULTS.RESEARCH_STATS` when the request fails.
 
 Requirements: `scripts/requirements.txt` (`requests>=2.32.0`).
 
 ```
 pip install -r scripts/requirements.txt
-python scripts/fetch_github.py
-python scripts/fetch_pypi.py
 python scripts/fetch_zenodo.py
 ```
 
-`fetch_github.py` and `fetch_zenodo.py` run daily at 03:00 UTC via `.github/workflows/update_data.yml` and commit the refreshed JSON. A failed request leaves the existing files untouched.
+`fetch_zenodo.py` runs daily at 03:00 UTC via `.github/workflows/update_data.yml` and commits the refreshed JSON. A failed request leaves the existing file untouched.
 
 ## Deployment
 

@@ -57,6 +57,7 @@ class StatsManager {
     async init() {
         this.buildValues();
         this.buildProfilesData();
+        document.dispatchEvent(new CustomEvent('sll:profiles-ready'));
         await this.loadRemoteData();
         this.updateAll();
     }

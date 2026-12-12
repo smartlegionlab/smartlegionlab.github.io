@@ -27,7 +27,7 @@
 
         'hero.role': {
             en: 'Founder and Chief Systems Architect of <strong>Smart Legion Lab</strong>. I take an idea through architecture and a shared core to reusable packages on PyPI and crates.io and to client applications for desktop, web, mobile, CLI and automation. Research produces new paradigms: approaches that replace the established ones.',
-            ru: 'Основатель и главный системный архитектор <strong>Smart Legion Lab</strong>. Провожу идею через архитектуру и общее ядро к переиспользуемым пакетам в PyPI и crates.io и клиентским приложениям для десктопа, веба, мобильных платформ, CLI и автоматизации. Исследование создаёт новые парадигмы — подходы, заменяющие принятые.'
+            ru: 'Основатель и главный системный архитектор <strong>Smart Legion Lab</strong>. Провожу идею через архитектуру и общее ядро к переиспользуемым пакетам в PyPI и crates.io и клиентским приложениям для десктопа, веба, мобильных платформ, CLI и автоматизации. Исследование создаёт новые парадигмы - подходы, заменяющие принятые.'
         },
         'hero.badge.role1': { en: 'Founder &amp; Chief Systems Architect', ru: 'Основатель и главный системный архитектор' },
         'hero.badge.role2': { en: 'Full-Stack Developer', ru: 'Full-stack разработчик' },
@@ -46,15 +46,15 @@
         'card.profile': { en: 'Profile', ru: 'Обо мне' },
         'about.1': {
             en: 'I founded <strong>Smart Legion Lab</strong> and lead its architecture and engineering. A project starts from an idea: what it is, why it is needed and which problem it changes. Then comes the architecture - a universal design with components, interfaces, the data model, cross-language contracts and platform boundaries - and only after that the code: a core that holds the shared logic, reusable packages and client applications. Research in this line produces new paradigms that engineering then turns into working products.',
-            ru: 'Я основал <strong>Smart Legion Lab</strong> и отвечаю за её архитектуру и инженерию. Проект начинается с идеи: что это, зачем это нужно и какую проблему это меняет. Затем идёт архитектура: универсальный проект — компоненты, интерфейсы, модель данных, кросс-языковые контракты и границы платформ. И только после этого код: ядро с общей логикой, переиспользуемые пакеты и клиентские приложения. Исследование в этой линии создаёт новые парадигмы, которые инженерия превращает в работающие продукты.'
+            ru: 'Я основал <strong>Smart Legion Lab</strong> и отвечаю за её архитектуру и инженерию. Проект начинается с идеи: что это, зачем это нужно и какую проблему это меняет. Затем идёт архитектура: универсальный проект - компоненты, интерфейсы, модель данных, кросс-языковые контракты и границы платформ. И только после этого код: ядро с общей логикой, переиспользуемые пакеты и клиентские приложения. Исследование в этой линии создаёт новые парадигмы, которые инженерия превращает в работающие продукты.'
         },
         'about.2': {
             en: 'The result is a catalogue of <strong>95 public repositories</strong> across <strong>Python, Rust, JavaScript, C#, Kotlin, Go, Bash and LaTeX</strong>, with libraries published on <strong>PyPI</strong> and <strong>crates.io</strong>, and clients covering desktop, web, Android, CLI, TUI and terminal automation. Cross-language ports share one specification and identical test vectors, and the whole catalogue is released software with documentation, tests and version history.',
-            ru: 'Результат — каталог из <strong>95 публичных репозиториев</strong> на <strong>Python, Rust, JavaScript, C#, Kotlin, Go, Bash и LaTeX</strong>, с библиотеками в <strong>PyPI</strong> и <strong>crates.io</strong> и клиентами для десктопа, веба, Android, CLI, TUI и терминальной автоматизации. Кросс-языковые порты опираются на единую спецификацию и общие тестовые векторы, а весь каталог — это выпущенное ПО с документацией, тестами и историей версий.'
+            ru: 'Результат - каталог из <strong>95 публичных репозиториев</strong> на <strong>Python, Rust, JavaScript, C#, Kotlin, Go, Bash и LaTeX</strong>, с библиотеками в <strong>PyPI</strong> и <strong>crates.io</strong> и клиентами для десктопа, веба, Android, CLI, TUI и терминальной автоматизации. Кросс-языковые порты опираются на единую спецификацию и общие тестовые векторы, а весь каталог - это выпущенное ПО с документацией, тестами и историей версий.'
         },
         'about.3': {
             en: 'Research produces paradigms: new approaches that replace the established ones. A paradigm is formalised and tested on real implementations, published as an open-access preprint on Zenodo with a registered DOI, and then delivered as working projects in this catalogue. Four paradigms are published this way, each with an implementation that shows better results than the approach it replaces.',
-            ru: 'Исследование создаёт парадигмы — новые подходы, заменяющие принятые. Парадигма формализуется и проверяется на реальных реализациях, публикуется как препринт в открытом доступе на Zenodo с зарегистрированным DOI, а затем доводится до работающих проектов в этом каталоге. Так опубликованы четыре парадигмы, и у каждой есть реализация, которая показывает лучший результат, чем подход, который она заменяет.'
+            ru: 'Исследование создаёт парадигмы - новые подходы, заменяющие принятые. Парадигма формализуется и проверяется на реальных реализациях, публикуется как препринт в открытом доступе на Zenodo с зарегистрированным DOI, а затем доводится до работающих проектов в этом каталоге. Так опубликованы четыре парадигмы, и у каждой есть реализация, которая показывает лучший результат, чем подход, который она заменяет.'
         },
         'about.4': {
             en: 'I work across the whole stack and take responsibility for the full cycle: architecture, research, implementation, quality assurance, packaging, CI and delivery.',
@@ -64,35 +64,35 @@
         'card.what': { en: 'What I Work On', ru: 'Чем занимаюсь' },
         'what.1': {
             en: '<strong>Systems architecture</strong> - ecosystem design, cross-language contracts, modular cores and release pipelines that keep dozens of repositories consistent.',
-            ru: '<strong>Системная архитектура</strong> — проектирование экосистем, кросс-языковые контракты, модульные ядра и релизные пайплайны, которые держат десятки репозиториев в согласованном состоянии.'
+            ru: '<strong>Системная архитектура</strong> - проектирование экосистем, кросс-языковые контракты, модульные ядра и релизные пайплайны, которые держат десятки репозиториев в согласованном состоянии.'
         },
         'what.2': {
             en: '<strong>Full-stack development</strong> - backends on Django and Flask with Redis-backed storage, desktop GUI applications, web interfaces, Android clients and terminal tools.',
-            ru: '<strong>Full-stack разработка</strong> — серверы на Django и Flask с хранилищем на Redis, десктопные GUI, веб-интерфейсы, клиенты для Android и терминальные инструменты.'
+            ru: '<strong>Full-stack разработка</strong> - серверы на Django и Flask с хранилищем на Redis, десктопные GUI, веб-интерфейсы, клиенты для Android и терминальные инструменты.'
         },
         'what.3': {
             en: '<strong>Cross-language libraries</strong> - one specification and one set of test vectors implemented in Python, Rust, Go, C#, Kotlin and JavaScript, packaged for PyPI, crates.io and GitHub releases.',
-            ru: '<strong>Кросс-языковые библиотеки</strong> — одна спецификация и один набор тест-векторов, реализованные на Python, Rust, Go, C#, Kotlin и JavaScript и упакованные для PyPI, crates.io и GitHub releases.'
+            ru: '<strong>Кросс-языковые библиотеки</strong> - одна спецификация и один набор тест-векторов, реализованные на Python, Rust, Go, C#, Kotlin и JavaScript и упакованные для PyPI, crates.io и GitHub releases.'
         },
         'what.4': {
             en: '<strong>Quality and delivery</strong> - automated test suites, static analysis, CI pipelines, reproducible builds and published release artefacts.',
-            ru: '<strong>Качество и поставка</strong> — автоматические тесты, статический анализ, CI-пайплайны, воспроизводимые сборки и опубликованные артефакты релизов.'
+            ru: '<strong>Качество и поставка</strong> - автоматические тесты, статический анализ, CI-пайплайны, воспроизводимые сборки и опубликованные артефакты релизов.'
         },
         'what.5': {
             en: '<strong>Security and information theory research</strong> - paradigms for data storage, transmission and protection, and a structural-statistical method for NP-complete problems, each published and implemented.',
-            ru: '<strong>Исследования в области безопасности и теории информации</strong> — парадигмы хранения, передачи и защиты данных и структурно-статистический метод для NP-полных задач: каждое направление опубликовано и реализовано.'
+            ru: '<strong>Исследования в области безопасности и теории информации</strong> - парадигмы хранения, передачи и защиты данных и структурно-статистический метод для NP-полных задач: каждое направление опубликовано и реализовано.'
         },
         'what.6': {
             en: '<strong>Algorithms and optimisation</strong> - exact branch and bound, heuristics and benchmark frameworks for NP-hard problems, plus deterministic data generators.',
-            ru: '<strong>Алгоритмы и оптимизация</strong> — точный метод ветвей и границ, эвристики и фреймворки бенчмарков для NP-сложных задач, а также детерминированные генераторы данных.'
+            ru: '<strong>Алгоритмы и оптимизация</strong> - точный метод ветвей и границ, эвристики и фреймворки бенчмарков для NP-сложных задач, а также детерминированные генераторы данных.'
         },
         'what.7': {
             en: '<strong>Machine learning</strong> - multilayer perceptrons written from scratch that train in the browser and ship with Python and Rust ports.',
-            ru: '<strong>Машинное обучение</strong> — многослойные перцептроны, написанные с нуля, обучающиеся в браузере и поставляемые с портами на Python и Rust.'
+            ru: '<strong>Машинное обучение</strong> - многослойные перцептроны, написанные с нуля, обучающиеся в браузере и поставляемые с портами на Python и Rust.'
         },
         'what.8': {
             en: '<strong>Security engineering</strong> - zero-storage password systems, TOTP two-factor authentication, SSH key management and automation of repository access.',
-            ru: '<strong>Инженерия безопасности</strong> — парольные системы без хранения, двухфакторная аутентификация TOTP, управление SSH-ключами и автоматизация доступа к репозиториям.'
+            ru: '<strong>Инженерия безопасности</strong> - парольные системы без хранения, двухфакторная аутентификация TOTP, управление SSH-ключами и автоматизация доступа к репозиториям.'
         },
 
         'card.research': { en: 'Research &amp; Publications', ru: 'Исследования и публикации' },
@@ -101,13 +101,13 @@
             ru: 'Открытый доступ на Zenodo с зарегистрированными DOI. Работы охватывают детерминированную регенерацию данных, безопасность через отказ от хранения, структурно-статистическую оптимизацию NP-полных задач и их практическую проверку.'
         },
         'research.1.title': { en: 'Local Data Regeneration Paradigm', ru: 'Парадигма локальной регенерации данных' },
-        'research.1': { en: '- data transmission replaced by synchronous state discovery.', ru: '— передача данных заменена синхронным обнаружением состояния.' },
+        'research.1': { en: '- data transmission replaced by synchronous state discovery.', ru: '- передача данных заменена синхронным обнаружением состояния.' },
         'research.2.title': { en: 'Pointer-Based Security Paradigm', ru: 'Парадигма безопасности на указателях' },
-        'research.2': { en: '- from protecting data to not storing it.', ru: '— от защиты данных к отказу от их хранения.' },
+        'research.2': { en: '- from protecting data to not storing it.', ru: '- от защиты данных к отказу от их хранения.' },
         'research.3.title': { en: 'Position-Candidate-Hypothesis Paradigm', ru: 'Парадигма позиций, кандидатов и гипотез (PCH)' },
-        'research.3': { en: '- structural-statistical method for NP-complete problems.', ru: '— структурно-статистический метод для NP-полных задач.' },
+        'research.3': { en: '- structural-statistical method for NP-complete problems.', ru: '- структурно-статистический метод для NP-полных задач.' },
         'research.4.title': { en: 'Deterministic Game Engine', ru: 'Детерминированный игровой движок' },
-        'research.4': { en: '- technical report: 2.8M elements per second, O(1) state access.', ru: '— технический отчёт: 2.8 млн элементов в секунду, доступ к состоянию за O(1).' },
+        'research.4': { en: '- technical report: 2.8M elements per second, O(1) state access.', ru: '- технический отчёт: 2.8 млн элементов в секунду, доступ к состоянию за O(1).' },
         'research.links': {
             en: 'Full texts: <a href="/research.html">Research</a> · <a href="/articles.html">Articles</a> · <a href="https://zenodo.org/communities/smartlegionlab" target="_blank" rel="noopener">Zenodo community</a>',
             ru: 'Полные тексты: <a href="/research.html">исследования</a> · <a href="/articles.html">статьи</a> · <a href="https://zenodo.org/communities/smartlegionlab" target="_blank" rel="noopener">сообщество на Zenodo</a>'
