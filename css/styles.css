@@ -15,6 +15,7 @@
     --info: #0dcaf0;
     --radius: 14px;
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --nav-h: 69px;
     color-scheme: dark;
 }
 
@@ -665,6 +666,7 @@ select option { background: var(--secondary); color: var(--text-light); }
 @media (max-width: 768px) {
     .scroll-to-top { right: 30px; bottom: 30px; width: 45px; height: 45px; font-size: 1.1rem; }
     .fixed-top-nav { padding: 10px 15px; }
+    :root { --nav-h: 65px; }
     .nav-logo .logo-text { font-size: 0.85rem; }
     #particle-canvas { display: none !important; }
 }
@@ -989,6 +991,9 @@ select option { background: var(--secondary); color: var(--text-light); }
 .app-gap-2 { gap: 8px; }
 .app-gap-4 { gap: 24px; }
 .app-sheet-pad { padding: 20px 24px; }
+@media (max-width: 639px) {
+    .app-sheet-pad { padding: 8px; }
+}
 .app-border-bottom { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
 
 /* 19. Button rows */

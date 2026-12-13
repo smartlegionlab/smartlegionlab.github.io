@@ -39,8 +39,13 @@
         document.querySelectorAll('.uk-lightbox').forEach(attach);
     }
 
+    function isTouch() {
+        return window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    }
+
     function start() {
         if (typeof UIkit === 'undefined' || typeof document === 'undefined') return;
+        if (isTouch()) return;
         attachAll();
         const observer = new MutationObserver(records => {
             records.forEach(record => {
