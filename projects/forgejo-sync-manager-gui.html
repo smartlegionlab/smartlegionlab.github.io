@@ -4,25 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Forgejo Sync Manager GUI · Alexander Suvorov Sr.</title>
-    <meta name="description" content="forgejo-sync-manager-gui - Desktop GUI application for batch synchronization of Forgejo repositories to local machine. Modern dark theme interface with real-time progress tracking.">
+    <meta name="description" content="forgejo-sync-manager-gui - Desktop GUI application for batch synchronization of Forgejo repositories to local machine: worker-thread operations, debounced search and filter, resizable details panel, persistent window layout and a dark PyQt5 interface.">
     <meta name="author" content="Alexander Suvorov Sr.">
     <meta name="copyright" content="Smart Legion Lab">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://smartlegionlab.com/projects/forgejo-sync-manager-gui.html">
     <link rel="author" href="https://github.com/smartlegionlab">
     <meta property="og:title" content="Forgejo Sync Manager GUI · Alexander Suvorov Sr.">
-    <meta property="og:description" content="Desktop GUI application for batch synchronization of Forgejo repositories to local machine. Modern dark theme interface with real-time progress tracking.">
+    <meta property="og:description" content="Desktop GUI application for batch synchronization of Forgejo repositories to local machine. Dark PyQt5 interface, worker threads and real-time progress tracking.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://smartlegionlab.com/projects/forgejo-sync-manager-gui.html">
     <meta property="og:site_name" content="Smart Legion Lab">
     <meta property="og:locale" content="en_US">
-    <meta property="og:image" content="https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager-gui/master/data/images/logo.png">
+    <meta property="og:image" content="https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager-gui/master/data/images/forgejo-sync-manager.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:alt" content="Forgejo Sync Manager GUI">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Forgejo Sync Manager GUI · Alexander Suvorov Sr.">
-    <meta name="twitter:description" content="Desktop GUI application for batch synchronization of Forgejo repositories to local machine. Modern dark theme interface with real-time progress tracking.">
-    <meta name="twitter:image" content="https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager-gui/master/data/images/logo.png">
+    <meta name="twitter:description" content="Desktop GUI application for batch synchronization of Forgejo repositories to local machine. Dark PyQt5 interface, worker threads and real-time progress tracking.">
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager-gui/master/data/images/forgejo-sync-manager.png">
     <meta name="theme-color" content="#0d1117">
     <link href="/uikit/css/uikit.min.css" rel="stylesheet">
     <link href="/css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
@@ -93,14 +93,14 @@
     <div class="app-sheet uk-margin-top">
         <div class="uk-card-body">
             <p class="uk-text-light uk-margin-remove"><strong>forgejo-sync-manager-gui</strong> - desktop GUI application for batch synchronization of Forgejo repositories to local machine.</p>
-            <p class="uk-text-light uk-margin-small-top">Modern dark theme interface with automatic authentication via personal access token, batch repository cloning and updating, and real-time progress tracking.</p>
+            <p class="uk-text-light uk-margin-small-top">Dark PyQt5 interface with automatic authentication via personal access token, batch repository cloning and updating, and real-time progress tracking. Repository loading, synchronization and deletion run in worker threads, so the window never blocks on the network or the file system.</p>
         </div>
     </div>
 
     <div class="app-sheet uk-margin-top" uk-lightbox="animation: scale">
         <div class="uk-card-body uk-text-center">
-            <a href="https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager-gui/master/data/images/logo.png" rel="noopener" data-type="image" data-caption="forgejo-sync-manager-gui">
-                <img src="https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager-gui/master/data/images/logo.png" class="uk-border-rounded" alt="forgejo-sync-manager-gui" referrerpolicy="no-referrer" style="max-width: 100%;">
+            <a href="https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager-gui/master/data/images/forgejo-sync-manager.png" rel="noopener" data-type="image" data-caption="forgejo-sync-manager-gui">
+                <img src="https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager-gui/master/data/images/forgejo-sync-manager.png" class="uk-border-rounded" alt="forgejo-sync-manager-gui" referrerpolicy="no-referrer" style="max-width: 100%;">
             </a>
         </div>
     </div>
@@ -111,16 +111,17 @@
             <a class="uk-accordion-title" href="#"><i class="bi bi-list-check uk-margin-small-right"></i>Features</a>
             <div class="uk-accordion-content">
                 <ul class="uk-list">
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Modern Dark Theme</strong> - sleek GUI interface</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Automatic Authentication</strong> - via personal access token</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Batch Repository Cloning</strong> - with real-time progress tracking</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Modern Dark Theme</strong> - dark GUI interface built with PyQt5</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Automatic Authentication</strong> - via personal access token with <code>read:repository</code> and <code>read:user</code> scopes</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Batch Cloning and Updating</strong> - with real-time progress tracking</li>
                     <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Visual Repository List</strong> - with search and filter capabilities</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Re-cloning Option</strong> - full repository recloning</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Local Deletion</strong> - delete local repositories</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Batch Delete All</strong> - delete all local copies with progress tracking</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>One-click Open</strong> - open in browser or local folder</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Full Re-cloning</strong> - delete a local copy and clone it again from the server</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Local Repository Deletion</strong> - single repository, current selection or all copies</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Non-blocking Operations</strong> - repository loading, synchronization and deletion run in worker threads</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>One-click Open</strong> - open a repository in the browser or in the local folder</li>
                     <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Persistent Configuration</strong> - connection settings stored locally</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Multi-selection</strong> - batch operations on multiple repositories</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Multi-repository Selection</strong> - batch operations on multiple repositories</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Resizable Details Panel</strong> - window geometry, splitter position and panel visibility restored on the next start</li>
                 </ul>
             </div>
         </li>
@@ -145,8 +146,10 @@
                     <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Run from source</strong> - clone the repo, create a virtual environment, launch manually. Nothing is installed system-wide.</li>
                     <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Install system-wide</strong> - one command creates a menu entry. Desktop shortcut is opt-in.</li>
                 </ul>
+                <p class="uk-text-muted uk-text-small">Choose one. They are not meant to be combined.</p>
 
                 <p class="uk-text-light uk-margin-top"><strong>Option 1 - Run from Source (no system install)</strong></p>
+                <p class="uk-text-muted uk-text-small">Use this if you just want to try the app or run it manually from a folder. Requirements: Python 3.8+, git.</p>
                 <pre class="uk-text-muted uk-text-small uk-padding" style="background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 8px; white-space: pre-wrap;">
 # 1. Clone the repository
 git clone https://github.com/smartlegionlab/forgejo-sync-manager-gui.git
@@ -163,34 +166,78 @@ pip install -r requirements.txt
 
 # 5. Launch the app
 python app.py</pre>
+                <p class="uk-text-muted uk-text-small">To run it again later:</p>
+                <pre class="uk-text-muted uk-text-small uk-padding" style="background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 8px; white-space: pre-wrap;">
+cd forgejo-sync-manager-gui
+source venv/bin/activate
+python app.py</pre>
+                <p class="uk-text-muted uk-text-small">Nothing is installed system-wide. The app runs from this folder.</p>
 
                 <p class="uk-text-light uk-margin-top"><strong>Option 2 - Install System-Wide (recommended)</strong></p>
-                <p class="uk-text-muted uk-text-small">Requirements: Python 3.8+, git, curl, Linux desktop with <code>.desktop</code> support.</p>
+                <p class="uk-text-muted uk-text-small">Use this if you want the app in your application menu. Requirements: Python 3.8+, git, curl, Linux desktop with <code>.desktop</code> support.</p>
                 <pre class="uk-text-muted uk-text-small uk-padding" style="background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 8px; white-space: pre-wrap;">
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager-gui/master/install.sh | bash</pre>
                 <p class="uk-text-muted uk-text-small"><strong>What the installer does:</strong></p>
                 <ol class="uk-text-muted uk-text-small">
                     <li>Downloads the source code from GitHub.</li>
-                    <li>Installs the application to <code>~/.local/share/forgejo-sync-manager-gui/</code>. No root, no sudo.</li>
+                    <li>Installs the application to <code>~/.local/share/forgejo-sync-manager-gui/</code>. No root, no sudo - everything lives inside your home directory.</li>
                     <li>Creates a dedicated Python virtual environment at <code>~/.local/share/forgejo-sync-manager-gui/venv/</code> and installs dependencies into it.</li>
                     <li>Registers the app in your desktop environment by creating <code>~/.local/share/applications/forgejo-sync-manager-gui.desktop</code>.</li>
                     <li>Refreshes the desktop database so the menu entry appears without a full re-login on most systems.</li>
                 </ol>
+                <p class="uk-text-muted uk-text-small"><strong>Launch after install:</strong> Application menu > <strong>Forgejo Sync Manager</strong></p>
 
                 <p class="uk-text-light uk-margin-top"><strong>Desktop shortcut (opt-in):</strong></p>
-                <p class="uk-text-muted uk-text-small">By default, no Desktop shortcut is created. To also create a Desktop shortcut during install, pass the <code>SPM_CREATE_DESKTOP_SHORTCUT=1</code> environment variable to <strong>bash</strong> - the second command in the pipeline:</p>
+                <p class="uk-text-muted uk-text-small">By default, no Desktop shortcut is created. This is intentional - on GNOME (default on Ubuntu), desktop icons are hidden by default, which would make a shortcut invisible. To also create a Desktop shortcut during install, pass the <code>SPM_CREATE_DESKTOP_SHORTCUT=1</code> environment variable to <strong>bash</strong> - the second command in the pipeline:</p>
                 <pre class="uk-text-muted uk-text-small uk-padding" style="background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 8px; white-space: pre-wrap;">
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager-gui/master/install.sh | SPM_CREATE_DESKTOP_SHORTCUT=1 bash</pre>
                 <p class="uk-text-muted uk-text-small">Or export it first, then run the normal installer:</p>
                 <pre class="uk-text-muted uk-text-small uk-padding" style="background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 8px; white-space: pre-wrap;">
 export SPM_CREATE_DESKTOP_SHORTCUT=1
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager-gui/master/install.sh | bash</pre>
-                <p class="uk-text-warning uk-text-small"><strong>Note:</strong> Writing <code>SPM_CREATE_DESKTOP_SHORTCUT=1 curl ... | bash</code> does not work - in a shell pipeline, an environment variable prefix applies only to the command on the left side of the pipe. Pass it to <code>bash</code> directly, or export it beforehand.</p>
+                <p class="uk-text-warning uk-text-small"><strong>Note:</strong> Writing <code>SPM_CREATE_DESKTOP_SHORTCUT=1 curl ... | bash</code> does not work - in a shell pipeline, an environment variable prefix applies only to the command on the left side of the pipe. The variable never reaches <code>bash</code>. Pass it to <code>bash</code> directly, or export it beforehand.</p>
+
+                <p class="uk-text-muted uk-text-small"><strong>Notes:</strong></p>
+                <ul class="uk-list uk-text-muted uk-text-small">
+                    <li><i class="bi bi-dot uk-margin-small-right"></i>On GNOME (default on Ubuntu), desktop icons may be hidden by default. Enable Desktop Icons in GNOME Tweaks to see the shortcut.</li>
+                    <li><i class="bi bi-dot uk-margin-small-right"></i>The Desktop shortcut may show an <strong>"Unsecured Application Launcher"</strong> warning. Right-click > <strong>Allow Launching</strong> (one-time action).</li>
+                    <li><i class="bi bi-dot uk-margin-small-right"></i>If the menu entry does not appear immediately, log out and back in.</li>
+                </ul>
+
+                <p class="uk-text-light uk-margin-top"><strong>Alternative - install from a cloned repo:</strong></p>
+                <p class="uk-text-muted uk-text-small">If you already cloned the repository, you can run the installer locally. It works the same way. It ignores any local <code>venv/</code> and creates its own under <code>~/.local/share/forgejo-sync-manager-gui/venv/</code>.</p>
+                <pre class="uk-text-muted uk-text-small uk-padding" style="background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 8px; white-space: pre-wrap;">
+cd forgejo-sync-manager-gui
+./install.sh</pre>
 
                 <p class="uk-text-light uk-margin-top"><strong>Uninstall:</strong></p>
                 <pre class="uk-text-muted uk-text-small uk-padding" style="background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 8px; white-space: pre-wrap;">
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager-gui/master/uninstall.sh | bash</pre>
-                <p class="uk-text-muted uk-text-small">The uninstaller removes the application, menu entry, and Desktop shortcut (if present). It <strong>never touches</strong> your connection settings at <code>~/forgejo-sync-manager/config.json</code>.</p>
+                <p class="uk-text-muted uk-text-small"><strong>What the uninstaller removes:</strong></p>
+                <ul class="uk-list uk-text-muted uk-text-small">
+                    <li><i class="bi bi-dot uk-margin-small-right"></i><code>~/.local/share/forgejo-sync-manager-gui/</code> - the application and its venv</li>
+                    <li><i class="bi bi-dot uk-margin-small-right"></i><code>~/.local/share/applications/forgejo-sync-manager-gui.desktop</code> - the menu entry</li>
+                    <li><i class="bi bi-dot uk-margin-small-right"></i><code>~/Desktop/forgejo-sync-manager-gui.desktop</code> - the Desktop shortcut (if present)</li>
+                </ul>
+                <p class="uk-text-muted uk-text-small"><strong>What the uninstaller never touches:</strong> <code>~/forgejo-sync-manager/config.json</code> - your connection settings. It is your data. Only you decide what to do with it. To remove the configuration as well, run after uninstall:</p>
+                <pre class="uk-text-muted uk-text-small uk-padding" style="background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 8px; white-space: pre-wrap;">
+rm -rf ~/forgejo-sync-manager</pre>
+
+                <p class="uk-text-light uk-margin-top"><strong>Installation Paths:</strong></p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-divider uk-table-small">
+                        <thead>
+                            <tr><th>Item</th><th>Path</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Application files</td><td><code>~/.local/share/forgejo-sync-manager-gui/</code></td></tr>
+                            <tr><td>Virtual environment</td><td><code>~/.local/share/forgejo-sync-manager-gui/venv/</code></td></tr>
+                            <tr><td>Application menu entry</td><td><code>~/.local/share/applications/forgejo-sync-manager-gui.desktop</code></td></tr>
+                            <tr><td>Desktop shortcut (opt-in)</td><td><code>~/Desktop/forgejo-sync-manager-gui.desktop</code></td></tr>
+                            <tr><td>User data (config)</td><td><code>~/forgejo-sync-manager/config.json</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </li>
 
@@ -202,7 +249,7 @@ curl -fsSL https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager
                 <p class="uk-text-light"><strong>Creating Application Shortcuts:</strong></p>
                 <p class="uk-text-muted uk-text-small">The application allows you to create desktop entries directly from the menu:</p>
                 <ol class="uk-text-muted uk-text-small">
-                    <li>Go to <strong>File → Create Desktop Entry</strong></li>
+                    <li>Go to <strong>File > Create Desktop Entry</strong></li>
                     <li>Choose locations: Application Menu (<code>~/.local/share/applications/</code>) and/or Desktop (<code>~/Desktop/</code>)</li>
                     <li>Click <strong>Create Entry</strong></li>
                 </ol>
@@ -215,7 +262,7 @@ curl -fsSL https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager
                 <p class="uk-text-muted uk-text-small"><strong>After creation:</strong></p>
                 <ul class="uk-list">
                     <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Application Menu</strong>: Log out and back in (or restart desktop) for entry to appear</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Desktop shortcut</strong>: May show "Unsecured Application Launcher" warning - right-click → "Allow Launching" or "Trust" (one-time action)</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Desktop shortcut</strong>: May show "Unsecured Application Launcher" warning - right-click > "Allow Launching" or "Trust" (one-time action)</li>
                 </ul>
                 <p class="uk-text-muted uk-text-small"><strong>Note:</strong> This feature is only available on Linux systems with desktop environments that support <code>.desktop</code> files (GNOME, KDE, XFCE, etc.).</p>
             </div>
@@ -224,12 +271,13 @@ curl -fsSL https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager
         <li>
             <a class="uk-accordion-title" href="#"><i class="bi bi-sliders2 uk-margin-small-right"></i>Configuration</a>
             <div class="uk-accordion-content">
-                <p class="uk-text-light">On first run, the setup dialog will guide you through:</p>
+                <p class="uk-text-light">On first run, the setup dialog guides through:</p>
                 <ol class="uk-text-light">
                     <li>Server URL (e.g., <code>http://localhost:3000</code>)</li>
                     <li>Personal access token with <code>read:repository</code> and <code>read:user</code> scopes</li>
                 </ol>
-                <p class="uk-text-muted uk-text-small uk-margin-top">Configuration is stored in <code>~/forgejo-sync-manager/config.json</code></p>
+                <p class="uk-text-muted uk-text-small uk-margin-top">The connection is verified before the configuration is written. The dialog is also available later from <code>Tools &gt; Settings</code> (<code>Ctrl+,</code>).</p>
+                <p class="uk-text-muted uk-text-small">Configuration is stored in <code>~/forgejo-sync-manager/config.json</code>. The file contains the token in plain text and is never modified by the application except when the settings are saved.</p>
             </div>
         </li>
 
@@ -238,20 +286,42 @@ curl -fsSL https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager
             <div class="uk-accordion-content">
                 <p class="uk-text-light"><strong>Main Window Components:</strong></p>
                 <ul class="uk-list">
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Top Panel</strong> - Application title and description</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Info Panel</strong> - Connection status, user info (clickable), server URL (clickable), repository statistics</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Repository Table</strong> - List of all repositories with columns: <code>#</code>, <code>Repository</code>, <code>Type</code> (Public / Private), <code>Size</code>, <code>Status</code> (Local / Remote)</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Search &amp; Filter</strong> - Search by name, filter by Public/Private/Forks/Local/Remote</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Action Buttons</strong> - Sync All, Update Only, Re-clone All, Delete All</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Header bar</strong> - application title, connection indicator, account name (clickable, opens the account window) and server URL (clickable, opens the server in the default browser). Can be hidden from <code>View &gt; Header Bar</code> (<code>Ctrl+H</code>).</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Content stack</strong> - two pages share the central area. The loading page is shown while the repository list is fetched; the workspace page is shown once the data is available.</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Loading page</strong> - step message (<code>Connecting to Forgejo</code>, <code>Reading the account profile</code>, <code>Downloading the repository list</code>, <code>Checking local copies</code>) and a determinate progress bar. The <code>Cancel</code> button stops the worker; on failure the page reports the error and offers <code>Retry</code> and <code>Settings</code>.</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Repository table</strong> - resizable panel on the left of a splitter with the columns <code>#</code> (position in the current view), <code>Repository</code> (full name in the tooltip), <code>Type</code> (Public or Private), <code>Size</code> (size reported by the API, converted from kilobytes) and <code>Status</code> (Local when a clone with a <code>.git</code> directory exists on disk, otherwise Remote).</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Search &amp; Filter</strong> - name search with a 150 ms debounce, filter by Public / Private / Forks / Local / Remote, view counter and a <code>Refresh</code> button (<code>F5</code>).</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Details panel</strong> - right side of the splitter, width adjustable, toggle with <code>View &gt; Details Panel</code> (<code>Ctrl+D</code>). Shows the selected repository: type, clone state and fork badges, full name, size, default branch, last update time, local path and description; actions <code>Open Folder</code>, <code>Open in Browser</code>, <code>Sync</code> and <code>Delete Local</code> apply to that repository.</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Action bar</strong> - buttons below the workspace: <code>Sync All</code> (clone missing repositories and pull updates into the existing clones), <code>Update Only</code> (pull updates into the already cloned repositories; nothing is cloned), <code>Re-clone All</code> (delete every local copy and clone it again from the server), <code>Delete All</code> (delete all local repository copies) and <code>Exit</code> (<code>Ctrl+Q</code>).</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Status bar</strong> - current status message on the left; progress of a running background task with a <code>Cancel</code> button; account counters on the right (<code>Total</code>, <code>Private</code>, <code>Local</code>). The <code>Local</code> counter opens the repositories folder. The counters can be hidden with <code>View &gt; Statistics Bar</code> (<code>Ctrl+B</code>).</li>
                 </ul>
+                <p class="uk-text-muted uk-text-small uk-margin-top">The workspace uses a draggable splitter; no panel collapses to zero width. Window geometry, splitter position and panel visibility are stored with <code>QSettings</code> and restored on the next start. <code>View &gt; Reset Layout</code> restores the default state.</p>
+
                 <p class="uk-text-light uk-margin-top"><strong>Context Menu (Right-click on repository):</strong></p>
                 <ul class="uk-list">
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>Sync</code> - Clone if missing, update if exists</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>Re-clone</code> - Delete local copy and clone again</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>Delete Local</code> - Remove local repository folder</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>Open Local Folder</code> - Open repository folder in file manager</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>Open in Browser</code> - Open repository on Forgejo web interface</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>Sync (N)</code> - Clone if missing, update if present</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>Re-clone (N)</code> - Delete the local copy and clone it again</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>Delete Local (N)</code> - Remove local repository folders (local repositories only)</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>Open Local Folder</code> - Open the repository folder in the file manager (single selection)</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>Open in Browser</code> - Open the repository on the Forgejo web interface (single selection)</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>Show Details</code> - Open the repository details window (single selection)</li>
                 </ul>
+
+                <p class="uk-text-light uk-margin-top"><strong>Menus:</strong></p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-divider uk-table-small">
+                        <thead>
+                            <tr><th>Menu</th><th>Entries</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>File</code></td><td>Refresh Repositories, Sync All, Update Only, Re-clone All, Delete All Local Repositories, Create Desktop Entry, Exit</td></tr>
+                            <tr><td><code>Edit</code></td><td>Focus Search, Select All Rows, Clear Selection</td></tr>
+                            <tr><td><code>View</code></td><td>Header Bar, Details Panel, Statistics Bar, Reset Layout</td></tr>
+                            <tr><td><code>Tools</code></td><td>Settings, Open Repositories Folder</td></tr>
+                            <tr><td><code>Help</code></td><td>Help, Keyboard Shortcuts, About</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </li>
 
@@ -264,57 +334,85 @@ curl -fsSL https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager
                             <tr><th>Shortcut</th><th>Action</th></tr>
                         </thead>
                         <tbody>
+                            <tr><td><code>F5</code></td><td>Refresh Repositories</td></tr>
                             <tr><td><code>Ctrl+Shift+S</code></td><td>Sync All Repositories</td></tr>
                             <tr><td><code>Ctrl+Shift+U</code></td><td>Update Only Existing Repositories</td></tr>
                             <tr><td><code>Ctrl+Shift+R</code></td><td>Re-clone All Repositories</td></tr>
                             <tr><td><code>Ctrl+Shift+D</code></td><td>Delete All Local Repositories</td></tr>
                             <tr><td><code>Ctrl+Q</code></td><td>Exit Application</td></tr>
+                            <tr><td><code>Ctrl+F</code></td><td>Focus Search</td></tr>
+                            <tr><td><code>Ctrl+A</code></td><td>Select All Rows</td></tr>
+                            <tr><td><code>Ctrl+Shift+A</code></td><td>Clear Selection</td></tr>
+                            <tr><td><code>Ctrl+H</code></td><td>Toggle Header Bar</td></tr>
+                            <tr><td><code>Ctrl+D</code></td><td>Toggle Details Panel</td></tr>
+                            <tr><td><code>Ctrl+B</code></td><td>Toggle Statistics Bar</td></tr>
                             <tr><td><code>Ctrl+,</code></td><td>Open Settings</td></tr>
+                            <tr><td><code>Ctrl+Shift+O</code></td><td>Open Repositories Folder</td></tr>
+                            <tr><td><code>F1</code></td><td>Open Help</td></tr>
                             <tr><td><code>Ctrl+/</code></td><td>Show Keyboard Shortcuts</td></tr>
-                            <tr><td><code>Ctrl+Shift+A</code></td><td>Show About Dialog</td></tr>
+                            <tr><td><code>Ctrl+Alt+A</code></td><td>Show About Dialog</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <p class="uk-text-muted uk-text-small uk-margin-top"><strong>Information Dialogs:</strong> Click on username - Shows user information dialog with statistics · Click on server URL - Opens Forgejo server in default browser</p>
+                <p class="uk-text-muted uk-text-small uk-margin-top"><code>Help &gt; Keyboard Shortcuts</code> is generated from the registered menu actions, so it always lists the active combinations.</p>
+
+                <p class="uk-text-light uk-margin-top"><strong>Information Dialogs:</strong></p>
+                <ul class="uk-list uk-text-muted uk-text-small">
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Click on the account name</strong> - Account window with the server, repository counters and local copy count</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Click on the server URL</strong> - Opens the Forgejo server in the default browser</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong><code>Help &gt; Help</code></strong> (<code>F1</code>) - Full reference: overview, connection setup, repository table, operations, deletion, layout, troubleshooting, data safety</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong><code>Help &gt; About</code></strong> - Version, capabilities, environment (Python, PyQt5, Qt, platform, core library), links, disclaimer</li>
+                </ul>
             </div>
         </li>
 
         <li>
             <a class="uk-accordion-title" href="#"><i class="bi bi-arrow-repeat uk-margin-small-right"></i>Synchronization Dialog</a>
             <div class="uk-accordion-content">
-                <p class="uk-text-light">When starting any sync operation, a dialog appears showing:</p>
+                <p class="uk-text-light">Any sync operation opens a window with:</p>
                 <ul class="uk-list">
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Real-time progress bar</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Current repository being processed</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Operation log with timestamps</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Summary statistics upon completion</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Progress bar and <code>processed / total</code> counter</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Current repository name</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Operation log with timestamps and one line per repository</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Summary on completion: cloned, updated, re-cloned, failed, plus a cancellation note</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>Cancel</code> stops the queue after the repository that is currently being processed</li>
                 </ul>
             </div>
         </li>
 
         <li>
-            <a class="uk-accordion-title" href="#"><i class="bi bi-trash uk-margin-small-right"></i>Delete All Dialog</a>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-trash uk-margin-small-right"></i>Deletion</a>
             <div class="uk-accordion-content">
-                <p class="uk-text-light">When clicking the "Delete All" button, a dialog appears showing:</p>
+                <p class="uk-text-light">Deletion is confirmed in a dedicated window that lists the number of repositories, the repositories folder and the size reported by the server.</p>
+                <p class="uk-text-light">The removal itself runs in a background <code>QThread</code>, so the main window stays responsive:</p>
                 <ul class="uk-list">
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Real-time progress bar</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Current repository being deleted</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Operation log with timestamps</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Summary statistics upon completion (deleted / not found / failed)</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Cancel option to stop the operation</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Progress and a <code>Cancel</code> button are shown in the status bar</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Table rows are refreshed in batches of 120 ms instead of one by one</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Every target path is resolved against the repositories folder; names with path separators, <code>..</code> or targets outside the folder are refused</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Summary in the status bar: deleted, missing, failed, cancelled</li>
                 </ul>
+                <p class="uk-text-warning uk-text-small uk-margin-top"><strong>Warning:</strong> deletion is not reversible. Commits that were never pushed exist only in the local folder and disappear with it.</p>
             </div>
         </li>
 
         <li>
             <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right"></i>How It Works</a>
             <div class="uk-accordion-content">
-                <ul class="uk-list">
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Authentication</strong> - Token-based authentication via Forgejo API</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Repository Discovery</strong> - Fetches complete repository list with pagination (50 per page)</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Sync Operations</strong> - Uses authenticated URLs with embedded token for Git operations</li>
-                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Real-time UI Updates</strong> - Repository status changes immediately after each successful operation</li>
-                </ul>
+                <ol class="uk-text-light">
+                    <li><strong>Authentication</strong> - token-based authentication via the Forgejo API</li>
+                    <li><strong>Repository Discovery</strong> - fetches the complete repository list with pagination (50 per page)</li>
+                    <li><strong>Sync Operations</strong> - uses authenticated URLs with an embedded token for Git operations</li>
+                    <li><strong>Real-time UI Updates</strong> - repository status changes immediately after each successful operation</li>
+                    <li><strong>Non-blocking UI</strong> - repository loading, synchronization and deletion run in worker threads; the interface never waits for the file system or the network</li>
+                </ol>
+            </div>
+        </li>
+
+        <li>
+            <a class="uk-accordion-title" href="#"><i class="bi bi-image uk-margin-small-right"></i>Application Icon</a>
+            <div class="uk-accordion-content">
+                <p class="uk-text-light"><code>data/icons/icon.jpeg</code> is the application icon. It is referenced by <code>app.py</code> (window icon), the desktop entry dialog (<code>File &gt; Create Desktop Entry</code>) and <code>install.sh</code> (menu entry <code>Icon=</code> key).</p>
+                <p class="uk-text-muted uk-text-small">The icon is a 512x512 JPEG; the file name and location are part of the installation layout, so replacing the image keeps every reference valid.</p>
             </div>
         </li>
 
@@ -338,6 +436,33 @@ curl -fsSL https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager
                     <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/forgejo-sync-manager-core" class="text-primary" target="_blank" rel="noopener">forgejo-sync-manager-core</a> - Universal core library for Forgejo repository synchronization</li>
                     <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="https://github.com/smartlegionlab/smart-repository-manager-core" class="text-primary" target="_blank" rel="noopener">smart-repository-manager-core</a> - Python library for managing Git repositories with SSH validation</li>
                 </ul>
+
+                <p class="uk-text-light uk-margin-top"><strong>Related Projects:</strong></p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-divider uk-table-small">
+                        <thead>
+                            <tr><th>Project</th><th>Description</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><a href="https://github.com/smartlegionlab/forgejo-sync-manager-cli" class="text-primary" target="_blank" rel="noopener">forgejo-sync-manager-cli</a></td><td>Command-line interface for batch synchronization</td></tr>
+                            <tr><td><a href="https://github.com/smartlegionlab/forgejo-sync-manager-core" class="text-primary" target="_blank" rel="noopener">forgejo-sync-manager-core</a></td><td>Universal core library</td></tr>
+                            <tr><td><a href="https://github.com/smartlegionlab/smart-repository-manager-gui" class="text-primary" target="_blank" rel="noopener">smart-repository-manager-gui</a></td><td>GitHub repository management GUI</td></tr>
+                            <tr><td><a href="https://github.com/smartlegionlab/smart-repository-manager-cli" class="text-primary" target="_blank" rel="noopener">smart-repository-manager-cli</a></td><td>GitHub repository management CLI</td></tr>
+                            <tr><td><a href="https://github.com/smartlegionlab/smart-repository-manager-core" class="text-primary" target="_blank" rel="noopener">smart-repository-manager-core</a></td><td>Python core library for Git repositories</td></tr>
+                            <tr><td><a href="https://github.com/smartlegionlab/github-repos-backup-tools" class="text-primary" target="_blank" rel="noopener">github-repos-backup-tools</a></td><td>Automated backup of GitHub repositories and GISTs</td></tr>
+                            <tr><td><a href="https://github.com/smartlegionlab/github-ssh-key" class="text-primary" target="_blank" rel="noopener">github-ssh-key</a></td><td>GitHub SSH key manager</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="uk-text-light uk-margin-top"><strong>See Also:</strong></p>
+                <ul class="uk-list">
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="/projects/forgejo-sync-manager-cli.html" class="text-primary">forgejo-sync-manager-cli</a> - if you prefer a command-line interface</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="/projects/forgejo-sync-manager-core.html" class="text-primary">forgejo-sync-manager-core</a> - core library for custom implementations</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="/projects/smart-repository-manager-gui.html" class="text-primary">Smart Repository Manager GUI</a> - if you need GitHub (not Forgejo) repository management</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="/projects/github-repos-backup-tools.html" class="text-primary">GitHub Repos Backup Tools</a> - for backing up all your GitHub repositories and GISTs</li>
+                    <li><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><a href="/ecosystems/repository-management-ecosystem.html" class="text-primary">Repository Management Ecosystem</a> - full ecosystem overview</li>
+                </ul>
             </div>
         </li>
 
@@ -352,8 +477,9 @@ curl -fsSL https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager
                         </thead>
                         <tbody>
                             <tr><td><a href="https://github.com/smartlegionlab/forgejo-sync-manager-core" class="text-primary" target="_blank" rel="noopener">forgejo-sync-manager-core</a></td><td>Universal core library for Forgejo repository synchronization</td><td>v1.0.2</td></tr>
-                            <tr><td>PyQt5</td><td>Python bindings for Qt5 framework</td><td>≥5.15.9</td></tr>
-                            <tr><td>requests</td><td>HTTP library for Python</td><td>≥2.31.0</td></tr>
+                            <tr><td>PyQt5</td><td>Python bindings for Qt5 framework</td><td>>=5.15.9</td></tr>
+                            <tr><td>requests</td><td>HTTP library for Python</td><td>>=2.31.0</td></tr>
+                            <tr><td>Git</td><td>Version control system used for clone and pull operations</td><td>any recent</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -367,6 +493,7 @@ curl -fsSL https://raw.githubusercontent.com/smartlegionlab/forgejo-sync-manager
                 <p class="uk-text-light uk-text-small">Software provided "AS IS" without warranty. You assume all risks.</p>
                 <p class="uk-text-light uk-text-small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/forgejo-sync-manager-gui/blob/master/DISCLAIMER.md" class="text-primary" target="_blank" rel="noopener">DISCLAIMER.md</a></p>
                 <p class="uk-text-light uk-text-small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/forgejo-sync-manager-gui/blob/master/LICENSE" class="text-primary" target="_blank" rel="noopener">BSD 3-Clause License</a></p>
+                <p class="uk-text-light uk-text-small"><strong>Copyright:</strong> (C) 2026, <a href="https://github.com/smartlegionlab" class="text-primary" target="_blank" rel="noopener">Alexander Suvorov</a>. All rights reserved.</p>
             </div>
         </li>
 
