@@ -267,8 +267,8 @@ python app.py</pre>
 curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-project-manager/master/install.sh | bash</pre>
                 <p class="text-light small"><strong>What the installer does:</strong></p>
                 <ol class="text-light small">
-                    <li>Clones the repository into a temporary directory.</li>
-                    <li>Copies the sources to <code>~/.local/share/smart-project-manager/</code>. No root, no sudo.</li>
+                    <li>Downloads the source code from GitHub.</li>
+                    <li>Installs the application to <code>~/.local/share/smart-project-manager/</code>. No root, no sudo - everything lives inside your home directory.</li>
                     <li>Creates a virtual environment at <code>~/.local/share/smart-project-manager/venv/</code> and installs <code>requirements.txt</code> into it.</li>
                     <li>Writes the menu entry <code>~/.local/share/applications/smart-project-manager.desktop</code>.</li>
                     <li>Runs <code>update-desktop-database</code> when available.</li>
@@ -308,7 +308,7 @@ curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-project-manage
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>~/.local/share/applications/smart-project-manager.desktop</code> - menu entry</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>~/Desktop/smart-project-manager.desktop</code> - desktop shortcut, if present</li>
                 </ul>
-                <p class="text-light small"><strong>Kept:</strong> <code>~/.smart_project_manager/projects.json</code> - projects, tasks, subtasks and ideas. The uninstaller never touches user data.</p>
+                <p class="text-light small"><strong>Kept:</strong> <code>~/.smart_project_manager/projects.json</code> - your projects, tasks, subtasks and ideas. It is your data, and the uninstaller never touches it.</p>
                 <p class="text-light small">Remove the data manually:</p>
                 <pre class="text-light small">
 rm -rf ~/.smart_project_manager</pre>
@@ -516,6 +516,7 @@ rm -rf ~/.smart_project_manager</pre>
                 <p class="text-light small">The software is provided "AS IS", without warranty. You assume all risks.</p>
                 <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/smart-project-manager/blob/master/DISCLAIMER.md" class="text-primary" target="_blank" rel="noopener">DISCLAIMER.md</a></p>
                 <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/smart-project-manager/blob/master/LICENSE" class="text-primary" target="_blank" rel="noopener">BSD 3-Clause License</a></p>
+                <p class="text-light small"><strong>Copyright:</strong> (C) 2026, <a href="https://github.com/smartlegionlab" class="text-primary" target="_blank" rel="noopener">Alexander Suvorov</a>. All rights reserved.</p>
 
                 </div>
             </li>
