@@ -346,6 +346,50 @@ select option { background: var(--secondary); color: var(--text-light); }
     transition: left 0.05s linear, opacity 0.2s;
 }
 
+.app-top-nav {
+    display: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    list-style: none;
+    align-items: center;
+    gap: 2px;
+}
+.app-top-nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 9px;
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+.app-top-nav-link:hover {
+    color: var(--text-light);
+    background: rgba(13, 110, 253, 0.1);
+    text-decoration: none;
+}
+.app-top-nav-link.is-active {
+    color: var(--accent);
+    background: rgba(13, 110, 253, 0.14);
+}
+.app-top-nav-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+@media (min-width: 1024px) {
+    .app-top-nav { display: flex; }
+    .nav-container .app-burger { display: none; }
+    .nav-logo { flex: none; }
+    .logo-text { white-space: nowrap; }
+}
+@media (min-width: 1280px) {
+    .app-top-nav-link { padding: 9px 12px; font-size: 0.85rem; }
+}
+
 /* 6. Scroll progress & scroll to top */
 .scroll-progress { position: fixed; top: 0; left: 0; width: 0; height: 3px; background: var(--accent); z-index: 1050; transition: width 0.1s linear; }
 .scroll-progress-bar { width: 100%; height: 100%; }

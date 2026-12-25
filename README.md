@@ -170,19 +170,32 @@ All gallery images are local. The single source of truth is `data/gallery/galler
 |---------|--------|
 | `python scripts/gallery.py sync` | discover sources, download changed files, rebuild WebP variants, update the manifest |
 | `python scripts/gallery.py rewrite` | replace remote image URLs in project pages with local gallery paths and curated captions |
-| `python scripts/gallery.py nav` | add the Gallery item to side navigation and footer |
 | `python scripts/gallery.py seo` | regenerate `sitemap-images.xml`, `robots.txt` and the `ImageGallery` JSON-LD block |
 | `python scripts/gallery.py check` | verify files, missing derivatives, unreviewed entries, stale references, image sitemap and schema |
-| `python scripts/gallery.py all` | run `sync`, `rewrite`, `nav` and `seo` in one pass |
+| `python scripts/gallery.py all` | run `sync`, `rewrite` and `seo` in one pass |
 
+| `scripts/nav.py`      | Single-source generation of the header navigation and mobile offcanvas menu |
 | `css/gallery-page.css` | Visual gallery grid, filters, fullscreen viewer and mobile layout |
 | `js/gallery.js`       | Gallery rendering, filters, deep links, viewer, zoom and slideshow      |
 | `data/gallery/gallery.json` | Single source of truth for gallery items and project metadata |
-| `scripts/gallery.py`  | Manual sync, page rewrite, navigation injection and integrity check |
+| `scripts/gallery.py`  | Manual sync, page rewrite and integrity check |
 
 The gallery is maintained manually. There is no scheduled workflow: run `all` after adding a project, adding a screenshot or changing an image in a repository. Logos, icons, badges, coverage reports and diagrams are deliberately excluded from the manifest. The script requires Python 3 and Pillow; `scripts/requirements.txt` lists the dependency.
 
 Google Images support is generated from the manifest: `sitemap-images.xml` lists every full image with title and caption plus the profile avatar for `/about.html` and both profile URLs, `robots.txt` points to both sitemaps, and `gallery.html` contains a static `ImageGallery` JSON-LD block with one `ImageObject` per screenshot. After deployment, submit `https://smartlegionlab.com/sitemap-images.xml` in Google Search Console.
+
+### Navigation
+
+The header and the mobile menu are generated from one definition in `scripts/nav.py`. The script rewrites the `<nav class="fixed-top-nav">` block and the `#offcanvas-menu` block on every page that already contains them, so the same ten sections are declared once: desktop label, full label and Bootstrap icon.
+
+On viewports of 1024 px and wider the header shows a single horizontal row with all sections and hides the burger. Below 1024 px the burger opens the UIkit offcanvas with the same list; the active section is marked with `aria-current="page"` and `uk-active`. Subpages inherit the active state of their section: `/projects/...` highlights Projects, `/research/...` highlights Research, `/profiles/...` highlights About.
+
+| Command | Action |
+|---------|--------|
+| `python3 scripts/nav.py` | regenerate the header and offcanvas on all pages |
+| `python3 scripts/nav.py check` | report pages whose navigation differs from the definition |
+
+Run the script after adding, removing or renaming a section, then bump the site version. Pages without `fixed-top-nav` (the resume and the 3D site map) are left untouched.
 
 ### Adaptive backgrounds
 

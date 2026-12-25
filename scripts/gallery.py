@@ -674,36 +674,9 @@ def rewrite_pages() -> int:
     return 0
 
 
-def inject_nav() -> int:
-    nav_old = '<li><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>'
-    nav_new = nav_old + '\n            <li><a href="/gallery.html"><i class="bi bi-images uk-margin-small-right"></i>Gallery</a></li>'
-    nav_active_old = '<li class="uk-active"><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>'
-    nav_active_new = nav_active_old + '\n            <li><a href="/gallery.html"><i class="bi bi-images uk-margin-small-right"></i>Gallery</a></li>'
-    footer_old = '<li><a href="/projects.html"><i class="bi bi-code-slash" aria-hidden="true"></i>Projects</a></li>'
-    footer_new = footer_old + '\n                    <li><a href="/gallery.html"><i class="bi bi-images" aria-hidden="true"></i>Gallery</a></li>'
-    changed = 0
-    for page in sorted(ROOT.rglob("*.html")):
-        if any(part in {".git", "uikit", "venv", ".venv", "node_modules"} for part in page.parts):
-            continue
-        text = page.read_text(encoding="utf-8")
-        original = text
-        if 'href="/gallery.html"><i class="bi bi-images uk-margin-small-right"></i>Gallery' not in text:
-            if nav_new not in text:
-                text = text.replace(nav_old, nav_new)
-            if nav_active_new not in text:
-                text = text.replace(nav_active_old, nav_active_new)
-        if footer_new not in text:
-            text = text.replace(footer_old, footer_new)
-        if text != original:
-            page.write_text(text, encoding="utf-8")
-            changed += 1
-    print(f"nav_pages_changed={changed}")
-    return 0
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build and maintain the local screenshot gallery")
-    parser.add_argument("command", choices=["sync", "check", "rewrite", "nav", "seo", "all"], nargs="?", default="sync")
+    parser.add_argument("command", choices=["sync", "check", "rewrite", "seo", "all"], nargs="?", default="sync")
     parser.add_argument("--curation", type=Path)
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
@@ -713,10 +686,6 @@ def main() -> int:
             return code
     if args.command in {"rewrite", "all"}:
         code = rewrite_pages()
-        if code:
-            return code
-    if args.command in {"nav", "all"}:
-        code = inject_nav()
         if code:
             return code
     if args.command in {"seo", "all"}:
