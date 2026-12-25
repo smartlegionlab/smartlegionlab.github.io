@@ -154,7 +154,7 @@ Keyboard: `Esc` closes, `←` and `→` change the image, a click on the backgro
 
 ### Visual gallery
 
-`gallery.html` is the site-wide visual archive: 98 screenshots from 52 projects, including desktop, mobile, web, CLI, neural network, website and game screens. The viewer supports search, project and platform filters, deep links, keyboard and swipe navigation, zoom, fullscreen and a slideshow.
+`gallery.html` is the site-wide visual archive: 99 screenshots from 53 projects, including desktop, mobile, web, CLI, neural network, website and game screens. The viewer supports search, project and platform filters, deep links, keyboard and swipe navigation, zoom, fullscreen and a slideshow.
 
 All gallery images are local. The single source of truth is `data/gallery/gallery.json`; assets live next to it in `data/gallery/<repo>/`:
 

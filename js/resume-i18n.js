@@ -9,20 +9,20 @@
             ru: 'Александр Суворов ст. - Chief Systems Architect &amp; Full-Stack Developer · Computer Science Researcher · Paradigm Creator · Резюме / CV'
         },
         'doc.description': {
-            en: 'Resume of Alexander Suvorov Sr. - Chief Systems Architect, Full-Stack Developer, Computer Science Researcher and founder of Smart Legion Lab. 95 public repositories, 8 ecosystems, 58 applications, 35 libraries, 3 paradigms with DOI, 15+ years in software.',
-            ru: 'Резюме Александра Суворова ст.: Chief Systems Architect, Full-Stack Developer, исследователь в области computer science и основатель Smart Legion Lab. 95 публичных репозиториев, 8 экосистем, 58 приложений, 35 библиотек, 3 парадигмы с DOI, 15+ лет в разработке.'
+            en: 'Resume of Alexander Suvorov Sr. - Chief Systems Architect, Full-Stack Developer, Computer Science Researcher and founder of Smart Legion Lab. 96 public repositories, 8 ecosystems, 59 applications, 35 libraries, 3 paradigms with DOI, 15+ years in software.',
+            ru: 'Резюме Александра Суворова ст.: Chief Systems Architect, Full-Stack Developer, исследователь в области computer science и основатель Smart Legion Lab. 96 публичных репозиториев, 8 экосистем, 59 приложений, 35 библиотек, 3 парадигмы с DOI, 15+ лет в разработке.'
         },
         'doc.ogTitle': {
             en: 'Alexander Suvorov Sr. - Chief Systems Architect &amp; Full-Stack Developer · Paradigm Creator',
             ru: 'Александр Суворов ст. - Chief Systems Architect &amp; Full-Stack Developer · Paradigm Creator'
         },
         'doc.ogDescription': {
-            en: 'Chief Systems Architect, Full-Stack Developer, Computer Science Researcher, Paradigm Creator. Founder of Smart Legion Lab. 95 repositories, 8 ecosystems, 58 applications, 3 paradigms with DOI.',
-            ru: 'Chief Systems Architect, Full-Stack Developer, исследователь в области computer science, создатель парадигм. Основатель Smart Legion Lab. 95 репозиториев, 8 экосистем, 58 приложений, 3 парадигмы с DOI.'
+            en: 'Chief Systems Architect, Full-Stack Developer, Computer Science Researcher, Paradigm Creator. Founder of Smart Legion Lab. 96 repositories, 8 ecosystems, 59 applications, 3 paradigms with DOI.',
+            ru: 'Chief Systems Architect, Full-Stack Developer, исследователь в области computer science, создатель парадигм. Основатель Smart Legion Lab. 96 репозиториев, 8 экосистем, 59 приложений, 3 парадигмы с DOI.'
         },
         'doc.twitterDescription': {
-            en: 'Founder of Smart Legion Lab. Chief Systems Architect, Full-Stack Developer and Computer Science Researcher. 95 repositories, 8 ecosystems, 58 applications, 3 paradigms with DOI.',
-            ru: 'Основатель Smart Legion Lab. Chief Systems Architect, Full-Stack Developer и исследователь в области computer science. 95 репозиториев, 8 экосистем, 58 приложений, 3 парадигмы с DOI.'
+            en: 'Founder of Smart Legion Lab. Chief Systems Architect, Full-Stack Developer and Computer Science Researcher. 96 repositories, 8 ecosystems, 59 applications, 3 paradigms with DOI.',
+            ru: 'Основатель Smart Legion Lab. Chief Systems Architect, Full-Stack Developer и исследователь в области computer science. 96 репозиториев, 8 экосистем, 59 приложений, 3 парадигмы с DOI.'
         },
 
         'fab.back': { en: 'Back', ru: 'Назад' },
@@ -39,8 +39,8 @@
             ru: 'Основатель <strong>Smart Legion Lab</strong>. Независимый разработчик и исследователь в области компьютерной безопасности и теории информации. 15+ лет в разработке. Автор трёх парадигм с DOI на Zenodo. ORCID и сообщество Smart Legion Lab на Zenodo.'
         },
         'about.p2': {
-            en: '<strong>Portfolio:</strong> 95 public repositories, 8 ecosystems, 58 applications, 35 libraries. <strong>Python</strong> is my primary language; the same systems are implemented in <strong>Rust, Go, C#, Kotlin and JavaScript</strong>, with libraries published on PyPI and crates.io under BSD-3-Clause.',
-            ru: '<strong>Портфель:</strong> 95 публичных репозиториев, 8 экосистем, 58 приложений, 35 библиотек. Основной язык - <strong>Python</strong>; те же системы реализованы на <strong>Rust, Go, C#, Kotlin и JavaScript</strong>, библиотеки опубликованы на PyPI и crates.io под BSD-3-Clause.'
+            en: '<strong>Portfolio:</strong> 96 public repositories, 8 ecosystems, 59 applications, 35 libraries. <strong>Python</strong> is my primary language; the same systems are implemented in <strong>Rust, Go, C#, Kotlin and JavaScript</strong>, with libraries published on PyPI and crates.io under BSD-3-Clause.',
+            ru: '<strong>Портфель:</strong> 96 публичных репозиториев, 8 экосистем, 59 приложений, 35 библиотек. Основной язык - <strong>Python</strong>; те же системы реализованы на <strong>Rust, Go, C#, Kotlin и JavaScript</strong>, библиотеки опубликованы на PyPI и crates.io под BSD-3-Clause.'
         },
         'about.p3': {
             en: '<strong>Full cycle:</strong> requirements, architecture, implementation, testing, documentation, packaging, CI/CD, releases and maintenance.',
@@ -49,8 +49,8 @@
 
         'outcomes.title': { en: 'Key Outcomes', ru: 'Ключевые результаты' },
         'about.o1': {
-            en: '<strong>Ecosystem architecture:</strong> designed and shipped 8 ecosystems: 95 repositories, 58 applications and 35 libraries.',
-            ru: '<strong>Архитектура экосистем:</strong> спроектировал и выпустил 8 экосистем: 95 репозиториев, 58 приложений и 35 библиотек.'
+            en: '<strong>Ecosystem architecture:</strong> designed and shipped 8 ecosystems: 96 repositories, 59 applications and 35 libraries.',
+            ru: '<strong>Архитектура экосистем:</strong> спроектировал и выпустил 8 экосистем: 96 репозиториев, 59 приложений и 35 библиотек.'
         },
         'about.o2': {
             en: '<strong>Cross-language delivery:</strong> built cores and libraries in Python, Rust, Go, C#, Kotlin and JavaScript; published on PyPI and crates.io under BSD-3-Clause.',
@@ -163,10 +163,10 @@
         'eco.8.desc': { en: '3 paradigms with DOI, a technical report and working reference implementations.', ru: '3 парадигмы с DOI, технический отчёт и рабочие референсные реализации.' },
 
         'apps.title': { en: 'Applications', ru: 'Приложения' },
-        'apps.count': { en: '58 products', ru: '58 продуктов' },
+        'apps.count': { en: '59 products', ru: '59 продуктов' },
         'apps.intro': {
-            en: 'The catalogue contains 58 released applications built on the published cores of the laboratory: command-line and terminal tools, desktop applications for Linux and Windows, web platforms, Android clients and automation bots. Each product is delivered with documentation, tests and a versioned release.',
-            ru: 'В каталоге 58 выпущенных приложений на опубликованных ядрах лаборатории: консольные и терминальные инструменты, десктопные приложения для Linux и Windows, веб-платформы, клиенты для Android и боты автоматизации. Каждый продукт поставляется с документацией, тестами и версионированным релизом.'
+            en: 'The catalogue contains 59 released applications built on the published cores of the laboratory: command-line and terminal tools, desktop applications for Linux and Windows, web platforms, Android clients and automation bots. Each product is delivered with documentation, tests and a versioned release.',
+            ru: 'В каталоге 59 выпущенных приложений на опубликованных ядрах лаборатории: консольные и терминальные инструменты, десктопные приложения для Linux и Windows, веб-платформы, клиенты для Android и боты автоматизации. Каждый продукт поставляется с документацией, тестами и версионированным релизом.'
         },
         'apps.p1': {
             en: '<strong>Terminal and CLI</strong> - command-line utilities and full-screen terminal applications for Linux, including password and 2FA managers, file and repository tooling.',
@@ -219,10 +219,10 @@
         'libs.link': { en: 'Libraries catalogue', ru: 'Каталог библиотек' },
 
         'index.title': { en: 'Project Index', ru: 'Индекс проектов' },
-        'index.count': { en: '95 projects', ru: '95 проектов' },
+        'index.count': { en: '96 projects', ru: '96 проектов' },
         'index.intro': {
-            en: 'All 95 public repositories with the primary language of each. Every name links to its project page.',
-            ru: 'Все 95 публичных репозиториев с указанием основного языка. Каждое название ведёт на страницу проекта.'
+            en: 'All 96 public repositories with the primary language of each. Every name links to its project page.',
+            ru: 'Все 96 публичных репозиториев с указанием основного языка. Каждое название ведёт на страницу проекта.'
         },
 
         'oss.title': { en: 'Open Source &amp; Libraries', ru: 'Open source и библиотеки' },

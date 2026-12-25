@@ -2159,6 +2159,18 @@ const CONFIG = {
             tags: ["api-monitor", "desktop", "linux"],
             viewLink: "/projects/smart-limit-monitor-py.html",
             github: "https://github.com/smartlegionlab/smart-limit-monitor-py"
+        },
+        {
+            owner: "smartlegionlab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            lang: "Python",
+            title: "Smart Audio Player",
+            description: "Linux desktop audio player with named playlists, GStreamer playback, metadata and embedded cover art, a ten-band equalizer, M3U8 import and export, playback speed control and a system tray that keeps playback running after the window is closed. Python, PyQt5.",
+            tags: ["audio-player", "desktop", "linux", "gstreamer"],
+            viewLink: "/projects/smart-audio-player.html",
+            github: "https://github.com/smartlegionlab/smart-audio-player",
+            links: [{ label: "Release", href: "https://github.com/smartlegionlab/smart-audio-player/releases/latest" }]
         }
     ],
     LIBRARIES: [
@@ -3870,6 +3882,20 @@ const CONFIG = {
             viewLink: "/projects/smart-limit-monitor-py.html",
             github: "https://github.com/smartlegionlab/smart-limit-monitor-py",
             links: [{ label: "Release", href: "https://github.com/smartlegionlab/smart-limit-monitor-py/releases/latest" }]
+        },
+        {
+            owner: "smartlegionlab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            lang: "Python",
+            langColor: "#3572A5",
+            langDark: false,
+            title: "smart-audio-player",
+            description: "Linux desktop audio player with named playlists, GStreamer playback through playbin, metadata and embedded cover art from file tags, a ten-band equalizer, shuffle and repeat modes, M3U8 import and export, playback speed from 0.5x to 2.0x, system tray control and session restore. Python, PyQt5.",
+            tags: ["audio-player", "desktop", "linux", "gstreamer"],
+            viewLink: "/projects/smart-audio-player.html",
+            github: "https://github.com/smartlegionlab/smart-audio-player",
+            links: [{ label: "Release", href: "https://github.com/smartlegionlab/smart-audio-player/releases/latest" }]
         }
     ],
     PROFILES: [

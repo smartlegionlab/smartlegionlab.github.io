@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Audio Player · Alexander Suvorov Sr.</title>
+    <meta name="description" content="Smart Audio Player - Linux desktop audio player with named playlists, GStreamer playback, a ten-band equalizer, M3U8 import and export, and system tray control. Python, PyQt5.">
+    <meta name="author" content="Alexander Suvorov Sr.">
+    <meta name="copyright" content="Smart Legion Lab">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://smartlegionlab.com/projects/smart-audio-player.html">
+    <link rel="author" href="https://github.com/smartlegionlab">
+    <meta property="og:title" content="Smart Audio Player · Alexander Suvorov Sr.">
+    <meta property="og:description" content="Linux desktop audio player with named playlists, GStreamer playback, a ten-band equalizer and system tray control.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://smartlegionlab.com/projects/smart-audio-player.html">
+    <meta property="og:site_name" content="Smart Legion Lab">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://smartlegionlab.com/data/gallery/smart-audio-player/smart-audio-player-full.webp">
+    <meta property="og:image:type" content="image/webp">
+    <meta property="og:image:alt" content="Smart Audio Player">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Smart Audio Player · Alexander Suvorov Sr.">
+    <meta name="twitter:description" content="Linux desktop audio player with named playlists, GStreamer playback, a ten-band equalizer and system tray control.">
+    <meta name="twitter:image" content="https://smartlegionlab.com/data/gallery/smart-audio-player/smart-audio-player-full.webp">
+    <meta name="theme-color" content="#0d1117">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
+    <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css?v=7.21.4">
+    <link rel="stylesheet" href="../css/gallery.css?v=3">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=5">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=5">
+    <link rel="manifest" href="/site.webmanifest?v=5">
+</head>
+<body>
+
+<nav class="fixed-top-nav" aria-label="Main navigation">
+    <div class="nav-container">
+        <div class="nav-left">
+            <a href="/" class="nav-logo" aria-label="View Home page">
+                <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
+                <span class="logo-text">Smart Legion Lab</span>
+            </a>
+        </div>
+        <ul class="app-top-nav">
+            <li><a class="app-top-nav-link" href="/">Home</a></li>
+            <li><a class="app-top-nav-link is-active" href="/projects.html" aria-current="page">Projects</a></li>
+            <li><a class="app-top-nav-link" href="/gallery.html">Gallery</a></li>
+            <li><a class="app-top-nav-link" href="/research.html">Research</a></li>
+            <li><a class="app-top-nav-link" href="/ecosystems.html">Ecosystems</a></li>
+            <li><a class="app-top-nav-link" href="/applications.html">Applications</a></li>
+            <li><a class="app-top-nav-link" href="/interactive.html">Interactive</a></li>
+            <li><a class="app-top-nav-link" href="/libraries.html">Libraries</a></li>
+            <li><a class="app-top-nav-link" href="/articles.html">Articles</a></li>
+            <li><a class="app-top-nav-link" href="/about.html">About</a></li>
+        </ul>
+        <button type="button" class="app-burger" uk-toggle="target: #offcanvas-menu" aria-label="Toggle navigation menu">
+            <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div class="nav-progress">
+        <div class="nav-progress-bar"></div>
+        <div class="nav-progress-ball">0%</div>
+    </div>
+</nav>
+
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <nav class="uk-offcanvas-bar" aria-label="Section navigation">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right" aria-hidden="true"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html" aria-current="page"><i class="bi bi-code-slash uk-margin-small-right" aria-hidden="true"></i>Projects</a></li>
+            <li><a href="/gallery.html"><i class="bi bi-images uk-margin-small-right" aria-hidden="true"></i>Gallery</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right" aria-hidden="true"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right" aria-hidden="true"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right" aria-hidden="true"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right" aria-hidden="true"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right" aria-hidden="true"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right" aria-hidden="true"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right" aria-hidden="true"></i>About</a></li>
+        </ul>
+    </nav>
+</div>
+
+<main class="container custom-margin-top">
+
+        <div class="uk-text-center uk-margin-bottom">
+            <h1 class="text-primary">Smart Audio Player</h1>
+            <p class="text-light">Desktop audio player for Linux with <span class="text-primary">named playlists, GStreamer playback and system tray control</span></p>
+            <p class="text-light">Metadata from file tags, embedded cover art, a ten-band equalizer, M3U8 import and export. <span class="text-primary">Python 3.8+ and PyQt5.</span></p>
+            <hr>
+            <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-audio-player" class="uk-button uk-button-default app-pill" rel="noopener">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-audio-player/releases/latest" class="uk-button uk-button-default app-pill" rel="noopener">Latest release <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-audio-player/blob/master/LICENSE" class="uk-button uk-button-default app-pill" rel="noopener">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-audio-player/blob/master/DISCLAIMER.md" class="uk-button uk-button-default app-pill" rel="noopener">Disclaimer <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+            </div>
+        </div>
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light">
+                    <strong>Smart Audio Player</strong> is a desktop audio player for Linux. Tracks are added to a playlist from a folder or from picked files, metadata is read from the file tags, playback runs through a GStreamer pipeline and the application keeps running in the system tray after the window is closed.
+                </p>
+                <p class="text-light">
+                    The interface is PyQt5 with the Fusion style and a custom dark palette. The audio backend is <code>playbin</code> from GStreamer with <code>equalizer-10bands</code> as an audio filter and <code>autoaudiosink</code> as the output element.
+                </p>
+                <p class="text-light uk-margin-remove">
+                    The project is split into a pure Python core without Qt or GStreamer, a backend layer and a thin interface, so the playback logic is tested against a fake audio port.
+                </p>
+            </div>
+        </div>
+
+        <div class="uk-margin-bottom" uk-lightbox="animation: scale">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-grid-small uk-flex-center" uk-grid>
+                    <div class="uk-width-1-1 uk-text-center">
+                        <a href="/data/gallery/smart-audio-player/smart-audio-player-full.webp" data-type="image" data-caption="Smart Audio Player">
+                            <img src="/data/gallery/smart-audio-player/smart-audio-player-large.webp" class="uk-width-1-1 uk-margin-auto" referrerpolicy="no-referrer" alt="Smart Audio Player">
+                        </a>
+                    </div>
+                </div>
+                <p class="text-light small uk-margin-top uk-text-center">Main window: playlist table, details panel and transport bar</p>
+            </div>
+        </div>
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Key Features</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Named playlists</strong> - create, rename, delete and switch; each keeps its own tracks and position, every playlist is restored on the next start</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Folder and file import</strong> - a folder is scanned into the active playlist, individual files are appended the same way, duplicates by absolute path are skipped</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Tags and covers</strong> - title, artist, album, genre, year, track number, duration, bitrate, sample rate and channel count; cover art from ID3, Vorbis comments, MP4 atoms and ASF tags, decoded in a worker pool, cached and scaled to 512 px</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Search and filters</strong> - search over title, artist, album, genre, year and file name with a 150 ms debounce; all tracks and missing files</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Playlist operations</strong> - append, insert next, move up and down, move to top and bottom, remove, clear, remove duplicates</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Playback modes</strong> - shuffle with played history and repeat off, repeat all or repeat one; seek bar with click, drag and a five second wheel step; playback speed from 0.5x to 2.0x without stopping the pipeline</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Equalizer</strong> - ten bands from 29 Hz to 15 kHz, gain from -12 dB to +12 dB, ten presets, applied during playback</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>M3U8 playlists</strong> - import and export</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>System tray</strong> - playback control, state marker on the icon and notifications; the window hides to the tray and playback continues</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Session restore</strong> - window layout, panel visibility, volume, repeat mode and every playlist; <code>File -> Reset Application</code> returns the player to its first-run state</li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Robustness</strong> - single instance protection with <code>QLockFile</code>, non-blocking folder scanning in a <code>QThread</code>, a background pipeline and a diagnostics mode that reports a blocked interface thread with its stack trace</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Requirements</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>Linux with a system tray</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>Python 3.8 or newer</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>PyQt5 5.15</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>PyGObject with GStreamer 1.0 introspection (<code>python3-gi</code>, <code>gir1.2-gstreamer-1.0</code>)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>GStreamer plugins for the audio formats in use</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i><code>mutagen</code> for tag and cover reading</li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i><code>libxcb-cursor0</code> on Qt 5.15 X11 sessions</li>
+                </ul>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Distribution</th><th>Command</th></tr></thead>
+                        <tbody>
+                            <tr><td>Debian / Ubuntu</td><td><code>sudo apt install python3-pyqt5 python3-gi gir1.2-gstreamer-1.0 gstreamer1.0-plugins-good gstreamer1.0-plugins-bad python3-mutagen libxcb-cursor0</code></td></tr>
+                            <tr><td>Fedora</td><td><code>sudo dnf install python3-qt5 python3-gobject gstreamer1-plugins-good gstreamer1-plugins-bad-free python3-mutagen xcb-util-cursor</code></td></tr>
+                            <tr><td>Arch</td><td><code>sudo pacman -S python-pyqt5 python-gobject gst-plugins-good gst-plugins-bad python-mutagen xcb-util-cursor</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-remove">Without PyGObject or GStreamer the application still starts and manages the playlists and the settings, but playback reports the missing backend.</p>
+            </div>
+        </div>
+
+        <ul class="uk-accordion" uk-accordion>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-box-arrow-down uk-margin-small-right text-primary"></i> Installation</a>
+                <div class="uk-accordion-content">
+                <p class="text-light fw-bold">One command</p>
+                <pre class="text-light small">
+curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-audio-player/master/install.sh | bash</pre>
+                <p class="text-light small uk-margin-top">The installer clones the repository into a temporary directory, copies the application to <code>~/.local/share/smart-audio-player</code>, creates a virtual environment with access to the system packages, adds the launcher <code>~/.local/bin/smart-audio-player</code>, registers the application menu entry and removes the temporary clone. Settings and playlist data are not touched.</p>
+                <pre class="text-light small">
+smart-audio-player</pre>
+                <p class="text-light small uk-margin-top">To create the desktop shortcut during installation:</p>
+                <pre class="text-light small">
+export SMART_AUDIO_PLAYER_CREATE_DESKTOP_SHORTCUT=1
+curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-audio-player/master/install.sh | bash</pre>
+                <p class="text-light small uk-margin-top">The command line accepts <code>--minimized</code> or <code>--hidden</code> to start without showing the window.</p>
+                <p class="text-light fw-bold uk-margin-top">From source</p>
+                <pre class="text-light small">
+git clone https://github.com/smartlegionlab/smart-audio-player.git
+cd smart-audio-player
+python3 -m venv --system-site-packages .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python3 -m smart_audio_player</pre>
+                <p class="text-light small uk-margin-top"><code>./install.sh</code> works from a local checkout as well: the script detects its own directory and installs from it instead of cloning. The package directory is copied as is, so new modules need no installer changes.</p>
+                <p class="text-light fw-bold uk-margin-top">Removal</p>
+                <pre class="text-light small">
+curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-audio-player/master/uninstall.sh | bash</pre>
+                <p class="text-light small uk-margin-top">The uninstaller stops running instances and removes the application directory, the launcher, the menu entry, the desktop shortcut and the autostart entry. Add <code>--purge</code> to remove the settings and the session as well.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Configuration &amp; Formats</a>
+                <div class="uk-accordion-content">
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>File</th><th>Content</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>~/.config/smart-audio-player/settings.json</code></td><td>volume, repeat mode, shuffle, equalizer, speed, tray behaviour, window geometry, panel visibility</td></tr>
+                            <tr><td><code>~/.cache/smart-audio-player/session.json</code></td><td>playlists with their tracks, the active playlist, the current track and the playback position</td></tr>
+                            <tr><td><code>~/.cache/smart-audio-player/smart-audio-player.lock</code></td><td>single instance lock</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-top"><code>SMART_AUDIO_PLAYER_CONFIG_DIR</code> and <code>SMART_AUDIO_PLAYER_CACHE_DIR</code> override the directories. Writes are atomic: the data goes to a temporary file, is flushed and renamed over the target.</p>
+                <p class="text-light small">Settings written by an older version are normalised on load: unknown enum values fall back to defaults, volume and speed are clamped, duplicated folders are dropped and a malformed equalizer payload is replaced by the flat curve.</p>
+                <p class="text-light fw-bold uk-margin-top">Formats</p>
+                <p class="text-light small">Recognized containers: <code>aac</code>, <code>ac3</code>, <code>aif</code>, <code>aiff</code>, <code>amr</code>, <code>ape</code>, <code>asf</code>, <code>dts</code>, <code>flac</code>, <code>m1a</code>, <code>m2a</code>, <code>m4a</code>, <code>m4b</code>, <code>mka</code>, <code>mp1</code>, <code>mp2</code>, <code>mp3</code>, <code>mpc</code>, <code>oga</code>, <code>ogg</code>, <code>opus</code>, <code>spx</code>, <code>wav</code>, <code>wave</code>, <code>wma</code>, <code>wv</code>.</p>
+                <p class="text-light small uk-margin-remove">The list shows containers the application accepts when scanning. Actual decoding depends on the installed GStreamer plugins; a file without a matching decoder is reported as a playback error and the playlist advances to the next entry.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-panel-top uk-margin-small-right text-primary"></i> Interface &amp; Tray</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small">The main window is built from a header bar, a playlist bar, the playlist table, a details panel, a transport bar and a status bar. The header, the details panel and the statistics bar can be toggled from the View menu with <code>Ctrl+H</code>, <code>Ctrl+D</code> and <code>Ctrl+B</code>.</p>
+                <p class="text-light small">The playlist table shows <code>#</code>, <code>Title</code>, <code>Artist</code>, <code>Album</code>, <code>Year</code>, <code>Genre</code>, <code>Time</code> and <code>Format</code>. The current track keeps a <code>&gt;</code> marker and a distinct row background, and the view scrolls to it when playback moves to another track. Missing files are shown in red.</p>
+                <p class="text-light small">The details panel carries the cover, title, artist, album and the playback state, followed by the <code>Album</code>, <code>Audio</code> and <code>File</code> sections and the actions: play, pause or resume, play next, show file, copy path and remove from playlist.</p>
+                <p class="text-light small">Closing the window hides it to the tray; playback continues. A left click or a double click restores the window. The tray icon carries a state marker: green for playing, yellow for paused, grey for stopped and red for an error. The context menu contains the current track with the elapsed and total time, the state line, playback control, a volume submenu, <code>Show Window</code>, <code>Open Current Folder</code>, <code>Equalizer</code>, <code>Settings</code>, <code>About</code> and <code>Exit</code>.</p>
+                <p class="text-light small">With <code>Settings -> Closing the window -> Hide to the system tray</code> disabled, the close button terminates the application instead of hiding it.</p>
+                <p class="text-light fw-bold uk-margin-top">Equalizer</p>
+                <p class="text-light small uk-margin-remove">Ten bands: 29 Hz, 59 Hz, 119 Hz, 237 Hz, 474 Hz, 947 Hz, 1.9 kHz, 3.8 kHz, 7.5 kHz and 15 kHz. The gain range is -12 dB to +12 dB per band. Presets: Flat, Rock, Pop, Jazz, Classical, Bass Boost, Treble Boost, Vocal, Loudness, Electronic. Moving a band switches the preset label to <code>Custom</code>; the change takes effect during playback without a restart.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Architecture</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small">
+smart_audio_player/
+    core/           pure Python: no PyQt5, no GStreamer
+        track.py        track model and formatting helpers
+        playlist.py     playlist model: cursor, history, shuffle pool, repeat modes
+        collection.py   named playlists: create, rename, delete, switch, payload
+        engine.py       PlaybackEngine: playback decisions, talks to AudioPort only
+        ports.py        AudioPort, AudioListener and EngineListener contracts
+        m3u.py          M3U8 reader and writer
+        metadata.py     mutagen based tag and cover reading
+        scanner.py      folder traversal
+        storage.py      settings and session payloads
+        equalizer.py    equalizer model
+    backends/       audio implementations of AudioPort
+        gst.py          GStreamer playbin backend
+        null.py         null backend that reports the missing dependencies
+    player.py       PlayerService: adapts the engine to Qt signals and settings
+    main_window.py  window, menus, session persistence
+    tray.py         tray icon
+    ui/             widgets, dialogs and workers</pre>
+                <p class="text-light small uk-margin-top">The engine owns every playback decision: which track starts next, whether the end of the file advances the playlist, what happens when a file is missing or the decoder fails. It receives the audio device as an <code>AudioPort</code> and the interface events through an <code>EngineListener</code>, so the whole playback logic runs in tests against a fake port without Qt, GStreamer or an audio device. The backend receives the engine as an <code>AudioListener</code>.</p>
+                <p class="text-light small">The test suite covers the track model, metadata reading, the scanner on real WAV files, the playlist collection, all repeat and shuffle transitions, the playback engine against a fake audio port, the GStreamer backend against a recording pipeline, settings and session storage, the equalizer model, the widgets and the main window. Run <code>python3 -m pytest</code> or <code>python3 tests/conftest.py</code>.</p>
+                <p class="text-light small uk-margin-remove">Run the player with <code>--diagnose</code> (or <code>SMART_AUDIO_PLAYER_WATCHDOG=1</code>) to enable the main thread watchdog. When the interface thread is blocked for more than five seconds, the stack trace is written to stderr and to <code>~/.cache/smart-audio-player/main-thread-watchdog.log</code>.</p>
+                </div>
+            </li>
+        </ul>
+
+        <div class="uk-margin-top uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Desktop Toolset</strong></p>
+                <p class="text-light small">This project is part of the Smart Legion Lab desktop toolset: applications for Linux built on PyQt5 with a shared dark theme, document based help and about windows, generated tray icons and the same installation layout.</p>
+                <ul class="uk-list uk-margin-remove-bottom">
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i><a href="/projects/smart-limit-monitor-py.html">Smart Limit Monitor</a> - system tray monitor for API balance</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i><a href="/projects/smart-token-manager.html">Smart Token Manager</a> - secrets without stored tokens</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i><a href="/projects/forgejo-sync-manager-gui.html">Forgejo Sync Manager GUI</a> - batch repository synchronization</li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i><a href="/projects/smart-file-duplicate-manager.html">Smart File Duplicate Manager</a> - duplicate file detection and management</li>
+                </ul>
+            </div>
+        </div>
+
+    </main></main>
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="site-footer-grid">
+            <div>
+                <div class="site-footer-brand">
+                    <img src="/android-chrome-192x192.png" alt="Smart Legion Lab logo">
+                    <span class="site-footer-brand-name">Smart Legion Lab</span>
+                    <span class="site-footer-version" data-smart-version></span>
+                </div>
+                <p class="site-footer-desc">
+                    Software laboratory for cross-platform ecosystems: research models with registered DOIs,
+                    cross-language cores, libraries on PyPI and crates.io, and client applications for desktop,
+                    web, mobile, CLI and automation.
+                </p>
+            </div>
+            <div>
+                <h4 class="site-footer-title">Catalogue</h4>
+                <ul class="site-footer-links">
+                    <li><a href="/projects.html"><i class="bi bi-code-slash" aria-hidden="true"></i>Projects</a></li>
+                    <li><a href="/gallery.html"><i class="bi bi-images" aria-hidden="true"></i>Gallery</a></li>
+                    <li><a href="/ecosystems.html"><i class="bi bi-diagram-3" aria-hidden="true"></i>Ecosystems</a></li>
+                    <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>Applications</a></li>
+                    <li><a href="/libraries.html"><i class="bi bi-box-seam" aria-hidden="true"></i>Libraries</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="site-footer-title">Research</h4>
+                <ul class="site-footer-links">
+                    <li><a href="/research.html"><i class="bi bi-mortarboard" aria-hidden="true"></i>Research</a></li>
+                    <li><a href="/articles.html"><i class="bi bi-newspaper" aria-hidden="true"></i>Articles</a></li>
+                    <li><a href="/interactive.html"><i class="bi bi-cpu" aria-hidden="true"></i>Interactive</a></li>
+                    <li><a href="https://zenodo.org/communities/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-journal-text" aria-hidden="true"></i>Zenodo</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="site-footer-title">Contact</h4>
+                <ul class="site-footer-links">
+                    <li><a href="mailto:smartlegionlab@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i>smartlegionlab@gmail.com</a></li>
+                    <li><a href="https://github.com/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i>GitHub</a></li>
+                    <li><a href="https://gitlab.com/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-gitlab" aria-hidden="true"></i>GitLab</a></li>
+                    <li><a href="https://pypi.org/user/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-box" aria-hidden="true"></i>PyPI</a></li>
+                    <li><a href="https://crates.io/users/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-box2" aria-hidden="true"></i>crates.io</a></li>
+                    <li><a href="https://orcid.org/0009-0006-3427-9611" target="_blank" rel="noopener"><i class="bi bi-person-badge" aria-hidden="true"></i>ORCID</a></li>
+                    <li><a href="https://www.linkedin.com/in/smartlegionlab/" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+                    <li><a href="https://dev.to/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-pencil-square" aria-hidden="true"></i>Dev.to</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="site-footer-bottom">
+            <span>&copy; <span id="currentYear">2026</span> <a href="/about.html">Smart Legion Lab</a></span>
+            <span><a href="/profiles/smartlegionlab.html">Profile</a> | <a href="/profiles/alexander-suvorov-sr-resume.html">Resume</a> | <a href="/about.html">About</a> | <a href="/smartlegionlab-map.html">Site Map</a></span>
+        </div>
+    </div>
+</footer>
+
+<div id="background-trigger" hidden></div>
+
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/stats-manager.js"></script>
+<script src="../js/background-dispatcher.js"></script>
+<script src="../js/scroll-manager.js"></script>
+
+<script src="../js/console.js"></script>
+<script src="../js/lightbox.js"></script>
+
+</body>
+</html>

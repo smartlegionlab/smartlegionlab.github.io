@@ -9,20 +9,20 @@
             ru: 'Александр Суворов ст. · Chief Systems Architect & Full-Stack Developer · Paradigm Creator · Smart Legion Lab'
         },
         'doc.description': {
-            en: 'Profile of Alexander Suvorov Sr.: Chief Systems Architect and Full-Stack Developer, Computer Science Researcher, Paradigm Creator and founder of Smart Legion Lab. 95 public repositories, 8 ecosystems, 58 applications, 35 libraries, 3 paradigms with DOI.',
-            ru: 'Профиль Александра Суворова ст.: Chief Systems Architect и Full-Stack Developer, исследователь в области computer science, создатель парадигм и основатель Smart Legion Lab. 95 публичных репозиториев, 8 экосистем, 58 приложений, 35 библиотек, 3 парадигмы с DOI.'
+            en: 'Profile of Alexander Suvorov Sr.: Chief Systems Architect and Full-Stack Developer, Computer Science Researcher, Paradigm Creator and founder of Smart Legion Lab. 96 public repositories, 8 ecosystems, 59 applications, 35 libraries, 3 paradigms with DOI.',
+            ru: 'Профиль Александра Суворова ст.: Chief Systems Architect и Full-Stack Developer, исследователь в области computer science, создатель парадигм и основатель Smart Legion Lab. 96 публичных репозиториев, 8 экосистем, 59 приложений, 35 библиотек, 3 парадигмы с DOI.'
         },
         'doc.ogTitle': {
             en: 'Alexander Suvorov Sr. · Chief Systems Architect & Full-Stack Developer · Paradigm Creator',
             ru: 'Александр Суворов ст. · Chief Systems Architect & Full-Stack Developer · Paradigm Creator'
         },
         'doc.ogDescription': {
-            en: 'Founder of Smart Legion Lab. 95 public repositories, 8 ecosystems, 58 applications, 35 libraries, 3 paradigms with DOI.',
-            ru: 'Основатель Smart Legion Lab. 95 публичных репозиториев, 8 экосистем, 58 приложений, 35 библиотек, 3 парадигмы с DOI.'
+            en: 'Founder of Smart Legion Lab. 96 public repositories, 8 ecosystems, 59 applications, 35 libraries, 3 paradigms with DOI.',
+            ru: 'Основатель Smart Legion Lab. 96 публичных репозиториев, 8 экосистем, 59 приложений, 35 библиотек, 3 парадигмы с DOI.'
         },
         'doc.twitterDescription': {
-            en: 'Founder of Smart Legion Lab. 95 repositories, 8 ecosystems, 58 applications, 35 libraries, 3 paradigms with DOI.',
-            ru: 'Основатель Smart Legion Lab. 95 репозиториев, 8 экосистем, 58 приложений, 35 библиотек, 3 парадигмы с DOI.'
+            en: 'Founder of Smart Legion Lab. 96 repositories, 8 ecosystems, 59 applications, 35 libraries, 3 paradigms with DOI.',
+            ru: 'Основатель Smart Legion Lab. 96 репозиториев, 8 экосистем, 59 приложений, 35 библиотек, 3 парадигмы с DOI.'
         },
 
         'hero.role': {
@@ -50,8 +50,8 @@
             ru: 'Основатель <strong>Smart Legion Lab</strong>. Независимый разработчик и исследователь в области компьютерной безопасности и теории информации. 15+ лет в разработке. Автор трёх парадигм с DOI на Zenodo. ORCID и сообщество Smart Legion Lab на Zenodo.'
         },
         'about.2': {
-            en: '<strong>Portfolio:</strong> 95 public repositories, 8 ecosystems, 58 applications, 35 libraries.',
-            ru: '<strong>Портфель:</strong> 95 публичных репозиториев, 8 экосистем, 58 приложений, 35 библиотек.'
+            en: '<strong>Portfolio:</strong> 96 public repositories, 8 ecosystems, 59 applications, 35 libraries.',
+            ru: '<strong>Портфель:</strong> 96 публичных репозиториев, 8 экосистем, 59 приложений, 35 библиотек.'
         },
         'about.3': {
             en: 'Research: computer security and information theory. Three paradigms with DOI on Zenodo: Pointer-Based Security, Local Data Regeneration, Position-Candidate-Hypothesis. A technical report on a deterministic game engine provides practical validation. Publications and implementations are available through ORCID and the Smart Legion Lab community on Zenodo. More than 1,500 views and downloads in the first year.',
@@ -99,8 +99,8 @@
             ru: 'Восемь экосистем в продакшене: парольные системы, двухфакторная аутентификация, автоматизация репозиториев, управление проектами и задачами, детерминированные генераторы, NP-сложная оптимизация, машинное обучение и сама исследовательская линия.'
         },
         'eco.links': {
-            en: '<a href="/ecosystems.html">All ecosystems</a> · <a href="/projects.html">All 95 projects</a> · <a href="/libraries.html">All libraries</a>',
-            ru: '<a href="/ecosystems.html">Все экосистемы</a> · <a href="/projects.html">Все 95 проектов</a> · <a href="/libraries.html">Все библиотеки</a>'
+            en: '<a href="/ecosystems.html">All ecosystems</a> · <a href="/projects.html">All 96 projects</a> · <a href="/libraries.html">All libraries</a>',
+            ru: '<a href="/ecosystems.html">Все экосистемы</a> · <a href="/projects.html">Все 96 проектов</a> · <a href="/libraries.html">Все библиотеки</a>'
         },
 
         'card.stack': { en: 'Competencies', ru: 'Компетенции' },
