@@ -348,33 +348,62 @@ select option { background: var(--secondary); color: var(--text-light); }
 
 .app-top-nav {
     display: none;
-    margin: 0 0 0 auto;
+    margin: 0 0 0 14px;
     padding: 0;
     list-style: none;
-    align-items: center;
-    gap: 2px;
+    flex: 1 1 auto;
+    align-items: stretch;
+    justify-content: space-between;
+}
+.app-top-nav > li {
+    display: flex;
+    flex: 1 1 auto;
 }
 .app-top-nav-link {
-    display: inline-flex;
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
     align-items: center;
-    padding: 8px 9px;
-    border-radius: 8px;
+    justify-content: center;
+    padding: 10px 6px;
     color: var(--text-muted);
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 600;
-    line-height: 1;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
     white-space: nowrap;
     text-decoration: none;
-    transition: color 0.15s ease, background 0.15s ease;
+    transition: color 0.18s ease;
+}
+.app-top-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 3px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent) 22%, #7ab3ff 78%, transparent);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.22s ease, opacity 0.22s ease;
+    opacity: 0.85;
+    pointer-events: none;
 }
 .app-top-nav-link:hover {
     color: var(--text-light);
-    background: rgba(13, 110, 253, 0.1);
     text-decoration: none;
+}
+.app-top-nav-link:hover::after {
+    transform: scaleX(0.6);
+    opacity: 1;
 }
 .app-top-nav-link.is-active {
     color: var(--accent);
-    background: rgba(13, 110, 253, 0.14);
+}
+.app-top-nav-link.is-active::after {
+    transform: scaleX(1);
+    opacity: 1;
 }
 .app-top-nav-link:focus-visible {
     outline: 2px solid var(--accent);
@@ -385,11 +414,11 @@ select option { background: var(--secondary); color: var(--text-light); }
     .nav-container .app-burger { display: none; }
     .nav-logo { flex: none; }
     .logo-text { white-space: nowrap; }
+    .app-top-nav-link { font-size: 0.76rem; padding: 10px 4px; }
 }
 @media (min-width: 1280px) {
-    .app-top-nav-link { padding: 9px 12px; font-size: 0.85rem; }
+    .app-top-nav-link { font-size: 0.82rem; padding: 10px 6px; }
 }
-
 /* 6. Scroll progress & scroll to top */
 .scroll-progress { position: fixed; top: 0; left: 0; width: 0; height: 3px; background: var(--accent); z-index: 1050; transition: width 0.1s linear; }
 .scroll-progress-bar { width: 100%; height: 100%; }
