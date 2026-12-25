@@ -4,21 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Pip Collector · Alexander Suvorov Sr.</title>
-    <meta name="description" content="smart-pip-collector - A utility for collecting all dependencies from requirements.txt files in a specified directory and downloading their archives for local installation. Create a local pip package repository, work in isolated environments without internet access, and backup dependencies.">
+    <meta name="description" content="Smart Pip Collector - collects dependencies from every requirements.txt file in a directory tree and downloads the archives into a shared cache for offline installation. Python 3.8+, no third-party packages.">
     <meta name="author" content="Alexander Suvorov Sr.">
     <meta name="copyright" content="Smart Legion Lab">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://smartlegionlab.com/projects/smart-pip-collector.html">
     <link rel="author" href="https://github.com/smartlegionlab">
     <meta property="og:title" content="Smart Pip Collector · Alexander Suvorov Sr.">
-    <meta property="og:description" content="A utility for collecting all dependencies from requirements.txt files in a specified directory and downloading their archives for local installation.">
+    <meta property="og:description" content="Collects dependencies from every requirements.txt file in a directory tree and downloads the archives into a shared cache for offline installation.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://smartlegionlab.com/projects/smart-pip-collector.html">
     <meta property="og:site_name" content="Smart Legion Lab">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Smart Pip Collector · Alexander Suvorov Sr.">
-    <meta name="twitter:description" content="A utility for collecting all dependencies from requirements.txt files in a specified directory and downloading their archives for local installation.">
+    <meta name="twitter:description" content="Collects dependencies from every requirements.txt file in a directory tree and downloads the archives into a shared cache for offline installation.">
     <meta name="theme-color" content="#0d1117">
     <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
@@ -71,8 +71,8 @@
 
         <div class="uk-text-center uk-margin-bottom">
             <h1 class="text-primary">Smart Pip Collector</h1>
-            <p class="text-light">Utility for collecting all dependencies from requirements.txt files</p>
-            <p class="text-light">Download archives for local installation. Create a local pip package repository, work in isolated environments <span class="text-primary">without internet access</span>, and backup dependencies.</p>
+            <p class="text-light">Collects dependencies from every requirements.txt file in a directory tree and downloads the archives into a versioned local layout</p>
+            <p class="text-light">Builds a local wheelhouse for pip. Works in isolated environments <span class="text-primary">without internet access</span>, backs up dependency sets and migrates projects between machines.</p>
             <hr>
             <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
                 <a target="_blank" href="https://github.com/smartlegionlab/smart-pip-collector" class="uk-button uk-button-default app-pill" rel="noopener">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
@@ -84,20 +84,20 @@
         <div class="uk-margin-bottom">
             <div class="app-sheet app-sheet-pad">
                 <p class="text-light">
-                    <strong>Smart Pip Collector</strong> - a utility for collecting all dependencies from <code>requirements.txt</code> files in a specified directory and downloading their archives for local installation.
+                    <strong>Smart Pip Collector</strong> scans a directory tree for <code>requirements.txt</code> files and downloads the corresponding archives into a shared cache that is suitable for offline installation. It is a command-line utility executed directly from the repository.
                 </p>
             </div>
         </div>
 
         <div class="uk-margin-bottom">
             <div class="app-sheet app-sheet-pad">
-                <p class="text-light"><strong>Why Use It</strong></p>
+                <p class="text-light"><strong>When It Is Useful</strong></p>
                 <ul class="uk-list">
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Create a local pip package repository</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Work in isolated environments without internet access</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Backup dependencies of all your projects</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Migrate projects between machines</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Protection against PyPI blocks</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Building a local wheelhouse for pip</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Installing dependencies on machines without access to a package index</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Backing up the exact dependency set of several projects</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Migrating projects between machines or isolated networks</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Keeping a working copy when the primary index is blocked or degraded</li>
                 </ul>
             </div>
         </div>
@@ -107,16 +107,28 @@
                 <a class="uk-accordion-title" href="#"><i class="bi bi-list-check uk-margin-small-right text-primary"></i> Features</a>
                 <div class="uk-accordion-content">
                 <ul class="uk-list">
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Recursive search</strong> - finds all <code>requirements.txt</code> in nested folders</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Version awareness</strong> - downloads specific package versions, creating <code>package/version/</code> structure</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>No duplicates</strong> - groups same packages with different versions</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Multithreading</strong> - uses all CPU cores for maximum speed</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Detailed reports</strong> - JSON reports for each download + global report</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Graceful shutdown</strong> - proper Ctrl+C handling (1 press - stop, 2 - force)</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Project tracking</strong> - stores information about which projects use which dependency</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Resume mode</strong> - retry failed packages</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Recursive discovery</strong> - scans the given directory tree for <code>requirements.txt</code></li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Multiple download sources</strong> - an ordered chain of adapters (local wheel directory, package index, mirrors); the next source is used automatically when the current one fails</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Explicit index override</strong> - <code>--index-url</code> pins a single index and disables the built-in mirror list</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Source circuit breaker</strong> - a source that fails twice in a row with a network-level error is disabled for the rest of the run</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Version-aware cache</strong> - pinned versions are stored as archives, unpinned requirements resolve to a concrete version</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Deduplication</strong> - identical packages and versions found in several projects are downloaded once</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Project tracking</strong> - every package records the projects that require it</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Concurrency</strong> - thread pool sized from the CPU count, or set explicitly</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Graceful shutdown</strong> - the first Ctrl+C or SIGTERM cancels pending tasks and terminates running pip processes, the second forces exit</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>pip configuration respected</strong> - without <code>--index-url</code> the index from <code>PIP_INDEX_URL</code> or <code>pip config</code> is used before the built-in defaults</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Per-run artifacts</strong> - every run creates <code>runs/&lt;date&gt;_&lt;time&gt;_&lt;label&gt;/</code> with the archives, a console log, the successful list and the problems list</li>
                 </ul>
-
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-list-check uk-margin-small-right text-primary"></i> Requirements</a>
+                <div class="uk-accordion-content">
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Python 3.8 or newer</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>pip</code> available as <code>python -m pip</code> for the interpreter that runs the script</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>No third-party Python packages; <code>requirements.txt</code> in this repository is intentionally empty</li>
+                </ul>
                 </div>
             </li>
             <li>
@@ -125,65 +137,153 @@
                 <pre class="text-light small">
 git clone https://github.com/smartlegionlab/smart-pip-collector.git
 cd smart-pip-collector</pre>
-
+                <p class="text-light small uk-margin-top">The script is executed directly; installation into an environment is not required.</p>
                 </div>
             </li>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-terminal uk-margin-small-right text-primary"></i> Usage</a>
                 <div class="uk-accordion-content">
                 <pre class="text-light small">
-# Basic run
+# Index from pip config or PIP_INDEX_URL, then pypi.org and the built-in mirrors
 python app.py /path/to/your/projects
 
-# With custom output directory
-python app.py /path/to/your/projects --output ~/my_pip_backup
+# Custom storage root
+python app.py /path/to/your/projects --output ~/my_pip_storage
 
-# With custom thread count
+# Explicit thread count
 python app.py /path/to/your/projects --workers 16
 
-# Resume failed downloads
-python app.py /path/to/your/projects --resume</pre>
+# Single pinned index, built-in mirrors disabled
+python app.py /home/user/smart_repository_manager/user/repositories/ \
+    --index-url https://mirrors.aliyun.com/pypi/simple/
 
+# Mirror added after the primary index
+python app.py /srv/projects --mirror https://pypi.tuna.tsinghua.edu.cn/simple/
+
+# Fully offline: only the local wheel directory, no network sources
+python app.py /srv/projects --find-links /srv/wheelhouse --offline
+
+# Ignore the cache and download everything again
+python app.py /path/to/your/projects --refresh</pre>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Download Sources</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small">Download sources are tried in a fixed order until one of them succeeds:</p>
+                <ol class="text-light small">
+                    <li><code>--find-links DIR</code> when given, repeatable: local directory searched with <code>--no-index</code>, no network access</li>
+                    <li>The index configured in pip when <code>--index-url</code> is not given: <code>PIP_INDEX_URL</code> or the <code>index-url</code> value from <code>pip config</code></li>
+                    <li>The primary index: <code>--index-url URL</code> when given, otherwise <code>https://pypi.org/simple/</code></li>
+                    <li>The built-in mirror list when <code>--index-url</code> is not given and <code>--no-fallback</code> is not set: <code>https://pypi.python.org/simple/</code>, <code>https://mirrors.aliyun.com/pypi/simple/</code>, <code>https://pypi.tuna.tsinghua.edu.cn/simple/</code></li>
+                    <li><code>--mirror URL</code> entries, in the order given, repeatable</li>
+                </ol>
+                <p class="text-light small uk-margin-top"><code>--offline</code> reduces the chain to the single <code>--find-links</code> source. Any other combination is rejected. Passing <code>--index-url</code> pins that index; the built-in mirror list is not used, only <code>--find-links</code> and explicit <code>--mirror</code> entries remain. <code>--no-fallback</code> removes the built-in mirror list while keeping the primary index and any explicit sources. The source that succeeded last is moved to the front of the chain for the remaining packages.</p>
+                <p class="text-light small">All sources implement one contract, <code>IndexAdapter.fetch(request) -&gt; AdapterResult</code>. <code>PipIndexAdapter</code> resolves through a package index, <code>PipFindLinksAdapter</code> resolves through a local directory; the chain treats them interchangeably.</p>
                 </div>
             </li>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-folder2-open uk-margin-small-right text-primary"></i> Output Structure</a>
                 <div class="uk-accordion-content">
+                <p class="text-light small">The storage root is <code>~/smart-pip-collector</code> unless <code>--output</code> is given. It holds one archive cache shared by all runs and a separate directory per run.</p>
                 <pre class="text-light small">
-~/pip_packages/
-├── requests/
-│   └── 2.28.1/
-│       ├── requests-2.28.1-py3-none-any.whl
-│       └── .download_report.json
-├── django/
-│   └── 4.2.1/
-│       ├── Django-4.2.1-py3-none-any.whl
-│       └── .download_report.json
-├── global_download_report.json
-└── all_requirements.txt</pre>
-
+~/smart-pip-collector/
+├── packages/
+│   ├── cache_index.json
+│   ├── requests-2.28.1-py3-none-any.whl
+│   ├── Django-4.2.1-py3-none-any.whl
+│   └── six-1.17.0-py2.py3-none-any.whl
+├── history.jsonl
+└── runs/
+    ├── 2026-03-08_14-22-01_repositories/
+    │   ├── run.log
+    │   ├── report.txt
+    │   ├── downloaded.txt
+    │   ├── problems.txt
+    │   ├── all_requirements.txt
+    │   └── global_download_report.json
+    └── 2026-03-08_16-05-44_services/
+        └── ...</pre>
+                <ul class="uk-list small">
+                    <li class="uk-margin-bottom"><code>packages/</code> is a flat directory: pip resolves archives from it with a single <code>--find-links</code>, and different versions of one package coexist because the file name is unique. Different versions of one package are never downloaded twice.</li>
+                    <li class="uk-margin-bottom">The cache is shared: a second run of the same tree, or a run of another tree that needs the same package, reuses the archive.</li>
+                    <li class="uk-margin-bottom"><code>runs/&lt;date&gt;_&lt;time&gt;_&lt;label&gt;/</code> holds the reports and the log of one run; the label is the name of the scanned directory. A numeric suffix is appended on collision.</li>
+                    <li class="uk-margin-bottom">The run directory is created before scanning starts, so an aborted or failed run still leaves a log and a report with everything processed up to that point.</li>
+                    <li class="uk-margin-bottom"><code>history.jsonl</code> in the storage root gets one JSON line per run: timestamps, label, search directory, run directory, counters, resolved unpinned versions and the interruption flag. It is append-only and never rewritten.</li>
+                </ul>
                 </div>
             </li>
             <li>
-                <a class="uk-accordion-title" href="#"><i class="bi bi-file-text uk-margin-small-right text-primary"></i> Report Formats</a>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-file-text uk-margin-small-right text-primary"></i> Run Artifacts</a>
                 <div class="uk-accordion-content">
-                <p class="text-light"><strong>Local report</strong> (in each package folder):</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>File</th><th>Content</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>run.log</code></td><td>Full console output of the run with ANSI color codes stripped, including warnings, per-package results and the final report</td></tr>
+                            <tr><td><code>report.txt</code></td><td>Run metadata (storage root, run directory, label, search directory, sources, per-source counts), then <code>DOWNLOADED WITHOUT ERRORS</code> and <code>PROBLEMS</code> sections</td></tr>
+                            <tr><td><code>downloaded.txt</code></td><td>Only the successful set: one requirement per line with extras preserved, deduplicated across projects; includes packages taken from the cache</td></tr>
+                            <tr><td><code>all_requirements.txt</code></td><td>Merged set with resolved versions, pin notes and the projects that require each entry</td></tr>
+                            <tr><td><code>problems.txt</code></td><td>Failed, rate limited, cancelled and not attempted packages with the summarized error of the last attempted source</td></tr>
+                            <tr><td><code>global_download_report.json</code></td><td>Machine-readable report: counters, sources, per-package metadata with the cache flag and every source attempt</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-braces uk-margin-small-right text-primary"></i> Report Formats</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small">Cache index (<code>packages/cache_index.json</code>) records what the cache holds and what to validate against:</p>
                 <pre class="text-light small">
 {
-  "package": "requests",
-  "version": "2.28.1",
-  "download_time": "2024-01-15T10:30:00",
-  "source_projects": ["project_a", "project_b"],
-  "status": "success",
-  "files": ["requests-2.28.1-py3-none-any.whl"]
+  "version": 1,
+  "files": {
+    "requests-2.28.1-py3-none-any.whl": {
+      "package": "requests",
+      "version": "2.28.1",
+      "size": 62574,
+      "sha256": "942c5a758f98d790eaed1a29cb6eefc7ffb0d1cf364e0f5a0b2f6f8f3c0f2b8b",
+      "source": "pypi.org",
+      "added": "2026-03-08T14:22:14"
+    }
+  }
 }</pre>
-                <p class="text-light uk-margin-top"><strong>Global report</strong> (<code>global_download_report.json</code>):</p>
-                <ul class="uk-list">
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Overall statistics</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Detailed information for each package</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Rate limiting and cancellation markers</li>
-                </ul>
+                <p class="text-light small uk-margin-top">Each entry in <code>global_download_report.json</code> carries <code>package</code>, <code>version</code>, <code>success</code>, <code>cached</code>, <code>source</code>, <code>files</code>, <code>attempts</code> (one record per source with <code>duration</code>, <code>rate_limited</code> and the summarized <code>error</code>) and the error text for failed packages.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-hdd uk-margin-small-right text-primary"></i> Archive Cache and Maintenance</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small">The cache is the single place where archives live. Before a package is downloaded, the cache is asked for an archive of that package and version (any version when the requirement is unpinned). A cached archive is accepted when the file exists and its size matches <code>cache_index.json</code>, the archive structure is readable (zip for wheels, tar for sdists), and the sha256 matches when a hash is recorded.</p>
+                <p class="text-light small">A file that fails any check is deleted, removed from the index and downloaded again. <code>--no-verify</code> keeps only the size and structure checks. <code>--refresh</code> bypasses the cache entirely. Downloads go into a staging directory inside the cache and are moved into place only after pip reports success.</p>
+                <pre class="text-light small uk-margin-top">
+# Validate every archive, drop damaged files and stale index entries, print totals
+python app.py --verify-cache
 
+# Same checks without hashing, only sizes and archive structure
+python app.py --verify-cache --no-verify</pre>
+                <p class="text-light small uk-margin-top"><code>--verify-cache</code> runs on its own: the directory argument is not required, nothing is scanned or downloaded and no run directory is created. The cache has no automatic eviction; removing obsolete archives is left to the operator.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-pin-angle uk-margin-small-right text-primary"></i> Unpinned Requirements</a>
+                <div class="uk-accordion-content">
+                <ul class="uk-list small">
+                    <li class="uk-margin-bottom">If the cache holds any version of that package, the newest cached version is used and reported as the resolved version</li>
+                    <li class="uk-margin-bottom">If the cache holds nothing, the archive is downloaded once and the version reported by the index is recorded</li>
+                    <li class="uk-margin-bottom"><code>all_requirements.txt</code> always records the resolved version, so the artifact of a run is reproducible even when the source requirement was unpinned</li>
+                    <li class="uk-margin-bottom"><code>--refresh</code> fetches the current release of an unpinned requirement and adds it to the cache next to the previous versions</li>
+                </ul>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-wifi-off uk-margin-small-right text-primary"></i> Offline Installation</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small">
+python -m pip install --no-index --find-links ~/smart-pip-collector/packages \
+    -r ~/smart-pip-collector/runs/2026-03-08_14-22-01_repositories/all_requirements.txt</pre>
+                <p class="text-light small uk-margin-top">The <code>--find-links</code> path is the shared cache and does not change between runs. Entries without a version constraint resolve to the newest archive present in the cache.</p>
                 </div>
             </li>
             <li>
@@ -192,39 +292,65 @@ python app.py /path/to/your/projects --resume</pre>
                 <div class="uk-overflow-auto">
                     <table class="uk-table uk-table-small">
                         <thead>
-                            <tr><th>Parameter</th><th>Short</th><th>Description</th></tr>
+                            <tr><th>Parameter</th><th>Short</th><th>Default</th><th>Description</th></tr>
                         </thead>
                         <tbody>
-                            <tr><td><code>directory</code></td><td></td><td>Directory to search for <code>requirements.txt</code></td></tr>
-                            <tr><td><code>--output</code></td><td><code>-o</code></td><td>Output folder (default <code>~/pip_packages</code>)</td></tr>
-                            <tr><td><code>--workers</code></td><td><code>-w</code></td><td>Number of threads (default CPU×2)</td></tr>
-                            <tr><td><code>--resume</code></td><td><code>-r</code></td><td>Resume mode for failed packages</td></tr>
+                            <tr><td><code>directory</code></td><td></td><td>required</td><td>Directory searched recursively for <code>requirements.txt</code></td></tr>
+                            <tr><td><code>--output</code></td><td><code>-o</code></td><td><code>~/smart-pip-collector</code></td><td>Storage root; runs are created under <code>&lt;root&gt;/runs/</code></td></tr>
+                            <tr><td><code>--workers</code></td><td><code>-w</code></td><td>CPU count x2</td><td>Number of download threads</td></tr>
+                            <tr><td><code>--refresh</code></td><td></td><td>off</td><td>Ignore the cache and download every package again</td></tr>
+                            <tr><td><code>--verify-cache</code></td><td></td><td>off</td><td>Validate the cache, drop damaged archives and stale index entries, then exit</td></tr>
+                            <tr><td><code>--no-verify</code></td><td></td><td>off</td><td>Validate cached archives by size and structure only, skip sha256</td></tr>
+                            <tr><td><code>--resume</code></td><td><code>-r</code></td><td>off</td><td>Deprecated no-op; cached archives are reused automatically</td></tr>
+                            <tr><td><code>--index-url</code></td><td><code>-i</code></td><td>pip config, then <code>https://pypi.org/simple/</code></td><td>Primary index; when set explicitly, pip config and the built-in mirror list are ignored</td></tr>
+                            <tr><td><code>--mirror</code></td><td><code>-m</code></td><td>none</td><td>Additional index tried after the primary one, repeatable</td></tr>
+                            <tr><td><code>--find-links</code></td><td><code>-f</code></td><td>none</td><td>Local directory with archives, tried before any index, repeatable</td></tr>
+                            <tr><td><code>--no-fallback</code></td><td></td><td>off</td><td>Disable the built-in mirror list</td></tr>
+                            <tr><td><code>--offline</code></td><td></td><td>off</td><td>Use only <code>--find-links</code>, no index sources</td></tr>
+                            <tr><td><code>--timeout</code></td><td></td><td><code>300</code></td><td>Per-package download timeout in seconds</td></tr>
+                            <tr><td><code>--version</code></td><td></td><td></td><td>Print the version and exit</td></tr>
                         </tbody>
                     </table>
                 </div>
-
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-code-slash uk-margin-small-right text-primary"></i> Dependencies Parsing</a>
+                <div class="uk-accordion-content">
+                <ul class="uk-list small">
+                    <li class="uk-margin-bottom">Pinned requirements (<code>==</code>) are downloaded as <code>package==version</code></li>
+                    <li class="uk-margin-bottom">Range specifiers (<code>&gt;=</code>, <code>&lt;=</code>, <code>~=</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>) use the first specified version as the download target</li>
+                    <li class="uk-margin-bottom">Extras (<code>package[extra]</code>) are preserved in the recorded requirement and split off the directory name</li>
+                    <li class="uk-margin-bottom">Inline comments after <code>#</code> are stripped</li>
+                    <li class="uk-margin-bottom">Environment markers after <code>;</code> are reported and ignored; the package is downloaded unconditionally</li>
+                    <li class="uk-margin-bottom">VCS links (<code>git+</code>, <code>-e git+</code>), direct URLs and pip options (<code>-r</code>, <code>--extra-index-url</code>) are skipped with a warning</li>
+                    <li class="uk-margin-bottom"><code>requirements.txt</code> files inside <code>.git</code>, <code>.venv</code>, <code>venv</code>, <code>node_modules</code> and <code>__pycache__</code> are not scanned</li>
+                </ul>
                 </div>
             </li>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> Known Limitations</a>
                 <div class="uk-accordion-content">
-                <ul class="uk-list">
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Packages requiring compilation (with C extensions) may fail without system dependencies</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Non-standard links (git+, http) are ignored</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>PyPI rate limiting is possible with very large number of requests</li>
+                <ul class="uk-list small">
+                    <li class="uk-margin-bottom">Packages that require compilation fail without the corresponding system toolchain and headers</li>
+                    <li class="uk-margin-bottom">VCS links and direct URL requirements are not collected</li>
+                    <li class="uk-margin-bottom">Environment markers are not evaluated; a package guarded by a platform-specific marker is downloaded for the current platform regardless of the marker</li>
+                    <li class="uk-margin-bottom">An index that responds with errors other than network failures is not disabled; every package pays the retry cost against it</li>
+                    <li class="uk-margin-bottom">Concurrent runs share one cache without locking; two runs that need the same missing package may download it twice, the staging move keeps one consistent copy</li>
+                    <li class="uk-margin-bottom">The cache is not pruned automatically; use <code>--verify-cache</code> to drop damaged archives and remove obsolete ones by hand</li>
+                    <li class="uk-margin-bottom">An unpinned requirement is satisfied by the newest cached version, so a newer release is only fetched with <code>--refresh</code></li>
+                    <li class="uk-margin-bottom">PyPI rate limiting is possible with a large number of requests; retry the same command later, cached packages are skipped</li>
                 </ul>
-
                 </div>
             </li>
             <li>
-                <a class="uk-accordion-title" href="#"><i class="bi bi-code-slash uk-margin-small-right text-primary"></i> Tech Stack</a>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-cpu uk-margin-small-right text-primary"></i> Tech Stack</a>
                 <div class="uk-accordion-content">
                 <ul class="uk-list">
                     <li class="uk-margin-bottom"><span class="text-primary fw-bold">Language:</span> Python 3.8+</li>
                     <li class="uk-margin-bottom"><span class="text-primary fw-bold">Platform:</span> Windows / Linux / macOS</li>
                     <li class="uk-margin-bottom"><span class="text-primary fw-bold">License:</span> BSD 3-Clause</li>
                 </ul>
-
                 </div>
             </li>
             <li>
@@ -234,7 +360,6 @@ python app.py /path/to/your/projects --resume</pre>
                 <p class="text-light small">Software provided "AS IS" without warranty. You assume all risks.</p>
                 <p class="text-light small"><strong>Full legal disclaimer:</strong> See <a href="https://github.com/smartlegionlab/smart-pip-collector/blob/master/DISCLAIMER.md" class="text-primary" target="_blank" rel="noopener">DISCLAIMER.md</a></p>
                 <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/smart-pip-collector/blob/master/LICENSE" class="text-primary" target="_blank" rel="noopener">BSD 3-Clause License</a></p>
-
                 </div>
             </li>
         </ul>
