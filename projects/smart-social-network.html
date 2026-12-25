@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Social Network · Alexander Suvorov Sr.</title>
-    <meta name="description" content="smart-social-network - A comprehensive, feature-rich social networking platform built from the ground up with Django. Complete suite of social features with real-time interactions, custom 2FA, WebSocket chat, and advanced user profiles.">
+    <meta name="description" content="Smart Social Network - self-hosted social platform built with Django: profiles, friends, real-time chats, posts, media libraries, a news section and a built-in smart password manager. TOTP two-factor authentication.">
     <meta name="author" content="Alexander Suvorov Sr.">
     <meta name="copyright" content="Smart Legion Lab">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://smartlegionlab.com/projects/smart-social-network.html">
     <link rel="author" href="https://github.com/smartlegionlab">
     <meta property="og:title" content="Smart Social Network · Alexander Suvorov Sr.">
-    <meta property="og:description" content="A comprehensive, feature-rich social networking platform built from the ground up with Django. Complete suite of social features with real-time interactions, custom 2FA, WebSocket chat, and advanced user profiles.">
+    <meta property="og:description" content="Self-hosted social platform built with Django: profiles, friends, real-time chats, posts, media libraries, a news section and a built-in smart password manager.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://smartlegionlab.com/projects/smart-social-network.html">
     <meta property="og:site_name" content="Smart Legion Lab">
@@ -116,10 +116,10 @@
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>Advanced Authentication System:</strong></p>
                 <ul class="uk-list">
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Secure and minimized Registration & Login</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Custom Two-Factor Authentication</strong> via Telegram bot integration</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Password Recovery with Telegram bot verification</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Session Management with comprehensive login history tracking</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Registration and login with mandatory email confirmation</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>TOTP two-factor authentication</strong> compatible with any authenticator app</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Password recovery by email with single-use tokens</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Session management with login history, IP and user agent tracking</li>
                 </ul>
                 <p class="text-light uk-margin-top"><strong>Complete User Profiles:</strong></p>
                 <ul class="uk-list">
@@ -163,15 +163,16 @@
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>Backend Technologies:</strong></p>
                 <ul class="uk-list">
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Django 5++</strong> - Full-stack web framework</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Django 5</strong> - Full-stack web framework</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>PostgreSQL 15+</strong> - Production-grade relational database</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Redis</strong> - High-performance caching and message broker</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Redis</strong> - Cache and message broker</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Celery</strong> - Distributed task queue</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>WebSocket</strong> - Real-time bidirectional communication</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Django Channels</strong> - WebSocket integration</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Django Channels</strong> - WebSocket support</li>
                 </ul>
                 <p class="text-light uk-margin-top"><strong>Frontend Technologies:</strong></p>
                 <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>UIkit 3</strong> - Component framework and design system</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Server-rendered Django templates</strong> - with vanilla JavaScript for interactivity</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Responsive Design</strong> - Mobile-first approach</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Dark Theme</strong> - Modern UI/UX design</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>JavaScript</strong> - Dynamic client-side interactions</li>
@@ -179,9 +180,9 @@
                 </ul>
                 <p class="text-light uk-margin-top"><strong>Security Framework:</strong></p>
                 <ul class="uk-list">
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Custom Two-Factor Authentication via Telegram</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Custom Rate Limiting for abuse protection</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>SQL Injection Protection with Django ORM</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>TOTP two-factor authentication</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Abuse protection for registration and password recovery endpoints</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Parameterized queries through the Django ORM</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>CSRF Protection</li>
                 </ul>
 
@@ -192,36 +193,80 @@
                 <div class="uk-accordion-content">
                 <p class="text-light"><strong>System Requirements:</strong></p>
                 <ul class="uk-list">
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>OS</strong>: Arch Linux (recommended) or other Linux</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>OS</strong>: Ubuntu 22.04 LTS or 24.04 LTS (other distributions work with the equivalent packages)</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Python</strong>: 3.10+</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Database</strong>: PostgreSQL 15+</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Cache</strong>: Redis/Valkey</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Redis</strong>: 6 or newer</li>
                 </ul>
-                <p class="text-light uk-margin-top"><strong>Installation:</strong></p>
+                <p class="text-light uk-margin-top"><strong>System packages:</strong></p>
                 <pre class="text-light small">
-# Clone repository
+sudo apt update
+sudo apt install -y python3 python3-venv python3-dev build-essential
+sudo apt install -y postgresql postgresql-contrib redis-server
+sudo systemctl enable --now postgresql
+sudo systemctl enable --now redis-server
+redis-cli ping</pre>
+                <p class="text-light small uk-margin-top"><code>redis-cli ping</code> must return <code>PONG</code>.</p>
+                <p class="text-light uk-margin-top"><strong>Database setup:</strong></p>
+                <pre class="text-light small">
+sudo -u postgres psql
+
+CREATE DATABASE smart_social_network_db
+    OWNER postgres
+    ENCODING 'UTF-8'
+    LC_COLLATE 'en_US.UTF-8'
+    LC_CTYPE 'en_US.UTF-8'
+    TEMPLATE template0;
+
+ALTER USER postgres WITH PASSWORD 'postgres';
+\q</pre>
+                <p class="text-light uk-margin-top"><strong>Project installation:</strong></p>
+                <pre class="text-light small">
 git clone https://github.com/smartlegionlab/smart-social-network.git
 cd smart-social-network
 
-# Create virtual environment
-python -m venv venv
+python3 -m venv venv
 source venv/bin/activate
 
-# Install dependencies
 pip install --upgrade pip
-pip install -r requirements.txt
+pip install -r requirements.txt</pre>
+                <p class="text-light uk-margin-top"><strong>Environment configuration:</strong> create <code>.env</code> in the project root. Minimum keys:</p>
+                <pre class="text-light small">
+DJANGO_ENV=development
+SECRET_KEY=your-generated-secret-key-here
+DEBUG=True
 
-# Apply migrations
+DB_NAME=smart_social_network_db
+DB_USER=postgres
+DB_PASSWORD=postgres
+DB_HOST=localhost
+DB_PORT=5432
+
+REDIS_URL=redis://localhost:6379/1
+CELERY_BROKER_URL=redis://localhost:6379/0
+CELERY_RESULT_BACKEND=redis://localhost:6379/0
+
+SITE_NAME=Smart Social Network
+
+EMAIL_ON=False
+EMAIL_HOST=smtp.example.com
+EMAIL_PORT=587
+EMAIL_USE_TLS=True
+EMAIL_HOST_USER=no-reply@example.com
+EMAIL_HOST_PASSWORD=your-smtp-password
+DEFAULT_FROM_EMAIL=no-reply@example.com</pre>
+                <p class="text-light small uk-margin-top">With <code>EMAIL_ON=False</code> messages are printed to the console, which is enough for local development. Registration and password recovery links appear in the server log. With <code>EMAIL_ON=True</code> the SMTP settings from <code>.env</code> are used. Generate a secret key with <code>python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"</code>.</p>
+                <p class="text-light uk-margin-top"><strong>Database initialization:</strong></p>
+                <pre class="text-light small">
 python manage.py migrate
 
-# Load fixtures
 python manage.py loaddata data/fixtures/cities.json
 python manage.py loaddata data/fixtures/emoji.json
+python manage.py loaddata data/fixtures/release_notes.json
 
-# Create superuser
-python manage.py createsuperuser
-
-# Run server
+python manage.py createsuperuser</pre>
+                <p class="text-light uk-margin-top"><strong>Run:</strong></p>
+                <pre class="text-light small">
 python manage.py runserver</pre>
                 <p class="text-light uk-margin-top"><strong>Celery Workers (separate terminals):</strong></p>
                 <pre class="text-light small">
@@ -237,18 +282,24 @@ celery -A smart_social_network beat --loglevel=info</pre>
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-shield-lock uk-margin-small-right text-primary"></i> Authentication & Security</a>
                 <div class="uk-accordion-content">
-                <p class="text-light"><strong>Custom Two-Factor Authentication System:</strong></p>
+                <p class="text-light"><strong>Two-Factor Authentication:</strong></p>
                 <ul class="uk-list">
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Proprietary Implementation developed from scratch</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Telegram Bot Integration for secure code delivery</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Time-based Code Generation with custom algorithm</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Secure Session Management with comprehensive tracking</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Login History Tracking with IP logging and device information</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>TOTP with a 30-second step, compatible with Aegis, FreeOTP, Google Authenticator, Microsoft Authenticator and 1Password</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>QR code and manual secret for setup</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Eight-character backup codes, stored as bcrypt hashes, each valid once</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Three attempts per login session; disabling 2FA requires the current password</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Session storage in Redis, CSRF tokens stored in the session, secure cookie flags in production</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Login history with IP address, user agent and timestamps</li>
+                </ul>
+                <p class="text-light uk-margin-top"><strong>Email Confirmation:</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>A confirmation link is sent on registration and valid for 24 hours</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Unconfirmed accounts cannot sign in; the link can be resent with a limit of three requests per hour</li>
                 </ul>
                 <p class="text-light uk-margin-top"><strong>Password Management:</strong></p>
                 <ul class="uk-list">
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Built-in Password Generator - cryptographically secure</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Secure Password Reset with Telegram-based verification</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Password generator with rate limiting</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Password recovery by email with single-use tokens, three requests per hour per address</li>
                 </ul>
 
                 </div>
@@ -323,8 +374,8 @@ celery -A smart_social_network beat --loglevel=info</pre>
                         </a>
                     </div>
                     <div class="uk-width-1-1 uk-width-1-2@m uk-width-1-2 uk-width-1-4@m">
-                        <a href="/data/gallery/smart-social-network/smart-social-network-tg-2fa-full.webp" data-type="image" data-caption="Telegram 2FA">
-                            <img src="/data/gallery/smart-social-network/smart-social-network-tg-2fa-large.webp" class="uk-width-1-1" referrerpolicy="no-referrer" alt="Telegram 2FA">
+                        <a href="/data/gallery/smart-social-network/smart-social-network-tg-2fa-full.webp" data-type="image" data-caption="Two-factor authentication">
+                            <img src="/data/gallery/smart-social-network/smart-social-network-tg-2fa-large.webp" class="uk-width-1-1" referrerpolicy="no-referrer" alt="Two-factor authentication">
                         </a>
                     </div>
                     <div class="uk-width-1-1 uk-width-1-2@m uk-width-1-2 uk-width-1-4@m">
@@ -335,6 +386,56 @@ celery -A smart_social_network beat --loglevel=info</pre>
                     <div class="uk-width-1-1 uk-width-1-2@m uk-width-1-2 uk-width-1-4@m">
                         <a href="/data/gallery/smart-social-network/smart-social-network-admin-users-full.webp" data-type="image" data-caption="Admin users">
                             <img src="/data/gallery/smart-social-network/smart-social-network-admin-users-large.webp" class="uk-width-1-1" referrerpolicy="no-referrer" alt="Admin users">
+                        </a>
+                    </div>
+                    <div class="uk-width-1-1 uk-width-1-2@m uk-width-1-2 uk-width-1-4@m">
+                        <a href="/data/gallery/smart-social-network/article-full.webp" data-type="image" data-caption="Article">
+                            <img src="/data/gallery/smart-social-network/article-large.webp" class="uk-width-1-1" referrerpolicy="no-referrer" alt="Article">
+                        </a>
+                    </div>
+                    <div class="uk-width-1-1 uk-width-1-2@m uk-width-1-2 uk-width-1-4@m">
+                        <a href="/data/gallery/smart-social-network/docs-full.webp" data-type="image" data-caption="Documents">
+                            <img src="/data/gallery/smart-social-network/docs-large.webp" class="uk-width-1-1" referrerpolicy="no-referrer" alt="Documents">
+                        </a>
+                    </div>
+                    <div class="uk-width-1-1 uk-width-1-2@m uk-width-1-2 uk-width-1-4@m">
+                        <a href="/data/gallery/smart-social-network/apps-full.webp" data-type="image" data-caption="Applications">
+                            <img src="/data/gallery/smart-social-network/apps-large.webp" class="uk-width-1-1" referrerpolicy="no-referrer" alt="Applications">
+                        </a>
+                    </div>
+                    <div class="uk-width-1-1 uk-width-1-2@m uk-width-1-2 uk-width-1-4@m">
+                        <a href="/data/gallery/smart-social-network/smart-password-full.webp" data-type="image" data-caption="Password generator">
+                            <img src="/data/gallery/smart-social-network/smart-password-large.webp" class="uk-width-1-1" referrerpolicy="no-referrer" alt="Password generator">
+                        </a>
+                    </div>
+                    <div class="uk-width-1-1 uk-width-1-2@m uk-width-1-2 uk-width-1-4@m">
+                        <a href="/data/gallery/smart-social-network/user-profile-full.webp" data-type="image" data-caption="User profile">
+                            <img src="/data/gallery/smart-social-network/user-profile-large.webp" class="uk-width-1-1" referrerpolicy="no-referrer" alt="User profile">
+                        </a>
+                    </div>
+                    <div class="uk-width-1-1 uk-width-1-2@m uk-width-1-2 uk-width-1-4@m">
+                        <a href="/data/gallery/smart-social-network/user-report-full.webp" data-type="image" data-caption="User report">
+                            <img src="/data/gallery/smart-social-network/user-report-large.webp" class="uk-width-1-1" referrerpolicy="no-referrer" alt="User report">
+                        </a>
+                    </div>
+                    <div class="uk-width-1-1 uk-width-1-2@m uk-width-1-2 uk-width-1-4@m">
+                        <a href="/data/gallery/smart-social-network/admin-articles-full.webp" data-type="image" data-caption="Admin articles">
+                            <img src="/data/gallery/smart-social-network/admin-articles-large.webp" class="uk-width-1-1" referrerpolicy="no-referrer" alt="Admin articles">
+                        </a>
+                    </div>
+                    <div class="uk-width-1-1 uk-width-1-2@m uk-width-1-2 uk-width-1-4@m">
+                        <a href="/data/gallery/smart-social-network/admin-references-full.webp" data-type="image" data-caption="Admin references">
+                            <img src="/data/gallery/smart-social-network/admin-references-large.webp" class="uk-width-1-1" referrerpolicy="no-referrer" alt="Admin references">
+                        </a>
+                    </div>
+                    <div class="uk-width-1-1 uk-width-1-2@m uk-width-1-2 uk-width-1-4@m">
+                        <a href="/data/gallery/smart-social-network/admin-reports-full.webp" data-type="image" data-caption="Admin reports">
+                            <img src="/data/gallery/smart-social-network/admin-reports-large.webp" class="uk-width-1-1" referrerpolicy="no-referrer" alt="Admin reports">
+                        </a>
+                    </div>
+                    <div class="uk-width-1-1 uk-width-1-2@m uk-width-1-2 uk-width-1-4@m">
+                        <a href="/data/gallery/smart-social-network/admin-site-config-full.webp" data-type="image" data-caption="Admin site config">
+                            <img src="/data/gallery/smart-social-network/admin-site-config-large.webp" class="uk-width-1-1" referrerpolicy="no-referrer" alt="Admin site config">
                         </a>
                     </div>
                 </div>
@@ -349,7 +450,7 @@ celery -A smart_social_network beat --loglevel=info</pre>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>6+ Months</strong> - Intensive active development period</li>
                 </ul>
                 <p class="text-light small uk-margin-top">
-                    <strong>Note</strong>: This platform is still under active development. The system features a proprietary two-factor authentication system with Telegram integration. This list of features is not exhaustive - the platform includes many additional capabilities beyond those described here. The platform is designed for scalability, maintainability, and excellent user experience across all devices, but should be used responsibly and in accordance with all applicable laws.
+                    <strong>Note</strong>: This platform is still under active development. The system features TOTP two-factor authentication compatible with standard authenticator apps. This list of features is not exhaustive - the platform includes many additional capabilities beyond those described here. The platform is designed for scalability, maintainability, and excellent user experience across all devices, but should be used responsibly and in accordance with all applicable laws.
                 </p>
 
                 </div>
