@@ -87,6 +87,10 @@ hr { border: none; height: 2px; background: linear-gradient(90deg, transparent, 
     border-radius: var(--radius);
     box-shadow: var(--shadow);
 }
+.resume .uk-card {
+    background: rgba(22, 27, 34, 0.7);
+    backdrop-filter: blur(12px);
+}
 
 
 code:not(pre code), kbd:not(pre kbd), samp:not(pre samp) {
@@ -777,9 +781,10 @@ select option { background: var(--secondary); color: var(--text-light); }
 .app-sheet .uk-card-body p { margin-bottom: 12px; }
 .app-sheet .uk-card-body p:last-child { margin-bottom: 0; }
 .app-sheet {
-    background: var(--secondary);
+    background: rgba(22, 27, 34, 0.7);
     border: 1px solid var(--border-soft);
     border-radius: 16px;
+    backdrop-filter: blur(12px);
 }
 .app-phero { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
 .app-phero-info { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
@@ -1064,36 +1069,114 @@ select option { background: var(--secondary); color: var(--text-light); }
 
 /* 21. Home tiles */
 .app-tile {
-    gap: 10px;
+    gap: 0;
+    height: 100%;
+    padding: 20px 22px 18px;
+    overflow: hidden;
     color: inherit;
     text-decoration: none;
 }
+.app-tile::after {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -30%;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(13, 110, 253, 0.16), transparent 68%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
 .app-tile:hover { color: inherit; text-decoration: none; }
+.app-tile:hover::after { opacity: 1; }
+.app-tile-head {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+.app-tile .smart-badge {
+    position: static;
+    flex: none;
+    align-self: flex-start;
+    margin: 0;
+    padding: 4px 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    color: #b9c6d8;
+    font-size: 0.66rem;
+    letter-spacing: 0.4px;
+}
 .app-tile-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: rgba(13, 110, 253, 0.12);
-    border: 1px solid rgba(13, 110, 253, 0.28);
+    width: 46px;
+    height: 46px;
+    flex: none;
+    border-radius: 13px;
+    background: rgba(13, 110, 253, 0.1);
+    border: 1px solid rgba(13, 110, 253, 0.26);
     color: var(--accent);
-    font-size: 1.25rem;
+    font-size: 1.3rem;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
-.app-tile-title { color: var(--text-light); font-size: 1rem; font-weight: 700; }
-.app-tile:hover .app-tile-icon {
-    color: #fff;
-    background: rgba(13, 110, 253, 0.28);
-    border-color: rgba(13, 110, 253, 0.6);
+.app-tile-title {
+    position: relative;
+    z-index: 1;
+    margin-top: 16px;
+    color: var(--text-light);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+.app-tile-text {
+    position: relative;
+    z-index: 1;
+    margin-top: 6px;
+    color: #9aa8ba;
+    font-size: 0.85rem;
+    line-height: 1.55;
 }
 .app-tile-more {
-    margin-top: auto;
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 15px;
     color: var(--text-muted);
-    font-size: 0.82rem;
-    transition: color 0.15s ease, gap 0.15s ease;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: color 0.15s ease;
 }
-.app-tile:hover .app-tile-more { color: var(--accent); gap: 10px; }
+.app-tile-more::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--border-soft);
+}
+.app-tile-more i {
+    transition: transform 0.2s ease;
+}
+.app-tile:hover .app-tile-icon {
+    color: #fff;
+    background: rgba(13, 110, 253, 0.24);
+    border-color: rgba(13, 110, 253, 0.6);
+    box-shadow: 0 6px 18px rgba(13, 110, 253, 0.28);
+    transform: translateY(-2px);
+}
+.app-tile:hover .app-tile-more { color: var(--accent); }
+.app-tile:hover .app-tile-more i { transform: translateX(4px); }
+@media (max-width: 639px) {
+    .app-tile { padding: 18px 18px 16px; }
+}
