@@ -288,7 +288,7 @@ go run . -n 30 -seed 123</pre>
                 <div class="uk-accordion-content">
                 <pre class="text-light small">
 ==================================================
-TSP SOLVER v1.1.0 (Go)
+TSP SOLVER (Go)
 Points: 20
 Seed:   1222
 Mode:   EXACT (requested: EXACT)
@@ -416,7 +416,7 @@ go run . -n 40 -seed 1222 -mode heuristic</pre>
                     <li class="uk-margin-bottom"><i class="bi bi-dot text-primary"></i><strong>Not designed for</strong>: n &gt; 50. For larger instances, use a dedicated heuristic solver (e.g. LKH or an Or-opt / 3-opt-based implementation).</li>
                     <li class="uk-margin-bottom"><i class="bi bi-dot text-primary"></i><strong>Instance-dependent runtime</strong>. The same n on different seeds can differ by orders of magnitude. Always use <code>-timeout</code> in exact mode when trying unknown instances.</li>
                     <li class="uk-margin-bottom"><i class="bi bi-dot text-primary"></i><strong>Random uniform instances only</strong> in the published benchmarks. Structured instances may behave differently.</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-dot text-primary"></i><strong>No parallelism</strong>. Single-threaded by design; adding threads is possible but out of scope for v1.1.0.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dot text-primary"></i><strong>No parallelism</strong>. Single-threaded by design; adding threads is possible but out of scope.</li>
                 </ul>
 
                 </div>

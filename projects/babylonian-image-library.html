@@ -101,7 +101,7 @@
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-tag uk-margin-small-right text-primary"></i> Version Information</a>
                 <div class="uk-accordion-content">
-                <p class="text-light"><strong>Current Version: 1.0.1 (New Modular Architecture)</strong></p>
+                <p class="text-light"><strong>Current Release (New Modular Architecture)</strong></p>
                 <p class="text-light small"><strong>Complete rewrite with breaking changes</strong> - this version introduces a completely new architecture inspired by the Smart Babylon Library:</p>
                 <ul class="uk-list">
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Multi-Universe Support</strong> - Isolated image libraries with different configurations</li>
@@ -112,8 +112,8 @@
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Configurable Settings</strong> - Custom dimensions, formats, and quality</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><strong>Modular Architecture</strong> - Clean separation with config, coordinates, core, and generator modules</li>
                 </ul>
-                <p class="text-light uk-margin-top"><strong>Legacy Version: 0.1.4 (Deprecated)</strong></p>
-                <p class="text-light small">Version <code>0.1.4</code> and earlier are no longer supported. The previous monolithic architecture has been completely replaced by the new modular system.</p>
+                <p class="text-light uk-margin-top"><strong>Legacy Architecture (Deprecated)</strong></p>
+                <p class="text-light small">Earlier monolith versions are no longer supported. The previous monolithic architecture has been completely replaced by the new modular system.</p>
 
                 </div>
             </li>
@@ -271,16 +271,16 @@ scifi_image = scifi_library.get_image(1, 1, 1, 1, 1, 1)</pre>
                 </div>
             </li>
             <li>
-                <a class="uk-accordion-title" href="#"><i class="bi bi-arrow-repeat uk-margin-small-right text-primary"></i> Migration Guide from 0.1.4 to 1.0.1</a>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-arrow-repeat uk-margin-small-right text-primary"></i> Migration Guide</a>
                 <div class="uk-accordion-content">
-                <p class="text-light"><strong>Before (0.1.4):</strong></p>
+                <p class="text-light"><strong>Before:</strong></p>
                 <pre class="text-light small">
 from babylonian_image_library import BabylonianImageLibrary
 
 library = BabylonianImageLibrary()
 address = library.generate_random_address()  # "Room42:Wall3:Shelf7:Volume5:Book23:Page456"
 library.save_image(address, "image.png")</pre>
-                <p class="text-light uk-margin-top"><strong>After (1.0.1):</strong></p>
+                <p class="text-light uk-margin-top"><strong>After:</strong></p>
                 <pre class="text-light small">
 from babylonian_image_library import SmartBabylonImageLibrary
 
