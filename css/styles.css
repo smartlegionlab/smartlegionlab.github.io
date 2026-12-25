@@ -378,16 +378,14 @@ select option { background: var(--secondary); color: var(--text-light); }
 .app-top-nav-link::after {
     content: "";
     position: absolute;
-    left: 8px;
-    right: 8px;
-    bottom: 3px;
+    left: 0;
+    right: 0;
+    bottom: 0;
     height: 2px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, transparent, var(--accent) 22%, #7ab3ff 78%, transparent);
+    background: var(--accent);
     transform: scaleX(0);
     transform-origin: center;
-    transition: transform 0.22s ease, opacity 0.22s ease;
-    opacity: 0.85;
+    transition: transform 0.2s ease;
     pointer-events: none;
 }
 .app-top-nav-link:hover {
@@ -395,15 +393,13 @@ select option { background: var(--secondary); color: var(--text-light); }
     text-decoration: none;
 }
 .app-top-nav-link:hover::after {
-    transform: scaleX(0.6);
-    opacity: 1;
+    transform: scaleX(1);
 }
 .app-top-nav-link.is-active {
-    color: var(--accent);
+    color: var(--text-light);
 }
 .app-top-nav-link.is-active::after {
     transform: scaleX(1);
-    opacity: 1;
 }
 .app-top-nav-link:focus-visible {
     outline: 2px solid var(--accent);
