@@ -144,13 +144,42 @@ Markup pattern:
 
 ```html
 <div uk-lightbox="animation: scale; counter: true; nav: thumbnav">
-    <a href="/data/images/example.png" data-type="image" data-caption="Main window">
-        <img src="/data/images/example.png" alt="Main window">
+    <a href="/data/gallery/example/example-full.webp" data-type="image" data-caption="Main window">
+        <img src="/data/gallery/example/example-large.webp" alt="Main window">
     </a>
 </div>
 ```
 
 Keyboard: `Esc` closes, `←` and `→` change the image, a click on the background closes the overlay.
+
+### Visual gallery
+
+`gallery.html` is the site-wide visual archive: 89 screenshots from 52 projects, including desktop, mobile, web, CLI, neural network, website and game screens. The viewer supports search, project and platform filters, deep links, keyboard and swipe navigation, zoom, fullscreen and a slideshow.
+
+All gallery images are local. The single source of truth is `data/gallery/gallery.json`; assets live next to it in `data/gallery/<repo>/`:
+
+| File | Role |
+|------|------|
+| `<name>-thumb.webp` | up to 640 px, grid and thumbnail strip |
+| `<name>-large.webp` | up to 1600 px, project pages |
+| `<name>-full.webp` | original resolution without upscaling, gallery viewer |
+
+`gallery.json` stores technical fields managed by the script and manual fields managed by hand. Manual fields are never overwritten by `sync`: `title`, `description`, `category`, `tags`, `order`, `include`, `needsReview`.
+
+| Command | Action |
+|---------|--------|
+| `python scripts/gallery.py sync` | discover sources, download changed files, rebuild WebP variants, update the manifest |
+| `python scripts/gallery.py rewrite` | replace remote image URLs in project pages with local gallery paths and curated captions |
+| `python scripts/gallery.py nav` | add the Gallery item to side navigation and footer |
+| `python scripts/gallery.py check` | verify files, missing derivatives, unreviewed entries and stale project references |
+| `python scripts/gallery.py all` | run `sync`, `rewrite` and `nav` in one pass |
+
+| `css/gallery-page.css` | Visual gallery grid, filters, fullscreen viewer and mobile layout |
+| `js/gallery.js`       | Gallery rendering, filters, deep links, viewer, zoom and slideshow      |
+| `data/gallery/gallery.json` | Single source of truth for gallery items and project metadata |
+| `scripts/gallery.py`  | Manual sync, page rewrite, navigation injection and integrity check |
+
+The gallery is maintained manually. There is no scheduled workflow: run `sync` after adding a project, adding a screenshot or changing an image in a repository. Logos, icons, badges, coverage reports and diagrams are deliberately excluded from the manifest. The script requires Python 3 and Pillow; `scripts/requirements.txt` lists the dependency.
 
 ### Adaptive backgrounds
 
