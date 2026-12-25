@@ -12,6 +12,8 @@ import sys
 import tempfile
 import time
 import urllib.request
+import xml.etree.ElementTree as ET
+from xml.sax.saxutils import escape as xml_escape
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -22,6 +24,10 @@ ROOT = Path(__file__).resolve().parent.parent
 GALLERY = ROOT / "data" / "gallery"
 MANIFEST = GALLERY / "gallery.json"
 PROJECTS = ROOT / "projects"
+GALLERY_PAGE = ROOT / "gallery.html"
+IMAGE_SITEMAP = ROOT / "sitemap-images.xml"
+ROBOTS = ROOT / "robots.txt"
+BASE_URL = "https://smartlegionlab.com"
 IMAGE_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif")
 EXCLUDED_NAMES = {
     "logo",
@@ -487,6 +493,77 @@ def sync(curation_path: Path | None, force: bool) -> int:
     return 1 if failed else 0
 
 
+def write_seo() -> int:
+    manifest = load_manifest()
+    items = [item for item in manifest.get("items", []) if item.get("include", True)]
+    if not items:
+        print("gallery manifest is empty", file=sys.stderr)
+        return 1
+    generated = manifest.get("generated", "")
+    lastmod = generated[:10]
+    images = []
+    for item in items:
+        images.append({
+            "@type": "ImageObject",
+            "contentUrl": BASE_URL + item["full"],
+            "thumbnailUrl": BASE_URL + item["thumb"],
+            "name": item["title"],
+            "description": item.get("description", ""),
+            "width": item.get("width"),
+            "height": item.get("height"),
+            "creditText": "Smart Legion Lab",
+            "creator": {"@type": "Organization", "name": "Smart Legion Lab"},
+        })
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "ImageGallery",
+        "name": "Smart Legion Lab Visual Gallery",
+        "url": BASE_URL + "/gallery.html",
+        "description": "Application screenshots, website pages, neural network demos and browser games from Smart Legion Lab.",
+        "isPartOf": {"@type": "WebSite", "name": "Smart Legion Lab", "url": BASE_URL + "/"},
+        "image": images,
+    }
+    payload = json.dumps(schema, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    page = GALLERY_PAGE.read_text(encoding="utf-8")
+    pattern = re.compile(r'(<script type="application/ld\+json" id="gallery-schema">).*?(</script>)', re.S)
+    if not pattern.search(page):
+        print("gallery schema block not found", file=sys.stderr)
+        return 1
+    page = pattern.sub(lambda match: match.group(1) + payload + match.group(2), page, count=1)
+    GALLERY_PAGE.write_text(page, encoding="utf-8")
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+        "  <url>",
+        f"    <loc>{BASE_URL}/gallery.html</loc>",
+    ]
+    if lastmod:
+        lines.append(f"    <lastmod>{xml_escape(lastmod)}</lastmod>")
+    for item in items:
+        lines.extend([
+            "    <image:image>",
+            f"      <image:loc>{xml_escape(BASE_URL + item['full'])}</image:loc>",
+            f"      <image:title>{xml_escape(item['title'])}</image:title>",
+            f"      <image:caption>{xml_escape(item.get('description', ''))}</image:caption>",
+            "    </image:image>",
+        ])
+    lines.extend(["  </url>", "</urlset>", ""])
+    IMAGE_SITEMAP.write_text("\n".join(lines), encoding="utf-8")
+
+    robots = "\n".join([
+        "User-agent: *",
+        "Allow: /",
+        "",
+        f"Sitemap: {BASE_URL}/sitemap.xml",
+        f"Sitemap: {BASE_URL}/sitemap-images.xml",
+        "",
+    ])
+    ROBOTS.write_text(robots, encoding="utf-8")
+    print(f"seo images={len(items)}")
+    return 0
+
+
 def check() -> int:
     manifest = load_manifest()
     items = manifest.get("items", [])
@@ -510,6 +587,28 @@ def check() -> int:
     for page in PROJECTS.glob("*.html"):
         text = page.read_text(encoding="utf-8")
         raw_refs += sum(1 for source in sources if source in text)
+    if not IMAGE_SITEMAP.exists():
+        problems.append("missing sitemap-images.xml")
+    else:
+        try:
+            root = ET.parse(IMAGE_SITEMAP).getroot()
+            locations = [node.text for node in root.iter("{http://www.google.com/schemas/sitemap-image/1.1}loc")]
+            expected = [BASE_URL + item["full"] for item in items if item.get("include", True)]
+            if locations != expected:
+                problems.append(f"image sitemap mismatch: {len(locations)} of {len(expected)}")
+        except Exception as error:
+            problems.append(f"image sitemap parse error: {error}")
+    if not ROBOTS.exists() or "sitemap-images.xml" not in ROBOTS.read_text(encoding="utf-8"):
+        problems.append("robots.txt does not reference image sitemap")
+    if GALLERY_PAGE.exists():
+        page = GALLERY_PAGE.read_text(encoding="utf-8")
+        match = re.search(r'<script type="application/ld\+json" id="gallery-schema">(.*?)</script>', page, re.S)
+        try:
+            schema = json.loads(match.group(1)) if match else {}
+            if len(schema.get("image", [])) != len([item for item in items if item.get("include", True)]):
+                problems.append("gallery schema image count mismatch")
+        except Exception as error:
+            problems.append(f"gallery schema parse error: {error}")
     print(f"items={len(items)} problems={len(problems)} stale_project_refs={raw_refs}")
     for problem in problems:
         print(problem)
@@ -588,7 +687,7 @@ def inject_nav() -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build and maintain the local screenshot gallery")
-    parser.add_argument("command", choices=["sync", "check", "rewrite", "nav", "all"], nargs="?", default="sync")
+    parser.add_argument("command", choices=["sync", "check", "rewrite", "nav", "seo", "all"], nargs="?", default="sync")
     parser.add_argument("--curation", type=Path)
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
@@ -602,6 +701,10 @@ def main() -> int:
             return code
     if args.command in {"nav", "all"}:
         code = inject_nav()
+        if code:
+            return code
+    if args.command in {"seo", "all"}:
+        code = write_seo()
         if code:
             return code
     if args.command == "check":

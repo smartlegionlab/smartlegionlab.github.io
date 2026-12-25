@@ -128,21 +128,52 @@
         state.sort = SORT_LABELS[params.get('sort') || ''] ? (params.get('sort') || 'project') : 'project';
     }
 
-    function renderFilters() {
-        const projectSelect = el('galleryProject');
+    function renderProjectMenu() {
         const projects = Object.entries(state.projects || {}).sort(function (a, b) {
             return String(a[1].title).localeCompare(String(b[1].title));
         });
-        projectSelect.innerHTML = '<option value="all">All projects</option>' + projects.map(function (entry) {
-            const repo = entry[0];
-            const project = entry[1];
-            return `<option value="${escapeHtml(repo)}">${escapeHtml(project.title)} (${project.count})</option>`;
-        }).join('');
-        projectSelect.value = state.project;
-        if (projectSelect.value !== state.project) {
+        if (state.project !== 'all' && !state.projects[state.project]) {
             state.project = 'all';
-            projectSelect.value = 'all';
         }
+        const allActive = state.project === 'all';
+        const items = [{
+            repo: 'all',
+            title: 'All projects',
+            count: state.items.length,
+            active: allActive
+        }].concat(projects.map(function (entry) {
+            return {
+                repo: entry[0],
+                title: entry[1].title,
+                count: entry[1].count,
+                active: state.project === entry[0]
+            };
+        }));
+        el('galleryProjectOptions').innerHTML = items.map(function (item) {
+            return `<li><a href="#" data-gallery-project="${escapeHtml(item.repo)}" class="${item.active ? 'uk-active' : ''}" role="option" aria-selected="${item.active}"><span>${escapeHtml(item.title)}</span><span class="gallery-option-count">${item.count}</span></a></li>`;
+        }).join('');
+        const current = state.project === 'all' ? 'All projects' : state.projects[state.project].title;
+        el('galleryProjectText').textContent = current;
+    }
+
+    function renderSortMenu() {
+        const options = Object.entries(SORT_LABELS);
+        el('gallerySortOptions').innerHTML = options.map(function (entry) {
+            const active = state.sort === entry[0];
+            return `<li><a href="#" data-gallery-sort="${escapeHtml(entry[0])}" class="${active ? 'uk-active' : ''}" role="option" aria-selected="${active}">${escapeHtml(entry[1])}</a></li>`;
+        }).join('');
+        el('gallerySortText').textContent = SORT_LABELS[state.sort] || 'Project';
+    }
+
+    function hideDropdown(id) {
+        if (typeof UIkit === 'undefined') return;
+        const menu = el(id);
+        if (menu) UIkit.dropdown(menu).hide();
+    }
+
+    function renderFilters() {
+        renderProjectMenu();
+        renderSortMenu();
 
         const categories = Array.from(new Set(state.items.map(function (item) { return item.category; })));
         categories.sort(function (a, b) {
@@ -163,7 +194,6 @@
         }).join('');
 
         el('gallerySearch').value = state.q;
-        el('gallerySort').value = state.sort;
         el('galleryStatus').textContent = 'ready';
     }
 
@@ -173,7 +203,7 @@
         state.filtered.forEach(function (item, index) {
             const card = document.createElement('a');
             card.className = 'gallery-card';
-            card.href = '#' + encodeURIComponent(item.id);
+            card.href = item.full;
             card.dataset.id = item.id;
             card.setAttribute('aria-label', `${item.projectTitle}: ${item.title}`);
             card.innerHTML = `
@@ -205,8 +235,6 @@
         state.category = 'all';
         state.sort = 'project';
         el('gallerySearch').value = '';
-        el('galleryProject').value = 'all';
-        el('gallerySort').value = 'project';
         renderFilters();
         applyFilters();
     }
@@ -571,13 +599,23 @@
             applyFilters();
             search.focus();
         });
-        el('galleryProject').addEventListener('change', function (event) {
-            state.project = event.target.value;
+        el('galleryProjectOptions').addEventListener('click', function (event) {
+            const option = event.target.closest('[data-gallery-project]');
+            if (!option) return;
+            event.preventDefault();
+            state.project = option.dataset.galleryProject;
+            renderProjectMenu();
             applyFilters();
+            hideDropdown('galleryProjectMenu');
         });
-        el('gallerySort').addEventListener('change', function (event) {
-            state.sort = event.target.value;
+        el('gallerySortOptions').addEventListener('click', function (event) {
+            const option = event.target.closest('[data-gallery-sort]');
+            if (!option) return;
+            event.preventDefault();
+            state.sort = option.dataset.gallerySort;
+            renderSortMenu();
             applyFilters();
+            hideDropdown('gallerySortMenu');
         });
         el('galleryCategories').addEventListener('click', function (event) {
             const chip = event.target.closest('[data-category]');
@@ -586,10 +624,18 @@
             renderFilters();
             applyFilters();
         });
+        ['galleryProject', 'gallerySort'].forEach(function (prefix) {
+            const menu = el(prefix + 'Menu');
+            const button = el(prefix + 'Button');
+            if (!menu || !button) return;
+            menu.addEventListener('show', function () { button.setAttribute('aria-expanded', 'true'); });
+            menu.addEventListener('hide', function () { button.setAttribute('aria-expanded', 'false'); });
+        });
         el('galleryReset').addEventListener('click', resetFilters);
         el('galleryGrid').addEventListener('click', function (event) {
             const card = event.target.closest('.gallery-card');
             if (!card) return;
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             openViewer(card.dataset.id);
         });
