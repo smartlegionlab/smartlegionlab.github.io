@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery · Smart Legion Lab</title>
+    <meta name="description" content="Visual gallery of Smart Legion Lab: application screenshots, website pages, neural network demos and browser games collected from the public project catalogue.">
+    <meta name="author" content="Alexander Suvorov Sr.">
+    <meta name="copyright" content="Smart Legion Lab">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://smartlegionlab.com/gallery.html">
+    <link rel="author" href="https://github.com/smartlegionlab">
+    <meta property="og:title" content="Gallery · Smart Legion Lab">
+    <meta property="og:description" content="Application screenshots, website pages, neural network demos and browser games from Smart Legion Lab.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://smartlegionlab.com/gallery.html">
+    <meta property="og:site_name" content="Smart Legion Lab">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://smartlegionlab.com/data/gallery/smartlegionlab.github.io/main-page-full.webp">
+    <meta property="og:image:type" content="image/webp">
+    <meta property="og:image:alt" content="Smart Legion Lab gallery">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gallery · Smart Legion Lab">
+    <meta name="twitter:description" content="Application screenshots, website pages, neural network demos and browser games from Smart Legion Lab.">
+    <meta name="twitter:image" content="https://smartlegionlab.com/data/gallery/smartlegionlab.github.io/main-page-full.webp">
+    <meta name="theme-color" content="#0d1117">
+    <link href="uikit/css/uikit.min.css" rel="stylesheet">
+    <link href="css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=7.19.3">
+    <link rel="stylesheet" href="css/gallery.css?v=4">
+    <link rel="stylesheet" href="css/gallery-page.css?v=5">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=5">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=5">
+    <link rel="manifest" href="/site.webmanifest?v=5">
+</head>
+<body>
+
+<nav class="fixed-top-nav">
+    <div class="nav-container">
+        <div class="nav-left">
+            <a href="/" class="nav-logo" aria-label="View Home page">
+                <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
+                <span class="logo-text">Smart Legion Lab</span>
+            </a>
+        </div>
+        <button type="button" class="app-burger" uk-toggle="target: #offcanvas-menu" aria-label="Toggle navigation menu">
+            <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div class="nav-progress">
+        <div class="nav-progress-bar"></div>
+        <div class="nav-progress-ball">0%</div>
+    </div>
+</nav>
+
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <nav class="uk-offcanvas-bar">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right"></i>Home</a></li>
+            <li><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right"></i>Projects</a></li>
+            <li class="uk-active"><a href="/gallery.html"><i class="bi bi-images uk-margin-small-right"></i>Gallery</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right"></i>About</a></li>
+        </ul>
+    </nav>
+</div>
+
+<main class="container custom-margin-top gallery-page">
+
+    <h1 class="uk-text-center text-primary">Visual <sup class="text-warning">Gallery</sup></h1>
+
+    <p class="uk-text-center text-light gallery-intro">
+        Screenshots of applications, website pages, neural network demos, games and tools from the
+        Smart Legion Lab catalogue. Filter by project or platform, open any frame in the viewer,
+        switch to fullscreen and start a slideshow.
+    </p>
+
+    <div class="gallery-statline uk-text-center">
+        <span class="gallery-stat"><i class="bi bi-images" aria-hidden="true"></i><strong id="galleryCount">0</strong> screenshots</span>
+        <span class="gallery-stat"><i class="bi bi-collection" aria-hidden="true"></i><strong id="galleryProjectCount">0</strong> projects</span>
+        <span class="gallery-stat"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>fullscreen viewer</span>
+    </div>
+
+    <section class="app-sheet app-sheet-pad gallery-controls" aria-label="Gallery filters">
+        <div class="gallery-controls-row">
+            <div class="gallery-search">
+                <span class="uk-form-icon"><i class="bi bi-search" aria-hidden="true"></i></span>
+                <input class="uk-input smart-search-input" type="search" id="gallerySearch" placeholder="Search screenshots..." autocomplete="off">
+                <button type="button" class="uk-form-icon uk-form-icon-flip gallery-clear" id="galleryClearSearch" aria-label="Clear search"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+            </div>
+            <label class="gallery-select-wrap">
+                <span class="gallery-select-label">Project</span>
+                <select class="uk-select" id="galleryProject"></select>
+            </label>
+            <label class="gallery-select-wrap">
+                <span class="gallery-select-label">Sort</span>
+                <select class="uk-select" id="gallerySort">
+                    <option value="project">Project</option>
+                    <option value="title">Title</option>
+                    <option value="newest">Newest</option>
+                </select>
+            </label>
+        </div>
+        <div class="gallery-categories" id="galleryCategories" role="group" aria-label="Filter by platform"></div>
+        <div class="gallery-statusline">
+            <span id="galleryStatus" class="font-monospace small">loading gallery...</span>
+            <button type="button" class="uk-button uk-button-default uk-button-small gallery-reset" id="galleryReset">Reset filters</button>
+        </div>
+    </section>
+
+    <div id="galleryGrid" class="gallery-grid" aria-live="polite"></div>
+
+    <div id="galleryEmpty" class="gallery-empty" hidden>
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <h3 class="text-light">No screenshots found</h3>
+        <p class="text-muted">Change the search query, project or platform filter.</p>
+    </div>
+
+    <div id="galleryLoading" class="gallery-loading">
+        <span class="gallery-spinner" aria-hidden="true"></span>
+        <span class="text-muted">Loading screenshots...</span>
+    </div>
+
+</main>
+
+<div id="galleryViewer" class="gallery-viewer" hidden aria-hidden="true">
+    <div class="gallery-viewer-backdrop" data-gallery-close></div>
+    <div class="gallery-viewer-panel" role="dialog" aria-modal="true" aria-labelledby="galleryViewerTitle">
+        <header class="gallery-viewer-top">
+            <a id="galleryViewerProject" class="gallery-viewer-project" href="#"><i class="bi bi-collection" aria-hidden="true"></i><span></span></a>
+            <span id="galleryViewerCounter" class="gallery-viewer-counter">0 / 0</span>
+            <div class="gallery-viewer-actions">
+                <button type="button" class="gallery-viewer-button" data-gallery-action="zoom-out" aria-label="Zoom out" title="Zoom out"><i class="bi bi-zoom-out" aria-hidden="true"></i></button>
+                <button type="button" class="gallery-viewer-button" data-gallery-action="zoom-in" aria-label="Zoom in" title="Zoom in"><i class="bi bi-zoom-in" aria-hidden="true"></i></button>
+                <button type="button" class="gallery-viewer-button" data-gallery-action="slideshow" aria-label="Start slideshow" title="Slideshow"><i class="bi bi-play-fill" aria-hidden="true"></i></button>
+                <button type="button" class="gallery-viewer-button" data-gallery-action="fullscreen" aria-label="Fullscreen" title="Fullscreen"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></button>
+                <a id="galleryViewerOriginal" class="gallery-viewer-button" href="#" target="_blank" rel="noopener" aria-label="Open original" title="Open original"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                <button type="button" class="gallery-viewer-button gallery-viewer-close" data-gallery-close aria-label="Close viewer" title="Close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+            </div>
+        </header>
+        <div class="gallery-viewer-stage">
+            <button type="button" class="gallery-viewer-nav gallery-viewer-prev" data-gallery-action="prev" aria-label="Previous screenshot"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+            <div id="galleryViewerCanvas" class="gallery-viewer-canvas">
+                <img id="galleryViewerImage" alt="" draggable="false">
+            </div>
+            <button type="button" class="gallery-viewer-nav gallery-viewer-next" data-gallery-action="next" aria-label="Next screenshot"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        </div>
+        <footer class="gallery-viewer-bottom">
+            <div class="gallery-viewer-copy">
+                <h2 id="galleryViewerTitle">Screenshot</h2>
+                <p id="galleryViewerDescription"></p>
+            </div>
+            <div id="galleryViewerThumbs" class="gallery-viewer-thumbs" aria-label="Screenshot thumbnails"></div>
+        </footer>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="site-footer-grid">
+            <div>
+                <div class="site-footer-brand">
+                    <img src="/android-chrome-192x192.png" alt="Smart Legion Lab logo">
+                    <span class="site-footer-brand-name">Smart Legion Lab</span>
+                    <span class="site-footer-version" data-smart-version></span>
+                </div>
+                <p class="site-footer-desc">
+                    Software laboratory for cross-platform ecosystems: research models with registered DOIs,
+                    cross-language cores, libraries on PyPI and crates.io, and client applications for desktop,
+                    web, mobile, CLI and automation.
+                </p>
+            </div>
+            <div>
+                <h4 class="site-footer-title">Catalogue</h4>
+                <ul class="site-footer-links">
+                    <li><a href="/projects.html"><i class="bi bi-code-slash" aria-hidden="true"></i>Projects</a></li>
+                    <li><a href="/gallery.html"><i class="bi bi-images" aria-hidden="true"></i>Gallery</a></li>
+                    <li><a href="/ecosystems.html"><i class="bi bi-diagram-3" aria-hidden="true"></i>Ecosystems</a></li>
+                    <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>Applications</a></li>
+                    <li><a href="/libraries.html"><i class="bi bi-box-seam" aria-hidden="true"></i>Libraries</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="site-footer-title">Research</h4>
+                <ul class="site-footer-links">
+                    <li><a href="/research.html"><i class="bi bi-mortarboard" aria-hidden="true"></i>Research</a></li>
+                    <li><a href="/articles.html"><i class="bi bi-newspaper" aria-hidden="true"></i>Articles</a></li>
+                    <li><a href="/interactive.html"><i class="bi bi-cpu" aria-hidden="true"></i>Interactive</a></li>
+                    <li><a href="https://zenodo.org/communities/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-journal-text" aria-hidden="true"></i>Zenodo</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="site-footer-title">Contact</h4>
+                <ul class="site-footer-links">
+                    <li><a href="mailto:smartlegionlab@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i>smartlegionlab@gmail.com</a></li>
+                    <li><a href="https://github.com/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i>GitHub</a></li>
+                    <li><a href="https://gitlab.com/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-gitlab" aria-hidden="true"></i>GitLab</a></li>
+                    <li><a href="https://pypi.org/user/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-box" aria-hidden="true"></i>PyPI</a></li>
+                    <li><a href="https://crates.io/users/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-box2" aria-hidden="true"></i>crates.io</a></li>
+                    <li><a href="https://orcid.org/0009-0006-3427-9611" target="_blank" rel="noopener"><i class="bi bi-person-badge" aria-hidden="true"></i>ORCID</a></li>
+                    <li><a href="https://www.linkedin.com/in/smartlegionlab/" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+                    <li><a href="https://dev.to/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-pencil-square" aria-hidden="true"></i>Dev.to</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="site-footer-bottom">
+            <span>&copy; <span id="currentYear">2026</span> <a href="/about.html">Smart Legion Lab</a></span>
+            <span><a href="/profiles/smartlegionlab.html">Profile</a> | <a href="/profiles/alexander-suvorov-sr-resume.html">Resume</a> | <a href="/about.html">About</a> | <a href="/smartlegionlab-map.html">Site Map</a></span>
+        </div>
+    </div>
+</footer>
+
+<div id="background-trigger" hidden></div>
+
+<script src="uikit/js/uikit.min.js"></script>
+<script src="uikit/js/uikit-icons.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/stats-manager.js"></script>
+<script src="js/background-dispatcher.js"></script>
+<script src="js/scroll-manager.js"></script>
+<script src="js/console.js"></script>
+<script src="js/gallery.js?v=2"></script>
+
+</body>
+</html>
