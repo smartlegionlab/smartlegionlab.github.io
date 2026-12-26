@@ -23,6 +23,7 @@
     <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css?v=7.22.0">
+    <link rel="stylesheet" href="../css/ecosystems.css?v=1">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=5">
@@ -100,74 +101,141 @@
 
     <hr>
 
-    <ul class="uk-accordion" uk-accordion>
-        <li>
-            <a class="uk-accordion-title" href="#"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i> Applications <span class="uk-badge uk-margin-small-left">11+</span></a>
-            <div class="uk-accordion-content">
-            <div class="uk-grid-small" uk-grid>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/interactive/logic-gates-neural-network.html" class="fw-bold text-primary">Boolean-Logic Neural Network</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">A 2 → 3 → 1 network that learns XOR, AND, OR, NAND and XNOR</p></div>
-                </div>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/interactive/digit-recognition-neural-network.html" class="fw-bold text-primary">Handwritten-Digit Recognition</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">A 144 → 24 → 10 network that recognizes handwritten digits 0-9</p></div>
-                </div>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/interactive/x-o-recognition-neural-network.html" class="fw-bold text-primary">X / O Shape Recognition</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">A 64 → 12 → 2 network that distinguishes the letters X and O</p></div>
-                </div>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/interactive/name-gender-classifier-neural-network.html" class="fw-bold text-primary">Name Gender Classifier</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">A 2,746 → 48 → 1 network that guesses gender from RU/EN names</p></div>
-                </div>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/projects/name-gender-nn-rs.html" class="fw-bold text-primary">Name Gender NN (Rust)</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">Rust port of the name gender classifier - small network from scratch, ~40x faster training</p></div>
-                </div>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/projects/name-gender-nn-py.html" class="fw-bold text-primary">Name Gender NN (Python)</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">Gender classifier for first names - small fully connected network from scratch</p></div>
-                </div>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/interactive/chiptune-composer-neural-network.html" class="fw-bold text-primary">Chiptune Composer</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">A 53 → 48 → 12 network that composes 8-bit chiptune live</p></div>
-                </div>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/interactive/rgb-color-name-guesser-neural-network.html" class="fw-bold text-primary">RGB Color Name Guesser</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">A 3 → 24 → 12 network that names any RGB color</p></div>
-                </div>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/interactive/morse-decoder-neural-network.html" class="fw-bold text-primary">Morse Decoder</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">A 10 → 16 → 36 network that decodes Morse code A-Z and 0-9</p></div>
-                </div>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/interactive/tic-tac-toe-brain-neural-network.html" class="fw-bold text-primary">Tic-Tac-Toe Brain</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">A 27 → 48 → 32 → 9 network that plays perfect Tic-Tac-Toe</p></div>
-                </div>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/interactive/melody-generator-neural-network.html" class="fw-bold text-primary">Melody Generator</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">A 13 → 24 → 13 GRU network that learns a melody from a drawn 16 x 13 pattern and composes variations</p></div>
-                </div>
-            </div>
-            <p class="text-muted uk-margin-top small"><i class="bi bi-plus-circle"></i> Full list on <a href="/interactive.html" class="text-primary">Interactive page</a></p>
+    <div class="eco-overview app-sheet">
+        <div class="eco-overview-copy">
+            <p class="eco-overview-title">What is inside</p>
+            <p class="eco-overview-text">This ecosystem contains 11 applications and 1 related ecosystem. Every card opens the project, library, publication or ecosystem page with the full description.</p>
+        </div>
+        <div class="eco-stats">
+            <a class="eco-stat" href="#applications"><span class="eco-stat-value">11</span><span class="eco-stat-label">Applications</span></a>
+            <a class="eco-stat" href="#related-ecosystems"><span class="eco-stat-value">1</span><span class="eco-stat-label">Ecosystems</span></a>
+        </div>
+    </div>
 
+    <section class="eco-section eco-section--applications" id="applications">
+        <div class="eco-section-head">
+            <div class="eco-section-title">
+                <span class="eco-section-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                <h2>Applications</h2>
+                <span class="eco-count">11</span>
             </div>
-        </li>
-        <li>
-            <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right"></i> Related Ecosystems <span class="uk-badge uk-margin-small-left">1+</span></a>
-            <div class="uk-accordion-content">
-            <div class="uk-grid-small" uk-grid>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/ecosystems/research-ecosystem.html" class="fw-bold text-primary">Research Ecosystem</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">Educational research demos and paradigms with DOI and Ecosystems</p></div>
-                </div>
-            </div>
-            <p class="text-muted uk-margin-top small"><i class="bi bi-plus-circle"></i> Full list on <a href="/ecosystems.html" class="text-primary">Ecosystems page</a></p>
+            <a class="eco-section-link" href="/interactive.html">All applications <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <p class="eco-section-desc">Applications built on this ecosystem: desktop, web, mobile, terminal and automation clients.</p>
+        <div class="eco-grid">
+            <a class="eco-card" href="/interactive/logic-gates-neural-network.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">Boolean-Logic Neural Network</span>
+                    <span class="eco-card-desc">A 2 → 3 → 1 network that learns XOR, AND, OR, NAND and XNOR</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="eco-card" href="/interactive/digit-recognition-neural-network.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">Handwritten-Digit Recognition</span>
+                    <span class="eco-card-desc">A 144 → 24 → 10 network that recognizes handwritten digits 0-9</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="eco-card" href="/interactive/x-o-recognition-neural-network.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">X / O Shape Recognition</span>
+                    <span class="eco-card-desc">A 64 → 12 → 2 network that distinguishes the letters X and O</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="eco-card" href="/interactive/name-gender-classifier-neural-network.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">Name Gender Classifier</span>
+                    <span class="eco-card-desc">A 2,746 → 48 → 1 network that guesses gender from RU/EN names</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="eco-card" href="/projects/name-gender-nn-rs.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">Name Gender NN (Rust)</span>
+                    <span class="eco-card-desc">Rust port of the name gender classifier - small network from scratch, ~40x faster training</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="eco-card" href="/projects/name-gender-nn-py.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">Name Gender NN (Python)</span>
+                    <span class="eco-card-desc">Gender classifier for first names - small fully connected network from scratch</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="eco-card" href="/interactive/chiptune-composer-neural-network.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">Chiptune Composer</span>
+                    <span class="eco-card-desc">A 53 → 48 → 12 network that composes 8-bit chiptune live</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="eco-card" href="/interactive/rgb-color-name-guesser-neural-network.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">RGB Color Name Guesser</span>
+                    <span class="eco-card-desc">A 3 → 24 → 12 network that names any RGB color</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="eco-card" href="/interactive/morse-decoder-neural-network.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">Morse Decoder</span>
+                    <span class="eco-card-desc">A 10 → 16 → 36 network that decodes Morse code A-Z and 0-9</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="eco-card" href="/interactive/tic-tac-toe-brain-neural-network.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">Tic-Tac-Toe Brain</span>
+                    <span class="eco-card-desc">A 27 → 48 → 32 → 9 network that plays perfect Tic-Tac-Toe</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="eco-card" href="/interactive/melody-generator-neural-network.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">Melody Generator</span>
+                    <span class="eco-card-desc">A 13 → 24 → 13 GRU network that learns a melody from a drawn 16 x 13 pattern and composes variations</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+        </div>
+    </section>
 
+    <section class="eco-section eco-section--ecosystems" id="related-ecosystems">
+        <div class="eco-section-head">
+            <div class="eco-section-title">
+                <span class="eco-section-icon" aria-hidden="true"><i class="bi bi-diagram-3"></i></span>
+                <h2>Related Ecosystems</h2>
+                <span class="eco-count">1</span>
             </div>
-        </li>
-    </ul>
+            <a class="eco-section-link" href="/ecosystems.html">All ecosystems <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <p class="eco-section-desc">Adjacent ecosystems that share models, cores or applied research results.</p>
+        <div class="eco-grid">
+            <a class="eco-card" href="/ecosystems/research-ecosystem.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-diagram-3"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">Research Ecosystem</span>
+                    <span class="eco-card-desc">Educational research demos and paradigms with DOI and Ecosystems</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+        </div>
+    </section>
+
 
     <hr>
 

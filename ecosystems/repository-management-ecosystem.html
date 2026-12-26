@@ -23,6 +23,7 @@
     <link href="../uikit/css/uikit.min.css" rel="stylesheet">
     <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css?v=7.22.0">
+    <link rel="stylesheet" href="../css/ecosystems.css?v=1">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=5">
@@ -100,58 +101,109 @@
 
     <hr>
 
-    <ul class="uk-accordion" uk-accordion>
-        <li>
-            <a class="uk-accordion-title" href="#"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right"></i> Applications <span class="uk-badge uk-margin-small-left">6+</span></a>
-            <div class="uk-accordion-content">
-            <div class="uk-grid-small" uk-grid>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/projects/smart-repository-manager-gui.html" class="fw-bold text-primary">Smart Repository Manager GUI</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">GitHub repository management with visual interface, multi-user support, batch operations</p></div>
-                </div>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/projects/smart-repository-manager-cli.html" class="fw-bold text-primary">Smart Repository Manager CLI</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">GitHub repository management from command line</p></div>
-                </div>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/projects/forgejo-sync-manager-gui.html" class="fw-bold text-primary">Forgejo Sync Manager GUI</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">Desktop GUI for batch synchronization of Forgejo repositories</p></div>
-                </div>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/projects/forgejo-sync-manager-cli.html" class="fw-bold text-primary">Forgejo Sync Manager CLI</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">Command-line Forgejo sync tool</p></div>
-                </div>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/projects/github-repos-backup-tools.html" class="fw-bold text-primary">GitHub Repos Backup Tools</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">Automated backup of GitHub repositories and GISTs</p></div>
-                </div>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/projects/github-ssh-key.html" class="fw-bold text-primary">GitHub SSH Key Manager</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">Manage GitHub SSH keys from CLI</p></div>
-                </div>
-            </div>
-            <p class="text-muted uk-margin-top small"><i class="bi bi-plus-circle"></i> Full list on <a href="/applications.html" class="text-primary">Applications page</a></p>
+    <div class="eco-overview app-sheet">
+        <div class="eco-overview-copy">
+            <p class="eco-overview-title">What is inside</p>
+            <p class="eco-overview-text">This ecosystem contains 6 applications and 2 libraries. Every card opens the project, library, publication or ecosystem page with the full description.</p>
+        </div>
+        <div class="eco-stats">
+            <a class="eco-stat" href="#applications"><span class="eco-stat-value">6</span><span class="eco-stat-label">Applications</span></a>
+            <a class="eco-stat" href="#libraries"><span class="eco-stat-value">2</span><span class="eco-stat-label">Libraries</span></a>
+        </div>
+    </div>
 
+    <section class="eco-section eco-section--applications" id="applications">
+        <div class="eco-section-head">
+            <div class="eco-section-title">
+                <span class="eco-section-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                <h2>Applications</h2>
+                <span class="eco-count">6</span>
             </div>
-        </li>
-        <li>
-            <a class="uk-accordion-title" href="#"><i class="bi bi-box-seam uk-margin-small-right"></i> Libraries <span class="uk-badge uk-margin-small-left">2+</span></a>
-            <div class="uk-accordion-content">
-            <div class="uk-grid-small" uk-grid>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/projects/smart-repository-manager-core.html" class="fw-bold text-primary">Smart Repository Manager Core</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">Python library for managing Git repositories with SSH validation</p></div>
-                </div>
-                <div class="uk-width-1-1 uk-width-1-2@m uk-margin-bottom">
-                    <div><a href="/projects/forgejo-sync-manager-core.html" class="fw-bold text-primary">Forgejo Sync Manager Core</a>
-                    <p class="small text-secondary uk-margin-remove-bottom">Universal Python core library for Forgejo repository synchronization</p></div>
-                </div>
-            </div>
-            <p class="text-muted uk-margin-top small"><i class="bi bi-plus-circle"></i> Full list on <a href="/libraries.html" class="text-primary">Libraries page</a></p>
+            <a class="eco-section-link" href="/applications.html">All applications <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <p class="eco-section-desc">Applications built on this ecosystem: desktop, web, mobile, terminal and automation clients.</p>
+        <div class="eco-grid">
+            <a class="eco-card" href="/projects/smart-repository-manager-gui.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">Smart Repository Manager GUI</span>
+                    <span class="eco-card-desc">GitHub repository management with visual interface, multi-user support, batch operations</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="eco-card" href="/projects/smart-repository-manager-cli.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">Smart Repository Manager CLI</span>
+                    <span class="eco-card-desc">GitHub repository management from command line</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="eco-card" href="/projects/forgejo-sync-manager-gui.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">Forgejo Sync Manager GUI</span>
+                    <span class="eco-card-desc">Desktop GUI for batch synchronization of Forgejo repositories</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="eco-card" href="/projects/forgejo-sync-manager-cli.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">Forgejo Sync Manager CLI</span>
+                    <span class="eco-card-desc">Command-line Forgejo sync tool</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="eco-card" href="/projects/github-repos-backup-tools.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">GitHub Repos Backup Tools</span>
+                    <span class="eco-card-desc">Automated backup of GitHub repositories and GISTs</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="eco-card" href="/projects/github-ssh-key.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">GitHub SSH Key Manager</span>
+                    <span class="eco-card-desc">Manage GitHub SSH keys from CLI</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+        </div>
+    </section>
 
+    <section class="eco-section eco-section--libraries" id="libraries">
+        <div class="eco-section-head">
+            <div class="eco-section-title">
+                <span class="eco-section-icon" aria-hidden="true"><i class="bi bi-box-seam"></i></span>
+                <h2>Libraries</h2>
+                <span class="eco-count">2</span>
             </div>
-        </li>
-    </ul>
+            <a class="eco-section-link" href="/libraries.html">All libraries <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <p class="eco-section-desc">Shared cores and libraries that implement the ecosystem primitives in Python, Rust, Go, C#, Kotlin and JavaScript.</p>
+        <div class="eco-grid">
+            <a class="eco-card" href="/projects/smart-repository-manager-core.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-box-seam"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">Smart Repository Manager Core</span>
+                    <span class="eco-card-desc">Python library for managing Git repositories with SSH validation</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="eco-card" href="/projects/forgejo-sync-manager-core.html">
+                <span class="eco-card-icon" aria-hidden="true"><i class="bi bi-box-seam"></i></span>
+                <span class="eco-card-body">
+                    <span class="eco-card-title">Forgejo Sync Manager Core</span>
+                    <span class="eco-card-desc">Universal Python core library for Forgejo repository synchronization</span>
+                </span>
+                <i class="bi bi-arrow-up-right eco-card-arrow" aria-hidden="true"></i>
+            </a>
+        </div>
+    </section>
+
 
     <hr>
 
