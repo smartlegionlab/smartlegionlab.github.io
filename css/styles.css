@@ -1131,6 +1131,14 @@ select option { background: var(--secondary); color: var(--text-light); }
 .project-gallery-lead {
     margin-bottom: 16px;
 }
+.project-gallery-lead.is-portrait a {
+    max-width: 460px;
+    margin-right: auto;
+    margin-left: auto;
+}
+.project-gallery-lead.is-portrait img {
+    max-height: 720px;
+}
 .project-gallery-lead a,
 .project-gallery-item a {
     display: flex;
@@ -1168,7 +1176,7 @@ select option { background: var(--secondary); color: var(--text-light); }
 }
 .project-gallery-item img {
     width: 100%;
-    max-height: 460px;
+    max-height: none;
 }
 .project-gallery figcaption {
     margin-top: 7px;
@@ -1207,7 +1215,9 @@ select option { background: var(--secondary); color: var(--text-light); }
     .project-gallery-head { align-items: flex-start; }
     .project-gallery-lead { margin-bottom: 12px; }
     .project-gallery img { max-height: 420px; }
-    .project-gallery-item img { max-height: 420px; }
+    .project-gallery-lead.is-portrait a { max-width: 100%; }
+    .project-gallery-lead.is-portrait img { max-height: none; }
+    .project-gallery-item img { max-height: none; }
 }
 
 /* 20. Button primitives for embedded apps */

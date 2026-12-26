@@ -62,20 +62,28 @@ def remove_tagged_blocks(text: str, repo: str) -> tuple[str, int]:
     while i < len(lines):
         line = lines[i]
         stripped = line.strip()
-        is_block = stripped.startswith('<div class="uk-margin-bottom"') and 'uk-text-center' not in stripped
-        is_shot_li = stripped == "<li>"
-        if is_block or is_shot_li:
-            close = "        </div>" if is_block else "            </li>"
+        indent = line[: len(line) - len(line.lstrip())]
+        if stripped == "<li>":
+            close = indent + "</li>"
             j = i + 1
             while j < len(lines) and lines[j].rstrip("\n") != close:
                 j += 1
             if j < len(lines):
                 block = "".join(lines[i:j + 1])
-                if is_block:
-                    ok = needle in block and "<h1" not in block and len(block) < 60000
-                else:
-                    ok = needle in block and "Screenshots" in block[:400]
-                if ok:
+                if needle in block and "uk-accordion-title" in block and "<img" in block:
+                    removed += 1
+                    i = j + 1
+                    continue
+        elif stripped.startswith("<div") and "uk-text-center" not in stripped and (
+            "uk-lightbox" in stripped or "app-sheet" in stripped or stripped.startswith('<div class="uk-margin-bottom"')
+        ):
+            close = indent + "</div>"
+            j = i + 1
+            while j < len(lines) and lines[j].rstrip("\n") != close:
+                j += 1
+            if j < len(lines):
+                block = "".join(lines[i:j + 1])
+                if needle in block and "<h1" not in block and "<h2" not in block:
                     removed += 1
                     i = j + 1
                     continue
@@ -89,18 +97,26 @@ def figure(item: dict, lead: bool) -> str:
     full = esc(item.get("full", ""))
     if lead:
         src = esc(item.get("medium") or item.get("large") or item.get("thumb", ""))
-        srcset = f'{src} 960w, {esc(item.get("large", ""))} 1600w'
-        sizes = "(min-width: 1024px) 900px, 92vw"
         width = item.get("mediumWidth") or item.get("width")
         height = item.get("mediumHeight") or item.get("height")
+        large = esc(item.get("large", ""))
+        large_width = item.get("largeWidth") or item.get("width") or width
+        srcset = f'{src} {width}w, {large} {large_width}w'
         loading = "eager"
         cls = "project-gallery-lead"
+        if (height or 0) > (width or 0):
+            cls += " is-portrait"
+            sizes = "(min-width: 1024px) 460px, 92vw"
+        else:
+            sizes = "(min-width: 1024px) 900px, 92vw"
     else:
         src = esc(item.get("thumb", ""))
-        srcset = f'{src} 640w, {esc(item.get("medium", ""))} 960w'
-        sizes = "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
         width = item.get("thumbWidth") or item.get("width")
         height = item.get("thumbHeight") or item.get("height")
+        medium = esc(item.get("medium", ""))
+        medium_width = item.get("mediumWidth") or item.get("width") or width
+        srcset = f'{src} {width}w, {medium} {medium_width}w'
+        sizes = "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
         loading = "lazy"
         cls = "project-gallery-item"
     return (
@@ -116,32 +132,37 @@ def figure(item: dict, lead: bool) -> str:
 
 def render(items: list[dict], repo: str) -> str:
     lead = items[0]
-    rest = items[1:]
     total = len(items)
+    lead_width = lead.get("mediumWidth") or lead.get("width") or 0
+    lead_height = lead.get("mediumHeight") or lead.get("height") or 0
+    use_lead = total == 1 or lead_height <= lead_width
+    grid_items = items[1:] if use_lead else items
+    visible = grid_items[:6]
+    hidden = grid_items[6:]
     head = (
         '<div class="project-gallery-head">\n'
         f'            <h2 class="project-gallery-title">Screenshots <span class="project-gallery-count">{total}</span></h2>\n'
         f'            <a class="project-gallery-link" href="/gallery.html?project={esc(repo)}">Open in gallery <i class="bi bi-arrow-right" aria-hidden="true"></i></a>\n'
         "        </div>"
     )
-    parts = [START, '<section class="app-sheet app-sheet-pad project-gallery" uk-lightbox="animation: scale; counter: true; nav: thumbnav">', "        " + head]
-    if total > 1:
+    parts = [START, '<section class="app-sheet app-sheet-pad project-gallery" uk-lightbox="animation: scale; counter: true">', "        " + head]
+    if use_lead:
         parts.append("        " + figure(lead, True))
-        visible = rest[:6]
-        hidden = rest[6:]
-        grid = "        <div class=\"project-gallery-grid\">\n" + "\n".join("            " + figure(item, False) for item in visible) + "\n        </div>"
-        parts.append(grid)
-        if hidden:
-            parts.append(
-                f'        <details class="project-gallery-more">\n'
-                f'            <summary>All {total} screenshots <i class="bi bi-chevron-down" aria-hidden="true"></i></summary>\n'
-                '            <div class="project-gallery-grid">\n'
-                + "\n".join("                " + figure(item, False) for item in hidden)
-                + "\n            </div>\n"
-                "        </details>"
-            )
-    else:
-        parts.append("        " + figure(lead, True))
+    if visible:
+        parts.append(
+            "        <div class=\"project-gallery-grid\">\n"
+            + "\n".join("            " + figure(item, False) for item in visible)
+            + "\n        </div>"
+        )
+    if hidden:
+        parts.append(
+            f'        <details class="project-gallery-more">\n'
+            f'            <summary>All {total} screenshots <i class="bi bi-chevron-down" aria-hidden="true"></i></summary>\n'
+            '            <div class="project-gallery-grid">\n'
+            + "\n".join("                " + figure(item, False) for item in hidden)
+            + "\n            </div>\n"
+            "        </details>"
+        )
     parts.append("    </section>")
     parts.append(END)
     return "\n".join(parts)
