@@ -21,19 +21,6 @@
     let currentFilter = 'all';
     let searchQuery = '';
 
-    function esc(str) {
-        return String(str)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
-    }
-
-    function icon(classes) {
-        return '<i class="bi ' + classes + '" aria-hidden="true"></i>';
-    }
-
     function matchesFilter(p, v) {
         const w = v.replace(/^@/, '');
         const owner = (p.owner || '').toLowerCase();
@@ -64,41 +51,31 @@
     }
 
     function buildCard(p, index, animate) {
-        const badge = '<span class="smart-badge">' + esc(p.lang) + '</span>';
-
-        const titleTag = p.plainTitle ? 'p' : 'h4';
-        const title = '<' + titleTag + ' class="uk-h4 text-light">' + esc(p.title) + '</' + titleTag + '>';
-
-        let authorInner = icon('bi-person-circle text-secondary uk-margin-small-right') +
-            '<a href="' + p.authorLink + '" class="small author">' + esc(p.author) + '</a>';
-        if (p.version) {
-            authorInner += ' <span class="text-warning uk-margin-small-left">' + icon('bi-git') + ' ' + esc(p.version) + '</span>';
-        }
-        const author = '<div class="uk-margin-small-top uk-margin-small-bottom">' + authorInner + '</div>';
-
-        const desc = '<div class="app-card-text uk-margin-small-top">' +
-            '<p>' + esc(p.description) + '</p></div>';
-
-        let tags = '';
-        (p.tags || []).forEach(function (t) {
-            tags += '<span class="smart-tag">' + esc(t) + '</span> ';
-        });
-        const tagsBlock = '<div class="app-card-tags">' + tags + '</div>';
-
-        let buttons = '<a href="' + p.viewLink + '" class="uk-button uk-button-default uk-button-small">View</a>';
+        const actions = [{ label: 'Open', href: p.viewLink, icon: 'bi-arrow-right', primary: true }];
         if (p.github) {
-            buttons += '<a target="_blank" rel="noopener" href="' + p.github + '" class="uk-button uk-button-default uk-button-small">GitHub ' + icon('bi-box-arrow-in-up-right uk-margin-small-left') + '</a>';
+            actions.push({ label: 'GitHub', href: p.github, icon: 'bi-box-arrow-up-right', external: true });
         }
-        (p.links || []).forEach(function (l) {
-            buttons += '<a target="_blank" rel="noopener" href="' + l.href + '" class="uk-button uk-button-default uk-button-small">' + esc(l.label) + ' ' + icon('bi-box-arrow-in-up-right uk-margin-small-left') + '</a>';
+        (p.links || []).forEach(function (link) {
+            actions.push({ label: link.label, href: link.href, icon: 'bi-box-arrow-up-right', external: true });
         });
-        const btnBlock = '<div class="app-btn-row">' + buttons + '</div>';
-
-        const inner = '<div class="card-custom explore-block-style app-card uk-position-relative uk-flex uk-flex-column uk-height-1-1">' +
-            '<div class="app-card-main">' +
-            '<div class="app-card-head">' + title + badge + '</div>' +
-            author + desc + tagsBlock + '</div>' +
-            '<div class="app-card-footer">' + btnBlock + '</div></div>';
+        const cardIcon = dataKey === 'LIBRARIES' ? 'bi-box-seam'
+            : (dataKey === 'APPLICATIONS' ? 'bi-grid-3x3-gap-fill' : 'bi-code-slash');
+        const image = (dataKey === 'PROJECTS' || dataKey === 'APPLICATIONS') ? SmartCards.image(p.viewLink) : null;
+        const inner = SmartCards.build({
+            title: p.title,
+            description: p.description,
+            plainTitle: !!p.plainTitle,
+            badge: p.lang,
+            icon: cardIcon,
+            href: p.viewLink,
+            author: p.author,
+            authorLink: p.authorLink,
+            version: p.version,
+            tags: p.tags,
+            actions: actions,
+            image: image,
+            tone: SmartCards.toneForLang(p.lang)
+        });
 
         const col = document.createElement('div');
         if (animate && window.innerWidth > 767) {
@@ -160,6 +137,11 @@
     if (grid && data.length) {
         updateCount();
         renderAll(true);
+        if (dataKey === 'PROJECTS' || dataKey === 'APPLICATIONS') {
+            SmartCards.loadGallery().then(function () {
+                applyView();
+            });
+        }
 
         if (searchInput) {
             searchInput.addEventListener('input', function () {

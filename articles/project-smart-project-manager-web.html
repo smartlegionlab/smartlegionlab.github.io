@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>smart-project-manager-web - Server-rendered Django application for hierarchical projects, tasks, subtasks and ideas. · Smart Legion Lab</title>
+    <meta name="description" content="Server-rendered Django application for hierarchical projects, tasks, subtasks and ideas.">
+    <meta name="author" content="Alexander Suvorov Sr.">
+    <meta name="copyright" content="Smart Legion Lab">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://smartlegionlab.com/articles/project-smart-project-manager-web.html">
+    <link rel="author" href="https://github.com/smartlegionlab">
+    <meta property="og:title" content="smart-project-manager-web - project notes">
+    <meta property="og:description" content="Server-rendered Django application for hierarchical projects, tasks, subtasks and ideas.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://smartlegionlab.com/articles/project-smart-project-manager-web.html">
+    <meta property="og:site_name" content="Smart Legion Lab">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="smart-project-manager-web - project notes">
+    <meta name="twitter:description" content="Server-rendered Django application for hierarchical projects, tasks, subtasks and ideas.">
+    <meta name="theme-color" content="#0d1117">
+    <link href="/uikit/css/uikit.min.css" rel="stylesheet">
+    <link href="/css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css?v=7.23.0">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=5">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=5">
+    <link rel="manifest" href="/site.webmanifest?v=5">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "smart-project-manager-web - project notes",
+        "description": "Server-rendered Django application for hierarchical projects, tasks, subtasks and ideas.",
+        "author": { "@type": "Person", "name": "Alexander Suvorov Sr.", "url": "https://smartlegionlab.com/profiles/smartlegionlab.html" },
+        "publisher": { "@type": "Organization", "name": "Smart Legion Lab", "url": "https://smartlegionlab.com" },
+        "mainEntityOfPage": "https://smartlegionlab.com/articles/project-smart-project-manager-web.html",
+        "about": "Python"
+    }
+    </script>
+    <style>
+        .note-copy { font-size: 16px; line-height: 1.75; }
+        .note-copy h2 { font-size: 24px; font-weight: 700; color: var(--text-light); margin: 42px 0 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+        .note-copy p { color: #c9d1d9; margin: 0 0 16px; }
+        .note-copy ul, .note-copy ol { color: #c9d1d9; line-height: 1.7; }
+        .note-copy li { color: #c9d1d9; margin-bottom: 4px; }
+        .note-copy pre { background: var(--primary); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 16px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; color: #7ab3ff; line-height: 1.6; margin: 0 0 18px; }
+        .note-copy code { color: #9fc0ff; }
+        .note-copy a { color: var(--accent); }
+        .note-meta { color: var(--muted); font-size: 14px; }
+        .note-meta a { color: var(--muted); }
+        .note-tags { color: var(--muted); font-size: 13px; letter-spacing: 0.2px; }
+        .note-nav a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid transparent; }
+        .note-nav a:hover { color: var(--accent); border-color: rgba(13,110,253,0.3); background: rgba(13,110,253,0.06); }
+    </style>
+</head>
+<body>
+
+<nav class="fixed-top-nav" aria-label="Main navigation">
+    <div class="nav-container">
+        <div class="nav-left">
+            <a href="/" class="nav-logo" aria-label="View Home page">
+                <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
+                <span class="logo-text">Smart Legion Lab</span>
+            </a>
+        </div>
+        <ul class="app-top-nav">
+            <li><a class="app-top-nav-link" href="/">Home</a></li>
+            <li><a class="app-top-nav-link" href="/projects.html">Projects</a></li>
+            <li><a class="app-top-nav-link" href="/gallery.html">Gallery</a></li>
+            <li><a class="app-top-nav-link" href="/research.html">Research</a></li>
+            <li><a class="app-top-nav-link" href="/ecosystems.html">Ecosystems</a></li>
+            <li><a class="app-top-nav-link" href="/applications.html">Applications</a></li>
+            <li><a class="app-top-nav-link" href="/interactive.html">Interactive</a></li>
+            <li><a class="app-top-nav-link" href="/libraries.html">Libraries</a></li>
+            <li><a class="app-top-nav-link is-active" href="/articles.html" aria-current="page">Articles</a></li>
+            <li><a class="app-top-nav-link" href="/about.html">About</a></li>
+        </ul>
+        <button type="button" class="app-burger" uk-toggle="target: #offcanvas-menu" aria-label="Toggle navigation menu">
+            <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div class="nav-progress">
+        <div class="nav-progress-bar"></div>
+        <div class="nav-progress-ball">0%</div>
+    </div>
+</nav>
+
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <nav class="uk-offcanvas-bar" aria-label="Section navigation">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right" aria-hidden="true"></i>Home</a></li>
+            <li><a href="/projects.html"><i class="bi bi-code-slash uk-margin-small-right" aria-hidden="true"></i>Projects</a></li>
+            <li><a href="/gallery.html"><i class="bi bi-images uk-margin-small-right" aria-hidden="true"></i>Gallery</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right" aria-hidden="true"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right" aria-hidden="true"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right" aria-hidden="true"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right" aria-hidden="true"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right" aria-hidden="true"></i>Libraries</a></li>
+            <li class="uk-active"><a href="/articles.html" aria-current="page"><i class="bi bi-newspaper uk-margin-small-right" aria-hidden="true"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right" aria-hidden="true"></i>About</a></li>
+        </ul>
+    </nav>
+</div>
+
+<main class="container custom-margin-top">
+
+    <article class="uk-article uk-article-large">
+
+        <div class="uk-text-center">
+            <span class="uk-label uk-margin-bottom">Project notes</span>
+            <h1 class="uk-article-title uk-text-bold uk-margin-small-top">smart-project-manager-web</h1>
+            <p class="uk-text-muted uk-margin-small-top">Server-rendered Django application for hierarchical projects, tasks, subtasks and ideas.</p>
+            <p class="note-meta uk-margin-small-top">
+                By <a href="/profiles/smartlegionlab.html">Alexander Suvorov Sr.</a> · Python · <a href="/articles.html">All articles</a>
+            </p>
+            <p class="note-tags"># project-management · # django · # web · # python</p>
+        </div>
+
+        <hr class="uk-divider uk-margin-large-top">
+
+        <div class="uk-container uk-container-small note-copy">
+
+            <h2>What it is</h2>
+            <p><strong>Smart Project Manager Web</strong> is the server-rendered Django counterpart of the Smart Project Manager desktop application. It keeps hierarchical projects, tasks, subtasks and ideas and adds multi-user accounts, administrative controls and optional security features.</p>
+            <p>The backend is Django 5.2 with Django templates and progressive JavaScript enhancement. The interface is in English, uses UIkit 3 and a dark theme, and runs with SQLite by default or PostgreSQL in production.</p>
+
+            <h2>Architecture</h2>
+            <ul>
+                <li><strong>accounts</strong> - custom user model, managers, forms, authentication, profile and two-factor views.</li>
+                <li><strong>projects</strong> - project, task, subtask and idea models, views and services.</li>
+                <li><strong>admin_panel</strong> - superuser dashboard, site configuration, user management and authentication logs.</li>
+                <li><strong>core</strong> - singleton site configuration, email service and context processors.</li>
+                <li><strong>templates and static</strong> - base layout, partials, email templates, UIkit assets, application CSS and JavaScript.</li>
+            </ul>
+            <p>All object lookups are scoped to the authenticated owner. State-changing endpoints use POST and Django CSRF protection; administrative endpoints require <code>is_superuser</code>.</p>
+
+            <h2>Features</h2>
+            <ul>
+                <li>Overview with project cards, derived progress, active and overdue counters, last update and global statistics.</li>
+                <li>Project workspace with tasks, text search and filter chips for all, active, done and overdue tasks.</li>
+                <li>Task page with description, priority, due date, completion state and a subtask list.</li>
+                <li>Ideas workspace with quick capture, search and conversion into a project or a task.</li>
+                <li>Command palette and global search over projects, tasks, subtasks and ideas on <code>Ctrl+K</code>.</li>
+                <li>JSON export and atomic import of the full personal dataset; Markdown export per project.</li>
+                <li>Optional email verification and TOTP two-factor authentication with hashed backup codes.</li>
+                <li>Login throttling, sign-in audit log and account deletion with typed confirmation.</li>
+            </ul>
+
+            <h2>Install</h2>
+            <pre>git clone https://github.com/smartlegionlab/smart-project-manager-web.git
+cd smart-project-manager-web
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver</pre>
+            <p>Put the generated key into <code>SECRET_KEY</code> in <code>.env</code>. The application is served at <code>http://127.0.0.1:8000</code>, the Django admin at <code>/admin/</code> and the application admin panel at <code>/admin-panel/</code>.</p>
+
+            <h2>Deployment</h2>
+            <p>The repository includes Docker Compose files, a Gunicorn command, WhiteNoise static file serving, health probes and management commands for backup and restore. Production documentation covers systemd, Nginx, Caddy, PostgreSQL, cache, upgrades and rollback.</p>
+            <ul>
+                <li><a href="https://github.com/smartlegionlab/smart-project-manager-web/blob/master/docs/DEPLOYMENT.md" target="_blank" rel="noopener">Deployment guide</a></li>
+                <li><a href="https://github.com/smartlegionlab/smart-project-manager-web/blob/master/docs/PRODUCTION_CHECKLIST.md" target="_blank" rel="noopener">Production checklist</a></li>
+                <li><a href="https://github.com/smartlegionlab/smart-project-manager-web/blob/master/docs/OPERATIONS.md" target="_blank" rel="noopener">Operations</a></li>
+                <li><a href="https://github.com/smartlegionlab/smart-project-manager-web/blob/master/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture</a></li>
+            </ul>
+
+            <h2>At a glance</h2>
+            <ul>
+                <li><strong>Language:</strong> Python</li>
+                <li><strong>Framework:</strong> Django 5.2</li>
+                <li><strong>License:</strong> BSD-3-Clause</li>
+                <li><strong>Project page:</strong> <a href="/projects/smart-project-manager-web.html">/projects/smart-project-manager-web.html</a></li>
+                <li><strong>Repository:</strong> <a href="https://github.com/smartlegionlab/smart-project-manager-web" target="_blank" rel="noopener">smartlegionlab/smart-project-manager-web</a></li>
+                <li><strong>Ecosystem:</strong> <a href="/ecosystems/project-management-ecosystem.html">Project Management Ecosystem</a></li>
+            </ul>
+
+            <h2>Search keywords</h2>
+            <p>django project manager, project management web application, tasks and subtasks, ideas, django 5.2, python, multi-user accounts, totp, json import export, markdown export, smartlegionlab</p>
+
+            <h2>Related entries</h2>
+            <ul>
+                <li><a href="/projects/smart-project-manager.html">smart-project-manager</a></li>
+                <li><a href="/projects/smart-password-manager-web.html">smart-password-manager-web</a></li>
+                <li><a href="/ecosystems/project-management-ecosystem.html">Project Management Ecosystem</a></li>
+                <li><a href="/projects/smartlegionlab.github.io.html">smartlegionlab.github.io</a></li>
+            </ul>
+
+        </div>
+
+        <hr class="uk-divider">
+
+        <div class="note-nav uk-flex uk-flex-between uk-flex-wrap">
+            <a href="/articles/project-smart-project-manager.html"><i class="bi bi-arrow-left"></i> smart-project-manager</a> <a href="/articles/project-smart-password-manager-desktop.html">smart-password-manager-desktop <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="uk-text-center uk-margin-top uk-margin-large-bottom">
+            <a href="/articles.html" class="uk-button uk-button-default uk-button-small"><i class="bi bi-arrow-left"></i> Back to Articles</a>
+        </div>
+
+    </article>
+
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="site-footer-grid">
+            <div>
+                <div class="site-footer-brand">
+                    <img src="/android-chrome-192x192.png" alt="Smart Legion Lab logo">
+                    <span class="site-footer-brand-name">Smart Legion Lab</span>
+                    <span class="site-footer-version" data-smart-version></span>
+                </div>
+                <p class="site-footer-desc">
+                    Software laboratory for cross-platform ecosystems: research models with registered DOIs,
+                    cross-language cores, libraries on PyPI and crates.io, and client applications for desktop,
+                    web, mobile, CLI and automation.
+                </p>
+            </div>
+            <div>
+                <h4 class="site-footer-title">Catalogue</h4>
+                <ul class="site-footer-links">
+                    <li><a href="/projects.html"><i class="bi bi-code-slash" aria-hidden="true"></i>Projects</a></li>
+                    <li><a href="/gallery.html"><i class="bi bi-images" aria-hidden="true"></i>Gallery</a></li>
+                    <li><a href="/ecosystems.html"><i class="bi bi-diagram-3" aria-hidden="true"></i>Ecosystems</a></li>
+                    <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>Applications</a></li>
+                    <li><a href="/libraries.html"><i class="bi bi-box-seam" aria-hidden="true"></i>Libraries</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="site-footer-title">Research</h4>
+                <ul class="site-footer-links">
+                    <li><a href="/research.html"><i class="bi bi-mortarboard" aria-hidden="true"></i>Research</a></li>
+                    <li><a href="/articles.html"><i class="bi bi-newspaper" aria-hidden="true"></i>Articles</a></li>
+                    <li><a href="/interactive.html"><i class="bi bi-cpu" aria-hidden="true"></i>Interactive</a></li>
+                    <li><a href="https://zenodo.org/communities/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-journal-text" aria-hidden="true"></i>Zenodo</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="site-footer-title">Contact</h4>
+                <ul class="site-footer-links">
+                    <li><a href="mailto:smartlegionlab@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i>smartlegionlab@gmail.com</a></li>
+                    <li><a href="https://github.com/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i>GitHub</a></li>
+                    <li><a href="https://gitlab.com/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-gitlab" aria-hidden="true"></i>GitLab</a></li>
+                    <li><a href="https://pypi.org/user/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-box" aria-hidden="true"></i>PyPI</a></li>
+                    <li><a href="https://crates.io/users/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-box2" aria-hidden="true"></i>crates.io</a></li>
+                    <li><a href="https://orcid.org/0009-0006-3427-9611" target="_blank" rel="noopener"><i class="bi bi-person-badge" aria-hidden="true"></i>ORCID</a></li>
+                    <li><a href="https://www.linkedin.com/in/smartlegionlab/" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+                    <li><a href="https://dev.to/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-pencil-square" aria-hidden="true"></i>Dev.to</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="site-footer-bottom">
+            <span>&copy; <span id="currentYear">2026</span> <a href="/about.html">Smart Legion Lab</a></span>
+            <span><a href="/profiles/smartlegionlab.html">Profile</a> | <a href="/profiles/alexander-suvorov-sr-resume.html">Resume</a> | <a href="/about.html">About</a> | <a href="/smartlegionlab-map.html">Site Map</a></span>
+        </div>
+    </div>
+</footer>
+
+<div id="background-trigger" hidden></div>
+
+<script src="/uikit/js/uikit.min.js"></script>
+<script src="/uikit/js/uikit-icons.min.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/stats-manager.js"></script>
+<script src="/js/background-dispatcher.js"></script>
+<script src="/js/scroll-manager.js"></script>
+<script src="/js/console.js"></script>
+
+</body>
+</html>

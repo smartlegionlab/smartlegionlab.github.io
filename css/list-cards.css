@@ -1,0 +1,229 @@
+.list-card {
+    --card-color: var(--accent);
+    padding: 0;
+    overflow: hidden;
+}
+
+.list-card--python,
+.list-card--desktop {
+    --card-color: #58a6ff;
+}
+
+.list-card--rust {
+    --card-color: #f0883e;
+}
+
+.list-card--go,
+.list-card--web {
+    --card-color: #39c5cf;
+}
+
+.list-card--csharp,
+.list-card--mobile,
+.list-card--game {
+    --card-color: #3fb950;
+}
+
+.list-card--kotlin,
+.list-card--bot {
+    --card-color: #bc8cff;
+}
+
+.list-card--javascript,
+.list-card--cli {
+    --card-color: #e3b341;
+}
+
+.list-card--article {
+    --card-color: #f778ba;
+}
+
+.list-card--research {
+    --card-color: #d29922;
+}
+
+.list-card:hover {
+    border-color: color-mix(in srgb, var(--card-color) 55%, transparent);
+}
+
+.list-card::after {
+    background: radial-gradient(circle, color-mix(in srgb, var(--card-color) 16%, transparent), transparent 68%);
+}
+
+.list-card .app-tile-icon {
+    color: var(--card-color);
+    background: color-mix(in srgb, var(--card-color) 12%, transparent);
+    border-color: color-mix(in srgb, var(--card-color) 32%, transparent);
+}
+
+.list-card:hover .app-tile-icon {
+    color: #fff;
+    background: color-mix(in srgb, var(--card-color) 26%, transparent);
+    border-color: color-mix(in srgb, var(--card-color) 65%, transparent);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--card-color) 28%, transparent);
+}
+
+.list-card .smart-badge {
+    color: var(--card-color);
+    background: color-mix(in srgb, var(--card-color) 10%, transparent);
+    border-color: color-mix(in srgb, var(--card-color) 30%, transparent);
+}
+
+.list-card-media {
+    display: block;
+    height: 168px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-soft);
+    background: #0b0f14;
+}
+
+.list-card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.list-card-media.is-portrait img {
+    object-fit: contain;
+}
+
+.list-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    padding: 18px 20px 0;
+}
+
+.list-card .app-tile-head {
+    align-items: center;
+}
+
+.list-card .app-tile-title {
+    display: block;
+    margin-top: 14px;
+    text-decoration: none;
+}
+
+.list-card .app-tile-title:hover {
+    color: var(--card-color);
+    text-decoration: none;
+}
+
+.list-card-text {
+    margin: 6px 0 0;
+}
+
+.list-card-text p {
+    margin: 0;
+    color: #9aa8ba;
+    font-size: 0.85rem;
+    line-height: 1.55;
+}
+
+.list-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+
+.list-card-meta a {
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.list-card-meta a:hover {
+    color: var(--card-color);
+}
+
+.list-card-version {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 4px;
+    color: var(--card-color);
+    font-size: 0.75rem;
+}
+
+.list-card-version i {
+    font-size: 0.8rem;
+}
+
+.list-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.list-card-tags .smart-tag {
+    margin: 0;
+}
+
+.list-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-top: 14px;
+    padding: 11px 20px 13px;
+    border-top: 1px solid var(--border-soft);
+    background: rgba(22, 27, 34, 0.42);
+}
+
+.list-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-left: auto;
+}
+
+.list-card-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.list-card-action:hover {
+    color: var(--card-color);
+    text-decoration: none;
+}
+
+.list-card-action.is-primary {
+    color: var(--card-color);
+}
+
+.list-card-action i {
+    transition: transform 0.2s ease;
+}
+
+.list-card-action:hover i {
+    transform: translateX(3px);
+}
+
+@media (max-width: 639px) {
+    .list-card-media {
+        height: 150px;
+    }
+
+    .list-card-body {
+        padding: 16px 16px 0;
+    }
+
+    .list-card-footer {
+        padding: 10px 16px 12px;
+    }
+
+    .list-card-actions {
+        margin-left: 0;
+    }
+}

@@ -383,6 +383,17 @@ const CONFIG = {
             viewLink: "/articles/project-smart-project-manager.html"
         },
         {
+            title: "smart-project-manager-web",
+            type: "Project notes",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            owner: "smartlegionlab",
+            lang: "Python",
+            description: "Server-rendered Django 5.2 application for hierarchical projects, tasks, subtasks and ideas with multi-user accounts, TOTP, an admin panel, JSON import and export and Markdown export.",
+            tags: ["project-management", "django", "web", "python"],
+            viewLink: "/articles/project-smart-project-manager-web.html"
+        },
+        {
             title: "smart-password-manager-desktop",
             type: "Project notes",
             author: "Alexander Suvorov Sr.",
@@ -392,6 +403,17 @@ const CONFIG = {
             description: "Cross-platform desktop manager for deterministic smart passwords. Generate, manage, and retrieve passwords without storing them. Your secret phrase is the only key you need.",
             tags: ["password-management", "desktop", "linux"],
             viewLink: "/articles/project-smart-password-manager-desktop.html"
+        },
+        {
+            title: "smart-audio-player",
+            type: "Project notes",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            owner: "smartlegionlab",
+            lang: "Python",
+            description: "Linux desktop audio player with named playlists, GStreamer playback, metadata and cover art, a ten-band equalizer, M3U8 import and export, playback speed and system tray control.",
+            tags: ["audio-player", "desktop", "linux", "gstreamer"],
+            viewLink: "/articles/project-smart-audio-player.html"
         },
         {
             title: "smart-repository-manager-gui",
