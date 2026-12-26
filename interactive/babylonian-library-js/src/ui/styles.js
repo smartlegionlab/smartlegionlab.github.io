@@ -1,7 +1,7 @@
 export const STYLES = `
 :host {
   --bbl-bg: #0a0806;
-  --bbl-panel: rgba(22, 17, 12, 0.78);
+  --bbl-panel: rgba(22, 17, 12, 0.94);
   --bbl-ink: #ece0c8;
   --bbl-muted: #a08b6f;
   --bbl-accent: #e0a84e;
@@ -29,7 +29,7 @@ export const STYLES = `
 
 :host([theme="blue"]) {
   --bbl-bg: #0d1117;
-  --bbl-panel: rgba(13, 17, 23, 0.8);
+  --bbl-panel: rgba(13, 17, 23, 0.94);
   --bbl-ink: #e0e0e0;
   --bbl-muted: #8b949e;
   --bbl-accent: #58a6ff;
@@ -302,7 +302,8 @@ export const STYLES = `
 
 .spine.has-band::after { opacity: 1; }
 
-.book:hover .spine {
+.book:hover .spine,
+.book.is-hovered .spine {
   transform: translateZ(26px) translateY(-3px) rotateX(-6deg) rotateY(-2deg);
   filter: brightness(1.35) saturate(1.06);
   box-shadow:
@@ -311,11 +312,13 @@ export const STYLES = `
     inset 0 1px 0 rgba(255, 240, 200, 0.4);
 }
 
-.book:hover .spine::before { opacity: 0.95; }
+.book:hover .spine::before,
+.book.is-hovered .spine::before { opacity: 0.95; }
 
 .spine.is-leaning { transform: rotateZ(-4deg); }
 
-.book:hover .spine.is-leaning {
+.book:hover .spine.is-leaning,
+.book.is-hovered .spine.is-leaning {
   transform: rotateZ(-4deg) translateZ(26px) translateY(-3px) rotateX(-6deg) rotateY(-2deg);
 }
 
@@ -501,6 +504,14 @@ export const STYLES = `
 
 .step-shade.is-active::before,
 .step-shade.is-active::after { transform: translateX(0); }
+
+.hit-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  cursor: default;
+  touch-action: pan-y;
+}
 
 .hud {
   position: absolute;

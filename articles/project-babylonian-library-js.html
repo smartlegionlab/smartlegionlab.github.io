@@ -134,8 +134,9 @@
 
             <h2>What it is</h2>
             <p><strong>babylonian-library-js</strong> is a working, infinite Library of Babel after Jorge Luis Borges, written in plain JavaScript, CSS and HTML. It ships as one custom element that can be dropped into any page, and every room, shelf, book and page is generated from its coordinates alone.</p>
-            <p>There is no framework, no build step, no package manager, no external font, no image and no network request after the files are loaded. The library is not a simulation of an infinite collection: the same address always returns the same page, addresses can be shared, and a site that embeds the element with its own <code>seed</code> gets a different infinite collection with the same geometry. The current release is 1.2.0.</p>
+            <p>There is no framework, no build step, no package manager, no external font, no image and no network request after the files are loaded. The library is not a simulation of an infinite collection: the same address always returns the same page, addresses can be shared, and a site that embeds the element with its own <code>seed</code> gets a different infinite collection with the same geometry. The current release is 1.3.0.</p>
             <p>The room is readable from above as well as from inside. A live hexagon map shows the six walls, the four book walls with shelf marks, the two corridors and the current view. A shelf browser lists all 640 books as a grid, and a 2D view replaces the 3D room with the map and the shelves, which works on narrow portrait screens where a horizontal gallery does not fit.</p>
+            <p>Clicks do not depend on the browser's 3D hit testing. A pure projection computes the visible polygon of every wall, shelf, book, door and staircase, clips it to the viewport and resolves the pointer to one explicit intent. The 3D DOM is the painted skin; the projection is the contract.</p>
 
             <h2>What is inside one hexagon</h2>
             <p>A hexagon has six walls. Four hold books and two are corridors. Each book wall has five shelves and each shelf holds thirty-two volumes. Every volume has four hundred and ten pages of three thousand two hundred characters drawn from a configurable alphabet.</p>
@@ -160,7 +161,7 @@
                 <li><code>W</code> / Up walks through the door ahead; <code>S</code> / Down walks back through the opposite door.</li>
                 <li><code>Q</code> / PageUp climbs one level; <code>Z</code> / PageDown descends one level.</li>
                 <li><code>E</code> pulls a random book from the current hexagon.</li>
-                <li>Click a spine or any shelf to open the nearest book; click a corridor wall, doorway or staircase to move.</li>
+                <li>Click a spine to open that exact book, a shelf to open the shelf picker on it, a book wall between shelves to open the picker for that wall, a corridor wall to face it and then its opening to walk, a staircase to change level.</li>
                 <li>Click a wall on the hexagon map to face it and open its shelves; click a corridor arrow on the map to walk through that corridor.</li>
                 <li>The <code>Map</code>, <code>Books</code> and <code>2D</code> buttons open the full map, the shelf grid and the flat 2D view.</li>
                 <li>Click the address chip to copy a deep link to the current position.</li>
@@ -180,7 +181,7 @@
   remember&gt;
 &lt;/babylonian-library&gt;</pre>
             <p><code>src/index.js</code> is the single entry point. It imports the core and the element, registers <code>&lt;babylonian-library&gt;</code> once, and exposes <code>window.BabylonianLibrary</code>. Styles live inside a shadow root, so the host page cannot break the library and the library cannot break the host page.</p>
-            <p>Attributes: <code>seed</code>, <code>alphabet</code>, <code>theme</code>, <code>quality</code>, <code>deep-link</code>, <code>remember</code> and <code>start</code>. A coarse pointer gets <code>quality="low"</code> when the attribute is absent. <code>deep-link</code> keeps the room, facing, alphabet and open book in <code>#bbl=...</code>. Events: <code>bbl:roomchange</code>, <code>bbl:bookopen</code>, <code>bbl:bookclose</code>, <code>bbl:pageturn</code> and <code>bbl:bookmark</code>. The JavaScript API exposes <code>goTo</code>, <code>openBook</code>, <code>randomBook</code>, <code>randomRoom</code>, <code>getState</code>, <code>getSummary</code> and <code>destroy</code>.</p>
+            <p>Attributes: <code>seed</code>, <code>alphabet</code>, <code>theme</code>, <code>quality</code>, <code>deep-link</code>, <code>remember</code> and <code>start</code>. A coarse pointer gets <code>quality="low"</code> when the attribute is absent. <code>deep-link</code> keeps the room, facing, alphabet and open book in <code>#bbl=...</code>. Events: <code>bbl:roomchange</code>, <code>bbl:bookopen</code>, <code>bbl:bookclose</code>, <code>bbl:pageturn</code> and <code>bbl:bookmark</code>. The JavaScript API exposes <code>goTo</code>, <code>openBook</code>, <code>randomBook</code>, <code>randomRoom</code>, <code>getState</code>, <code>getSummary</code>, <code>destroy</code> and the read-only <code>seed</code>.</p>
             <p>A minimal programmatic use:</p>
             <pre>const library = document.createElement('babylonian-library');
 library.setAttribute('seed', 'my-site');
@@ -195,12 +196,14 @@ library.openBook({ wall: 2, shelf: 4, index: 17 }, 233);</pre>
 bookSeed = fmix32(combine(roomSeed, wall, shelf, index))
 character i of page p = ALPHABET[fmix32(seed ^ imul((p - 1) * 3200 + i, GOLDEN)) % 25]</pre>
             <p><code>fmix32</code> is the finalizer from MurmurHash3. It is fast, has good avalanche and needs no state. Because each character is addressed by its absolute index in the book, opening page 410 costs the same as opening page 1. There is no stream to rewind and no cache to warm. Room content is a pure function of the seed and the address, so two browsers in different countries render identical books without exchanging a byte over the network.</p>
+            <p><code>RoomModel</code>, <code>WallModel</code>, <code>ShelfModel</code> and <code>BookModel</code> wrap the generated data and expose the lookups the interface needs, such as <code>room.book({ wall, shelf, index })</code>, <code>wall.shelf(index)</code> and <code>shelf.book(index)</code>. The projection and the 3D view share the same models, so a hit resolves to the same address the reader opens.</p>
             <p>The page is split into forty lines of eighty characters. The text is intentionally uniform over the alphabet, exactly as in the story, so it contains no words. It is a page of the library, not a language model.</p>
             <pre>src/
   core/            pure functions, no DOM, testable on their own
     hash.js        32-bit mixing and the stateless character stream
     alphabet.js    the Borges, English and Russian symbol sets
-    coords.js      axial hex coordinates, doors, levels, gallery projection
+    coords.js      axial hex coordinates, doors, levels
+    model.js       RoomModel, WallModel, ShelfModel, BookModel with lookups
     room.js        room, wall, shelf and book generation
     book.js        pages, lines, random access by page number
     format.js      numbers and addresses
@@ -209,16 +212,19 @@ character i of page p = ALPHABET[fmix32(seed ^ imul((p - 1) * 3200 + i, GOLDEN))
   ui/
     styles.js      the whole shadow-root stylesheet
     template.js    markup of the scene, HUD, reader and modals
+    projection.js  near-plane-safe wall, shelf and book polygons and hit intents
     room-view.js   turns a room model into 3D wall and book nodes
     palette.js     deterministic spine colours shared by 3D and 2D views
     hexmap.js      the top-down hexagon map as inline SVG
     shelves.js     the wall and shelf picker with a 32-book grid
     effects.js     dust particles and film grain
-    component.js   the custom element and all interaction
+    component.js   the custom element, interaction queue and commands
   index.js         entry point, registration, global API</pre>
 
             <h2>Rendering and accessibility</h2>
-            <p>The scene is CSS 3D, not WebGL. This keeps real DOM text selectable in the reader, gives native hit testing on spines and costs nothing at idle. The room is a fixed 1000 by 640 virtual stage scaled to its container by a single <code>--zoom</code> factor computed with <code>ResizeObserver</code>.</p>
+            <p>The scene is CSS 3D, not WebGL. This keeps real DOM text selectable in the reader and costs nothing at idle. The room is a fixed 1000 by 640 virtual stage scaled to its container by a single <code>--zoom</code> factor computed with <code>ResizeObserver</code>.</p>
+            <p>The pointer never relies on transformed DOM boxes. A separate projection computes the visible polygon of every wall, shelf, book, door and staircase in screen space, clips it at the near plane and at the viewport, and answers every pointer event. The projection also drives the hover highlight and the tooltip. One pass over the 640 books takes about 0.3 to 0.4 ms, a single intent lookup stays below 0.01 ms, and building the 640-node 3D room takes about 4 to 6 ms. The suite enforces generous budgets so a regression cannot pass silently: room build under 50 ms, projection update under 20 ms and intent lookup under 1 ms. The projection runs once per room change or turn, not per pointer move, and a pointer move resolves one intent against the current region list.</p>
+            <p>A click during a turn is queued and runs after the step; a click during a walk is refused with a toast.</p>
             <p>Atmosphere is a canvas layer with additive dust motes, a generated noise tile for film grain and CSS gradients for lamp light, vignette and the mirror. The particle count scales with the area, the device pixel ratio is capped at two, and the animation stops when the tab is hidden. <code>quality="low"</code> and <code>prefers-reduced-motion</code> remove the effect layers.</p>
             <p>The host is focusable and labelled as a region. All controls are buttons with labels, and the address, page and room changes are announced through a polite live region. The 3D shelves are decorative; keyboard and screen-reader users open the shelf picker with the <code>Books</code> button, choose a wall and a shelf with tabs, and tab through a grid of thirty-two named books per shelf. The <code>Pull a book</code> button and the <code>E</code> key remain the quick path. The hexagon map is inline SVG: corridors and book walls are buttons with accessible names, reachable with <code>Tab</code> and activated with <code>Enter</code> or <code>Space</code>. The reader traps focus, restores the previous focus on close and announces the page number.</p>
 
@@ -237,9 +243,9 @@ const home = textAddress('the library is infinite');
             <p>The test suites need <code>python3</code>, <code>google-chrome</code> and <code>curl</code>, and nothing else. There is no test framework and no <code>node_modules</code>.</p>
             <pre>./tests/run.sh
 
-core: 26/26 passed, 0 failed
-browser: 36/36 passed, 0 failed</pre>
-            <p>The script starts a local server on port 8765, runs both pages in headless Chrome and fails when a suite reports a failing test. The core suite covers hashing, symbol distribution, all three alphabets, page length, line width, random access against streaming order, page clamping, door geometry, neighbour round trips, gallery projection, room invariants, book determinism, address validation, router round trips, phrase addresses and the Borges totals. The browser suite mounts the element and checks the 640-spine room, turning, walking, walls blocking the walk, side doorway clicks, shelf and wall clicks, hit testing through the HUD and at the stage edges, typed coordinate jumps, the touch pad, the reader, page controls, bookmark toggling and removal, phrase addresses, about links, seed and alphabet changes, quality switching, narrow containers, deep links with the alphabet, the <code>start</code> attribute, level changes, the hexagon map, the shelf picker, the 2D view, the refusal of a book during a transition, the coordinate edge, the rotation hint, the restored corridor view, layout dimensions, page fitting and the absence of runtime errors.</p>
+core: 27/27 passed, 0 failed
+browser: 40/40 passed, 0 failed</pre>
+            <p>The script starts a local server on port 8765, runs both pages in headless Chrome and fails when a suite reports a failing test. The core suite covers hashing, symbol distribution, all three alphabets, page length, line width, random access against streaming order, page clamping, door geometry, neighbour round trips, gallery projection, room invariants, model lookups, book determinism, address validation, router round trips, phrase addresses and the Borges totals. The browser suite mounts the element and checks the 640-spine room, turning, walking, walls blocking the walk, corridor openings, shelf and wall pickers, exact front and side book hits, projection invariants for all six facings, the touch pad, the reader, page controls, bookmark toggling and removal, phrase addresses, about links, seed and alphabet changes, projection refresh after a seed change, quality switching, narrow containers, deep links with the alphabet, the <code>start</code> attribute, level changes, the hexagon map, the shelf picker, the 2D view, the refusal of a book during a walk, the queue during a turn, the coordinate edge, the rotation hint, the restored corridor view, layout dimensions, page fitting, the performance budget and the absence of runtime errors.</p>
 
             <h2>Limits and non-goals</h2>
             <ul>
@@ -257,7 +263,7 @@ browser: 36/36 passed, 0 failed</pre>
                 <li><strong>Language:</strong> JavaScript, CSS, HTML</li>
                 <li><strong>Dependencies:</strong> none</li>
                 <li><strong>Build step:</strong> none</li>
-                <li><strong>Version:</strong> 1.2.0</li>
+                <li><strong>Version:</strong> 1.3.0</li>
                 <li><strong>License:</strong> BSD-3-Clause</li>
                 <li><strong>Project page:</strong> <a href="/projects/babylonian-library-js.html">/projects/babylonian-library-js.html</a></li>
                 <li><strong>Live demo:</strong> <a href="/interactive/babylonian-library-js.html">/interactive/babylonian-library-js.html</a></li>

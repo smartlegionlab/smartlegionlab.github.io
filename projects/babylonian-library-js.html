@@ -130,8 +130,9 @@
         <div class="uk-margin-bottom">
             <div class="app-sheet app-sheet-pad">
                 <p class="text-light"><strong>Babylonian Library JS</strong> is a working, infinite Library of Babel in a single custom element. A hash of the library seed and the room coordinates produces the room, its shelves, the spine colours, every book seed and every character of every page on demand. Nothing is stored.</p>
-                <p class="text-light">The result is a real library rather than a simulation: the same address always returns the same page, addresses can be shared, and each site that embeds the element with its own <code>seed</code> gets a different infinite collection with the same geometry. Current release: <strong>1.2.0</strong>.</p>
+                <p class="text-light">The result is a real library rather than a simulation: the same address always returns the same page, addresses can be shared, and each site that embeds the element with its own <code>seed</code> gets a different infinite collection with the same geometry. Current release: <strong>1.3.0</strong>.</p>
                 <p class="text-light">The room is readable from above as well as from inside. A live hexagon map shows the six walls, the four book walls with shelf marks, the two corridors and the current view; a shelf browser lists all 640 books as a grid; and a 2D view replaces the 3D room with the map and the shelves, which works on narrow portrait screens where a horizontal gallery does not fit.</p>
+                <p class="text-light">Clicks do not depend on the browser's 3D hit testing. A pure projection computes the visible polygon of every wall, shelf, book, door and staircase, clips it to the viewport and resolves the pointer to one explicit intent. The 3D DOM is the painted skin; the projection is the contract.</p>
                 <p class="text-light uk-margin-remove">The element is framework-free, has no build step, no package manager and no dependencies. Styles live inside a shadow root, so the host page cannot break the library and the library cannot break the host page. It works offline after the module is loaded.</p>
             </div>
         </div>
@@ -192,8 +193,11 @@
                             <tr><td><code>Q</code> / PageUp</td><td>Climb one level</td></tr>
                             <tr><td><code>Z</code> / PageDown</td><td>Descend one level</td></tr>
                             <tr><td><code>E</code></td><td>Pull a random book from the current hexagon</td></tr>
-                            <tr><td>Click a spine or shelf</td><td>Open the nearest book</td></tr>
-                            <tr><td>Click a corridor wall or doorway</td><td>Walk through that corridor</td></tr>
+                            <tr><td>Click a spine</td><td>Open that exact book</td></tr>
+                            <tr><td>Click a shelf</td><td>Open the shelf picker on that shelf</td></tr>
+                            <tr><td>Click a book wall between shelves</td><td>Open the shelf picker on that wall</td></tr>
+                            <tr><td>Click a corridor wall</td><td>Face the corridor, then click its opening</td></tr>
+                            <tr><td>Click a corridor opening</td><td>Walk through that corridor</td></tr>
                             <tr><td>Click a staircase</td><td>Change level</td></tr>
                             <tr><td>Click a wall on the hexagon map</td><td>Face that wall and open its shelves</td></tr>
                             <tr><td>Click a corridor arrow on the map</td><td>Walk through that corridor</td></tr>
@@ -205,7 +209,7 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="text-light small uk-margin-remove">On touch screens, swiping horizontally turns the room and the touch pad handles turning, walking, levels and books. The address chip shows the hexagon as <code>q.r.z</code>. The hexagon map in the lower right draws the current room from above: gold lines are book walls with shelf marks, broken lines with an outward arrow are corridors, and the arrow from the centre is the current view. The label under the map shows the level and the facing direction. The same numbers always open the same room.</p>
+                <p class="text-light small uk-margin-remove">On touch screens, swiping horizontally turns the room and the touch pad handles turning, walking, levels and books. A click made during a turn is queued and runs when the step ends; a click made during a walk is refused with a toast. The address chip shows the hexagon as <code>q.r.z</code>. The hexagon map in the lower right draws the current room from above: gold lines are book walls with shelf marks, broken lines with an outward arrow are corridors, and the arrow from the centre is the current view. The label under the map shows the level and the facing direction. The same numbers always open the same room.</p>
             </div>
         </div>
 
@@ -226,7 +230,7 @@
     width: min(1100px, 100%);
 }</pre>
                 <p class="text-light">Attributes: <code>seed</code>, <code>alphabet</code>, <code>theme</code>, <code>quality</code>, <code>deep-link</code>, <code>remember</code> and <code>start</code>. A coarse pointer gets <code>quality="low"</code> when the attribute is absent. <code>deep-link</code> keeps the room, facing, alphabet and open book in <code>#bbl=...</code>.</p>
-                <p class="text-light small uk-margin-remove">Events: <code>bbl:roomchange</code>, <code>bbl:bookopen</code>, <code>bbl:bookclose</code>, <code>bbl:pageturn</code> and <code>bbl:bookmark</code>. The JavaScript API exposes <code>goTo</code>, <code>openBook</code>, <code>randomBook</code>, <code>randomRoom</code>, <code>getState</code>, <code>getSummary</code> and <code>destroy</code>.</p>
+                <p class="text-light small uk-margin-remove">Events: <code>bbl:roomchange</code>, <code>bbl:bookopen</code>, <code>bbl:bookclose</code>, <code>bbl:pageturn</code> and <code>bbl:bookmark</code>. The JavaScript API exposes <code>goTo</code>, <code>openBook</code>, <code>randomBook</code>, <code>randomRoom</code>, <code>getState</code>, <code>getSummary</code>, <code>destroy</code> and the read-only <code>seed</code>.</p>
             </div>
         </div>
 
@@ -237,7 +241,8 @@
   core/            pure functions, no DOM, testable on their own
     hash.js        32-bit mixing and the stateless character stream
     alphabet.js    the Borges, English and Russian symbol sets
-    coords.js      axial hex coordinates, doors, levels, gallery projection
+    coords.js      axial hex coordinates, doors, levels
+    model.js       RoomModel, WallModel, ShelfModel, BookModel with lookups
     room.js        room, wall, shelf and book generation
     book.js        pages, lines, random access by page number
     format.js      numbers and addresses
@@ -246,17 +251,19 @@
   ui/
     styles.js      the whole shadow-root stylesheet
     template.js    markup of the scene, HUD, reader and modals
+    projection.js  near-plane-safe wall, shelf and book polygons and hit intents
     room-view.js   turns a room model into 3D wall and book nodes
     palette.js     deterministic spine colours shared by 3D and 2D views
     hexmap.js      the top-down hexagon map as inline SVG
     shelves.js     the wall and shelf picker with a 32-book grid
     effects.js     dust particles and film grain
-    component.js   the custom element and all interaction
+    component.js   the custom element, interaction queue and commands
   index.js         entry point, registration, global API</pre>
                 <pre class="text-light small">roomSeed = fmix32(combine(librarySeed, q, r, z))
 bookSeed = fmix32(combine(roomSeed, wall, shelf, index))
 character i of page p = ALPHABET[fmix32(seed ^ imul((p - 1) * 3200 + i, GOLDEN)) % 25]</pre>
-                <p class="text-light small uk-margin-remove"><code>fmix32</code> is the finalizer from MurmurHash3. Because each character is addressed by its absolute index in the book, opening page 410 costs the same as opening page 1. There is no stream to rewind and no cache to warm. Room content is a pure function of the seed and the address, so two browsers in different countries render identical books without exchanging a byte over the network.</p>
+                <p class="text-light small"><code>fmix32</code> is the finalizer from MurmurHash3. Because each character is addressed by its absolute index in the book, opening page 410 costs the same as opening page 1. There is no stream to rewind and no cache to warm. Room content is a pure function of the seed and the address, so two browsers in different countries render identical books without exchanging a byte over the network.</p>
+                <p class="text-light small uk-margin-remove"><code>RoomModel</code>, <code>WallModel</code>, <code>ShelfModel</code> and <code>BookModel</code> wrap the generated data with the lookups used by the 3D room, the hexagon map, the shelf picker and the projection, so a hit resolves to the same address the reader opens.</p>
             </div>
         </div>
 
@@ -264,10 +271,12 @@ character i of page p = ALPHABET[fmix32(seed ^ imul((p - 1) * 3200 + i, GOLDEN))
             <div class="app-sheet app-sheet-pad">
                 <p class="text-light"><strong>Rendering, testing and accessibility</strong></p>
                 <ul class="uk-list">
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>The scene is CSS 3D, not WebGL. Real DOM text stays selectable in the reader, spines use native hit testing, and the room costs nothing at idle.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>The scene is CSS 3D, not WebGL. Real DOM text stays selectable in the reader, the room costs nothing at idle, and the pointer never relies on transformed DOM boxes.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>A separate projection computes the visible polygon of every wall, shelf, book, door and staircase in screen space, clips it at the near plane and at the viewport, and answers every pointer event. It also drives the hover highlight and the tooltip.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>One projection pass over the 640 books takes about 0.3 to 0.4 ms, a single intent lookup stays below 0.01 ms, and building the 640-node room takes about 4 to 6 ms. The suite enforces budgets of 50 ms for the room, 20 ms for the projection and 1 ms for a lookup.</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Atmosphere is a canvas layer with dust motes, generated film grain and CSS lamp light. The particle count scales with area, the device pixel ratio is capped at two, and animation stops when the tab is hidden.</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>quality="low"</code> and <code>prefers-reduced-motion</code> remove the effect layers.</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Tests need only Python 3, Google Chrome and curl. <code>./tests/run.sh</code> runs 26 core checks and 36 browser checks in headless Chrome.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Tests need only Python 3, Google Chrome and curl. <code>./tests/run.sh</code> runs 27 core checks and 40 browser checks in headless Chrome.</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>The host is focusable and labelled, all controls are buttons with labels, and room, page and address changes are announced through a polite live region.</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>The 3D shelves are decorative. The <code>Books</code> button opens a keyboard-accessible wall and shelf picker with a grid of 640 named books; the <code>E</code> key remains the quick path.</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>The hexagon map is inline SVG, with corridors and book walls exposed as labelled buttons reachable with <code>Tab</code> and activated with <code>Enter</code> or <code>Space</code>.</li>

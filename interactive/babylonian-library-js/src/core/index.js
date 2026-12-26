@@ -5,5 +5,6 @@ export * from './coords.js';
 export * from './format.js';
 export * from './hash.js';
 export * from './library.js';
+export * from './model.js';
 export * from './room.js';
 export * from './router.js';

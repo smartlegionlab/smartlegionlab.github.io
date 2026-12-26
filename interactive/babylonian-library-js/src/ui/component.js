@@ -27,8 +27,9 @@ import { buildRoom, renderRoom, setWallVisibility } from './room-view.js';
 import { Atmosphere, createGrainDataUrl } from './effects.js';
 import { renderHexMap } from './hexmap.js';
 import { renderShelfPicker } from './shelves.js';
+import { RoomProjection } from './projection.js';
 
-export const VERSION = '1.2.0';
+export const VERSION = '1.3.0';
 const DEFAULT_TAG = 'babylonian-library';
 const SCENE_WIDTH = 1000;
 const SCENE_HEIGHT = 640;
@@ -75,6 +76,13 @@ export class BabylonianLibraryElement extends HTMLElement {
     this._flat = false;
     this._shelfWall = null;
     this._shelfShelf = 0;
+    this._projection = null;
+    this._zoomValue = 1;
+    this._hoverAddress = null;
+    this._pendingIntent = null;
+    this._busyKind = null;
+    this._suppressClick = false;
+    this._suppressTimer = 0;
     this._refs = this._collectRefs();
     this._boundHandlers = {};
   }
@@ -90,6 +98,7 @@ export class BabylonianLibraryElement extends HTMLElement {
       room: this._shadow.querySelector('.room'),
       fx: this._shadow.querySelector('.fx'),
       shade: this._shadow.querySelector('.step-shade'),
+      hitLayer: byField('hit-layer'),
       flat: byField('flat'),
       flatAddress: byField('flat-address'),
       flatMap: byField('flat-map'),
@@ -318,7 +327,76 @@ export class BabylonianLibraryElement extends HTMLElement {
       ? rect.width / 760
       : Math.max(rect.width / SCENE_WIDTH, rect.height / SCENE_HEIGHT);
     const scale = Math.max(0.32, Math.min(1.85, fit));
+    this._zoomValue = scale;
     this.style.setProperty('--zoom', scale.toFixed(3));
+    this._updateProjection();
+  }
+
+  _updateProjection() {
+    if (!this._room || !this._refs.hitLayer) return;
+    const stage = this._refs.stage.getBoundingClientRect();
+    if (!stage.width || !stage.height) return;
+    let perspectiveY = 281.6;
+    const front = this._refs.room.querySelector(`.wall[data-wall="${this._facing}"]`);
+    if (front) {
+      const rect = front.getBoundingClientRect();
+      if (rect.height > 0) {
+        perspectiveY = (rect.top + rect.height / 2 - (stage.top + stage.height / 2)) / this._zoomValue + 320;
+      }
+    }
+    this._projection = new RoomProjection({
+      width: stage.width,
+      height: stage.height,
+      zoom: this._zoomValue,
+      perspectiveY,
+    });
+    this._projection.update(this._room, this._facing);
+  }
+
+  _intentAt(clientX, clientY) {
+    if (!this._projection) return null;
+    const rect = this._refs.stage.getBoundingClientRect();
+    return this._projection.intentAt(clientX - rect.left, clientY - rect.top);
+  }
+
+  _bookNode(address) {
+    if (!address) return null;
+    return this._refs.room.querySelector(
+      `.book[data-wall="${address.wall}"][data-shelf="${address.shelf}"][data-index="${address.index}"]`,
+    );
+  }
+
+  _setHover(address) {
+    if (this._hoverAddress && (!address
+      || this._hoverAddress.wall !== address.wall
+      || this._hoverAddress.shelf !== address.shelf
+      || this._hoverAddress.index !== address.index)) {
+      const previous = this._bookNode(this._hoverAddress);
+      if (previous) previous.classList.remove('is-hovered');
+      this._hoverAddress = null;
+    }
+    if (address) {
+      const node = this._bookNode(address);
+      if (node) node.classList.add('is-hovered');
+      this._hoverAddress = address;
+    }
+  }
+
+  _updateSceneHover(event) {
+    const intent = this._intentAt(event.clientX, event.clientY);
+    const book = intent && intent.type === 'book'
+      ? { wall: intent.wall, shelf: intent.shelf, index: intent.index }
+      : null;
+    this._setHover(book);
+    if (book) {
+      const tooltip = this._refs.tooltip;
+      tooltip.textContent = intent.label || bookLabel(book);
+      tooltip.classList.add('is-visible');
+      this._positionTooltip(event);
+    } else {
+      this._refs.tooltip.classList.remove('is-visible');
+    }
+    this._refs.hitLayer.style.cursor = intent ? 'pointer' : 'default';
   }
 
   _fillAbout() {
@@ -396,6 +474,7 @@ export class BabylonianLibraryElement extends HTMLElement {
     renderRoom(this._refs.room, this._room);
     this._refs.world.style.setProperty('--yaw', `${180 - this._facing * 60}deg`);
     setWallVisibility(this._refs.room, this._facing, this._facing);
+    this._updateProjection();
     this._updateHud();
     this._syncHash();
     this._save();
@@ -559,7 +638,7 @@ export class BabylonianLibraryElement extends HTMLElement {
     }
   }
 
-  _openShelves(wall) {
+  _openShelves(wall, shelf) {
     if (this._busy) {
       this._toast('Finish the step first.');
       return;
@@ -567,7 +646,10 @@ export class BabylonianLibraryElement extends HTMLElement {
     if (Number.isInteger(wall) && this._room.walls[normalizeWall(wall)]
       && this._room.walls[normalizeWall(wall)].kind === 'books') {
       this._shelfWall = normalizeWall(wall);
-      this._shelfShelf = 0;
+      const shelves = this._room.walls[this._shelfWall].shelves;
+      this._shelfShelf = Number.isInteger(shelf)
+        ? Math.max(0, Math.min(shelves.length - 1, shelf))
+        : 0;
     }
     const options = this._shelfOptions();
     if (this._room.walls[this._facing] && this._room.walls[this._facing].kind !== 'books'
@@ -651,6 +733,7 @@ export class BabylonianLibraryElement extends HTMLElement {
     for (const id of this._timers) window.clearTimeout(id);
     this._timers.clear();
     if (this._toastTimer) window.clearTimeout(this._toastTimer);
+    if (this._suppressTimer) window.clearTimeout(this._suppressTimer);
   }
 
   _applyYaw() {
@@ -660,17 +743,113 @@ export class BabylonianLibraryElement extends HTMLElement {
   _turn(delta) {
     if (this._busy || this._book) return;
     const previous = this._facing;
-    this._busy = true;
+    this._busyKind = 'turn';
+    this._setBusy(true);
     this._facing = normalizeWall(this._facing + delta);
     this._applyYaw();
     setWallVisibility(this._refs.room, this._facing, previous);
+    this._updateProjection();
     this._updateHud();
     this._syncHash();
     this._save();
     this._after(420, () => {
       setWallVisibility(this._refs.room, this._facing, this._facing);
-      this._busy = false;
+      this._setBusy(false);
     });
+  }
+
+  _setBusy(value) {
+    this._busy = Boolean(value);
+    if (!this._busy) {
+      this._busyKind = null;
+      this._flushIntent();
+    }
+  }
+
+  _flushIntent() {
+    if (!this._pendingIntent || this._busy || this._book) return;
+    const intent = this._pendingIntent;
+    this._pendingIntent = null;
+    this._executeIntent(intent);
+  }
+
+  _intentLabel(intent) {
+    switch (intent.type) {
+      case 'book':
+        return `book ${intent.label || bookLabel(intent)}`;
+      case 'shelf':
+        return `shelf ${intent.shelf + 1} on wall ${intent.wall + 1}`;
+      case 'wall':
+        return `wall ${intent.wall + 1}`;
+      case 'door':
+        return `corridor ${DIRECTION_NAMES[intent.wall]}`;
+      case 'stair-up':
+        return 'the stairs up';
+      case 'stair-down':
+        return 'the stairs down';
+      default:
+        return 'the action';
+    }
+  }
+
+  _dispatchIntent(intent) {
+    if (!intent || this._book) return;
+    if (this._busy) {
+      if (this._busyKind === 'move') {
+        this._toast('Wait for the room to settle.');
+        return;
+      }
+      this._pendingIntent = intent;
+      this._toast(`Queued after the step: ${this._intentLabel(intent)}.`);
+      return;
+    }
+    this._executeIntent(intent);
+  }
+
+  _executeIntent(intent) {
+    switch (intent.type) {
+      case 'book':
+        this._openBook({ wall: intent.wall, shelf: intent.shelf, index: intent.index }, 1);
+        break;
+      case 'shelf':
+        this._openShelves(intent.wall, intent.shelf);
+        break;
+      case 'wall':
+        if (intent.kind === 'books') {
+          this._selectWall(intent.wall);
+        } else {
+          this._faceWall(intent.wall);
+          this._updateHud();
+          this._syncHash();
+          this._save();
+          this._toast(`Corridor ${DIRECTION_NAMES[intent.wall]}. Click the opening to walk.`);
+        }
+        break;
+      case 'door':
+        this._walkWall(intent.wall);
+        break;
+      case 'stair-up':
+        this._changeFloor(1);
+        break;
+      case 'stair-down':
+        this._changeFloor(-1);
+        break;
+      default:
+        break;
+    }
+  }
+
+  _onSceneClick(event) {
+    if (this._suppressClick) {
+      this._suppressClick = false;
+      return;
+    }
+    const intent = this._intentAt(event.clientX, event.clientY);
+    if (!intent) {
+      this.focus({ preventScroll: true });
+      return;
+    }
+    this._dispatchIntent(intent);
   }
 
   _whenIdle(callback, attempt = 0) {
@@ -704,30 +883,6 @@ export class BabylonianLibraryElement extends HTMLElement {
     this._walk(1);
   }
 
-  _openNearestBookIn(container, clientX, clientY) {
-    if (this._busy || this._book) return;
-    const books = Array.from(container.querySelectorAll('.book'));
-    if (!books.length) return;
-    let best = books[0];
-    let bestDistance = Infinity;
-    for (const book of books) {
-      const rect = book.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) continue;
-      const dx = rect.left + rect.width / 2 - clientX;
-      const dy = rect.top + rect.height / 2 - clientY;
-      const distance = dx * dx + dy * dy;
-      if (distance < bestDistance) {
-        bestDistance = distance;
-        best = book;
-      }
-    }
-    this._openBook({
-      wall: Number(best.dataset.wall),
-      shelf: Number(best.dataset.shelf),
-      index: Number(best.dataset.index),
-    }, 1);
-  }
-
   _snapYaw() {
     const world = this._refs.world;
     const previous = world.style.transition;
@@ -740,7 +895,8 @@ export class BabylonianLibraryElement extends HTMLElement {
   _moveTo(location, facing, animate = true) {
     const nextModel = this._library.room(location);
     const instant = !animate || this._prefersReducedMotion();
-    this._busy = true;
+    this._busyKind = 'move';
+    this._setBusy(true);
     let fragment = null;
     this._after(instant ? 0 : 90, () => {
       fragment = buildRoom(nextModel);
@@ -756,6 +912,7 @@ export class BabylonianLibraryElement extends HTMLElement {
       this._refs.room.replaceChildren(fragment || buildRoom(nextModel));
       this._snapYaw();
       setWallVisibility(this._refs.room, this._facing, this._facing);
+      this._updateProjection();
       this._refs.viewport.classList.remove('is-walking');
       this._refs.shade.classList.remove('is-active');
       if (!instant) this._refs.viewport.classList.add('is-arriving');
@@ -766,7 +923,7 @@ export class BabylonianLibraryElement extends HTMLElement {
       this._emit('bbl:roomchange', this.getState());
       this._after(instant ? 0 : 360, () => {
         this._refs.viewport.classList.remove('is-arriving');
-        this._busy = false;
+        this._setBusy(false);
       });
     });
   }
@@ -834,6 +991,7 @@ export class BabylonianLibraryElement extends HTMLElement {
     this._facing = normalizeWall(wall);
     this._applyYaw();
     setWallVisibility(this._refs.room, this._facing, this._facing);
+    this._updateProjection();
   }
 
   _booksInRoom() {
@@ -1234,6 +1392,10 @@ export class BabylonianLibraryElement extends HTMLElement {
       this._closeReader();
       return;
     }
+    if (event.target === this._refs.hitLayer) {
+      this._onSceneClick(event);
+      return;
+    }
     const remove = event.target.closest('[data-remove-bookmark]');
     if (remove) {
       this._removeBookmark(Number(remove.dataset.removeBookmark));
@@ -1273,16 +1435,6 @@ export class BabylonianLibraryElement extends HTMLElement {
         shelf: Number(bookNode.dataset.shelf),
         index: Number(bookNode.dataset.index),
       }, 1);
-      return;
-    }
-    const shelfNode = event.target.closest('.shelf');
-    if (shelfNode && this._refs.room.contains(shelfNode)) {
-      this._openNearestBookIn(shelfNode, event.clientX, event.clientY);
-      return;
-    }
-    const booksWall = event.target.closest('.wall.is-books');
-    if (booksWall && this._refs.room.contains(booksWall)) {
-      this._openNearestBookIn(booksWall, event.clientX, event.clientY);
       return;
     }
     const actionNode = event.target.closest('[data-action]');
@@ -1499,24 +1651,11 @@ export class BabylonianLibraryElement extends HTMLElement {
   }
 
   _onPointerOver(event) {
-    const book = event.target.closest('.book');
-    if (!book) {
-      this._hideTooltip();
-      return;
-    }
-    const tooltip = this._refs.tooltip;
-    tooltip.textContent = book.dataset.label || '';
-    tooltip.classList.add('is-visible');
-    this._positionTooltip(event);
+    this._updateSceneHover(event);
   }
 
   _onPointerMove(event) {
-    if (!this._refs.tooltip.classList.contains('is-visible')) return;
-    if (!event.target.closest('.book')) {
-      this._hideTooltip();
-      return;
-    }
-    this._positionTooltip(event);
+    this._updateSceneHover(event);
   }
 
   _positionTooltip(event) {
@@ -1527,10 +1666,13 @@ export class BabylonianLibraryElement extends HTMLElement {
 
   _hideTooltip() {
     this._refs.tooltip.classList.remove('is-visible');
+    this._setHover(null);
+    if (this._refs.hitLayer) this._refs.hitLayer.style.cursor = 'default';
   }
 
   _onPointerDown(event) {
     if (event.target.closest('.book, button, input')) return;
+    this._suppressClick = false;
     this.focus({ preventScroll: true });
     this._pointerStart = { x: event.clientX, y: event.clientY, at: Date.now() };
   }
@@ -1542,6 +1684,11 @@ export class BabylonianLibraryElement extends HTMLElement {
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
     if (Math.abs(dx) < 48 || Math.abs(dy) > 70 || Date.now() - start.at > 900) return;
+    this._suppressClick = true;
+    window.clearTimeout(this._suppressTimer);
+    this._suppressTimer = window.setTimeout(() => {
+      this._suppressClick = false;
+    }, 350);
     this._turn(dx > 0 ? -1 : 1);
   }
 

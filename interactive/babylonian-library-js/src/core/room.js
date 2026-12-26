@@ -1,5 +1,6 @@
 import { combine, pick, unit } from './hash.js';
 import { WALL_COUNT, doorWalls, roomKey } from './coords.js';
+import { BookModel, RoomModel, ShelfModel, WallModel } from './model.js';
 
 export const SHELF_COUNT = 5;
 export const BOOKS_PER_SHELF = 32;
@@ -25,7 +26,7 @@ export function bookSeed(seed, wall, shelf, index) {
 
 export function createBook(seed, wall, shelf, index) {
   const bookSeedValue = bookSeed(seed, wall, shelf, index);
-  return {
+  return new BookModel({
     wall,
     shelf,
     index,
@@ -35,7 +36,7 @@ export function createBook(seed, wall, shelf, index) {
     height: 47 + unit(bookSeedValue, 3) * 17,
     band: unit(bookSeedValue, 4) > 0.72,
     lean: unit(bookSeedValue, 5) > 0.93,
-  };
+  });
 }
 
 export function createShelf(seed, wall, shelf) {
@@ -44,7 +45,7 @@ export function createShelf(seed, wall, shelf) {
   for (let index = 0; index < BOOKS_PER_SHELF; index += 1) {
     books.push(createBook(seed, wall, shelf, index));
   }
-  return { wall, index: shelf, seed: shelfSeedValue, books };
+  return new ShelfModel({ wall, index: shelf, seed: shelfSeedValue, books });
 }
 
 export function createRoom(room, librarySeed) {
@@ -59,14 +60,14 @@ export function createRoom(room, librarySeed) {
         shelves.push(createShelf(seed, wall, shelf));
       }
     }
-    walls.push({
+    walls.push(new WallModel({
       index: wall,
       kind: isDoor ? 'door' : 'books',
       seed: wallSeed(seed, wall),
       shelves,
-    });
+    }));
   }
-  return {
+  return new RoomModel({
     q: room.q,
     r: room.r,
     z: room.z,
@@ -74,7 +75,7 @@ export function createRoom(room, librarySeed) {
     seed,
     doors,
     walls,
-  };
+  });
 }
 
 export function listBookAddresses(room) {
