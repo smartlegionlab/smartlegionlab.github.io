@@ -1,0 +1,112 @@
+.resume { max-width: 960px; margin: 28px auto; padding: 0 16px; }
+.resume-head { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+@media (min-width: 768px) {
+    .resume-head { flex-direction: row; align-items: center; }
+}
+.resume-avatar {
+    width: 130px; height: 130px; border-radius: 50%;
+    object-fit: cover; flex-shrink: 0;
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 0 6px rgba(13, 110, 253, 0.14), 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+.resume-name { font-size: 30px; font-weight: 700; color: var(--text-light); margin: 0; }
+.resume-name sup { color: var(--warning); font-size: .55em; font-weight: 600; }
+.resume-role { color: var(--text-muted); font-size: 13.5px; }
+.resume-contacts { font-size: 12.5px; line-height: 1.7; }
+.resume-contacts a { color: #58a6ff; }
+.resume-contacts .sep { color: #484f58; margin: 0 4px; }
+.resume-lang { margin-top: 12px; }
+.resume-switch { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.resume-switch .uk-button { font-size: 12px; }
+.cv-title {
+    font-size: 12.5px; text-transform: uppercase; letter-spacing: 1.3px;
+    color: var(--accent); font-weight: 700; margin: 0 0 16px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.cv-title .uk-text-muted { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.cv-body { font-size: 13px; line-height: 1.6; color: var(--text-light); }
+.cv-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 640px) { .cv-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .cv-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.cv-stat { padding: 18px 8px; text-align: center; }
+.cv-stat-value { display: block; font-size: 1.6rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.cv-stat-label { display: block; margin-top: 6px; color: var(--text-muted); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.5px; }
+.cv-desc { font-size: 13px; color: #c9d1d9; margin: 0 0 8px; }
+.cv-links { font-size: 12.5px; margin: 10px 0 0; }
+.cv-entry { padding: 12px 0; border-bottom: 1px dashed rgba(13, 110, 253, 0.15); }
+.cv-entry:last-child { border-bottom: none; }
+.cv-entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.cv-entry-title { font-size: 14px; font-weight: 600; margin: 0; }
+.cv-entry-title a { color: var(--text-light); }
+.cv-entry-title a:hover { color: var(--accent); }
+.cv-entry-meta { font-size: 12px; color: var(--text-muted); }
+.cv-entry-desc { font-size: 13px; color: #c9d1d9; margin: 3px 0 0; }
+.cv-subtitle { font-size: 13px; font-weight: 700; color: var(--accent); margin: 16px 0 6px; }
+.doi { font-size: 11.5px; color: var(--text-muted); font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.cv-list { padding-left: 18px; margin: 0; }
+.cv-list li { font-size: 13px; margin-bottom: 6px; line-height: 1.55; }
+.cv-list li::marker { color: var(--accent); }
+.cv-list a { color: #58a6ff; }
+.cv-index { list-style: none; padding: 0; margin: 0; column-width: 230px; column-gap: 22px; }
+.cv-index li { font-size: 11.5px; line-height: 1.5; margin-bottom: 1px; break-inside: avoid; }
+.cv-index a { color: #58a6ff; }
+.cv-index .pi-lang { color: var(--text-muted); font-size: 10px; margin-left: 5px; }
+.cv-index-rich { list-style: none; padding: 0; margin: 0; }
+.cv-index-rich li { font-size: 13px; line-height: 1.55; margin-bottom: 6px; }
+.back-fab, .print-fab {
+    position: fixed; top: 20px; z-index: 1000;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 16px; border-radius: 999px;
+    background: var(--accent); color: #fff; border: 1px solid rgba(255, 255, 255, 0.16);
+    font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.45);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.back-fab { left: 20px; }
+.print-fab { right: 20px; }
+.back-fab:hover, .print-fab:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 8px 26px rgba(13, 110, 253, 0.6); color: #fff; text-decoration: none; }
+@media (max-width: 768px) {
+    .back-fab, .print-fab {
+        top: auto;
+        bottom: 16px;
+        padding: 0;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+    }
+    .back-fab { left: 14px; }
+    .print-fab { right: 14px; }
+    .back-fab .fab-label, .print-fab .fab-label { display: none; }
+    .resume { margin: 16px auto; }
+    .resume-name { font-size: 23px; }
+}
+@media print {
+    @page { size: A4; margin: 11mm 12mm; }
+    body { background: #fff !important; color: #000 !important; font-size: 9.6pt; }
+    .resume { max-width: 100%; margin: 0; padding: 0; }
+    .uk-card { background: #fff !important; border: 1px solid #ccc !important; box-shadow: none !important; }
+    .uk-card-body { padding: 12px 0; }
+    .cv-title { color: #1a3a5c !important; }
+    a { color: #000 !important; text-decoration: none; }
+    .resume-name { color: #1a3a5c !important; font-size: 20pt; }
+    .resume-name sup { color: #8a6d00 !important; }
+    .resume-role, .resume-contacts { color: #444 !important; }
+    .resume-contacts a { color: #1a3a5c !important; }
+    .resume-avatar { width: 80px; height: 80px; border-color: #1a3a5c; box-shadow: none; }
+    .cv-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+    .cv-stat { padding: 6px 3px; }
+    .cv-stat-value { color: #1a3a5c !important; font-size: 14pt; }
+    .cv-stat-label { color: #555 !important; font-size: 6.6pt; }
+    .cv-entry { padding: 6px 0; border-bottom: none; }
+    .cv-entry-title { font-size: 9.8pt; }
+    .cv-entry-meta { color: #444 !important; }
+    .cv-entry-desc { color: #222 !important; font-size: 9pt; }
+    .doi { color: #555 !important; font-size: 8pt; }
+    .cv-list li { font-size: 9pt; margin-bottom: 2.5px; }
+    .cv-subtitle { color: #1a3a5c !important; }
+    .smart-tag { background: #f0f0f0 !important; border: 1px solid #ccc !important; color: #222 !important; font-size: 7.5pt; }
+    .smart-tag a { color: #222 !important; }
+    .back-fab, .print-fab, .resume-lang, .resume-switch { display: none !important; }
+    .uk-column-1-2@l { column-count: 2; column-gap: 28px; }
+}

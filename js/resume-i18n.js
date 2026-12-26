@@ -3,277 +3,447 @@
 
     var DEFAULT_LANG = 'en';
 
-    var DICT = {
-        'doc.title': {
-            en: 'Alexander Suvorov Sr. - Chief Systems Architect &amp; Full-Stack Developer · Computer Science Researcher · Paradigm Creator · Resume / CV',
-            ru: 'Александр Суворов ст. - Chief Systems Architect &amp; Full-Stack Developer · Computer Science Researcher · Paradigm Creator · Резюме / CV'
-        },
-        'doc.description': {
-            en: 'Resume of Alexander Suvorov Sr. - Chief Systems Architect, Full-Stack Developer, Computer Science Researcher and founder of Smart Legion Lab. 96 public repositories, 8 ecosystems, 59 applications, 35 libraries, 3 paradigms with DOI, 15+ years in software.',
-            ru: 'Резюме Александра Суворова ст.: Chief Systems Architect, Full-Stack Developer, исследователь в области computer science и основатель Smart Legion Lab. 96 публичных репозиториев, 8 экосистем, 59 приложений, 35 библиотек, 3 парадигмы с DOI, 15+ лет в разработке.'
-        },
-        'doc.ogTitle': {
-            en: 'Alexander Suvorov Sr. - Chief Systems Architect &amp; Full-Stack Developer · Paradigm Creator',
-            ru: 'Александр Суворов ст. - Chief Systems Architect &amp; Full-Stack Developer · Paradigm Creator'
-        },
-        'doc.ogDescription': {
-            en: 'Chief Systems Architect, Full-Stack Developer, Computer Science Researcher, Paradigm Creator. Founder of Smart Legion Lab. 96 repositories, 8 ecosystems, 59 applications, 3 paradigms with DOI.',
-            ru: 'Chief Systems Architect, Full-Stack Developer, исследователь в области computer science, создатель парадигм. Основатель Smart Legion Lab. 96 репозиториев, 8 экосистем, 59 приложений, 3 парадигмы с DOI.'
-        },
-        'doc.twitterDescription': {
-            en: 'Founder of Smart Legion Lab. Chief Systems Architect, Full-Stack Developer and Computer Science Researcher. 96 repositories, 8 ecosystems, 59 applications, 3 paradigms with DOI.',
-            ru: 'Основатель Smart Legion Lab. Chief Systems Architect, Full-Stack Developer и исследователь в области computer science. 96 репозиториев, 8 экосистем, 59 приложений, 3 парадигмы с DOI.'
-        },
-
+    var SHARED = {
         'fab.back': { en: 'Back', ru: 'Назад' },
         'fab.print': { en: 'Save as PDF', ru: 'Сохранить в PDF' },
-
-        'hero.role': {
-            en: 'Chief Systems Architect &amp; Full-Stack Developer · Computer Science Researcher · Paradigm Creator · Founder, Smart Legion Lab',
-            ru: 'Chief Systems Architect &amp; Full-Stack Developer · Computer Science Researcher · Paradigm Creator · Founder, Smart Legion Lab'
-        },
-
-        'about.title': { en: 'Who I Am', ru: 'Кто я' },
-        'about.p1': {
-            en: 'Founder of <strong>Smart Legion Lab</strong>. Independent software engineer and researcher in computer security and information theory. 15+ years in software. Author of three paradigms with DOI on Zenodo. ORCID and the Smart Legion Lab community on Zenodo.',
-            ru: 'Основатель <strong>Smart Legion Lab</strong>. Независимый разработчик и исследователь в области компьютерной безопасности и теории информации. 15+ лет в разработке. Автор трёх парадигм с DOI на Zenodo. ORCID и сообщество Smart Legion Lab на Zenodo.'
-        },
-        'about.p2': {
-            en: '<strong>Portfolio:</strong> 96 public repositories, 8 ecosystems, 59 applications, 35 libraries. <strong>Python</strong> is my primary language; the same systems are implemented in <strong>Rust, Go, C#, Kotlin and JavaScript</strong>, with libraries published on PyPI and crates.io under BSD-3-Clause.',
-            ru: '<strong>Портфель:</strong> 96 публичных репозиториев, 8 экосистем, 59 приложений, 35 библиотек. Основной язык - <strong>Python</strong>; те же системы реализованы на <strong>Rust, Go, C#, Kotlin и JavaScript</strong>, библиотеки опубликованы на PyPI и crates.io под BSD-3-Clause.'
-        },
-        'about.p3': {
-            en: '<strong>Full cycle:</strong> requirements, architecture, implementation, testing, documentation, packaging, CI/CD, releases and maintenance.',
-            ru: '<strong>Полный цикл:</strong> постановка задачи, архитектура, реализация, тестирование, документация, упаковка, CI/CD, релизы и поддержка.'
-        },
-
-        'outcomes.title': { en: 'Key Outcomes', ru: 'Ключевые результаты' },
-        'about.o1': {
-            en: '<strong>Ecosystem architecture:</strong> designed and shipped 8 ecosystems: 96 repositories, 59 applications and 35 libraries.',
-            ru: '<strong>Архитектура экосистем:</strong> спроектировал и выпустил 8 экосистем: 96 репозиториев, 59 приложений и 35 библиотек.'
-        },
-        'about.o2': {
-            en: '<strong>Cross-language delivery:</strong> built cores and libraries in Python, Rust, Go, C#, Kotlin and JavaScript; published on PyPI and crates.io under BSD-3-Clause.',
-            ru: '<strong>Кросс-языковая разработка:</strong> реализовал ядра и библиотеки на Python, Rust, Go, C#, Kotlin и JavaScript; публикации на PyPI и crates.io под BSD-3-Clause.'
-        },
-        'about.o3': {
-            en: '<strong>Security:</strong> delivered zero-storage password managers, TOTP/HOTP 2FA, SSH and repository governance tools for desktop, web, Android and CLI.',
-            ru: '<strong>Безопасность:</strong> выпустил zero-storage менеджеры паролей, TOTP/HOTP 2FA, SSH и инструменты управления репозиториями для desktop, web, Android и CLI.'
-        },
-        'about.o4': {
-            en: '<strong>Research:</strong> published 3 paradigms with DOI on Zenodo and a technical report; more than 1,500 views and downloads in the first year.',
-            ru: '<strong>Исследования:</strong> опубликовал 3 парадигмы с DOI на Zenodo и технический отчёт; более 1500 просмотров и скачиваний за первый год.'
-        },
-        'about.o5': {
-            en: '<strong>Algorithms and ML:</strong> implemented TSP, branch and bound, 2-opt/3-opt, Christofides, Dynamic Gravity, PCH, MLP, backpropagation, SGD/Adam from scratch.',
-            ru: '<strong>Алгоритмы и ML:</strong> реализовал TSP, branch and bound, 2-opt/3-opt, Christofides, Dynamic Gravity, PCH, MLP, backpropagation, SGD/Adam с нуля.'
-        },
-
-        'process.title': { en: 'What I Do', ru: 'Что я делаю' },
-        'process.intro': {
-            en: 'From architecture and cross-language cores to applications, research and delivery.',
-            ru: 'От архитектуры и кросс-языковых ядер до приложений, исследований и поставки.'
-        },
-        'process.eng.title': { en: 'Development', ru: 'Разработка' },
-        'process.eng.1': {
-            en: '<strong>Architecture.</strong> Design the architecture of software ecosystems: core, libraries, applications and tooling.',
-            ru: '<strong>Архитектура.</strong> Проектирую архитектуру программных экосистем: ядро, библиотеки, приложения, инструменты.'
-        },
-        'process.eng.2': {
-            en: '<strong>Cross-language cores.</strong> Build cores and libraries in Python, Rust, Go, C#, Kotlin and JavaScript.',
-            ru: '<strong>Кросс-языковые ядра.</strong> Реализую ядра и библиотеки на Python, Rust, Go, C#, Kotlin и JavaScript.'
-        },
-        'process.eng.3': {
-            en: '<strong>Packages.</strong> Publish libraries to PyPI and crates.io.',
-            ru: '<strong>Пакеты.</strong> Публикую библиотеки в PyPI и crates.io.'
-        },
-        'process.eng.4': {
-            en: '<strong>Backend and web.</strong> Build backend services and web applications.',
-            ru: '<strong>Backend и web.</strong> Разрабатываю backend-сервисы и веб-приложения.'
-        },
-        'process.eng.5': {
-            en: '<strong>Desktop.</strong> Build desktop applications for Linux and Windows.',
-            ru: '<strong>Desktop.</strong> Разрабатываю десктопные приложения для Linux и Windows.'
-        },
-        'process.eng.6': {
-            en: '<strong>Mobile.</strong> Build Android clients.',
-            ru: '<strong>Mobile.</strong> Разрабатываю Android-клиенты.'
-        },
-        'process.res.title': { en: 'Research and delivery', ru: 'Исследования и поставка' },
-        'process.res.1': {
-            en: '<strong>CLI and automation.</strong> Build CLI, TUI, bots and automation.',
-            ru: '<strong>CLI и автоматизация.</strong> Разрабатываю CLI, TUI, ботов и автоматизацию.'
-        },
-        'process.res.2': {
-            en: '<strong>Research.</strong> Conduct research in computer security and information theory, publish paradigms with DOI.',
-            ru: '<strong>Исследования.</strong> Провожу исследования по компьютерной безопасности и теории информации, публикую парадигмы с DOI.'
-        },
-        'process.res.3': {
-            en: '<strong>Implementation.</strong> Turn research models into working products.',
-            ru: '<strong>Реализация.</strong> Реализую исследованные модели в рабочих продуктах.'
-        },
-        'process.res.4': {
-            en: '<strong>Ecosystems.</strong> Build ecosystems where the core, libraries and applications evolve as one product.',
-            ru: '<strong>Экосистемы.</strong> Формирую экосистемы, в которых ядро, библиотеки и приложения развиваются как один продукт.'
-        },
-        'process.res.5': {
-            en: '<strong>Full cycle.</strong> Own requirements, architecture, implementation, testing, documentation, packaging, CI/CD, releases and maintenance.',
-            ru: '<strong>Полный цикл.</strong> Отвечаю за постановку задачи, архитектуру, реализацию, тестирование, документацию, упаковку, CI/CD, релизы и поддержку.'
-        },
-
+        'nav.profile': { en: 'Profile', ru: 'Профиль' },
+        'about.title': { en: 'Summary', ru: 'Кратко о себе' },
+        'target.title': { en: 'Target Roles', ru: 'Целевые роли' },
+        'exp.title': { en: 'Experience', ru: 'Опыт работы' },
+        'exp.total': { en: '15 years 9 months', ru: '15 лет 9 месяцев' },
         'stats.title': { en: 'By the Numbers', ru: 'В цифрах' },
         'stats.projects': { en: 'Repositories', ru: 'Репозитории' },
         'stats.ecosystems': { en: 'Ecosystems', ru: 'Экосистемы' },
         'stats.applications': { en: 'Applications', ru: 'Приложения' },
-        'stats.interactive': { en: 'Interactive', ru: 'Интерактив' },
         'stats.libraries': { en: 'Libraries', ru: 'Библиотеки' },
         'stats.years': { en: 'Years in software', ru: 'Лет в разработке' },
+        'stats.doi': { en: 'DOI records', ru: 'Публикаций с DOI' },
+        'avail.title': { en: 'Availability', ru: 'Условия' },
+        'target.3': { en: '<strong>Format:</strong> full-time, remote. No business trips.', ru: '<strong>Формат:</strong> полная занятость, удалённо. Без командировок.' },
+        'target.4': { en: '<strong>Location:</strong> remote, worldwide.', ru: '<strong>Локация:</strong> удалённо, по всему миру.' }
+    };
 
-        'research.title': { en: "Research &amp; Author's Paradigms", ru: 'Исследования и авторские парадигмы' },
-        'research.count': { en: '3 with DOI', ru: '3 с DOI' },
-        'research.p1.title': { en: 'Local Data Regeneration Paradigm', ru: 'Парадигма локальной регенерации данных' },
-        'research.p1.desc': { en: 'Data transmission to synchronous state discovery.', ru: 'От передачи данных к синхронному обнаружению состояния.' },
-        'research.p2.title': { en: 'Pointer-Based Security Paradigm', ru: 'Парадигма безопасности на указателях' },
-        'research.p2.desc': { en: 'Architectural shift from data protection to data non-existence.', ru: 'Архитектурный переход от защиты данных к отсутствию данных.' },
-        'research.p3.title': { en: 'Position-Candidate-Hypothesis (PCH) Paradigm', ru: 'Парадигма позиций, кандидатов и гипотез (PCH)' },
-        'research.p3.desc': { en: 'Structural-statistical approach to NP-complete problems.', ru: 'Структурно-статистический подход к NP-полным задачам.' },
-        'research.p4.title': { en: 'Deterministic Game Engine - Technical Report', ru: 'Детерминированный игровой движок - технический отчёт' },
-        'research.p4.desc': { en: 'Technical report: practical validation of the paradigms, 2.8M elements/sec, O(1) state access.', ru: 'Технический отчёт: практическая проверка парадигм, 2.8 млн элементов в секунду, доступ к состоянию за O(1).' },
+    var PAGES = {
+        python: {
+            'doc.title': {
+                en: 'Alexander Suvorov Sr. - Senior Python Developer / Software Architect · Resume / CV',
+                ru: 'Александр Суворов ст. - Старший Python-разработчик / Архитектор ПО · Резюме / CV'
+            },
+            'doc.description': {
+                en: 'Resume of Alexander Suvorov Sr. - Senior Python Developer and Software Architect with 15+ years in commercial development. Django, DRF, FastAPI, PostgreSQL, Redis, Celery, Rust, Go. Founder of Smart Legion Lab. 98 repositories, 60 applications, 35 libraries.',
+                ru: 'Резюме Александра Суворова ст.: старший Python-разработчик и архитектор ПО, 15+ лет коммерческой разработки. Django, DRF, FastAPI, PostgreSQL, Redis, Celery, Rust, Go. Основатель Smart Legion Lab. 98 репозиториев, 60 приложений, 35 библиотек.'
+            },
+            'doc.ogTitle': {
+                en: 'Alexander Suvorov Sr. - Senior Python Developer / Software Architect · Resume',
+                ru: 'Александр Суворов ст. - Старший Python-разработчик / Архитектор ПО · Резюме'
+            },
+            'doc.ogDescription': {
+                en: 'Senior Python Developer and Software Architect. 15+ years in commercial development, CRM transformation, Django/FastAPI backends and cross-language cores. Founder of Smart Legion Lab.',
+                ru: 'Старший Python-разработчик и архитектор ПО. 15+ лет коммерческой разработки, трансформация CRM, backend на Django/FastAPI и кросс-языковые ядра. Основатель Smart Legion Lab.'
+            },
+            'doc.twitterDescription': {
+                en: 'Senior Python Developer and Software Architect. CRM rescue, Django/FastAPI backends, Rust/Go porting, 98 repositories. Founder of Smart Legion Lab.',
+                ru: 'Старший Python-разработчик и архитектор ПО. Спасение CRM, backend на Django/FastAPI, перенос логики на Rust/Go, 98 репозиториев. Основатель Smart Legion Lab.'
+            },
+            'nav.other': { en: 'R&D Engineer resume', ru: 'Резюме R&D-инженера' },
 
-        'eco.title': { en: 'Ecosystems', ru: 'Экосистемы' },
-        'eco.count': { en: '8 total', ru: 'всего 8' },
-        'eco.1.title': { en: 'Smart Passwords Ecosystem', ru: 'Экосистема Smart Passwords' },
-        'eco.1.desc': {
-            en: 'Deterministic smart password generators, managers and libraries - no storage, no cloud. Full vertical stack: theory → core → CLI, TUI, GUI, web, Android, C#.',
-            ru: 'Детерминированные умные генераторы и менеджеры паролей, а также библиотеки: без хранения и облака. Полный вертикальный стек: теория → ядро → CLI, TUI, GUI, веб, Android, C#.'
-        },
-        'eco.2.title': { en: 'NP Problem Ecosystem', ru: 'Экосистема NP-задач' },
-        'eco.2.desc': { en: 'TSP solvers, benchmarks and exact Branch &amp; Bound implementations across Python, Rust and Go.', ru: 'Решатели TSP, бенчмарки и точные реализации методом ветвей и границ на Python, Rust и Go.' },
-        'eco.3.title': { en: '2FA Management Ecosystem', ru: 'Экосистема управления 2FA' },
-        'eco.3.desc': { en: 'Cross-platform TOTP managers - desktop, Android, CLI and Bash.', ru: 'Кросс-платформенные TOTP-менеджеры: десктоп, Android, CLI и Bash.' },
-        'eco.4.title': { en: 'Repository Management Ecosystem', ru: 'Экосистема управления репозиториями' },
-        'eco.4.desc': { en: 'Smart repository managers, Forgejo sync cores, GitHub backup automation.', ru: 'Умные менеджеры репозиториев, ядра синхронизации Forgejo, автоматизация резервного копирования GitHub.' },
-        'eco.5.title': { en: 'Project Management Ecosystem', ru: 'Экосистема управления проектами' },
-        'eco.5.desc': { en: 'An ecosystem of solutions for project and task management.', ru: 'Набор решений для управления проектами и задачами.' },
-        'eco.6.title': { en: 'Deterministic Ecosystem', ru: 'Экосистема детерминированных решений' },
-        'eco.6.desc': { en: 'Deterministic infinite generators - text, image and library generators.', ru: 'Детерминированные бесконечные генераторы: текста, изображений и библиотек.' },
-        'eco.7.title': { en: 'Neural Networks Ecosystem', ru: 'Экосистема нейросетей' },
-        'eco.7.desc': { en: 'From-scratch neural networks in pure JavaScript with live training, plus Python and Rust ports.', ru: 'Нейросети с нуля на чистом JavaScript с обучением в реальном времени, а также порты на Python и Rust.' },
-        'eco.8.title': { en: 'Research Ecosystem', ru: 'Экосистема исследований' },
-        'eco.8.desc': { en: '3 paradigms with DOI, a technical report and working reference implementations.', ru: '3 парадигмы с DOI, технический отчёт и рабочие референсные реализации.' },
+            'hero.role': {
+                en: 'Senior Python Developer / Software Architect · Technical Lead · Founder, Smart Legion Lab',
+                ru: 'Старший Python-разработчик / Архитектор ПО · Technical Lead · Основатель Smart Legion Lab'
+            },
 
-        'apps.title': { en: 'Applications', ru: 'Приложения' },
-        'apps.count': { en: '59 products', ru: '59 продуктов' },
-        'apps.intro': {
-            en: 'The catalogue contains 59 released applications built on the published cores of the laboratory: command-line and terminal tools, desktop applications for Linux and Windows, web platforms, Android clients and automation bots. Each product is delivered with documentation, tests and a versioned release.',
-            ru: 'В каталоге 59 выпущенных приложений на опубликованных ядрах лаборатории: консольные и терминальные инструменты, десктопные приложения для Linux и Windows, веб-платформы, клиенты для Android и боты автоматизации. Каждый продукт поставляется с документацией, тестами и версионированным релизом.'
-        },
-        'apps.p1': {
-            en: '<strong>Terminal and CLI</strong> - command-line utilities and full-screen terminal applications for Linux, including password and 2FA managers, file and repository tooling.',
-            ru: '<strong>Терминал и CLI</strong> - консольные утилиты и полноэкранные терминальные приложения для Linux: менеджеры паролей и 2FA, работа с файлами и репозиториями.'
-        },
-        'apps.p2': {
-            en: '<strong>Desktop</strong> - native applications for Linux and Windows built with PyQt, WPF and WinForms.',
-            ru: '<strong>Десктоп</strong> - нативные приложения для Linux и Windows на PyQt, WPF и WinForms.'
-        },
-        'apps.p3': {
-            en: '<strong>Web</strong> - Django and Flask platforms with server-rendered interfaces and API backends.',
-            ru: '<strong>Веб</strong> - платформы на Django и Flask с серверным рендерингом интерфейсов и API-бэкендами.'
-        },
-        'apps.p4': {
-            en: '<strong>Mobile</strong> - Android clients in Kotlin built on the same security cores.',
-            ru: '<strong>Мобильные</strong> - клиенты для Android на Kotlin, построенные на тех же ядрах безопасности.'
-        },
-        'apps.p5': {
-            en: '<strong>Automation</strong> - Telegram bots, scheduled workers and repository synchronisation services.',
-            ru: '<strong>Автоматизация</strong> - Telegram-боты, фоновые воркеры по расписанию и сервисы синхронизации репозиториев.'
-        },
-        'apps.link': { en: 'Applications catalogue', ru: 'Каталог приложений' },
+            'about.p1': {
+                en: 'Senior Python developer and software architect with 15+ years in commercial development, technical consulting and full-cycle system design. I build and rescue production backends: <strong>Django 5.2, DRF, FastAPI, Flask, PostgreSQL, Redis, Celery</strong>. Founder of <strong>Smart Legion Lab</strong>, an R&amp;D laboratory where research models become shipped products.',
+                ru: 'Старший Python-разработчик и архитектор ПО, 15+ лет в коммерческой разработке, технологическом консалтинге и проектировании систем полного цикла. Создаю и восстанавливаю продакшн-бэкенды: <strong>Django 5.2, DRF, FastAPI, Flask, PostgreSQL, Redis, Celery</strong>. Основатель <strong>Smart Legion Lab</strong> - R&amp;D-лаборатории, где исследовательские модели превращаются в отгружаемые продукты.'
+            },
+            'about.p2': {
+                en: 'Flagship commercial case: architecture transformation of a business-critical <strong>CRM with 500,000+ active clients and 25+ daily users</strong>. I led the rescue, reworked the core and the data schema, optimised heavy SQL, extracted performance-critical modules into services and ported hot paths to Rust and Go without stopping the business.',
+                ru: 'Флагманский коммерческий кейс: архитектурная трансформация бизнес-критичной <strong>CRM с 500 000+ активных клиентов и 25+ ежедневными пользователями</strong>. Возглавил спасение системы, переработал ядро и схему данных, оптимизировал тяжёлые SQL-запросы, вынес критичные по производительности модули в отдельные сервисы и перенёс горячие участки на Rust и Go без остановки бизнеса.'
+            },
+            'about.p3': {
+                en: '<strong>Engineering base:</strong> 98 public repositories, 60 applications and 35 libraries, 27 of them on PyPI with Rust equivalents on crates.io. Python is my primary language; the same systems are implemented in Rust, Go, C#, Kotlin and JavaScript.',
+                ru: '<strong>Инженерная база:</strong> 98 публичных репозиториев, 60 приложений и 35 библиотек, из них 27 на PyPI и аналоги на Rust на crates.io. Основной язык - Python; те же системы реализованы на Rust, Go, C#, Kotlin и JavaScript.'
+            },
 
-        'libs.title': { en: 'Libraries &amp; Languages', ru: 'Библиотеки и языки' },
-        'libs.count': { en: '35 libraries', ru: '35 библиотек' },
-        'libs.intro': {
-            en: 'Thirty-five libraries are published, twenty-seven of them on PyPI with Rust equivalents on crates.io. Domains: security and password primitives, two-factor authentication, TSP solvers and benchmarks, deterministic generators, CLI frameworks, path and executor utilities, storage adapters and repository cores.',
-            ru: 'Опубликовано 35 библиотек, из них 27 на PyPI и их аналоги на Rust на crates.io. Домены: примитивы безопасности и паролей, двухфакторная аутентификация, решатели TSP и бенчмарки, детерминированные генераторы, CLI-фреймворки, утилиты путей и исполнителей, адаптеры хранилищ и ядра работы с репозиториями.'
-        },
-        'libs.1.title': { en: 'Python', ru: 'Python' },
-        'libs.1.desc': {
-            en: 'Twenty-seven libraries on PyPI: security and password primitives, two-factor authentication, TSP solvers and benchmarks, deterministic generators, CLI frameworks, path and executor utilities, storage adapters and repository cores.',
-            ru: 'Двадцать семь библиотек на PyPI: примитивы безопасности и паролей, двухфакторная аутентификация, решатели TSP и бенчмарки, детерминированные генераторы, CLI-фреймворки, утилиты путей и исполнителей, адаптеры хранилищ и ядра работы с репозиториями.'
-        },
-        'libs.2.title': { en: 'Rust', ru: 'Rust' },
-        'libs.2.desc': {
-            en: 'Crates on crates.io: cryptographic password generation, TSP heuristics and improvers, command execution and file tooling, all with static musl builds and no runtime dependency beyond the standard library.',
-            ru: 'Крейты на crates.io: криптографическая генерация паролей, эвристики и улучшители TSP, запуск команд и файловые утилиты - со статическими musl-сборками и без зависимостей во время работы, кроме стандартной библиотеки.'
-        },
-        'libs.3.title': { en: 'Go, C#, Kotlin, JavaScript', ru: 'Go, C#, Kotlin, JavaScript' },
-        'libs.3.desc': {
-            en: 'Reference ports of the security and determinism cores in Go, C#, Kotlin and JavaScript.',
-            ru: 'Эталонные порты ядер безопасности и детерминизма на Go, C#, Kotlin и JavaScript.'
-        },
-        'libs.4.title': { en: 'LaTeX and Bash', ru: 'LaTeX и Bash' },
-        'libs.4.desc': {
-            en: 'Typeset research publications and shell tooling distributed with the ecosystem releases.',
-            ru: 'Вёрстка исследовательских публикаций и shell-инструменты, поставляемые вместе с релизами экосистем.'
-        },
-        'libs.link': { en: 'Libraries catalogue', ru: 'Каталог библиотек' },
+            'target.1': { en: '<strong>Senior Python Developer</strong> - backend services, APIs and data processing.', ru: '<strong>Старший Python-разработчик</strong> - backend-сервисы, API и обработка данных.' },
+            'target.2': { en: '<strong>Software Architect / Technical Lead</strong> - audits, architecture, performance and legacy rescue.', ru: '<strong>Архитектор ПО / Technical Lead</strong> - аудит, архитектура, производительность и спасение legacy-систем.' },
 
-        'index.title': { en: 'Project Index', ru: 'Индекс проектов' },
-        'index.count': { en: '96 projects', ru: '96 проектов' },
-        'index.intro': {
-            en: 'All 96 public repositories with the primary language of each. Every name links to its project page.',
-            ru: 'Все 96 публичных репозиториев с указанием основного языка. Каждое название ведёт на страницу проекта.'
+            'outcomes.title': { en: 'Key Engineering Outcomes', ru: 'Ключевые инженерные результаты' },
+            'outcomes.1': {
+                en: '<strong>CRM rescue and stabilisation:</strong> eliminated systemic outages of a platform with 500,000+ active clients and 25+ daily users.',
+                ru: '<strong>Спасение и стабилизация CRM:</strong> устранил системные падения платформы с 500 000+ активных клиентов и 25+ ежедневными пользователями.'
+            },
+            'outcomes.2': {
+                en: '<strong>Performance:</strong> reworked the data schema, optimised heavy SQL and rewrote bottlenecks in Python and PostgreSQL; multiple-fold response improvement on the same server hardware.',
+                ru: '<strong>Производительность:</strong> переработал схему данных, оптимизировал тяжёлые SQL-запросы и переписал узкие места на Python и PostgreSQL; кратно ускорил отклик на прежнем серверном оборудовании.'
+            },
+            'outcomes.3': {
+                en: '<strong>Architecture:</strong> extracted performance-critical modules into separate services and ported part of the logic to Rust and Go without downtime.',
+                ru: '<strong>Архитектура:</strong> вынес критичные по производительности модули в отдельные сервисы и перенёс часть логики на Rust и Go без простоя.'
+            },
+            'outcomes.4': {
+                en: '<strong>Security:</strong> introduced a Zero Trust model, RBAC and public-key authentication, removing excess access rights.',
+                ru: '<strong>Безопасность:</strong> внедрил модель Zero Trust, ролевой доступ (RBAC) и авторизацию по открытым ключам, закрыв избыточные права доступа.'
+            },
+            'outcomes.5': {
+                en: '<strong>Business result:</strong> communication automation and platform stability produced multiple revenue growth, as assessed by the company owner.',
+                ru: '<strong>Бизнес-результат:</strong> автоматизация коммуникаций и стабильность платформы обеспечили кратный рост выручки по оценке собственника компании.'
+            },
+            'outcomes.6': {
+                en: '<strong>Product scale:</strong> 8 ecosystems, 98 repositories, 60 applications, 35 libraries and 27 packages on PyPI.',
+                ru: '<strong>Масштаб продуктов:</strong> 8 экосистем, 98 репозиториев, 60 приложений, 35 библиотек и 27 пакетов на PyPI.'
+            },
+
+            'exp1.title': { en: 'Founder · Lead R&amp;D Engineer and Systems Architect', ru: 'Основатель · Ведущий R&amp;D-инженер и системный архитектор' },
+            'exp1.meta': { en: 'Apr 2011 - present · 15 years 9 months · Remote', ru: 'Апрель 2011 - настоящее время · 15 лет 9 месяцев · Удалённо' },
+            'exp1.org': { en: 'Smart Legion Lab - independent R&amp;D laboratory', ru: 'Smart Legion Lab - независимая R&amp;D-лаборатория' },
+            'exp1.1': {
+                en: 'Built the engineering process from hypothesis and prototype to benchmark, publication and product integration.',
+                ru: 'Выстроил инженерный процесс от гипотезы и прототипа до бенчмарка, публикации и внедрения в продукт.'
+            },
+            'exp1.2': {
+                en: 'Shipped security libraries, TSP solvers, deterministic generators, 2FA and password managers in Python, Rust and Go.',
+                ru: 'Выпускал security-библиотеки, TSP-солверы, детерминированные генераторы, 2FA и менеджеры паролей на Python, Rust и Go.'
+            },
+            'exp1.3': {
+                en: 'Delivered backend services, desktop and web applications, Android clients, CLI tools and Telegram bots.',
+                ru: 'Разрабатывал backend-сервисы, десктопные и веб-приложения, Android-клиенты, CLI-утилиты и Telegram-ботов.'
+            },
+            'exp1.4': {
+                en: 'Published 3 paradigms and a technical report with DOI on Zenodo: more than 1,500 views and downloads in the first year.',
+                ru: 'Опубликовал 3 парадигмы и технический отчёт с DOI на Zenodo: более 1500 просмотров и скачиваний за первый год.'
+            },
+            'exp1.5': {
+                en: 'Grew the code base to 98 repositories, 60 applications and 35 libraries, with 27 packages on PyPI and Rust crates on crates.io.',
+                ru: 'Вырастил кодовую базу до 98 репозиториев, 60 приложений и 35 библиотек, включая 27 пакетов на PyPI и Rust-крейты на crates.io.'
+            },
+
+            'exp2.title': { en: 'Technical Lead (CRM Transformation) · Architecture Consultant', ru: 'Technical Lead (трансформация CRM) · Архитектурный консультант' },
+            'exp2.meta': { en: 'Dec 2021 - Mar 2024 · 2 years 4 months · Project work', ru: 'Декабрь 2021 - март 2024 · 2 года 4 месяца · Проектная работа' },
+            'exp2.org': { en: 'Commercial consulting project: business-critical CRM for an education company', ru: 'Коммерческий консалтинговый проект: бизнес-критичная CRM для образовательной компании' },
+            'exp2.1': {
+                en: '<strong>Project leadership:</strong> led the rescue of a CRM close to failure due to architectural errors and regular outages under load.',
+                ru: '<strong>Ведение проекта:</strong> возглавил спасение CRM, находившейся на грани отказа из-за архитектурных ошибок и регулярных падений под нагрузкой.'
+            },
+            'exp2.2': {
+                en: '<strong>Audit and core refactoring:</strong> full technical audit, redesigned the data schema, optimised heavy SQL queries and rewrote bottlenecks in Python and PostgreSQL.',
+                ru: '<strong>Аудит и рефакторинг ядра:</strong> провёл полный технический аудит, переработал схему данных, оптимизировал тяжёлые SQL-запросы и переписал узкие места на Python и PostgreSQL.'
+            },
+            'exp2.3': {
+                en: '<strong>New services:</strong> designed a multichannel messaging service (SMS, Email, VK, Telegram) and an internal communications module from scratch.',
+                ru: '<strong>Новые сервисы:</strong> спроектировал с нуля сервис мультиканальных рассылок (SMS, Email, VK, Telegram) и модуль внутренних коммуникаций.'
+            },
+            'exp2.4': {
+                en: '<strong>Performance and architecture:</strong> moved performance-critical modules into separate services and ported part of the logic to Rust and Go without interrupting the business.',
+                ru: '<strong>Производительность и архитектура:</strong> вынес критичные по производительности модули в отдельные сервисы и перенёс часть логики на Rust и Go без остановки бизнеса.'
+            },
+            'exp2.5': {
+                en: '<strong>Security:</strong> introduced Zero Trust, role-based access control and public-key authorisation, closing excessive access rights.',
+                ru: '<strong>Безопасность:</strong> внедрил Zero Trust, ролевой доступ (RBAC) и авторизацию по открытым ключам, закрыв избыточные права доступа.'
+            },
+            'exp2.6': {
+                en: '<strong>Business communication:</strong> worked directly with the owner and the operations department, agreed architecture decisions, collected requirements and supported releases.',
+                ru: '<strong>Работа с бизнесом:</strong> взаимодействовал напрямую с собственником и операционным отделом, согласовывал архитектурные решения, собирал требования и сопровождал релизы.'
+            },
+            'exp2.result': {
+                en: '<strong>Result:</strong> eliminated systemic outages, multiple-fold response and throughput improvement on the same server hardware, and multiple revenue growth enabled by stable operations and automated communications.',
+                ru: '<strong>Результат:</strong> полностью устранил системные падения, кратно повысил скорость отклика и общую производительность на прежнем оборудовании, обеспечил кратный рост выручки за счёт стабильной работы и автоматизации коммуникаций.'
+            },
+
+            'stack.title': { en: 'Technical Stack', ru: 'Технологический стек' },
+            'stack.python': {
+                en: '<strong>Python:</strong> Django 5.2 · Django REST Framework · FastAPI · Flask · SQLAlchemy · Celery · pytest · mypy · ruff',
+                ru: '<strong>Python:</strong> Django 5.2 · Django REST Framework · FastAPI · Flask · SQLAlchemy · Celery · pytest · mypy · ruff'
+            },
+            'stack.data': {
+                en: '<strong>Data:</strong> PostgreSQL · Redis · MariaDB · SQLite · SQL optimisation · data modelling',
+                ru: '<strong>Данные:</strong> PostgreSQL · Redis · MariaDB · SQLite · оптимизация SQL · проектирование данных'
+            },
+            'stack.backend': {
+                en: '<strong>Backend &amp; API:</strong> REST · WebSocket · async I/O · background workers · authentication and authorisation',
+                ru: '<strong>Backend и API:</strong> REST · WebSocket · асинхронный ввод-вывод · фоновые воркеры · аутентификация и авторизация'
+            },
+            'stack.infra': {
+                en: '<strong>Infrastructure:</strong> Docker · Kubernetes · Linux · Nginx · Gunicorn / Uvicorn · systemd · CI/CD',
+                ru: '<strong>Инфраструктура:</strong> Docker · Kubernetes · Linux · Nginx · Gunicorn / Uvicorn · systemd · CI/CD'
+            },
+            'stack.langs': {
+                en: '<strong>Other languages:</strong> Rust · Go · C# · Kotlin · JavaScript · Bash',
+                ru: '<strong>Другие языки:</strong> Rust · Go · C# · Kotlin · JavaScript · Bash'
+            },
+            'stack.arch': {
+                en: '<strong>Architecture:</strong> microservices · Zero Trust · RBAC · performance tuning · legacy refactoring',
+                ru: '<strong>Архитектура:</strong> микросервисы · Zero Trust · RBAC · оптимизация производительности · рефакторинг legacy'
+            },
+            'stack.apps': {
+                en: '<strong>Desktop and mobile:</strong> PyQt5/6 · WPF / WinForms · Android SDK (Kotlin)',
+                ru: '<strong>Десктоп и мобильные:</strong> PyQt5/6 · WPF / WinForms · Android SDK (Kotlin)'
+            },
+            'stack.research': {
+                en: '<strong>Research tooling:</strong> Zenodo · ORCID · DOI registration · LaTeX / BibTeX / TikZ',
+                ru: '<strong>Исследовательские инструменты:</strong> Zenodo · ORCID · регистрация DOI · LaTeX / BibTeX / TikZ'
+            },
+
+            'stats.pypi': { en: 'PyPI packages', ru: 'Пакетов на PyPI' },
+
+            'research.title': { en: 'Research &amp; Publications', ru: 'Исследования и публикации' },
+            'research.count': { en: '4 DOI records', ru: '4 публикации с DOI' },
+            'research.intro': {
+                en: 'Open access on Zenodo with registered DOIs and working reference implementations.',
+                ru: 'Открытый доступ на Zenodo с зарегистрированными DOI и рабочими референсными реализациями.'
+            },
+            'research.p1.title': { en: 'Local Data Regeneration Paradigm', ru: 'Парадигма локальной регенерации данных' },
+            'research.p1.desc': { en: 'Data transmission to synchronous state discovery.', ru: 'От передачи данных к синхронному обнаружению состояния.' },
+            'research.p2.title': { en: 'Pointer-Based Security Paradigm', ru: 'Парадигма безопасности на указателях' },
+            'research.p2.desc': { en: 'Architectural shift from data protection to data non-existence.', ru: 'Архитектурный переход от защиты данных к отсутствию данных.' },
+            'research.p3.title': { en: 'Position-Candidate-Hypothesis (PCH) Paradigm', ru: 'Парадигма позиций, кандидатов и гипотез (PCH)' },
+            'research.p3.desc': { en: 'Structural-statistical approach to NP-complete problems.', ru: 'Структурно-статистический подход к NP-полным задачам.' },
+            'research.p4.title': { en: 'Deterministic Game Engine - Technical Report', ru: 'Детерминированный игровой движок - технический отчёт' },
+            'research.p4.desc': { en: 'Practical validation of the paradigms: 2.8M elements per second, O(1) state access.', ru: 'Практическая проверка парадигм: 2,8 млн элементов в секунду, доступ к состоянию за O(1).' },
+
+            'oss.title': { en: 'Selected Projects', ru: 'Избранные проекты' },
+            'oss.1': { en: 'Django platform with profiles, WebSocket chat, media, custom 2FA and an admin panel.', ru: 'Платформа на Django с профилями, WebSocket-чатом, медиа, собственной 2FA и админ-панелью.' },
+            'oss.2': { en: 'server-rendered Django 5.2 project and task manager with TOTP and import/export.', ru: 'серверный менеджер проектов и задач на Django 5.2 с TOTP и импортом/экспортом.' },
+            'oss.3': { en: 'web client for deterministic password management without stored secrets.', ru: 'веб-клиент для детерминированного управления паролями без хранения секретов.' },
+            'oss.4': { en: 'repository synchronisation core with GitHub and Forgejo automation.', ru: 'ядро синхронизации репозиториев с автоматизацией GitHub и Forgejo.' },
+            'oss.5': { en: 'offline TOTP manager with encrypted backups and QR interoperability.', ru: 'офлайн-менеджер TOTP с шифрованными резервными копиями и QR-совместимостью.' },
+            'oss.6': { en: 'benchmark suite for TSP heuristics across Python, Rust and Go implementations.', ru: 'набор бенчмарков для эвристик TSP на Python, Rust и Go.' },
+            'oss.7': { en: 'Linux desktop player on PyQt5 and GStreamer with a ten-band equaliser.', ru: 'десктопный плеер для Linux на PyQt5 и GStreamer с десятиполосным эквалайзером.' },
+            'oss.8': { en: 'deterministic password library, ported to Rust, Go, C#, Kotlin and JavaScript.', ru: 'библиотека детерминированных паролей с портами на Rust, Go, C#, Kotlin и JavaScript.' },
+            'oss.link': { en: 'All 98 projects', ru: 'Все 98 проектов' },
+            'oss.eco': { en: 'Ecosystems', ru: 'Экосистемы' },
+            'oss.apps': { en: 'Applications catalogue', ru: 'Каталог приложений' },
+            'oss.libs': { en: 'Libraries catalogue', ru: 'Каталог библиотек' },
+
+            'index.title': { en: 'Project Index', ru: 'Индекс проектов' },
+            'index.count': { en: '98 projects', ru: '98 проектов' },
+            'index.intro': {
+                en: 'All 98 public repositories with the primary language of each. Every name links to its project page.',
+                ru: 'Все 98 публичных репозиториев с указанием основного языка. Каждое название ведёт на страницу проекта.'
+            },
+
+            'avail.body': {
+                en: 'Open to full-time remote roles: Senior Python Developer, Software Architect, Technical Lead. Also open to architecture audits and technical consulting.<br><strong>Format:</strong> remote, full-time. No business trips.',
+                ru: 'Открыт к удалённой работе на полную занятость: старший Python-разработчик, архитектор ПО, Technical Lead. Также открыт к архитектурным аудитам и технологическому консалтингу.<br><strong>Формат:</strong> удалённо, полная занятость. Без командировок.'
+            }
         },
 
-        'oss.title': { en: 'Open Source &amp; Libraries', ru: 'Open source и библиотеки' },
-        'oss.count': { en: '35 total', ru: 'всего 35' },
-        'oss.lead': {
-            en: 'Author of <strong>35 BSD-3-Clause packages</strong>, 27 of them published on <a href="https://pypi.org/user/smartlegionlab">PyPI</a>, with Rust equivalents on <a href="https://crates.io/users/smartlegionlab">crates.io</a>. Each package ships with documentation, tests and a published version history.',
-            ru: 'Автор <strong>35 пакетов под BSD-3-Clause</strong>, из них 27 опубликованы на <a href="https://pypi.org/user/smartlegionlab">PyPI</a>, а их аналоги на Rust - на <a href="https://crates.io/users/smartlegionlab">crates.io</a>. Каждый пакет выходит с документацией, тестами и историей версий.'
-        },
+        research: {
+            'doc.title': {
+                en: 'Alexander Suvorov Sr. - Lead R&D Engineer / Research Engineer (Python, Rust, Go) · Resume / CV',
+                ru: 'Александр Суворов ст. - Ведущий R&D-разработчик / Research Engineer (Python, Rust, Go) · Резюме / CV'
+            },
+            'doc.description': {
+                en: 'Resume of Alexander Suvorov Sr. - Lead R&D Engineer and Research Engineer with 15+ years at the intersection of computer science research and industrial development. 3 paradigms and a technical report with DOI, 4 Zenodo publications, implementations in Python, Rust and Go.',
+                ru: 'Резюме Александра Суворова ст.: ведущий R&D-разработчик и research engineer, 15+ лет на стыке computer science и промышленной разработки. 3 парадигмы и технический отчёт с DOI, 4 публикации на Zenodo, реализации на Python, Rust и Go.'
+            },
+            'doc.ogTitle': {
+                en: 'Alexander Suvorov Sr. - Lead R&D Engineer / Research Engineer · Resume',
+                ru: 'Александр Суворов ст. - Ведущий R&D-разработчик / Research Engineer · Резюме'
+            },
+            'doc.ogDescription': {
+                en: 'Lead R&D Engineer and Research Engineer: 3 paradigms with DOI, a technical report, 4 Zenodo publications and working implementations in Python, Rust and Go. Founder of Smart Legion Lab.',
+                ru: 'Ведущий R&D-разработчик и research engineer: 3 парадигмы с DOI, технический отчёт, 4 публикации на Zenodo и рабочие реализации на Python, Rust и Go. Основатель Smart Legion Lab.'
+            },
+            'doc.twitterDescription': {
+                en: '3 paradigms with DOI, a technical report, 4 Zenodo publications and working implementations in Python, Rust and Go. 98 repositories, 8 ecosystems.',
+                ru: '3 парадигмы с DOI, технический отчёт, 4 публикации на Zenodo и рабочие реализации на Python, Rust и Go. 98 репозиториев, 8 экосистем.'
+            },
+            'nav.other': { en: 'Python / Architect resume', ru: 'Резюме Python / Architect' },
 
-        'stack.title': { en: 'Technical Stack', ru: 'Технологический стек' },
-        'stack.languages': { en: '<strong>Languages:</strong> Python (primary) · Rust · C# · Go · JavaScript · Kotlin · Bash · LaTeX · HTML/CSS', ru: '<strong>Языки:</strong> Python (основной) · Rust · C# · Go · JavaScript · Kotlin · Bash · LaTeX · HTML/CSS' },
-        'stack.nn': { en: '<strong>Neural Networks:</strong> from-scratch neural networks · MLP architectures · backpropagation · SGD / Adam · live in-browser training', ru: '<strong>Нейросети:</strong> сети с нуля · архитектуры MLP · обратное распространение · SGD / Adam · обучение в браузере' },
-        'stack.backend': { en: '<strong>Backend &amp; API:</strong> Django · DRF · FastAPI · Flask · ASP.NET Core · Celery · REST · Async I/O · WebSockets/SSE', ru: '<strong>Бэкенд и API:</strong> Django · DRF · FastAPI · Flask · ASP.NET Core · Celery · REST · асинхронный ввод-вывод · WebSockets/SSE' },
-        'stack.frontend': { en: '<strong>Frontend:</strong> HTML5 · CSS3 · UIkit · JavaScript · HTMX · Alpine.js', ru: '<strong>Фронтенд:</strong> HTML5 · CSS3 · UIkit · JavaScript · HTMX · Alpine.js' },
-        'stack.desktop': { en: '<strong>Desktop / Mobile:</strong> PyQt5/6 · Flet · WinForms · WPF · Tkinter · Pygame · Android SDK (Kotlin) · Jetpack Compose', ru: '<strong>Десктоп и мобильные:</strong> PyQt5/6 · Flet · WinForms · WPF · Tkinter · Pygame · Android SDK (Kotlin) · Jetpack Compose' },
-        'stack.db': { en: '<strong>Databases &amp; Caching:</strong> PostgreSQL · Redis · MariaDB · SQLite · Django ORM · SQLAlchemy', ru: '<strong>Базы данных и кеширование:</strong> PostgreSQL · Redis · MariaDB · SQLite · Django ORM · SQLAlchemy' },
-        'stack.data': { en: '<strong>Data &amp; Imaging:</strong> NumPy · Pillow · Matplotlib · Pandas', ru: '<strong>Данные и изображения:</strong> NumPy · Pillow · Matplotlib · Pandas' },
-        'stack.devops': { en: '<strong>DevOps &amp; Infra:</strong> Docker · Kubernetes · Linux (Arch) · Nginx · Gunicorn/Uvicorn · GitHub Actions · Terraform · Ansible · systemd', ru: '<strong>DevOps и инфраструктура:</strong> Docker · Kubernetes · Linux (Arch) · Nginx · Gunicorn/Uvicorn · GitHub Actions · Terraform · Ansible · systemd' },
-        'stack.security': { en: '<strong>Security &amp; Crypto:</strong> Zero-Knowledge · Zero-Storage Cryptography · TOTP/HOTP · 2FA · AES-256-GCM · SHA-256 · CSPRNG · GPG · SSH', ru: '<strong>Безопасность и криптография:</strong> zero-knowledge · криптография без хранения · TOTP/HOTP · 2FA · AES-256-GCM · SHA-256 · CSPRNG · GPG · SSH' },
-        'stack.algorithms': { en: '<strong>Algorithms:</strong> Heuristic Optimization · TSP · 2-opt/3-opt · Christofides · Branch &amp; Bound · Dynamic Gravity · Angular-Radial · PCH Improver', ru: '<strong>Алгоритмы:</strong> эвристическая оптимизация · TSP · 2-opt/3-opt · Кристофидес · ветви и границы · Dynamic Gravity · Angular-Radial · PCH Improver' },
-        'stack.cli': { en: '<strong>CLI Frameworks:</strong> Click · argparse · smartcliapp · climan · commandex · commandpack · commandman', ru: '<strong>CLI-фреймворки:</strong> Click · argparse · smartcliapp · climan · commandex · commandpack · commandman' },
-        'stack.bots': { en: '<strong>Bots &amp; Async:</strong> aiogram · python-telegram-bot · asyncio · Celery workers · Telegram/VK automation', ru: '<strong>Боты и асинхронность:</strong> aiogram · python-telegram-bot · asyncio · Celery workers · автоматизация Telegram/VK' },
-        'stack.packaging': { en: '<strong>Packaging:</strong> PyPI · Cargo/Crates.io · NuGet · npm · Maven/Gradle · pyproject.toml', ru: '<strong>Пакетирование:</strong> PyPI · Cargo/Crates.io · NuGet · npm · Maven/Gradle · pyproject.toml' },
-        'stack.qa': { en: '<strong>QA &amp; Tooling:</strong> pytest · mypy · flake8 · black · ruff · pre-commit · Coverage', ru: '<strong>QA и инструменты:</strong> pytest · mypy · flake8 · black · ruff · pre-commit · Coverage' },
-        'stack.academic': { en: '<strong>Academic:</strong> Zenodo · ORCID · DOI Registration · LaTeX/BibTeX · TikZ', ru: '<strong>Академические:</strong> Zenodo · ORCID · регистрация DOI · LaTeX/BibTeX · TikZ' },
-        'stack.env': { en: 'Native Development Environment: Arch Linux', ru: 'Основная среда разработки: Arch Linux' },
+            'hero.role': {
+                en: 'Lead R&amp;D Engineer / Research Engineer (Python, Rust, Go) · Founder, Smart Legion Lab',
+                ru: 'Ведущий R&D-разработчик / Research Engineer (Python, Rust, Go) · Основатель Smart Legion Lab'
+            },
 
-        'comp.title': { en: 'Core Competencies', ru: 'Ключевые компетенции' },
-        'comp.1': { en: 'Systems architecture and ecosystem design', ru: 'Системная архитектура и проектирование экосистем' },
-        'comp.2': { en: 'Cross-language development and porting', ru: 'Кросс-языковая разработка и портирование' },
-        'comp.3': { en: 'Backend and frontend development', ru: 'Backend- и frontend-разработка' },
-        'comp.4': { en: 'Desktop and mobile development', ru: 'Десктопная и мобильная разработка' },
-        'comp.5': { en: 'CLI, TUI and automation development', ru: 'Разработка CLI, TUI и автоматизации' },
-        'comp.6': { en: 'Data design, DevOps and CI/CD', ru: 'Проектирование данных, DevOps и CI/CD' },
-        'comp.7': { en: 'Computer security, cryptography and information theory', ru: 'Компьютерная безопасность, криптография и теория информации' },
-        'comp.8': { en: 'Algorithms, optimization and machine learning', ru: 'Алгоритмы, оптимизация и машинное обучение' },
-        'comp.9': { en: 'Deterministic generators and generative systems', ru: 'Детерминированные генераторы и генеративные системы' },
-        'comp.10': { en: 'Game engine and browser game development', ru: 'Разработка игровых движков и браузерных игр' },
-        'comp.11': { en: 'Research and academic publishing', ru: 'Научные исследования и публикации' },
-        'comp.12': { en: 'Package distribution (PyPI, crates.io)', ru: 'Распространение пакетов (PyPI, crates.io)' },
+            'about.p1': {
+                en: 'Lead R&amp;D engineer and research engineer with 15+ years at the intersection of fundamental computer science and industrial development. I run the full research cycle: hypothesis, mathematical model, prototype, benchmark, publication with DOI, and transfer into a production product.',
+                ru: 'Ведущий R&D-разработчик и research engineer, 15+ лет на стыке фундаментального computer science и промышленной разработки. Выстраиваю полный цикл исследований: гипотеза, математическая модель, прототип, бенчмарк, публикация с DOI и внедрение в продакшн-продукт.'
+            },
+            'about.p2': {
+                en: 'Author of 3 paradigms with registered DOIs on Zenodo (<strong>Pointer-Based Security, Local Data Regeneration, Position-Candidate-Hypothesis</strong>) and a technical report on a deterministic game engine. 4 DOI records, more than 1,500 views and downloads in the first year.',
+                ru: 'Автор 3 парадигм с зарегистрированными DOI на Zenodo (<strong>Pointer-Based Security, Local Data Regeneration, Position-Candidate-Hypothesis</strong>) и технического отчёта по детерминированному игровому движку. 4 публикации с DOI, более 1500 просмотров и скачиваний за первый год.'
+            },
+            'about.p3': {
+                en: 'Every research model is backed by working code in <strong>Python, Rust and Go</strong>: security libraries, TSP solvers, deterministic generators, 2FA systems and password managers. Engineering base: 98 repositories, 60 applications, 35 libraries and 8 ecosystems.',
+                ru: 'Каждая исследовательская модель подтверждена рабочим кодом на <strong>Python, Rust и Go</strong>: security-библиотеки, TSP-солверы, детерминированные генераторы, системы 2FA и менеджеры паролей. Инженерная база: 98 репозиториев, 60 приложений, 35 библиотек и 8 экосистем.'
+            },
 
-        'pub.title': { en: 'Publications (Zenodo)', ru: 'Публикации (Zenodo)' },
-        'pub.1': { en: 'Suvorov, A. <em>Local Data Regeneration Paradigm.</em> Zenodo.', ru: 'Суворов, А. <em>Парадигма локальной регенерации данных.</em> Zenodo.' },
-        'pub.2': { en: 'Suvorov, A. <em>Pointer-Based Security Paradigm.</em> Zenodo.', ru: 'Суворов, А. <em>Парадигма безопасности на указателях.</em> Zenodo.' },
-        'pub.3': { en: 'Suvorov, A. <em>Position-Candidate-Hypothesis (PCH) Paradigm.</em> Zenodo.', ru: 'Суворов, А. <em>Парадигма позиций, кандидатов и гипотез (PCH).</em> Zenodo.' },
-        'pub.4': { en: 'Suvorov, A. <em>Deterministic Game Engine - Technical Report.</em> Zenodo.', ru: 'Суворов, А. <em>Детерминированный игровой движок - технический отчёт.</em> Zenodo.' },
+            'target.1': { en: '<strong>Lead R&amp;D Engineer</strong> - research direction, prototypes, benchmarks and product transfer.', ru: '<strong>Ведущий R&amp;D-разработчик</strong> - исследовательское направление, прототипы, бенчмарки и внедрение в продукт.' },
+            'target.2': { en: '<strong>Research Engineer / R&amp;D Team Lead</strong> - applied computer science in security, algorithms and machine learning.', ru: '<strong>Research Engineer / R&amp;D Team Lead</strong> - прикладной computer science в безопасности, алгоритмах и машинном обучении.' },
 
-        'avail.title': { en: 'What I Am Looking For', ru: 'Что я ищу' },
-        'avail.body': {
-            en: 'Architecture projects and technical audits · Research collaborations · Full-cycle development · Cross-language cores and libraries · Security tooling · Release engineering and CI.<br><strong>Location:</strong> Remote / Worldwide.',
-            ru: 'Архитектурные проекты и технический аудит · Исследовательские коллаборации · Разработка полного цикла · Кросс-языковые ядра и библиотеки · Security-инструменты · Релиз-инжиниринг и CI.<br><strong>Локация:</strong> удалённо, по всему миру.'
+            'areas.title': { en: 'Research Areas', ru: 'Направления исследований' },
+            'areas.1': {
+                en: '<strong>Information security:</strong> zero-knowledge and zero-storage architectures, pointer-based security, password and 2FA systems.',
+                ru: '<strong>Информационная безопасность:</strong> zero-knowledge и zero-storage архитектуры, безопасность на указателях, парольные системы и 2FA.'
+            },
+            'areas.2': {
+                en: '<strong>Information theory:</strong> local data regeneration, synchronous state discovery instead of data transmission.',
+                ru: '<strong>Теория информации:</strong> локальная регенерация данных, синхронное обнаружение состояния вместо передачи данных.'
+            },
+            'areas.3': {
+                en: '<strong>Deterministic computing:</strong> deterministic state machines, infinite generators, constant-time state access.',
+                ru: '<strong>Детерминированные вычисления:</strong> детерминированные автоматы, бесконечные генераторы, доступ к состоянию за постоянное время.'
+            },
+            'areas.4': {
+                en: '<strong>NP-complete problems:</strong> structural-statistical heuristics, Position-Candidate-Hypothesis, TSP solvers and benchmarks.',
+                ru: '<strong>NP-полные задачи:</strong> структурно-статистические эвристики, Position-Candidate-Hypothesis, TSP-солверы и бенчмарки.'
+            },
+            'areas.5': {
+                en: '<strong>Machine learning from scratch:</strong> multilayer perceptrons, backpropagation, SGD and Adam without external frameworks.',
+                ru: '<strong>Машинное обучение с нуля:</strong> многослойные перцептроны, обратное распространение, SGD и Adam без сторонних фреймворков.'
+            },
+
+            'research.title': { en: 'Publications &amp; Paradigms', ru: 'Публикации и парадигмы' },
+            'research.count': { en: '4 DOI records', ru: '4 публикации с DOI' },
+            'research.intro': {
+                en: 'Open access on Zenodo and indexed in ORCID, each record with a working reference implementation.',
+                ru: 'Открытый доступ на Zenodo и индексация в ORCID, у каждой работы есть рабочая референсная реализация.'
+            },
+            'research.p1.title': { en: 'Local Data Regeneration Paradigm', ru: 'Парадигма локальной регенерации данных' },
+            'research.p1.desc': {
+                en: 'Data transmission replaced by synchronous state discovery: the receiver reconstructs the state locally instead of receiving it.',
+                ru: 'Передача данных заменена синхронным обнаружением состояния: получатель восстанавливает состояние локально, а не принимает его.'
+            },
+            'research.p2.title': { en: 'Pointer-Based Security Paradigm', ru: 'Парадигма безопасности на указателях' },
+            'research.p2.desc': {
+                en: 'Architectural shift from protecting data to not storing it: only pointers and verification keys remain on the device.',
+                ru: 'Архитектурный переход от защиты данных к отказу от их хранения: на устройстве остаются только указатели и ключи проверки.'
+            },
+            'research.p3.title': { en: 'Position-Candidate-Hypothesis (PCH) Paradigm', ru: 'Парадигма позиций, кандидатов и гипотез (PCH)' },
+            'research.p3.desc': {
+                en: 'Structural-statistical method for NP-complete problems, validated on TSP instances with PCH-based heuristics and improvers.',
+                ru: 'Структурно-статистический метод для NP-полных задач, проверенный на экземплярах TSP с эвристиками и улучшителями на основе PCH.'
+            },
+            'research.p4.title': { en: 'Deterministic Game Engine - Technical Report', ru: 'Детерминированный игровой движок - технический отчёт' },
+            'research.p4.desc': {
+                en: 'Practical validation of the paradigms: 2.8M elements per second and O(1) state access on a deterministic engine.',
+                ru: 'Практическая проверка парадигм: 2,8 млн элементов в секунду и доступ к состоянию за O(1) в детерминированном движке.'
+            },
+            'research.orcid': { en: 'ORCID record', ru: 'Запись в ORCID' },
+            'research.zenodo': { en: 'Zenodo community', ru: 'Сообщество на Zenodo' },
+            'research.site': { en: 'Research on the site', ru: 'Исследования на сайте' },
+
+            'process.title': { en: 'R&amp;D Process', ru: 'R&amp;D-процесс' },
+            'process.1': {
+                en: '<strong>Hypothesis and model:</strong> formalise the problem, build a mathematical model and define measurable success criteria.',
+                ru: '<strong>Гипотеза и модель:</strong> формализую задачу, строю математическую модель и определяю измеримые критерии успеха.'
+            },
+            'process.2': {
+                en: '<strong>Prototype:</strong> implement a minimal working system in the target language, usually Python for research and Rust or Go for performance.',
+                ru: '<strong>Прототип:</strong> реализую минимально работающую систему на целевом языке: обычно Python для исследований, Rust или Go для производительности.'
+            },
+            'process.3': {
+                en: '<strong>Benchmark:</strong> compare against baselines on reproducible instances and publish the measurement method.',
+                ru: '<strong>Бенчмарк:</strong> сравниваю с базовыми решениями на воспроизводимых экземплярах и публикую методику измерений.'
+            },
+            'process.4': {
+                en: '<strong>Publication:</strong> prepare the paper or technical report in LaTeX, register a DOI on Zenodo, link ORCID and code.',
+                ru: '<strong>Публикация:</strong> готовлю статью или технический отчёт в LaTeX, регистрирую DOI на Zenodo, связываю ORCID и код.'
+            },
+            'process.5': {
+                en: '<strong>Transfer to product:</strong> turn the model into a library or application with tests, documentation, packaging and releases.',
+                ru: '<strong>Внедрение в продукт:</strong> превращаю модель в библиотеку или приложение с тестами, документацией, упаковкой и релизами.'
+            },
+
+            'exp1.title': { en: 'Founder · Lead Researcher and Systems Architect (R&amp;D)', ru: 'Основатель · Ведущий исследователь и системный архитектор (R&D)' },
+            'exp1.meta': { en: 'Apr 2011 - present · 15 years 9 months · Remote', ru: 'Апрель 2011 - настоящее время · 15 лет 9 месяцев · Удалённо' },
+            'exp1.org': { en: 'Smart Legion Lab - independent R&amp;D laboratory and applied research centre', ru: 'Smart Legion Lab - независимая R&D-лаборатория и центр прикладных исследований' },
+            'exp1.1': {
+                en: 'Built the full R&amp;D cycle: hypothesis, mathematical modelling, benchmarks, publication and industrial implementation.',
+                ru: 'Выстроил полный цикл R&D: гипотеза, математическое моделирование, бенчмарки, публикация и промышленное внедрение.'
+            },
+            'exp1.2': {
+                en: 'Developed new models in information security, information theory, deterministic computing, heuristics for NP-complete problems and machine learning algorithms.',
+                ru: 'Разрабатывал новые модели в информационной безопасности, теории информации, детерминированных вычислениях, эвристиках для NP-полных задач и алгоритмах машинного обучения.'
+            },
+            'exp1.3': {
+                en: 'Published 3 original paradigms with DOI and a technical report; 4 records on Zenodo with 1,500+ views and downloads in the first year, verified in ORCID.',
+                ru: 'Опубликовал 3 оригинальные парадигмы с DOI и технический отчёт; 4 работы на Zenodo с 1500+ просмотров и скачиваний за первый год, верифицированы в ORCID.'
+            },
+            'exp1.4': {
+                en: 'Transferred research models into commercial and open-source products in Python, Rust and Go: cryptographic libraries, TSP solvers, deterministic generators, 2FA and password managers.',
+                ru: 'Перенёс исследовательские модели в коммерческие и open-source продукты на Python, Rust и Go: криптографические библиотеки, TSP-солверы, детерминированные генераторы, 2FA и менеджеры паролей.'
+            },
+            'exp1.5': {
+                en: 'Delivered technology audits and optimisation of complex computational and architectural components for commercial projects.',
+                ru: 'Проводил технологические аудиты и оптимизацию сложных вычислительных и архитектурных узлов для коммерческих проектов.'
+            },
+            'exp1.6': {
+                en: 'Engineering base: 98 repositories, 60 applications, 35 libraries on PyPI and crates.io, 13 interactive browser demonstrations.',
+                ru: 'Инженерная база: 98 репозиториев, 60 приложений, 35 библиотек на PyPI и crates.io, 13 интерактивных браузерных демонстраций.'
+            },
+
+            'exp2.title': { en: 'Technical Lead (CRM Transformation) · Architecture Consultant', ru: 'Technical Lead (трансформация CRM) · Архитектурный консультант' },
+            'exp2.meta': { en: 'Dec 2021 - Mar 2024 · 2 years 4 months · Project work', ru: 'Декабрь 2021 - март 2024 · 2 года 4 месяца · Проектная работа' },
+            'exp2.org': { en: 'Commercial consulting project: business-critical CRM for an education company', ru: 'Коммерческий консалтинговый проект: бизнес-критичная CRM для образовательной компании' },
+            'exp2.1': {
+                en: 'Led the rescue of a CRM with 500,000+ active clients and 25+ daily users that was failing under load.',
+                ru: 'Возглавил спасение CRM с 500 000+ активных клиентов и 25+ ежедневными пользователями, падавшей под нагрузкой.'
+            },
+            'exp2.2': {
+                en: 'Performed a full technical audit, redesigned the data schema, optimised heavy SQL and rewrote bottlenecks in Python and PostgreSQL.',
+                ru: 'Провёл полный технический аудит, переработал схему данных, оптимизировал тяжёлые SQL-запросы и переписал узкие места на Python и PostgreSQL.'
+            },
+            'exp2.3': {
+                en: 'Designed a multichannel messaging service (SMS, Email, VK, Telegram) and an internal communications module from scratch.',
+                ru: 'Спроектировал с нуля сервис мультиканальных рассылок (SMS, Email, VK, Telegram) и модуль внутренних коммуникаций.'
+            },
+            'exp2.4': {
+                en: 'Ported performance-critical logic to Rust and Go and introduced Zero Trust, RBAC and public-key authentication.',
+                ru: 'Перенёс критичную по производительности логику на Rust и Go, внедрил Zero Trust, RBAC и авторизацию по открытым ключам.'
+            },
+            'exp2.result': {
+                en: '<strong>Result:</strong> systemic outages eliminated, multiple-fold performance improvement on the same hardware and multiple revenue growth for the company.',
+                ru: '<strong>Результат:</strong> системные падения устранены, производительность кратно выросла на прежнем оборудовании, выручка компании выросла кратно.'
+            },
+
+            'stack.title': { en: 'Research and Engineering Stack', ru: 'Исследовательский и инженерный стек' },
+            'stack.langs': {
+                en: '<strong>Languages:</strong> Python (primary) · Rust · Go · C# · Kotlin · JavaScript · Bash · LaTeX',
+                ru: '<strong>Языки:</strong> Python (основной) · Rust · Go · C# · Kotlin · JavaScript · Bash · LaTeX'
+            },
+            'stack.ml': {
+                en: '<strong>Machine learning:</strong> multilayer perceptrons · backpropagation · SGD / Adam · from-scratch implementations · live in-browser training',
+                ru: '<strong>Машинное обучение:</strong> многослойные перцептроны · обратное распространение · SGD / Adam · реализации с нуля · обучение в браузере'
+            },
+            'stack.algorithms': {
+                en: '<strong>Algorithms:</strong> TSP · 2-opt/3-opt · Christofides · Branch &amp; Bound · Dynamic Gravity · Angular-Radial · PCH Improver',
+                ru: '<strong>Алгоритмы:</strong> TSP · 2-opt/3-opt · Кристофидес · ветви и границы · Dynamic Gravity · Angular-Radial · PCH Improver'
+            },
+            'stack.security': {
+                en: '<strong>Security:</strong> zero-knowledge · zero-storage · TOTP/HOTP · 2FA · AES-256-GCM · SHA-256 · CSPRNG · GPG · SSH',
+                ru: '<strong>Безопасность:</strong> zero-knowledge · zero-storage · TOTP/HOTP · 2FA · AES-256-GCM · SHA-256 · CSPRNG · GPG · SSH'
+            },
+            'stack.engine': {
+                en: '<strong>Systems:</strong> deterministic state machines · O(1) state access · benchmark harnesses · performance profiling',
+                ru: '<strong>Системы:</strong> детерминированные автоматы · доступ к состоянию за O(1) · бенчмарк-стенды · профилирование производительности'
+            },
+            'stack.platform': {
+                en: '<strong>Platform:</strong> Linux · Docker · CI/CD · PyPI · crates.io · static musl builds',
+                ru: '<strong>Платформа:</strong> Linux · Docker · CI/CD · PyPI · crates.io · статические musl-сборки'
+            },
+            'stack.academic': {
+                en: '<strong>Academic:</strong> Zenodo · ORCID · DOI registration · LaTeX / BibTeX / TikZ',
+                ru: '<strong>Академические инструменты:</strong> Zenodo · ORCID · регистрация DOI · LaTeX / BibTeX / TikZ'
+            },
+
+            'base.title': { en: 'Engineering Base', ru: 'Инженерная база' },
+            'base.1': { en: 'Research and publications', ru: 'Исследования и публикации' },
+            'base.1.desc': { en: 'full texts, DOIs, articles and reference implementations.', ru: 'полные тексты, DOI, статьи и референсные реализации.' },
+            'base.2': { en: '8 ecosystems', ru: '8 экосистем' },
+            'base.2.desc': { en: 'security, 2FA, repository automation, project management, deterministic generators, NP-hard optimisation, neural networks and research.', ru: 'безопасность, 2FA, автоматизация репозиториев, управление проектами, детерминированные генераторы, NP-сложная оптимизация, нейросети и исследования.' },
+            'base.3': { en: '13 interactive demos', ru: '13 интерактивных демо' },
+            'base.3.desc': { en: 'neural networks and browser experiments that train live without frameworks.', ru: 'нейросети и браузерные эксперименты, которые обучаются в реальном времени без фреймворков.' },
+            'base.4': { en: '35 libraries', ru: '35 библиотек' },
+            'base.4.desc': { en: '27 on PyPI with Rust equivalents on crates.io.', ru: '27 на PyPI и аналоги на Rust на crates.io.' },
+            'base.projects': { en: 'All 98 projects', ru: 'Все 98 проектов' },
+            'base.apps': { en: 'Applications catalogue', ru: 'Каталог приложений' },
+
+            'avail.body': {
+                en: 'Open to full-time remote roles: Lead R&amp;D Engineer, Research Engineer, R&amp;D Team Lead. Also open to research collaborations and applied research contracts.<br><strong>Format:</strong> remote, full-time. No business trips.',
+                ru: 'Открыт к удалённой работе на полную занятость: ведущий R&D-разработчик, research engineer, R&D Team Lead. Также открыт к исследовательским коллаборациям и контрактам на прикладные исследования.<br><strong>Формат:</strong> удалённо, полная занятость. Без командировок.'
+            }
         }
     };
 
@@ -283,6 +453,18 @@
         'twitter:title': 'doc.ogTitle',
         'twitter:description': 'doc.twitterDescription'
     };
+
+    var pageKey = (document.body && document.body.getAttribute('data-resume')) || 'python';
+
+    function buildDict() {
+        var page = PAGES[pageKey] || PAGES.python;
+        var out = {};
+        Object.keys(SHARED).forEach(function (key) { out[key] = SHARED[key]; });
+        Object.keys(page).forEach(function (key) { out[key] = page[key]; });
+        return out;
+    }
+
+    var DICT = buildDict();
 
     function readLang() {
         var param = '';
@@ -298,8 +480,7 @@
     }
 
     function applyMeta(lang) {
-        var title = pick(DICT['doc.title'], lang).replace(/&amp;/g, '&');
-        document.title = title;
+        document.title = pick(DICT['doc.title'], lang).replace(/&amp;/g, '&');
         document.querySelectorAll('meta[property], meta[name]').forEach(function (el) {
             var key = el.getAttribute('property') || el.getAttribute('name');
             var dictKey = META[key];
@@ -341,7 +522,7 @@
             buttons.forEach(function (btn) {
                 btn.addEventListener('click', function () {
                     var lang = btn.getAttribute('data-lang') || DEFAULT_LANG;
-                        apply(lang);
+                    apply(lang);
                 });
             });
         }
