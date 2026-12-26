@@ -78,6 +78,7 @@ export class BabylonianLibraryElement extends HTMLElement {
     this._shelfShelf = 0;
     this._projection = null;
     this._zoomValue = 1;
+    this._perspectiveY = 0;
     this._hoverAddress = null;
     this._pendingIntent = null;
     this._busyKind = null;
@@ -336,12 +337,13 @@ export class BabylonianLibraryElement extends HTMLElement {
     if (!this._room || !this._refs.hitLayer) return;
     const stage = this._refs.stage.getBoundingClientRect();
     if (!stage.width || !stage.height) return;
-    let perspectiveY = 281.6;
+    let perspectiveY = this._perspectiveY || 281.6;
     const front = this._refs.room.querySelector(`.wall[data-wall="${this._facing}"]`);
-    if (front) {
+    if (front && !this._busy) {
       const rect = front.getBoundingClientRect();
-      if (rect.height > 0) {
+      if (rect.height > 0 && rect.height < stage.height * 4) {
         perspectiveY = (rect.top + rect.height / 2 - (stage.top + stage.height / 2)) / this._zoomValue + 320;
+        this._perspectiveY = perspectiveY;
       }
     }
     this._projection = new RoomProjection({
