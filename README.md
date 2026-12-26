@@ -160,8 +160,9 @@ All gallery images are local. The single source of truth is `data/gallery/galler
 
 | File | Role |
 |------|------|
-| `<name>-thumb.webp` | up to 640 px, grid and thumbnail strip |
-| `<name>-large.webp` | up to 1600 px, project pages |
+| `<name>-thumb.webp` | up to 640 px, gallery grid and thumbnail strip |
+| `<name>-medium.webp` | up to 960 px, lead image on project pages |
+| `<name>-large.webp` | up to 1600 px, gallery viewer |
 | `<name>-full.webp` | original resolution without upscaling, gallery viewer |
 
 `gallery.json` stores technical fields managed by the script and manual fields managed by hand. Manual fields are never overwritten by `sync`: `title`, `description`, `category`, `tags`, `order`, `include`, `needsReview`.
@@ -170,6 +171,7 @@ All gallery images are local. The single source of truth is `data/gallery/galler
 |---------|--------|
 | `python scripts/gallery.py sync` | discover sources, download changed files, rebuild WebP variants, update the manifest |
 | `python scripts/gallery.py rewrite` | replace remote image URLs in project pages with local gallery paths and curated captions |
+| `python3 scripts/project_gallery.py` | regenerate the screenshots block on every project page from `gallery.json` |
 | `python scripts/gallery.py seo` | regenerate `sitemap-images.xml`, `robots.txt` and the `ImageGallery` JSON-LD block |
 | `python scripts/gallery.py check` | verify files, missing derivatives, unreviewed entries, stale references, image sitemap and schema |
 | `python scripts/gallery.py all` | run `sync`, `rewrite` and `seo` in one pass |
@@ -183,6 +185,12 @@ All gallery images are local. The single source of truth is `data/gallery/galler
 The gallery is maintained manually. There is no scheduled workflow: run `all` after adding a project, adding a screenshot or changing an image in a repository. Logos, icons, badges, coverage reports and diagrams are deliberately excluded from the manifest. The script requires Python 3 and Pillow; `scripts/requirements.txt` lists the dependency.
 
 Google Images support is generated from the manifest: `sitemap-images.xml` lists every full image with title and caption plus the profile avatar for `/about.html` and both profile URLs, `robots.txt` points to both sitemaps, and `gallery.html` contains a static `ImageGallery` JSON-LD block with one `ImageObject` per screenshot. After deployment, submit `https://smartlegionlab.com/sitemap-images.xml` in Google Search Console.
+
+### Project screenshots
+
+Project pages use one generated block instead of hand-written image markup. `scripts/project_gallery.py` reads `gallery.json`, groups items by project and writes a marked `<!-- project-gallery:start -->` block before the first accordion. The block contains a lead image (`medium`), a responsive screenshot grid (`thumb` with `srcset` to `medium`), captions from the manifest, a counter and an `Open in gallery` deep link (`/gallery.html?project=<repo>`). More than seven images collapse into a native `<details>` element.
+
+Every image carries `width`, `height`, `loading` (`eager` for the lead, `lazy` for the rest) and `decoding="async"`. Old blocks that referenced the same repository are removed by the script, so the block is idempotent. Images excluded from the gallery, such as logos and coverage reports, are cached under `data/images/technical/<repo>/` and are not part of the manifest.
 
 ### Navigation
 

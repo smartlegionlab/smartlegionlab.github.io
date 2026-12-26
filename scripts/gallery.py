@@ -44,6 +44,7 @@ EXCLUDED_NAMES = {
 }
 SIZES = {
     "thumb": (640, 78),
+    "medium": (960, 84),
     "large": (1600, 85),
     "full": (None, 88),
 }
@@ -336,12 +337,16 @@ def process(source_file: Path, repo: str, name: str) -> dict[str, Any]:
         "height": height,
         "thumbWidth": sizes["thumb"][0],
         "thumbHeight": sizes["thumb"][1],
+        "mediumWidth": sizes["medium"][0],
+        "mediumHeight": sizes["medium"][1],
         "largeWidth": sizes["large"][0],
         "largeHeight": sizes["large"][1],
         "thumb": "/" + outputs["thumb"].relative_to(ROOT).as_posix(),
+        "medium": "/" + outputs["medium"].relative_to(ROOT).as_posix(),
         "large": "/" + outputs["large"].relative_to(ROOT).as_posix(),
         "full": "/" + outputs["full"].relative_to(ROOT).as_posix(),
         "bytesFull": outputs["full"].stat().st_size,
+        "bytesMedium": outputs["medium"].stat().st_size,
         "bytesThumb": outputs["thumb"].stat().st_size,
     }
 
@@ -396,9 +401,9 @@ def build_items(
         }
         if previous:
             for field in (
-                "source", "sourceSha", "updatedAt", "thumb", "large", "full",
-                "width", "height", "thumbWidth", "thumbHeight", "largeWidth", "largeHeight",
-                "bytesFull", "bytesThumb", "title", "description", "category", "tags",
+                "source", "sourceSha", "updatedAt", "thumb", "medium", "large", "full",
+                "width", "height", "thumbWidth", "thumbHeight", "mediumWidth", "mediumHeight",
+                "largeWidth", "largeHeight", "bytesFull", "bytesMedium", "bytesThumb", "title", "description", "category", "tags",
                 "order", "include", "needsReview",
             ):
                 if field in previous:
@@ -475,7 +480,7 @@ def sync(curation_path: Path | None, force: bool) -> int:
             try:
                 fetch(source, target)
                 digest = hashlib.sha256(target.read_bytes()).hexdigest()
-                if not force and item.get("sourceSha") == digest and all((ROOT / item.get(field, "").lstrip("/")).exists() for field in ("thumb", "large", "full")):
+                if not force and item.get("sourceSha") == digest and all((ROOT / item.get(field, "").lstrip("/")).exists() for field in ("thumb", "medium", "large", "full")):
                     print(f"unchanged {item['id']}")
                     continue
                 info = process(target, item["repo"], name)
@@ -587,7 +592,7 @@ def check() -> int:
     for item in items:
         if not item.get("include", True):
             continue
-        for field in ("thumb", "large", "full"):
+        for field in ("thumb", "medium", "large", "full"):
             path = ROOT / item.get(field, "").lstrip("/")
             if not path.exists() or path.stat().st_size == 0:
                 problems.append(f"{item['id']}: missing {field} {item.get(field)}")
