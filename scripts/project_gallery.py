@@ -179,15 +179,18 @@ def main() -> int:
             continue
         repo = items[0]["repo"]
         text = path.read_text(encoding="utf-8")
-        pattern = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
+        pattern = re.compile(r"[ \t]*" + re.escape(START) + r".*?" + re.escape(END) + r"[ \t]*\n?", re.S)
         text = pattern.sub("", text)
         text, removed = remove_tagged_blocks(text, repo)
         removed_total += removed
         anchor = text.find('<ul class="uk-accordion"')
         if anchor == -1:
             anchor = text.find("</main>")
+        line_start = text.rfind("\n", 0, anchor) + 1
+        before = text[:line_start].rstrip() + "\n\n"
+        after = text[line_start:]
         block = render(items, repo)
-        text = text[:anchor] + block + "\n\n        " + text[anchor:]
+        text = before + block + "\n\n" + after
         changed.append((page, removed, len(items)))
         if not dry:
             path.write_text(text, encoding="utf-8")
