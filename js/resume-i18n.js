@@ -53,16 +53,16 @@
             },
 
             'about.p1': {
-                en: 'Senior Python developer and software architect with 15+ years in commercial development, technical consulting and full-cycle system design. I build and rescue production backends: <strong>Django 5.2, DRF, FastAPI, Flask, PostgreSQL, Redis, Celery</strong>. Founder of <strong>Smart Legion Lab</strong>, an R&amp;D laboratory where research models become shipped products.',
-                ru: 'Старший Python-разработчик и архитектор ПО, 15+ лет в коммерческой разработке, технологическом консалтинге и проектировании систем полного цикла. Создаю и восстанавливаю продакшн-бэкенды: <strong>Django 5.2, DRF, FastAPI, Flask, PostgreSQL, Redis, Celery</strong>. Основатель <strong>Smart Legion Lab</strong> - R&amp;D-лаборатории, где исследовательские модели превращаются в отгружаемые продукты.'
+                en: 'Senior Python developer and software architect with 15+ years in commercial development, technical consulting and full-cycle system design. I build and rescue production backends: <strong>Django 5.2, DRF, FastAPI, Flask, PostgreSQL, Redis, Celery</strong>. Founder of <strong>Smart Legion Lab</strong>, an independent R&amp;D laboratory.',
+                ru: 'Старший Python-разработчик и архитектор ПО, 15+ лет в коммерческой разработке, технологическом консалтинге и проектировании систем полного цикла. Создаю и восстанавливаю продакшн-бэкенды: <strong>Django 5.2, DRF, FastAPI, Flask, PostgreSQL, Redis, Celery</strong>. Основатель <strong>Smart Legion Lab</strong> - независимой R&amp;D-лаборатории.'
             },
             'about.p2': {
-                en: 'Flagship commercial case: architecture transformation of a business-critical <strong>CRM with 500,000+ active clients and 25+ daily users</strong>. I led the rescue, reworked the core and the data schema, optimised heavy SQL, extracted performance-critical modules into services and ported hot paths to Rust and Go without stopping the business.',
-                ru: 'Флагманский коммерческий кейс: архитектурная трансформация бизнес-критичной <strong>CRM с 500 000+ активных клиентов и 25+ ежедневными пользователями</strong>. Возглавил спасение системы, переработал ядро и схему данных, оптимизировал тяжёлые SQL-запросы, вынес критичные по производительности модули в отдельные сервисы и перенёс горячие участки на Rust и Go без остановки бизнеса.'
-            },
-            'about.p3': {
                 en: '<strong>Engineering base:</strong> 98 public repositories, 60 applications and 35 libraries, 27 of them on PyPI with Rust equivalents on crates.io. Python is my primary language; the same systems are implemented in Rust, Go, C#, Kotlin and JavaScript.',
                 ru: '<strong>Инженерная база:</strong> 98 публичных репозиториев, 60 приложений и 35 библиотек, из них 27 на PyPI и аналоги на Rust на crates.io. Основной язык - Python; те же системы реализованы на Rust, Go, C#, Kotlin и JavaScript.'
+            },
+            'about.p3': {
+                en: '<strong>Commercial case:</strong> architecture transformation of a business-critical <strong>CRM with 500,000+ active clients and 25+ daily users</strong>. I led the rescue, reworked the core and the data schema, optimised heavy SQL, extracted performance-critical modules into services and ported hot paths to Rust and Go without stopping the business.',
+                ru: '<strong>Коммерческий кейс:</strong> архитектурная трансформация бизнес-критичной <strong>CRM с 500 000+ активных клиентов и 25+ ежедневными пользователями</strong>. Возглавил спасение системы, переработал ядро и схему данных, оптимизировал тяжёлые SQL-запросы, вынес критичные по производительности модули в отдельные сервисы и перенёс горячие участки на Rust и Go без остановки бизнеса.'
             },
 
             'target.1': { en: '<strong>Senior Python Developer</strong> - backend services, APIs and data processing.', ru: '<strong>Старший Python-разработчик</strong> - backend-сервисы, API и обработка данных.' },
@@ -90,8 +90,8 @@
                 ru: '<strong>Бизнес-результат:</strong> автоматизация коммуникаций и стабильность платформы обеспечили кратный рост выручки по оценке собственника компании.'
             },
             'outcomes.6': {
-                en: '<strong>Product scale:</strong> 8 ecosystems, 98 repositories, 60 applications, 35 libraries and 27 packages on PyPI.',
-                ru: '<strong>Масштаб продуктов:</strong> 8 экосистем, 98 репозиториев, 60 приложений, 35 библиотек и 27 пакетов на PyPI.'
+                en: '<strong>Product scale:</strong> 98 repositories, 60 ready applications, 35 libraries (27 on PyPI) and 8 ecosystems.',
+                ru: '<strong>Масштаб продуктов:</strong> 98 репозиториев, 60 готовых приложений, 35 библиотек (27 на PyPI) и 8 экосистем.'
             },
 
             'exp1.title': { en: 'Founder · Lead R&amp;D Engineer and Systems Architect', ru: 'Основатель · Ведущий R&amp;D-инженер и системный архитектор' },
@@ -189,8 +189,8 @@
             'research.title': { en: 'Research &amp; Publications', ru: 'Исследования и публикации' },
             'research.count': { en: '4 DOI records', ru: '4 публикации с DOI' },
             'research.intro': {
-                en: 'Open access on Zenodo with registered DOIs and working reference implementations.',
-                ru: 'Открытый доступ на Zenodo с зарегистрированными DOI и рабочими референсными реализациями.'
+                en: 'Research in information security, information theory, deterministic computing and NP-complete problems. Three paradigms and a technical report are published on Zenodo with DOI and a working implementation.',
+                ru: 'Исследования в области информационной безопасности, теории информации, детерминированных вычислений и NP-полных задач. Три парадигмы и технический отчёт опубликованы на Zenodo с присвоением DOI, у каждой работы есть рабочая реализация.'
             },
             'research.p1.title': { en: 'Local Data Regeneration Paradigm', ru: 'Парадигма локальной регенерации данных' },
             'research.p1.desc': { en: 'Data transmission to synchronous state discovery.', ru: 'От передачи данных к синхронному обнаружению состояния.' },
@@ -297,8 +297,8 @@
             'research.title': { en: 'Publications &amp; Paradigms', ru: 'Публикации и парадигмы' },
             'research.count': { en: '4 DOI records', ru: '4 публикации с DOI' },
             'research.intro': {
-                en: 'Open access on Zenodo and indexed in ORCID, each record with a working reference implementation.',
-                ru: 'Открытый доступ на Zenodo и индексация в ORCID, у каждой работы есть рабочая референсная реализация.'
+                en: 'Research in information security, information theory, deterministic computing and NP-complete problems. Three paradigms and a technical report are published on Zenodo with DOI; each record is indexed in ORCID and has a working implementation.',
+                ru: 'Исследования в области информационной безопасности, теории информации, детерминированных вычислений и NP-полных задач. Три парадигмы и технический отчёт опубликованы на Zenodo с присвоением DOI; каждая работа индексируется в ORCID и имеет рабочую реализацию.'
             },
             'research.p1.title': { en: 'Local Data Regeneration Paradigm', ru: 'Парадигма локальной регенерации данных' },
             'research.p1.desc': {

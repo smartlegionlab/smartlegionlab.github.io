@@ -135,8 +135,8 @@
 
         'card.research': { en: 'Research &amp; Publications', ru: 'Исследования и публикации' },
         'research.intro': {
-            en: 'Open access on Zenodo with registered DOIs. Three author paradigms and a technical report, each with a working implementation. More than 1,500 views and downloads in the first year.',
-            ru: 'Открытый доступ на Zenodo с зарегистрированными DOI. Три авторские парадигмы и технический отчёт, у каждого есть рабочая реализация. Более 1500 просмотров и скачиваний за первый год.'
+            en: 'Research in information security, information theory, deterministic computing and NP-complete problems. Three paradigms and a technical report are published on Zenodo with DOI and a working implementation. More than 1,500 views and downloads in the first year.',
+            ru: 'Провожу исследования в области информационной безопасности, теории информации, детерминированных вычислений и NP-полных задач. Три парадигмы и технический отчёт опубликованы на Zenodo с присвоением DOI, у каждой работы есть рабочая реализация. Более 1500 просмотров и скачиваний за первый год.'
         },
         'research.1.title': { en: 'Local Data Regeneration Paradigm', ru: 'Парадигма локальной регенерации данных' },
         'research.1': { en: '- data transmission replaced by synchronous state discovery.', ru: '- передача данных заменена синхронным обнаружением состояния.' },
