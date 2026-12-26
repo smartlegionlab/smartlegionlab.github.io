@@ -1646,6 +1646,17 @@ const CONFIG = {
             owner: "smartlegionlab",
             author: "Alexander Suvorov Sr.",
             authorLink: "/profiles/smartlegionlab.html",
+            lang: "Web",
+            title: "Smart Project Manager Web",
+            description: "Server-rendered Django project and task manager with hierarchical projects, tasks, subtasks and ideas, multi-user accounts, optional email verification and TOTP, an admin panel, JSON import and export and Markdown export. Python 3.12 and Django 5.2.",
+            tags: ["project-management", "django", "web", "python"],
+            viewLink: "/projects/smart-project-manager-web.html",
+            github: "https://github.com/smartlegionlab/smart-project-manager-web"
+        },
+        {
+            owner: "smartlegionlab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
             lang: "Desktop",
             title: "Smart Password Manager (Desktop)",
             description: "Linux desktop manager for deterministic smart passwords. Generate, manage, and retrieve passwords without storing them. Your secret phrase is the only key you need.",
@@ -2740,6 +2751,19 @@ const CONFIG = {
             tags: ["project-management", "desktop", "linux"],
             viewLink: "/projects/smart-project-manager.html",
             github: "https://github.com/smartlegionlab/smart-project-manager"
+        },
+        {
+            owner: "smartlegionlab",
+            author: "Alexander Suvorov Sr.",
+            authorLink: "/profiles/smartlegionlab.html",
+            lang: "Python",
+            langColor: "#3572A5",
+            langDark: false,
+            title: "smart-project-manager-web",
+            description: "Server-rendered Django 5.2 counterpart of the desktop project manager: hierarchical projects, tasks, subtasks and ideas, multi-user accounts, TOTP, an admin panel, JSON import and export and Markdown export.",
+            tags: ["project-management", "django", "web", "python"],
+            viewLink: "/projects/smart-project-manager-web.html",
+            github: "https://github.com/smartlegionlab/smart-project-manager-web"
         },
         {
             owner: "smartlegionlab",

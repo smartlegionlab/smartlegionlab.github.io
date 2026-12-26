@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Project Manager Web · Alexander Suvorov Sr.</title>
+    <meta name="description" content="Smart Project Manager Web - server-rendered Django 5.2 application for hierarchical projects, tasks, subtasks and ideas with multi-user accounts, TOTP two-factor authentication, an admin panel, JSON import and export and Markdown export. Python 3.12, SQLite or PostgreSQL.">
+    <meta name="author" content="Alexander Suvorov Sr.">
+    <meta name="copyright" content="Smart Legion Lab">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://smartlegionlab.com/projects/smart-project-manager-web.html">
+    <link rel="author" href="https://github.com/smartlegionlab">
+    <meta property="og:title" content="Smart Project Manager Web · Alexander Suvorov Sr.">
+    <meta property="og:description" content="Server-rendered Django project and task manager with accounts, optional email verification and TOTP, an admin panel, JSON import and export and Markdown export. SQLite or PostgreSQL.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://smartlegionlab.com/projects/smart-project-manager-web.html">
+    <meta property="og:site_name" content="Smart Legion Lab">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://smartlegionlab.com/data/gallery/smart-project-manager-web/smart-project-manager-web-main-full.webp">
+    <meta property="og:image:type" content="image/webp">
+    <meta property="og:image:alt" content="Smart Project Manager Web workspace">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Smart Project Manager Web · Alexander Suvorov Sr.">
+    <meta name="twitter:description" content="Django project and task manager with accounts, optional TOTP, admin controls, JSON import and export and Markdown export.">
+    <meta name="twitter:image" content="https://smartlegionlab.com/data/gallery/smart-project-manager-web/smart-project-manager-web-main-full.webp">
+    <meta name="theme-color" content="#0d1117">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
+    <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css?v=7.21.7">
+    <link rel="stylesheet" href="../css/gallery.css?v=3">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=5">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=5">
+    <link rel="manifest" href="/site.webmanifest?v=5">
+</head>
+<body>
+
+<nav class="fixed-top-nav" aria-label="Main navigation">
+    <div class="nav-container">
+        <div class="nav-left">
+            <a href="/" class="nav-logo" aria-label="View Home page">
+                <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
+                <span class="logo-text">Smart Legion Lab</span>
+            </a>
+        </div>
+        <ul class="app-top-nav">
+            <li><a class="app-top-nav-link" href="/">Home</a></li>
+            <li><a class="app-top-nav-link is-active" href="/projects.html" aria-current="page">Projects</a></li>
+            <li><a class="app-top-nav-link" href="/gallery.html">Gallery</a></li>
+            <li><a class="app-top-nav-link" href="/research.html">Research</a></li>
+            <li><a class="app-top-nav-link" href="/ecosystems.html">Ecosystems</a></li>
+            <li><a class="app-top-nav-link" href="/applications.html">Applications</a></li>
+            <li><a class="app-top-nav-link" href="/interactive.html">Interactive</a></li>
+            <li><a class="app-top-nav-link" href="/libraries.html">Libraries</a></li>
+            <li><a class="app-top-nav-link" href="/articles.html">Articles</a></li>
+            <li><a class="app-top-nav-link" href="/about.html">About</a></li>
+        </ul>
+        <button type="button" class="app-burger" uk-toggle="target: #offcanvas-menu" aria-label="Toggle navigation menu">
+            <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div class="nav-progress">
+        <div class="nav-progress-bar"></div>
+        <div class="nav-progress-ball">0%</div>
+    </div>
+</nav>
+
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <nav class="uk-offcanvas-bar" aria-label="Section navigation">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right" aria-hidden="true"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html" aria-current="page"><i class="bi bi-code-slash uk-margin-small-right" aria-hidden="true"></i>Projects</a></li>
+            <li><a href="/gallery.html"><i class="bi bi-images uk-margin-small-right" aria-hidden="true"></i>Gallery</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right" aria-hidden="true"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right" aria-hidden="true"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right" aria-hidden="true"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right" aria-hidden="true"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right" aria-hidden="true"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right" aria-hidden="true"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right" aria-hidden="true"></i>About</a></li>
+        </ul>
+    </nav>
+</div>
+
+<main class="container custom-margin-top">
+
+        <div class="uk-text-center uk-margin-bottom">
+            <h1 class="text-primary">Smart Project Manager Web</h1>
+            <p class="text-light">Server-rendered Django application for <span class="text-primary">projects, tasks, subtasks and ideas</span></p>
+            <p class="text-light">Multi-user accounts, administrative controls, optional two-factor authentication, JSON import and export and Markdown export. <span class="text-primary">Django 5.2 and Python 3.12.</span></p>
+            <hr>
+            <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-project-manager-web" class="uk-button uk-button-default app-pill" rel="noopener">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-project-manager-web/releases" class="uk-button uk-button-default app-pill" rel="noopener">Releases <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-project-manager-web/blob/master/docs/DEPLOYMENT.md" class="uk-button uk-button-default app-pill" rel="noopener">Deployment <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-project-manager-web/blob/master/LICENSE" class="uk-button uk-button-default app-pill" rel="noopener">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a target="_blank" href="https://github.com/smartlegionlab/smart-project-manager-web/blob/master/DISCLAIMER.md" class="uk-button uk-button-default app-pill" rel="noopener">Disclaimer <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a href="/projects/smart-project-manager.html" class="uk-button uk-button-default app-pill">Desktop version</a>
+                <a href="/ecosystems/project-management-ecosystem.html" class="uk-button uk-button-default app-pill">Ecosystem</a>
+            </div>
+        </div>
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Smart Project Manager Web</strong> is the server-rendered counterpart of the Smart Project Manager desktop application. It keeps hierarchical projects, tasks, subtasks and ideas and adds multi-user accounts, administrative controls and optional security features. The backend is Django 5.2 with server-rendered templates and progressive JavaScript enhancement.</p>
+                <p class="text-light">The interface is fully in English and uses a dark UIkit 3 theme. Overview shows project cards with derived progress, active and overdue counters, last update and global statistics. A project workspace carries tasks with search and filter chips, while a task page carries subtasks. Ideas are independent notes that can be converted into a project or a task.</p>
+                <p class="text-light uk-margin-remove">All object lookups are scoped to the authenticated owner. Every state-changing request uses POST with Django CSRF protection, and administrative endpoints require <code>is_superuser</code>. The application runs with SQLite by default and supports PostgreSQL, Gunicorn, WhiteNoise, Docker Compose, health probes, backups and a nonce-based Content Security Policy.</p>
+            </div>
+        </div>
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Key Features</strong></p>
+                <p class="text-light fw-bold uk-margin-small-bottom">Workspace</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Overview with project cards, derived progress, active task count, overdue count, last update and global statistics</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Project workspace with a task list, text search and filter chips for all, active, done and overdue tasks</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Task page with description, priority, due date, completion state and a subtask list with search and filter chips</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Ideas workspace with quick capture, search and conversion into a project or a task</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Sidebar with the project list and responsive off-canvas navigation on narrow screens</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Creation dialogs for projects, tasks, subtasks and ideas open in place without leaving the current workspace</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Responsive layout from 320 px: action rows wrap, long names break inside cards, tables scroll inside containers and the footer reflows</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Command palette and global search over projects, tasks, subtasks and ideas on <code>Ctrl+K</code></li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Confirmation dialogs for destructive actions and toast notifications for mutations</li>
+                </ul>
+                <p class="text-light fw-bold uk-margin-top uk-margin-small-bottom">Project model</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Project: name, description, author, link, creation and update timestamps</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Task: title, description, priority (High, Medium, Low), due date and completion state</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Subtask: title, priority and completion state</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Idea: plain text up to 500 characters, independent of projects</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Progress, status, overdue state and counters are derived; there is no manual progress input</li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Every object belongs to a single user; access is scoped at the queryset level</li>
+                </ul>
+                <p class="text-light fw-bold uk-margin-top uk-margin-small-bottom">Accounts and security</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Email-based authentication with a custom user model</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Registration and email confirmation controlled by global switches; with confirmation enabled, sign-in is blocked until activation</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>TOTP two-factor authentication under a global switch; enrollment is per user and opt-in</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Provisioning QR code, manual secret, hashed single-use backup codes and regeneration</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Two-factor login challenge with a five-attempt limit and backup code fallback</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Password change, forgot password and token-based reset with 24-hour expiry</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Sign-in audit log with IP address and user agent</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Login throttling after five failed attempts for fifteen minutes</li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Account deletion with password and typed confirmation</li>
+                </ul>
+                <p class="text-light fw-bold uk-margin-top uk-margin-small-bottom">Administration and portability</p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Superuser-only panel with dashboard counters, recent accounts and recent sign-ins</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Site configuration form: application name, description, contact email and all global switches</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>User list with filters, account detail, enable and disable, cascade deletion, self-protection and superuser protection</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Authentication log browser, cleanup and Django admin registrations for all models</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>JSON export of the full personal dataset; import replaces it atomically</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Import accepts the native nested format and the flat format produced by the desktop application</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Project export to Markdown</li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Import limits: 5 MB body, values truncated to model limits, invalid priorities become Low, invalid due dates are dropped</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Requirements</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>Python 3.11 or newer</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>pip and a virtual environment</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>PostgreSQL only when <code>DB_ENGINE=postgresql</code></li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>Docker and Docker Compose only for container deployment</li>
+                </ul>
+            </div>
+        </div>
+
+<!-- project-gallery:start -->
+<section class="app-sheet app-sheet-pad project-gallery" uk-lightbox="animation: scale; counter: true">
+        <div class="project-gallery-head">
+            <h2 class="project-gallery-title">Screenshots <span class="project-gallery-count">3</span></h2>
+            <a class="project-gallery-link" href="/gallery.html?project=smart-project-manager-web">Open in gallery <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <figure class="project-gallery-lead">
+                <a href="/data/gallery/smart-project-manager-web/smart-project-manager-web-main-full.webp" data-type="image" data-caption="Workspace overview">
+                    <img src="/data/gallery/smart-project-manager-web/smart-project-manager-web-main-medium.webp" srcset="/data/gallery/smart-project-manager-web/smart-project-manager-web-main-medium.webp 960w, /data/gallery/smart-project-manager-web/smart-project-manager-web-main-large.webp 1440w" sizes="(min-width: 1024px) 900px, 92vw" width="960" height="667" loading="eager" decoding="async" alt="Workspace overview" referrerpolicy="no-referrer">
+                </a>
+                <figcaption>Workspace overview</figcaption>
+            </figure>
+        <div class="project-gallery-grid">
+            <figure class="project-gallery-item">
+                <a href="/data/gallery/smart-project-manager-web/smart-project-manager-projects-full.webp" data-type="image" data-caption="Project workspace">
+                    <img src="/data/gallery/smart-project-manager-web/smart-project-manager-projects-thumb.webp" srcset="/data/gallery/smart-project-manager-web/smart-project-manager-projects-thumb.webp 640w, /data/gallery/smart-project-manager-web/smart-project-manager-projects-medium.webp 960w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw" width="640" height="307" loading="lazy" decoding="async" alt="Project workspace" referrerpolicy="no-referrer">
+                </a>
+                <figcaption>Project workspace</figcaption>
+            </figure>
+            <figure class="project-gallery-item">
+                <a href="/data/gallery/smart-project-manager-web/smart-project-manager-profile-full.webp" data-type="image" data-caption="Profile">
+                    <img src="/data/gallery/smart-project-manager-web/smart-project-manager-profile-thumb.webp" srcset="/data/gallery/smart-project-manager-web/smart-project-manager-profile-thumb.webp 640w, /data/gallery/smart-project-manager-web/smart-project-manager-profile-medium.webp 960w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw" width="640" height="307" loading="lazy" decoding="async" alt="Profile" referrerpolicy="no-referrer">
+                </a>
+                <figcaption>Profile</figcaption>
+            </figure>
+        </div>
+    </section>
+<!-- project-gallery:end -->
+
+        <ul class="uk-accordion" uk-accordion>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-cpu uk-margin-small-right text-primary"></i> Technology Stack</a>
+                <div class="uk-accordion-content">
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Layer</th><th>Component</th></tr></thead>
+                        <tbody>
+                            <tr><td>Runtime</td><td>Python 3.12</td></tr>
+                            <tr><td>Web framework</td><td>Django 5.2</td></tr>
+                            <tr><td>Database</td><td>SQLite by default, PostgreSQL optional</td></tr>
+                            <tr><td>Templates</td><td>Django templates</td></tr>
+                            <tr><td>UI</td><td>UIkit 3 with a custom dark theme</td></tr>
+                            <tr><td>TOTP</td><td>pyotp</td></tr>
+                            <tr><td>QR codes</td><td>qrcode with inline SVG output</td></tr>
+                            <tr><td>Production server</td><td>Gunicorn</td></tr>
+                            <tr><td>Static files</td><td>WhiteNoise</td></tr>
+                            <tr><td>Configuration</td><td>python-dotenv</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-remove">No Node.js toolchain and no frontend build step are required.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-folder uk-margin-small-right text-primary"></i> Project Structure</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small">
+smart-project-manager-web/
+  admin_panel/          superuser panel: dashboard, site config, users, auth logs
+  accounts/             user model, managers, forms, auth, profile and 2FA views
+  config/               Django settings, URLs, WSGI and ASGI entry points
+  core/                 singleton site configuration, email service, context processors
+  projects/             project, task, subtask and idea models, views and services
+  static/               UIkit assets, application CSS and JavaScript
+  templates/            base layout, partials, application and email templates
+  docker/               container entrypoint
+  docker-compose.yml    single-service deployment with a named data volume
+  manage.py
+  requirements.txt
+  ROADMAP.md</pre>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-box-arrow-down uk-margin-small-right text-primary"></i> Installation</a>
+                <div class="uk-accordion-content">
+                <p class="text-light fw-bold">Local installation with SQLite</p>
+                <pre class="text-light small">
+git clone https://github.com/smartlegionlab/smart-project-manager-web.git
+cd smart-project-manager-web
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+
+cp .env.example .env
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"</pre>
+                <p class="text-light small uk-margin-top">Put the generated value into <code>SECRET_KEY</code> in <code>.env</code>, then run migrations, create the first superuser and start the development server:</p>
+                <pre class="text-light small">
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver</pre>
+                <p class="text-light small uk-margin-top">Open <code>http://127.0.0.1:8000</code>. The Django admin is available at <code>/admin/</code>, the application admin panel at <code>/admin-panel/</code>.</p>
+                <p class="text-light fw-bold uk-margin-top">PostgreSQL</p>
+                <pre class="text-light small">
+CREATE DATABASE smart_project_manager_db OWNER postgres ENCODING 'UTF-8';</pre>
+                <p class="text-light small uk-margin-top">Set the connection in <code>.env</code>:</p>
+                <pre class="text-light small">
+DB_ENGINE=postgresql
+DB_NAME=smart_project_manager_db
+DB_USER=postgres
+DB_PASSWORD=postgres
+DB_HOST=localhost
+DB_PORT=5432</pre>
+                <p class="text-light small uk-margin-top">Then run migrations and start the server as usual.</p>
+                <p class="text-light fw-bold uk-margin-top">Docker deployment</p>
+                <pre class="text-light small">
+cp .env.example .env
+# Set SECRET_KEY and, optionally, DJANGO_SUPERUSER_EMAIL and DJANGO_SUPERUSER_PASSWORD
+docker compose up -d --build</pre>
+                <p class="text-light small uk-margin-top">The container applies migrations, collects static files, creates the first superuser when both credentials are set and the account does not exist, then starts Gunicorn on port 8000.</p>
+                <p class="text-light small">Persistent data is stored in the named volumes <code>spm_data</code> and <code>spm_media</code>. SQLite lives at <code>/app/data/db.sqlite3</code> and the shared cache at <code>/app/data/cache</code>. The compose file requires <code>SECRET_KEY</code>, defaults <code>ALLOWED_HOSTS</code> to <code>localhost,127.0.0.1</code> and disables HTTPS redirect for local networks.</p>
+                <p class="text-light small uk-margin-remove">For a public host use <code>docs/DEPLOYMENT.md</code> and <code>docker-compose.prod.yml</code>, which add PostgreSQL, a database readiness check, HTTPS redirection and loopback-only port publishing.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Configuration</a>
+                <div class="uk-accordion-content">
+                <p class="text-light fw-bold">Environment variables</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small uk-table-divider">
+                        <thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>DJANGO_ENV</code></td><td><code>development</code></td><td>Set to <code>production</code> to skip <code>.env</code> loading.</td></tr>
+                            <tr><td><code>DEBUG</code></td><td><code>True</code></td><td>Debug mode. Use <code>False</code> in production.</td></tr>
+                            <tr><td><code>SECRET_KEY</code></td><td>insecure development value</td><td>Django cryptographic key. Set a unique value.</td></tr>
+                            <tr><td><code>ALLOWED_HOSTS</code></td><td><code>*</code> in debug</td><td>Comma-separated host names. Required in production.</td></tr>
+                            <tr><td><code>TIME_ZONE</code></td><td><code>UTC</code></td><td>Server timezone.</td></tr>
+                            <tr><td><code>DB_ENGINE</code></td><td><code>sqlite</code></td><td><code>sqlite</code> or <code>postgresql</code>.</td></tr>
+                            <tr><td><code>SQLITE_PATH</code></td><td><code>db.sqlite3</code></td><td>SQLite database path.</td></tr>
+                            <tr><td><code>DB_NAME</code>, <code>DB_USER</code></td><td>see settings</td><td>PostgreSQL connection.</td></tr>
+                            <tr><td><code>DB_PASSWORD</code>, <code>DB_HOST</code>, <code>DB_PORT</code></td><td>see settings</td><td>PostgreSQL credentials and endpoint.</td></tr>
+                            <tr><td><code>EMAIL_ON</code></td><td><code>False</code></td><td>Enable SMTP. When off, email is printed to the console.</td></tr>
+                            <tr><td><code>EMAIL_HOST</code>, <code>EMAIL_PORT</code></td><td>see settings</td><td>SMTP endpoint.</td></tr>
+                            <tr><td><code>EMAIL_USE_TLS</code>, <code>EMAIL_USE_SSL</code></td><td>see settings</td><td>Transport security.</td></tr>
+                            <tr><td><code>EMAIL_HOST_USER</code>, <code>EMAIL_HOST_PASSWORD</code></td><td>empty</td><td>SMTP credentials.</td></tr>
+                            <tr><td><code>DEFAULT_FROM_EMAIL</code></td><td><code>noreply@localhost</code></td><td>Sender address.</td></tr>
+                            <tr><td><code>CACHE_URL</code></td><td>empty</td><td><code>redis://host:port/db</code> for shared limits. Empty or <code>locmem://</code> is per process; <code>file:///abs/path</code> is a single-host fallback.</td></tr>
+                            <tr><td><code>LOG_FORMAT</code></td><td><code>text</code></td><td><code>text</code> or <code>json</code> structured records with a request identifier.</td></tr>
+                            <tr><td><code>GUNICORN_WORKERS</code></td><td><code>3</code></td><td>Worker count used by the container command.</td></tr>
+                            <tr><td><code>GUNICORN_TIMEOUT</code></td><td><code>60</code></td><td>Gunicorn worker timeout in seconds.</td></tr>
+                            <tr><td><code>SECURE_SSL_REDIRECT</code></td><td><code>False</code></td><td>Force HTTPS and secure cookies.</td></tr>
+                            <tr><td><code>SECURE_HSTS_SECONDS</code></td><td><code>31536000</code></td><td>HSTS lifetime when HTTPS is enforced.</td></tr>
+                            <tr><td><code>CSRF_TRUSTED_ORIGINS</code></td><td>empty</td><td>Comma-separated trusted origins behind a proxy.</td></tr>
+                            <tr><td><code>TRUST_X_FORWARDED_FOR</code></td><td><code>False</code></td><td>Trust <code>X-Forwarded-For</code> for client IPs and throttling. Enable only behind a controlled proxy.</td></tr>
+                            <tr><td><code>LOG_LEVEL</code></td><td><code>INFO</code></td><td>Root logger level.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light fw-bold uk-margin-top">Global switches</p>
+                <p class="text-light small">Configured in the application admin panel under Site configuration. Changes invalidate the configuration cache immediately.</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small uk-table-divider">
+                        <thead><tr><th>Switch</th><th>Default</th><th>Effect</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>registration_enabled</code></td><td>on</td><td>Public sign-up availability.</td></tr>
+                            <tr><td><code>email_verification_enabled</code></td><td>off</td><td>New accounts must confirm the email address before sign-in. Existing verified accounts are unaffected.</td></tr>
+                            <tr><td><code>two_factor_enabled</code></td><td>off</td><td>Exposes TOTP enrollment and enforces the challenge for users who enabled it. Turning it off bypasses the challenge to avoid lockout.</td></tr>
+                            <tr><td><code>password_reset_enabled</code></td><td>on</td><td>Exposes forgot-password and reset routes.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-top">The defaults are intentionally permissive for local, offline and container deployments. Enable the security switches when the installation is reachable by untrusted users.</p>
+                <p class="text-light fw-bold uk-margin-top">Email</p>
+                <p class="text-light small">With <code>EMAIL_ON=False</code> the console backend is used and registration or reset messages are written to the server console. For SMTP set:</p>
+                <pre class="text-light small">
+EMAIL_ON=True
+EMAIL_HOST=smtp.example.com
+EMAIL_PORT=587
+EMAIL_USE_TLS=True
+EMAIL_HOST_USER=no-reply@example.com
+EMAIL_HOST_PASSWORD=secret
+DEFAULT_FROM_EMAIL=no-reply@example.com</pre>
+                <p class="text-light fw-bold uk-margin-top">Two-factor authentication</p>
+                <ol class="text-light small">
+                    <li>Sign in as a superuser and enable <code>two_factor_enabled</code> in Site configuration.</li>
+                    <li>Open Profile, then Enable two-factor.</li>
+                    <li>Scan the QR code with any TOTP application, or enter the secret manually.</li>
+                    <li>Confirm the current 6-digit code.</li>
+                    <li>Store the backup codes offline. They are displayed once and stored hashed.</li>
+                    <li>At the next sign-in, enter a TOTP code or a backup code.</li>
+                </ol>
+                <p class="text-light small uk-margin-remove">Backup codes are single use. Regenerating them invalidates all previous codes. Disabling two-factor requires the account password.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-play uk-margin-small-right text-primary"></i> Usage</a>
+                <div class="uk-accordion-content">
+                <p class="text-light fw-bold">Projects and tasks</p>
+                <ol class="text-light small">
+                    <li>Sign in and open Overview.</li>
+                    <li>Choose New project, fill the modal form and submit without leaving Overview.</li>
+                    <li>Open the project and add tasks with the quick-add field at the bottom, or choose New task for description, priority and due date.</li>
+                    <li>Open a task to add subtasks with New subtask, change priority, set a due date or mark it complete.</li>
+                    <li>Use the filter chips and search field to narrow the list.</li>
+                    <li>Project progress is the ratio of completed tasks. Task progress is the ratio of completed subtasks, or 100 percent for a completed task without subtasks.</li>
+                </ol>
+                <p class="text-light fw-bold uk-margin-top">Ideas</p>
+                <ol class="text-light small">
+                    <li>Open Ideas from the sidebar.</li>
+                    <li>Choose New idea or type a note in the quick-add field and press <code>Enter</code>.</li>
+                    <li>Use the row menu to edit, delete, convert to a project or convert to a task in a selected project.</li>
+                    <li>Conversion removes the idea after the target object is created.</li>
+                </ol>
+                <p class="text-light fw-bold uk-margin-top">Import and export</p>
+                <ul class="uk-list small">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Overview, Export downloads a JSON file with projects, tasks, subtasks and ideas.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Overview, Import reads a JSON file and replaces the current personal dataset in a single transaction.</li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Project page, More, Export Markdown downloads a readable document.</li>
+                </ul>
+                <p class="text-light small">Native export shape:</p>
+                <pre class="text-light small">
+{
+  "_metadata": {
+    "application": "smart-project-manager-web",
+    "format_version": 1,
+    "exported_at": "2026-01-01T12:00:00+00:00",
+    "user": "user@example.com"
+  },
+  "projects": [
+    {
+      "name": "Project",
+      "description": "",
+      "author": "",
+      "link": "",
+      "created_at": "...",
+      "updated_at": "...",
+      "tasks": [
+        {
+          "title": "Task",
+          "description": "",
+          "priority": 1,
+          "completed": false,
+          "due_date": "2026-01-31",
+          "completed_at": null,
+          "created_at": "...",
+          "updated_at": "...",
+          "subtasks": [
+            {"title": "Subtask", "priority": 3, "completed": false}
+          ]
+        }
+      ]
+    }
+  ],
+  "ideas": [{"text": "Idea"}]
+}</pre>
+                <p class="text-light small uk-margin-top">Priority values: <code>1</code> High, <code>2</code> Medium, <code>3</code> Low.</p>
+                <p class="text-light small">Desktop-compatible flat input is also accepted: top-level objects keyed by id with <code>projects</code>, <code>tasks</code>, <code>subtasks</code> and <code>ideas</code>, where a project lists task ids and a task lists subtask ids. Ids are not preserved on import; new records are created for the current user.</p>
+                <p class="text-light fw-bold uk-margin-top">Search and keyboard shortcuts</p>
+                <p class="text-light small">Press <code>Ctrl+K</code> or click Search in the sidebar. The palette queries <code>/projects/search/</code> after two characters and groups results by entity type. Results navigate directly to the project, task or ideas page.</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>Ctrl+K</code></td><td>Open the command palette and global search</td></tr>
+                            <tr><td><code>Ctrl+Alt+H</code></td><td>Open Overview</td></tr>
+                            <tr><td><code>Ctrl+Alt+N</code></td><td>Create a project</td></tr>
+                            <tr><td><code>Ctrl+Alt+I</code></td><td>Open Ideas</td></tr>
+                            <tr><td><code>Esc</code></td><td>Close the command palette</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-shield-lock uk-margin-small-right text-primary"></i> Security and Deployment</a>
+                <div class="uk-accordion-content">
+                <ul class="uk-list small">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>All object lookups are filtered by the authenticated owner. Administrative endpoints require <code>is_superuser</code>.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>All state-changing endpoints use POST and Django CSRF protection.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Security headers: <code>X-Frame-Options: DENY</code>, <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: same-origin</code>, a same-origin opener policy, <code>Permissions-Policy</code> and a nonce-based Content Security Policy. The Django admin is excluded because its templates rely on inline scripts.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>X-Forwarded-For</code> is ignored unless <code>TRUST_X_FORWARDED_FOR=True</code>; enable it only behind a controlled reverse proxy.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Imported project links are validated against HTTP and HTTPS; other schemes are discarded.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>2FA secrets and backup codes are stored server-side; backup codes are hashed with the configured password hasher.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Login attempts are throttled per email and IP with an additional per-IP ceiling. Two-factor failures are throttled per user and IP across sessions.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>With <code>EMAIL_ON=False</code>, verification and reset links are written to the process log. On a public host enable SMTP or disable those flows.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Both compose files run Redis and set <code>CACHE_URL=redis://cache:6379/1</code>, so throttling counters are shared. Without a container, set Redis or accept the per-process local-memory cache.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>With <code>DJANGO_ENV=production</code>, startup fails when <code>SECRET_KEY</code> is shorter than 50 characters, contains a placeholder marker or <code>ALLOWED_HOSTS</code> contains <code>*</code>; <code>DEBUG</code> is forced to <code>False</code>.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>/health/</code> is a dependency-free liveness probe. <code>/health/ready/</code> verifies the database and cache and returns 503 on failure.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>manage.py backup</code> writes a validated JSON fixture with an optional media archive; <code>manage.py restore --yes</code> keeps a safety copy before replacing data.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Email verification and two-factor authentication are deployment options, not mandatory defaults.</li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>The bundled SQLite configuration suits a single host with moderate concurrency. Use PostgreSQL for multiple workers and larger datasets.</li>
+                </ul>
+                <p class="text-light small">Set <code>SECRET_KEY</code>, <code>DEBUG=False</code>, <code>ALLOWED_HOSTS</code> and <code>SECURE_SSL_REDIRECT=True</code> before exposing the service publicly. Deployment, operations, the production checklist and the architecture notes are in <code>docs/</code>.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-clipboard-check uk-margin-small-right text-primary"></i> Testing</a>
+                <div class="uk-accordion-content">
+                <pre class="text-light small">
+source .venv/bin/activate
+python manage.py test
+python manage.py check
+python manage.py check --deploy</pre>
+                <p class="text-light small uk-margin-top">The suite covers registration and verification switches, login throttling, TOTP setup and challenge, backup codes, password reset, profile changes, ownership isolation, CRUD flows, progress derivation, filters, search, import and export, Markdown output, admin protection, security headers, readiness probes, backup and restore round trips, path traversal rejection during media restore and query budgets that must not grow with the number of tasks or subtasks.</p>
+                <pre class="text-light small">
+pip install -r requirements-dev.txt
+pip-audit -r requirements.txt</pre>
+                <p class="text-light small uk-margin-remove"><code>requirements-dev.txt</code> also contains <code>django-debug-toolbar</code>, which is not installed in the container. Enable it locally with <code>DEBUG_TOOLBAR_ENABLED=True</code>.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-diagram-3 uk-margin-small-right text-primary"></i> Ecosystem and Related Projects</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small">Part of the <a href="/ecosystems/project-management-ecosystem.html" class="text-primary">Project Management Ecosystem</a>. The web application shares the hierarchical project model with the desktop client: projects, tasks, subtasks, ideas and derived progress. Exports are compatible through the native nested format and the flat desktop format.</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Project</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><a href="/projects/smart-project-manager.html">Smart Project Manager</a></td><td>Desktop application built with Python and PyQt5</td></tr>
+                            <tr><td><a href="/projects/smart-password-manager-web.html">Smart Password Manager Web</a></td><td>Companion Django application with the same visual language</td></tr>
+                            <tr><td><a href="/projects/smartlegionlab.github.io.html">Smart Legion Lab</a></td><td>Author website and project index</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-remove">Documentation: <a href="https://github.com/smartlegionlab/smart-project-manager-web/blob/master/docs/DEPLOYMENT.md" class="text-primary" target="_blank" rel="noopener">Deployment</a>, <a href="https://github.com/smartlegionlab/smart-project-manager-web/blob/master/docs/PRODUCTION_CHECKLIST.md" class="text-primary" target="_blank" rel="noopener">Production checklist</a>, <a href="https://github.com/smartlegionlab/smart-project-manager-web/blob/master/docs/OPERATIONS.md" class="text-primary" target="_blank" rel="noopener">Operations</a>, <a href="https://github.com/smartlegionlab/smart-project-manager-web/blob/master/docs/ARCHITECTURE.md" class="text-primary" target="_blank" rel="noopener">Architecture</a>, <a href="https://github.com/smartlegionlab/smart-project-manager-web/blob/master/SECURITY.md" class="text-primary" target="_blank" rel="noopener">Security</a>.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-exclamation-triangle uk-margin-small-right text-primary"></i> License and Disclaimer</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small"><strong>License:</strong> <a href="https://github.com/smartlegionlab/smart-project-manager-web/blob/master/LICENSE" class="text-primary" target="_blank" rel="noopener">BSD 3-Clause License</a>. Copyright (c) 2026, Alexander Suvorov. All rights reserved.</p>
+                <p class="text-light small"><strong>By using this software, you agree to the full disclaimer terms.</strong> The software is provided "AS IS", without warranty; you assume all risks.</p>
+                <p class="text-light small uk-margin-remove"><strong>Full legal disclaimer:</strong> <a href="https://github.com/smartlegionlab/smart-project-manager-web/blob/master/DISCLAIMER.md" class="text-primary" target="_blank" rel="noopener">DISCLAIMER.md</a></p>
+                </div>
+            </li>
+        </ul>
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <div class="uk-text-center">
+                    <h5 class="text-primary"><i class="bi bi-link-45deg uk-margin-small-right"></i>Author</h5>
+                    <hr>
+                    <p class="text-light uk-margin-remove">
+                        <i class="bi bi-person-circle text-primary"></i> Created by
+                        <a href="/profiles/smartlegionlab.html" class="text-primary">Alexander Suvorov Sr.</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="site-footer-grid">
+            <div>
+                <div class="site-footer-brand">
+                    <img src="/android-chrome-192x192.png" alt="Smart Legion Lab logo">
+                    <span class="site-footer-brand-name">Smart Legion Lab</span>
+                    <span class="site-footer-version" data-smart-version></span>
+                </div>
+                <p class="site-footer-desc">
+                    Software laboratory for cross-platform ecosystems: research models with registered DOIs,
+                    cross-language cores, libraries on PyPI and crates.io, and client applications for desktop,
+                    web, mobile, CLI and automation.
+                </p>
+            </div>
+            <div>
+                <h4 class="site-footer-title">Catalogue</h4>
+                <ul class="site-footer-links">
+                    <li><a href="/projects.html"><i class="bi bi-code-slash" aria-hidden="true"></i>Projects</a></li>
+                    <li><a href="/gallery.html"><i class="bi bi-images" aria-hidden="true"></i>Gallery</a></li>
+                    <li><a href="/ecosystems.html"><i class="bi bi-diagram-3" aria-hidden="true"></i>Ecosystems</a></li>
+                    <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>Applications</a></li>
+                    <li><a href="/libraries.html"><i class="bi bi-box-seam" aria-hidden="true"></i>Libraries</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="site-footer-title">Research</h4>
+                <ul class="site-footer-links">
+                    <li><a href="/research.html"><i class="bi bi-mortarboard" aria-hidden="true"></i>Research</a></li>
+                    <li><a href="/articles.html"><i class="bi bi-newspaper" aria-hidden="true"></i>Articles</a></li>
+                    <li><a href="/interactive.html"><i class="bi bi-cpu" aria-hidden="true"></i>Interactive</a></li>
+                    <li><a href="https://zenodo.org/communities/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-journal-text" aria-hidden="true"></i>Zenodo</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="site-footer-title">Contact</h4>
+                <ul class="site-footer-links">
+                    <li><a href="mailto:smartlegionlab@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i>smartlegionlab@gmail.com</a></li>
+                    <li><a href="https://github.com/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i>GitHub</a></li>
+                    <li><a href="https://gitlab.com/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-gitlab" aria-hidden="true"></i>GitLab</a></li>
+                    <li><a href="https://pypi.org/user/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-box" aria-hidden="true"></i>PyPI</a></li>
+                    <li><a href="https://crates.io/users/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-box2" aria-hidden="true"></i>crates.io</a></li>
+                    <li><a href="https://orcid.org/0009-0006-3427-9611" target="_blank" rel="noopener"><i class="bi bi-person-badge" aria-hidden="true"></i>ORCID</a></li>
+                    <li><a href="https://www.linkedin.com/in/smartlegionlab/" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+                    <li><a href="https://dev.to/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-pencil-square" aria-hidden="true"></i>Dev.to</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="site-footer-bottom">
+            <span>&copy; <span id="currentYear">2026</span> <a href="/about.html">Smart Legion Lab</a></span>
+            <span><a href="/profiles/smartlegionlab.html">Profile</a> | <a href="/profiles/alexander-suvorov-sr-resume.html">Resume</a> | <a href="/about.html">About</a> | <a href="/smartlegionlab-map.html">Site Map</a></span>
+        </div>
+    </div>
+</footer>
+
+<div id="background-trigger" hidden></div>
+
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/stats-manager.js"></script>
+<script src="../js/background-dispatcher.js"></script>
+<script src="../js/scroll-manager.js"></script>
+
+<script src="../js/console.js"></script>
+<script src="../js/lightbox.js"></script>
+
+</body>
+</html>

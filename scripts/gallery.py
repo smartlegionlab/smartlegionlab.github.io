@@ -146,7 +146,7 @@ def category_for(repo: str, page: str, name: str) -> str:
         return "game"
     if repo in {"smart-2fa-manager-android", "smart-password-manager-android"}:
         return "mobile"
-    if repo in {"smart-social-network", "smart-password-manager-web", "smart-todo-app-local", "smartauth", "smartauthen"}:
+    if repo in {"smart-social-network", "smart-password-manager-web", "smart-project-manager-web", "smart-todo-app-local", "smartauth", "smartauthen"}:
         return "web"
     if repo == "smartlegionlab.github.io" or page == "/interactive.html":
         return "website"
