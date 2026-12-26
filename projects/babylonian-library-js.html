@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Babylonian Library JS · Alexander Suvorov Sr.</title>
+    <meta name="description" content="A working, infinite Library of Babel after Jorge Luis Borges, written in plain JavaScript. 640 books per hexagon, 410 pages per book, 3,200 characters per page, generated from coordinates alone.">
+    <meta name="author" content="Alexander Suvorov Sr.">
+    <meta name="copyright" content="Smart Legion Lab">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://smartlegionlab.com/projects/babylonian-library-js.html">
+    <link rel="author" href="https://github.com/smartlegionlab">
+    <meta property="og:title" content="Babylonian Library JS · Alexander Suvorov Sr.">
+    <meta property="og:description" content="A working, infinite Library of Babel after Jorge Luis Borges, written in plain JavaScript. 640 books per hexagon, 410 pages per book, 3,200 characters per page, generated from coordinates alone.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://smartlegionlab.com/projects/babylonian-library-js.html">
+    <meta property="og:site_name" content="Smart Legion Lab">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://smartlegionlab.com/data/gallery/babylonian-library-js/babylonian-library-full.webp">
+    <meta property="og:image:type" content="image/webp">
+    <meta property="og:image:alt" content="Babylonian Library JS">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Babylonian Library JS · Alexander Suvorov Sr.">
+    <meta name="twitter:description" content="A working, infinite Library of Babel after Jorge Luis Borges, written in plain JavaScript. 640 books per hexagon, 410 pages per book, 3,200 characters per page, generated from coordinates alone.">
+    <meta name="twitter:image" content="https://smartlegionlab.com/data/gallery/babylonian-library-js/babylonian-library-full.webp">
+    <meta name="theme-color" content="#0d1117">
+    <link href="../uikit/css/uikit.min.css" rel="stylesheet">
+    <link href="../css/bootstrap/bootstrap_icons/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css?v=7.24.0">
+    <link rel="stylesheet" href="../css/gallery.css?v=3">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=5">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=5">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=5">
+    <link rel="manifest" href="/site.webmanifest?v=5">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Babylonian Library JS",
+    "description": "A working, infinite Library of Babel after Jorge Luis Borges, written in plain JavaScript. 640 books per hexagon, 410 pages per book, 3,200 characters per page, generated from coordinates alone.",
+    "url": "https://smartlegionlab.com/projects/babylonian-library-js.html",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript modules",
+    "author": {
+        "@type": "Person",
+        "name": "Alexander Suvorov Sr.",
+        "url": "https://github.com/smartlegionlab"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Smart Legion Lab",
+        "url": "https://smartlegionlab.com/"
+    },
+    "isPartOf": {
+        "@type": "CollectionPage",
+        "name": "Projects · Smart Legion Lab",
+        "url": "https://smartlegionlab.com/projects.html"
+    }
+}
+    </script>
+</head>
+<body>
+
+<nav class="fixed-top-nav" aria-label="Main navigation">
+    <div class="nav-container">
+        <div class="nav-left">
+            <a href="/" class="nav-logo" aria-label="View Home page">
+                <img alt="logo" src="/android-chrome-192x192.png" style="width: 36px">
+                <span class="logo-text">Smart Legion Lab</span>
+            </a>
+        </div>
+        <ul class="app-top-nav">
+            <li><a class="app-top-nav-link" href="/">Home</a></li>
+            <li><a class="app-top-nav-link is-active" href="/projects.html" aria-current="page">Projects</a></li>
+            <li><a class="app-top-nav-link" href="/gallery.html">Gallery</a></li>
+            <li><a class="app-top-nav-link" href="/research.html">Research</a></li>
+            <li><a class="app-top-nav-link" href="/ecosystems.html">Ecosystems</a></li>
+            <li><a class="app-top-nav-link" href="/applications.html">Applications</a></li>
+            <li><a class="app-top-nav-link" href="/interactive.html">Interactive</a></li>
+            <li><a class="app-top-nav-link" href="/libraries.html">Libraries</a></li>
+            <li><a class="app-top-nav-link" href="/articles.html">Articles</a></li>
+            <li><a class="app-top-nav-link" href="/about.html">About</a></li>
+        </ul>
+        <button type="button" class="app-burger" uk-toggle="target: #offcanvas-menu" aria-label="Toggle navigation menu">
+            <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div class="nav-progress">
+        <div class="nav-progress-bar"></div>
+        <div class="nav-progress-ball">0%</div>
+    </div>
+</nav>
+
+<div id="offcanvas-menu" uk-offcanvas="overlay: true">
+    <nav class="uk-offcanvas-bar" aria-label="Section navigation">
+        <a class="uk-offcanvas-close uk-position-top-right" href="#" uk-close aria-label="Close menu"></a>
+        <ul class="uk-nav uk-nav-default app-side-nav">
+            <li><a href="/"><i class="bi bi-house uk-margin-small-right" aria-hidden="true"></i>Home</a></li>
+            <li class="uk-active"><a href="/projects.html" aria-current="page"><i class="bi bi-code-slash uk-margin-small-right" aria-hidden="true"></i>Projects</a></li>
+            <li><a href="/gallery.html"><i class="bi bi-images uk-margin-small-right" aria-hidden="true"></i>Gallery</a></li>
+            <li><a href="/research.html"><i class="bi bi-mortarboard uk-margin-small-right" aria-hidden="true"></i>Research &amp; Publications</a></li>
+            <li><a href="/ecosystems.html"><i class="bi bi-diagram-3 uk-margin-small-right" aria-hidden="true"></i>Ecosystems</a></li>
+            <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill uk-margin-small-right" aria-hidden="true"></i>Applications</a></li>
+            <li><a href="/interactive.html"><i class="bi bi-cpu uk-margin-small-right" aria-hidden="true"></i>Interactive</a></li>
+            <li><a href="/libraries.html"><i class="bi bi-box-seam uk-margin-small-right" aria-hidden="true"></i>Libraries</a></li>
+            <li><a href="/articles.html"><i class="bi bi-newspaper uk-margin-small-right" aria-hidden="true"></i>Articles</a></li>
+            <li><a href="/about.html"><i class="bi bi-people uk-margin-small-right" aria-hidden="true"></i>About</a></li>
+        </ul>
+    </nav>
+</div>
+
+<main class="container custom-margin-top">
+
+        <div class="uk-text-center uk-margin-bottom">
+            <h1 class="text-primary">Babylonian Library JS</h1>
+            <p class="text-light">An infinite <span class="text-primary">Library of Babel</span> after Jorge Luis Borges, in plain JavaScript</p>
+            <p class="text-light">Every room, shelf, book and page is generated from its coordinates alone. No framework, no build step, no package manager, no external images, no network requests after the files are loaded.</p>
+            <hr>
+            <div class="uk-flex uk-flex-wrap uk-flex-center app-gap-2">
+                <a target="_blank" href="https://github.com/smartlegionlab/babylonian-library-js" class="uk-button uk-button-default app-pill" rel="noopener">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a href="/interactive/babylonian-library-js.html" class="uk-button uk-button-primary app-pill">Live demo <i class="bi bi-play-fill uk-margin-small-left"></i></a>
+                <a href="/ecosystems/deterministic-ecosystem.html" class="uk-button uk-button-default app-pill">Ecosystem</a>
+                <a href="/articles/project-babylonian-library-js.html" class="uk-button uk-button-default app-pill">Project notes</a>
+                <a target="_blank" href="https://github.com/smartlegionlab/babylonian-library-js/blob/master/LICENSE" class="uk-button uk-button-default app-pill" rel="noopener">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+            </div>
+        </div>
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Babylonian Library JS</strong> is a working, infinite Library of Babel in a single custom element. A hash of the library seed and the room coordinates produces the room, its shelves, the spine colours, every book seed and every character of every page on demand. Nothing is stored.</p>
+                <p class="text-light">The result is a real library rather than a simulation: the same address always returns the same page, addresses can be shared, and each site that embeds the element with its own <code>seed</code> gets a different infinite collection with the same geometry.</p>
+                <p class="text-light uk-margin-remove">The element is framework-free, has no build step, no package manager and no dependencies. Styles live inside a shadow root, so the host page cannot break the library and the library cannot break the host page. It works offline after the module is loaded.</p>
+            </div>
+        </div>
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>What is inside one hexagon</strong></p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small uk-table-divider">
+                        <thead><tr><th>Property</th><th>Value</th></tr></thead>
+                        <tbody>
+                            <tr><td>Walls</td><td>6, of which 4 hold books and 2 are corridors</td></tr>
+                            <tr><td>Shelves per wall</td><td>5</td></tr>
+                            <tr><td>Books per shelf</td><td>32</td></tr>
+                            <tr><td>Books per hexagon</td><td>640</td></tr>
+                            <tr><td>Pages per book</td><td>410</td></tr>
+                            <tr><td>Characters per page</td><td>3,200</td></tr>
+                            <tr><td>Characters per book</td><td>1,312,000</td></tr>
+                            <tr><td>Pages per hexagon</td><td>262,400</td></tr>
+                            <tr><td>Symbols</td><td>25: 22 letters (a-v), space, comma, period</td></tr>
+                            <tr><td>Distinct texts</td><td>25^1,312,000, about 10^1,834,097</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-remove">The corridors are opposite each other, so a level is a straight gallery. Stairs in the vestibule lead up and down, and the door axis rotates by sixty degrees per level, connecting the galleries into one three-dimensional lattice. A mirror hangs in every vestibule, as in the story.</p>
+            </div>
+        </div>
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Alphabets</strong></p>
+                <p class="text-light">The geometry, seeds and addresses are independent of the alphabet. The symbols of the pages are not:</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small uk-table-divider">
+                        <thead><tr><th>Attribute</th><th>Symbols</th><th>Set</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>borges</code></td><td>25</td><td>22 Latin letters (a-v), space, comma, period</td></tr>
+                            <tr><td><code>en</code></td><td>36</td><td>a-z, space, <code>. , ; : ! ? ' " -</code></td></tr>
+                            <tr><td><code>ru</code></td><td>43</td><td>33 Cyrillic letters, space, <code>. , ; : ! ? - « »</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <pre class="text-light small">&lt;babylonian-library seed="my-site" alphabet="ru"&gt;&lt;/babylonian-library&gt;</pre>
+                <p class="text-light small uk-margin-remove">The same address in the same copy of the library holds different text under a different alphabet. A deep link carries the alphabet in the <code>a=</code> field, so the same address restores the same text.</p>
+            </div>
+        </div>
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Controls</strong></p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small uk-table-divider">
+                        <thead><tr><th>Input</th><th>Action</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>A</code> / Left, <code>D</code> / Right</td><td>Turn by one wall</td></tr>
+                            <tr><td><code>W</code> / Up</td><td>Walk through the door ahead</td></tr>
+                            <tr><td><code>S</code> / Down</td><td>Walk back through the opposite door</td></tr>
+                            <tr><td><code>Q</code> / PageUp</td><td>Climb one level</td></tr>
+                            <tr><td><code>Z</code> / PageDown</td><td>Descend one level</td></tr>
+                            <tr><td><code>E</code></td><td>Pull a random book from the current hexagon</td></tr>
+                            <tr><td>Click a spine or shelf</td><td>Open the nearest book</td></tr>
+                            <tr><td>Click a corridor wall or doorway</td><td>Walk through that corridor</td></tr>
+                            <tr><td>Click a staircase</td><td>Change level</td></tr>
+                            <tr><td>Touch pad, lower left</td><td>Turn, walk, climb, descend, pull a book</td></tr>
+                            <tr><td>Left / Right, PageUp / PageDown in the reader</td><td>Turn pages</td></tr>
+                            <tr><td><code>Esc</code></td><td>Close the book, modal or help</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-remove">On touch screens, swiping horizontally turns the room and the touch pad handles turning, walking, levels and books. The address chip shows the hexagon as <code>q.r.z</code>. The same numbers always open the same room.</p>
+            </div>
+        </div>
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Embedding</strong></p>
+                <p class="text-light">Add one module script and one element:</p>
+                <pre class="text-light small">&lt;script type="module" src="/assets/babylonian-library.js"&gt;&lt;/script&gt;
+
+&lt;babylonian-library
+  seed="my-site"
+  theme="amber"
+  deep-link
+  remember&gt;
+&lt;/babylonian-library&gt;</pre>
+                <p class="text-light">The element fills its container and keeps a 16:10 ratio on desktop and 4:5 on narrow screens. Set a width on a wrapper if you need a different footprint.</p>
+                <pre class="text-light small">.my-library {
+    width: min(1100px, 100%);
+}</pre>
+                <p class="text-light small uk-margin-remove">Attributes: <code>seed</code>, <code>alphabet</code>, <code>theme</code>, <code>quality</code>, <code>deep-link</code>, <code>remember</code>, <code>start</code>. Events: <code>bbl:roomchange</code>, <code>bbl:bookopen</code>, <code>bbl:bookclose</code>, <code>bbl:pageturn</code>, <code>bbl:bookmark</code>.</p>
+            </div>
+        </div>
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Architecture and determinism</strong></p>
+                <pre class="text-light small">src/
+  core/            pure functions, no DOM, testable on their own
+    hash.js        32-bit mixing and the stateless character stream
+    alphabet.js    the Borges, English and Russian symbol sets
+    coords.js      axial hex coordinates, doors, levels, gallery projection
+    room.js        room, wall, shelf and book generation
+    book.js        pages, lines, random access by page number
+    format.js      numbers and addresses
+    router.js      encoding and decoding of deep links
+    library.js     the public core factory
+  ui/
+    styles.js      the whole shadow-root stylesheet
+    template.js    markup of the scene, HUD, reader and modals
+    room-view.js   turns a room model into 3D wall and book nodes
+    effects.js     dust particles and film grain
+    minimap.js     the gallery map
+    hexmap.js      the hexagon map with doors, stairs and facing
+    component.js   the custom element and all interaction
+  index.js         entry point, registration, global API</pre>
+                <pre class="text-light small">roomSeed = fmix32(combine(librarySeed, q, r, z))
+bookSeed = fmix32(combine(roomSeed, wall, shelf, index))
+character i of page p = ALPHABET[fmix32(seed ^ imul((p - 1) * 3200 + i, GOLDEN)) % 25]</pre>
+                <p class="text-light small uk-margin-remove"><code>fmix32</code> is the finalizer from MurmurHash3. Because each character is addressed by its absolute index in the book, opening page 410 costs the same as opening page 1. There is no stream to rewind and no cache to warm. Room content is a pure function of the seed and the address, so two browsers in different countries render identical books without exchanging a byte over the network.</p>
+            </div>
+        </div>
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Rendering, testing and accessibility</strong></p>
+                <ul class="uk-list">
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>The scene is CSS 3D, not WebGL. Real DOM text stays selectable in the reader, spines use native hit testing, and the room costs nothing at idle.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Atmosphere is a canvas layer with dust motes, generated film grain and CSS lamp light. The particle count scales with area, the device pixel ratio is capped at two, and animation stops when the tab is hidden.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>quality="low"</code> and <code>prefers-reduced-motion</code> remove the effect layers.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Tests need only Python 3, Google Chrome and curl. <code>./tests/run.sh</code> runs 25 core checks and 26 browser checks in headless Chrome.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>The host is focusable and labelled, all controls are buttons with labels, and room, page and address changes are announced through a polite live region.</li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>The reader traps focus, restores it on close, and <code>Escape</code> closes the reader and dialogs.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Limits and non-goals</strong></p>
+                <ul class="uk-list uk-margin-remove-bottom">
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>Full-text search is not implemented and cannot be implemented by enumeration: the number of texts is about 10^1,834,097. The address is the index.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>The camera turns by walls and does not look up or down. The room is a gallery, not a free-roam game.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>Collision, physics, inventory, quests and sound are out of scope.</li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-dash text-primary uk-margin-small-right"></i>The interface is English only; the book text uses the selected alphabet.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="uk-margin-bottom">
+            <div class="app-sheet app-sheet-pad">
+                <p class="text-light"><strong>Related entries</strong></p>
+                <ul class="uk-list uk-margin-remove-bottom">
+                    <li class="uk-margin-bottom"><i class="bi bi-arrow-right text-primary uk-margin-small-right"></i><a href="/projects/smart-babylon-library.html">smart-babylon-library</a> - deterministic infinite text library in Python</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-arrow-right text-primary uk-margin-small-right"></i><a href="/projects/babylonian-image-library.html">babylonian-image-library</a> - deterministic infinite image library</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-arrow-right text-primary uk-margin-small-right"></i><a href="/ecosystems/deterministic-ecosystem.html">Deterministic Ecosystem</a> - on-demand regeneration from a seed with zero storage</li>
+                    <li class="uk-margin-remove-bottom"><i class="bi bi-arrow-right text-primary uk-margin-small-right"></i><a href="/articles/project-babylonian-library-js.html">Project notes</a> - the engineering behind the library</li>
+                </ul>
+            </div>
+        </div>
+
+<!-- project-gallery:start -->
+<section class="app-sheet app-sheet-pad project-gallery" uk-lightbox="animation: scale; counter: true">
+        <div class="project-gallery-head">
+            <h2 class="project-gallery-title">Screenshots <span class="project-gallery-count">1</span></h2>
+            <a class="project-gallery-link" href="/gallery.html?project=babylonian-library-js">Open in gallery <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <figure class="project-gallery-lead">
+                <a href="/data/gallery/babylonian-library-js/babylonian-library-full.webp" data-type="image" data-caption="Babylonian Library JS">
+                    <img src="/data/gallery/babylonian-library-js/babylonian-library-medium.webp" srcset="/data/gallery/babylonian-library-js/babylonian-library-medium.webp 960w, /data/gallery/babylonian-library-js/babylonian-library-large.webp 1200w" sizes="(min-width: 1024px) 900px, 92vw" width="960" height="600" loading="eager" decoding="async" alt="Babylonian Library JS" referrerpolicy="no-referrer">
+                </a>
+                <figcaption>Babylonian Library JS</figcaption>
+            </figure>
+    </section>
+<!-- project-gallery:end -->
+
+    </main>
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="site-footer-grid">
+            <div>
+                <div class="site-footer-brand">
+                    <img src="/android-chrome-192x192.png" alt="Smart Legion Lab logo">
+                    <span class="site-footer-brand-name">Smart Legion Lab</span>
+                    <span class="site-footer-version" data-smart-version></span>
+                </div>
+                <p class="site-footer-desc">
+                    Software laboratory for cross-platform ecosystems: research models with registered DOIs,
+                    cross-language cores, libraries on PyPI and crates.io, and client applications for desktop,
+                    web, mobile, CLI and automation.
+                </p>
+            </div>
+            <div>
+                <h4 class="site-footer-title">Catalogue</h4>
+                <ul class="site-footer-links">
+                    <li><a href="/projects.html"><i class="bi bi-code-slash" aria-hidden="true"></i>Projects</a></li>
+                    <li><a href="/gallery.html"><i class="bi bi-images" aria-hidden="true"></i>Gallery</a></li>
+                    <li><a href="/ecosystems.html"><i class="bi bi-diagram-3" aria-hidden="true"></i>Ecosystems</a></li>
+                    <li><a href="/applications.html"><i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>Applications</a></li>
+                    <li><a href="/libraries.html"><i class="bi bi-box-seam" aria-hidden="true"></i>Libraries</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="site-footer-title">Research</h4>
+                <ul class="site-footer-links">
+                    <li><a href="/research.html"><i class="bi bi-mortarboard" aria-hidden="true"></i>Research</a></li>
+                    <li><a href="/articles.html"><i class="bi bi-newspaper" aria-hidden="true"></i>Articles</a></li>
+                    <li><a href="/interactive.html"><i class="bi bi-cpu" aria-hidden="true"></i>Interactive</a></li>
+                    <li><a href="https://zenodo.org/communities/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-journal-text" aria-hidden="true"></i>Zenodo</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="site-footer-title">Contact</h4>
+                <ul class="site-footer-links">
+                    <li><a href="mailto:smartlegionlab@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i>smartlegionlab@gmail.com</a></li>
+                    <li><a href="https://github.com/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i>GitHub</a></li>
+                    <li><a href="https://gitlab.com/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-gitlab" aria-hidden="true"></i>GitLab</a></li>
+                    <li><a href="https://pypi.org/user/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-box" aria-hidden="true"></i>PyPI</a></li>
+                    <li><a href="https://crates.io/users/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-box2" aria-hidden="true"></i>crates.io</a></li>
+                    <li><a href="https://orcid.org/0009-0006-3427-9611" target="_blank" rel="noopener"><i class="bi bi-person-badge" aria-hidden="true"></i>ORCID</a></li>
+                    <li><a href="https://www.linkedin.com/in/smartlegionlab/" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+                    <li><a href="https://dev.to/smartlegionlab" target="_blank" rel="noopener"><i class="bi bi-pencil-square" aria-hidden="true"></i>Dev.to</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="site-footer-bottom">
+            <span>&copy; <span id="currentYear">2026</span> <a href="/about.html">Smart Legion Lab</a></span>
+            <span><a href="/profiles/smartlegionlab.html">Profile</a> | <a href="/profiles/alexander-suvorov-sr-resume.html">Resume</a> | <a href="/about.html">About</a> | <a href="/smartlegionlab-map.html">Site Map</a></span>
+        </div>
+    </div>
+</footer>
+
+<div id="background-trigger" hidden></div>
+
+<script src="../uikit/js/uikit.min.js"></script>
+<script src="../uikit/js/uikit-icons.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/stats-manager.js"></script>
+<script src="../js/background-dispatcher.js"></script>
+<script src="../js/scroll-manager.js"></script>
+
+<script src="../js/console.js"></script>
+<script src="../js/lightbox.js"></script>
+
+</body>
+</html>

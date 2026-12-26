@@ -9,20 +9,20 @@
             ru: 'Александр Суворов ст. · Старший Python-разработчик / Архитектор ПО · R&D-инженер · Smart Legion Lab'
         },
         'doc.description': {
-            en: 'Profile of Alexander Suvorov Sr.: Senior Python Developer, Software Architect and R&D Engineer, founder of Smart Legion Lab. 15+ years in commercial development and research: Django, FastAPI, PostgreSQL, Rust, Go. 98 repositories, 8 ecosystems, 60 applications, 35 libraries, 4 DOI publications.',
-            ru: 'Профиль Александра Суворова ст.: старший Python-разработчик, архитектор ПО и R&D-инженер, основатель Smart Legion Lab. 15+ лет коммерческой разработки и исследований: Django, FastAPI, PostgreSQL, Rust, Go. 98 репозиториев, 8 экосистем, 60 приложений, 35 библиотек, 4 публикации с DOI.'
+            en: 'Profile of Alexander Suvorov Sr.: Senior Python Developer, Software Architect and R&D Engineer, founder of Smart Legion Lab. 15+ years in commercial development and research: Django, FastAPI, PostgreSQL, Rust, Go. 99 repositories, 8 ecosystems, 61 applications, 35 libraries, 4 DOI publications.',
+            ru: 'Профиль Александра Суворова ст.: старший Python-разработчик, архитектор ПО и R&D-инженер, основатель Smart Legion Lab. 15+ лет коммерческой разработки и исследований: Django, FastAPI, PostgreSQL, Rust, Go. 99 репозиториев, 8 экосистем, 61 приложение, 35 библиотек, 4 публикации с DOI.'
         },
         'doc.ogTitle': {
             en: 'Alexander Suvorov Sr. · Senior Python Developer / Software Architect · R&D Engineer',
             ru: 'Александр Суворов ст. · Старший Python-разработчик / Архитектор ПО · R&D-инженер'
         },
         'doc.ogDescription': {
-            en: '15+ years in commercial development and research. Django, FastAPI, PostgreSQL, Rust, Go. 98 repositories, 60 applications, 35 libraries, 4 DOI publications. Founder of Smart Legion Lab.',
-            ru: '15+ лет коммерческой разработки и исследований. Django, FastAPI, PostgreSQL, Rust, Go. 98 репозиториев, 60 приложений, 35 библиотек, 4 публикации с DOI. Основатель Smart Legion Lab.'
+            en: '15+ years in commercial development and research. Django, FastAPI, PostgreSQL, Rust, Go. 99 repositories, 61 applications, 35 libraries, 4 DOI publications. Founder of Smart Legion Lab.',
+            ru: '15+ лет коммерческой разработки и исследований. Django, FastAPI, PostgreSQL, Rust, Go. 99 репозиториев, 61 приложение, 35 библиотек, 4 публикации с DOI. Основатель Smart Legion Lab.'
         },
         'doc.twitterDescription': {
-            en: '15+ years in commercial development and research. Django, FastAPI, PostgreSQL, Rust, Go. 98 repositories, 4 DOI publications.',
-            ru: '15+ лет коммерческой разработки и исследований. Django, FastAPI, PostgreSQL, Rust, Go. 98 репозиториев, 4 публикации с DOI.'
+            en: '15+ years in commercial development and research. Django, FastAPI, PostgreSQL, Rust, Go. 99 repositories, 4 DOI publications.',
+            ru: '15+ лет коммерческой разработки и исследований. Django, FastAPI, PostgreSQL, Rust, Go. 99 репозиториев, 4 публикации с DOI.'
         },
 
         'hero.role': {
@@ -51,8 +51,8 @@
             ru: 'Основатель <strong>Smart Legion Lab</strong>. Старший Python-разработчик, архитектор ПО и R&D-инженер, 15+ лет в коммерческой разработке, технологическом консалтинге и исследованиях. Основной язык - Python: Django 5.2, DRF, FastAPI, Flask, PostgreSQL, Redis и Celery. Те же системы реализованы на Rust, Go, C#, Kotlin и JavaScript.'
         },
         'about.2': {
-            en: '<strong>Portfolio:</strong> 98 public repositories, 8 ecosystems, 60 applications, 35 libraries, including 27 packages on PyPI with Rust equivalents on crates.io.',
-            ru: '<strong>Портфель:</strong> 98 публичных репозиториев, 8 экосистем, 60 приложений, 35 библиотек, включая 27 пакетов на PyPI и аналоги на Rust на crates.io.'
+            en: '<strong>Portfolio:</strong> 99 public repositories, 8 ecosystems, 61 applications, 35 libraries, including 27 packages on PyPI with Rust equivalents on crates.io.',
+            ru: '<strong>Портфель:</strong> 99 публичных репозиториев, 8 экосистем, 61 приложение, 35 библиотек, включая 27 пакетов на PyPI и аналоги на Rust на crates.io.'
         },
         'about.3': {
             en: '<strong>Commercial case:</strong> led the rescue and architecture transformation of a business-critical CRM with 500,000+ active clients and 25+ daily users. Reworked the core and data schema, optimised heavy SQL, extracted services and ported hot paths to Rust and Go without downtime; introduced Zero Trust, RBAC and public-key authentication. Outages eliminated, multiple-fold performance on the same hardware and multiple revenue growth.',
@@ -83,8 +83,8 @@
             ru: 'Разрабатывал backend-сервисы, десктопные и веб-приложения, Android-клиенты, CLI-утилиты и Telegram-ботов.'
         },
         'exp.1.4': {
-            en: 'Grew the code base to 98 repositories, 60 applications and 35 libraries, with 27 packages on PyPI and Rust crates on crates.io.',
-            ru: 'Вырастил кодовую базу до 98 репозиториев, 60 приложений и 35 библиотек, включая 27 пакетов на PyPI и Rust-крейты на crates.io.'
+            en: 'Grew the code base to 99 repositories, 61 applications and 35 libraries, with 27 packages on PyPI and Rust crates on crates.io.',
+            ru: 'Вырастил кодовую базу до 99 репозиториев, 61 приложение и 35 библиотек, включая 27 пакетов на PyPI и Rust-крейты на crates.io.'
         },
         'exp.2.title': { en: 'Technical Lead (CRM Transformation) · Architecture Consultant', ru: 'Technical Lead (трансформация CRM) · Архитектурный консультант' },
         'exp.2.meta': { en: 'Commercial consulting project, education company · Dec 2021 - Mar 2024 · 2 years 4 months', ru: 'Коммерческий консалтинговый проект, образовательная компания · декабрь 2021 - март 2024 · 2 года 4 месяца' },
@@ -157,8 +157,8 @@
             ru: 'Восемь экосистем в продакшене: парольные системы, двухфакторная аутентификация, автоматизация репозиториев, управление проектами и задачами, детерминированные генераторы, NP-сложная оптимизация, машинное обучение и сама исследовательская линия.'
         },
         'eco.links': {
-            en: '<a href="/ecosystems.html">All ecosystems</a> · <a href="/projects.html">All 98 projects</a> · <a href="/libraries.html">All libraries</a>',
-            ru: '<a href="/ecosystems.html">Все экосистемы</a> · <a href="/projects.html">Все 98 проектов</a> · <a href="/libraries.html">Все библиотеки</a>'
+            en: '<a href="/ecosystems.html">All ecosystems</a> · <a href="/projects.html">All 99 projects</a> · <a href="/libraries.html">All libraries</a>',
+            ru: '<a href="/ecosystems.html">Все экосистемы</a> · <a href="/projects.html">Все 99 проектов</a> · <a href="/libraries.html">Все библиотеки</a>'
         },
 
         'card.stack': { en: 'Competencies', ru: 'Компетенции' },

@@ -257,6 +257,15 @@ def discover() -> dict[str, dict[str, Any]]:
             "projectDescription": "Offline, independent TOTP 2FA manager for Linux with graphical interface. No cloud, no phone required. Store secrets locally, generate codes, create encrypted backups, and sync with Google Authenticator via QR codes.",
             "category": "desktop",
         },
+        {
+            "source": "/data/images/technical/babylonian-library-js/babylonian-library.png",
+            "repo": "babylonian-library-js",
+            "name": "babylonian-library.png",
+            "page": "/projects/babylonian-library-js.html",
+            "projectTitle": "Babylonian Library JS",
+            "projectDescription": "A working, infinite Library of Babel after Jorge Luis Borges, written in plain JavaScript. 640 books per hexagon, 410 pages per book and 3,200 characters per page, generated from coordinates alone.",
+            "category": "website",
+        },
     ]
     for extra in extras:
         key = image_id(extra["repo"], extra["name"])

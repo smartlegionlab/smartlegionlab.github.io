@@ -30,8 +30,8 @@
                 ru: 'Александр Суворов ст. - Старший Python-разработчик / Архитектор ПО · Резюме / CV'
             },
             'doc.description': {
-                en: 'Resume of Alexander Suvorov Sr. - Senior Python Developer and Software Architect with 15+ years in commercial development. Django, DRF, FastAPI, PostgreSQL, Redis, Celery, Rust, Go. Founder of Smart Legion Lab. 98 repositories, 60 applications, 35 libraries.',
-                ru: 'Резюме Александра Суворова ст.: старший Python-разработчик и архитектор ПО, 15+ лет коммерческой разработки. Django, DRF, FastAPI, PostgreSQL, Redis, Celery, Rust, Go. Основатель Smart Legion Lab. 98 репозиториев, 60 приложений, 35 библиотек.'
+                en: 'Resume of Alexander Suvorov Sr. - Senior Python Developer and Software Architect with 15+ years in commercial development. Django, DRF, FastAPI, PostgreSQL, Redis, Celery, Rust, Go. Founder of Smart Legion Lab. 99 repositories, 61 applications, 35 libraries.',
+                ru: 'Резюме Александра Суворова ст.: старший Python-разработчик и архитектор ПО, 15+ лет коммерческой разработки. Django, DRF, FastAPI, PostgreSQL, Redis, Celery, Rust, Go. Основатель Smart Legion Lab. 99 репозиториев, 61 приложение, 35 библиотек.'
             },
             'doc.ogTitle': {
                 en: 'Alexander Suvorov Sr. - Senior Python Developer / Software Architect · Resume',
@@ -42,8 +42,8 @@
                 ru: 'Старший Python-разработчик и архитектор ПО. 15+ лет коммерческой разработки, трансформация CRM, backend на Django/FastAPI и кросс-языковые ядра. Основатель Smart Legion Lab.'
             },
             'doc.twitterDescription': {
-                en: 'Senior Python Developer and Software Architect. CRM rescue, Django/FastAPI backends, Rust/Go porting, 98 repositories. Founder of Smart Legion Lab.',
-                ru: 'Старший Python-разработчик и архитектор ПО. Спасение CRM, backend на Django/FastAPI, перенос логики на Rust/Go, 98 репозиториев. Основатель Smart Legion Lab.'
+                en: 'Senior Python Developer and Software Architect. CRM rescue, Django/FastAPI backends, Rust/Go porting, 99 repositories. Founder of Smart Legion Lab.',
+                ru: 'Старший Python-разработчик и архитектор ПО. Спасение CRM, backend на Django/FastAPI, перенос логики на Rust/Go, 99 репозиториев. Основатель Smart Legion Lab.'
             },
             'nav.other': { en: 'R&D Engineer resume', ru: 'Резюме R&D-инженера' },
 
@@ -57,8 +57,8 @@
                 ru: 'Старший Python-разработчик и архитектор ПО, 15+ лет в коммерческой разработке, технологическом консалтинге и проектировании систем полного цикла. Создаю и восстанавливаю продакшн-бэкенды: <strong>Django 5.2, DRF, FastAPI, Flask, PostgreSQL, Redis, Celery</strong>. Основатель <strong>Smart Legion Lab</strong> - независимой R&amp;D-лаборатории.'
             },
             'about.p2': {
-                en: '<strong>Engineering base:</strong> 98 public repositories, 60 applications and 35 libraries, 27 of them on PyPI with Rust equivalents on crates.io. Python is my primary language; the same systems are implemented in Rust, Go, C#, Kotlin and JavaScript.',
-                ru: '<strong>Инженерная база:</strong> 98 публичных репозиториев, 60 приложений и 35 библиотек, из них 27 на PyPI и аналоги на Rust на crates.io. Основной язык - Python; те же системы реализованы на Rust, Go, C#, Kotlin и JavaScript.'
+                en: '<strong>Engineering base:</strong> 99 public repositories, 61 applications and 35 libraries, 27 of them on PyPI with Rust equivalents on crates.io. Python is my primary language; the same systems are implemented in Rust, Go, C#, Kotlin and JavaScript.',
+                ru: '<strong>Инженерная база:</strong> 99 публичных репозиториев, 61 приложение и 35 библиотек, из них 27 на PyPI и аналоги на Rust на crates.io. Основной язык - Python; те же системы реализованы на Rust, Go, C#, Kotlin и JavaScript.'
             },
             'about.p3': {
                 en: '<strong>Commercial case:</strong> architecture transformation of a business-critical <strong>CRM with 500,000+ active clients and 25+ daily users</strong>. I led the rescue, reworked the core and the data schema, optimised heavy SQL, extracted performance-critical modules into services and ported hot paths to Rust and Go without stopping the business.',
@@ -90,8 +90,8 @@
                 ru: '<strong>Бизнес-результат:</strong> автоматизация коммуникаций и стабильность платформы обеспечили кратный рост выручки по оценке собственника компании.'
             },
             'outcomes.6': {
-                en: '<strong>Product scale:</strong> 98 repositories, 60 ready applications, 35 libraries (27 on PyPI) and 8 ecosystems.',
-                ru: '<strong>Масштаб продуктов:</strong> 98 репозиториев, 60 готовых приложений, 35 библиотек (27 на PyPI) и 8 экосистем.'
+                en: '<strong>Product scale:</strong> 99 repositories, 61 ready applications, 35 libraries (27 on PyPI) and 8 ecosystems.',
+                ru: '<strong>Масштаб продуктов:</strong> 99 репозиториев, 61 готовое приложение, 35 библиотек (27 на PyPI) и 8 экосистем.'
             },
 
             'exp1.title': { en: 'Founder · Lead R&amp;D Engineer and Systems Architect', ru: 'Основатель · Ведущий R&amp;D-инженер и системный архитектор' },
@@ -114,8 +114,8 @@
                 ru: 'Опубликовал 3 парадигмы и технический отчёт с DOI на Zenodo: более 1500 просмотров и скачиваний за первый год.'
             },
             'exp1.5': {
-                en: 'Grew the code base to 98 repositories, 60 applications and 35 libraries, with 27 packages on PyPI and Rust crates on crates.io.',
-                ru: 'Вырастил кодовую базу до 98 репозиториев, 60 приложений и 35 библиотек, включая 27 пакетов на PyPI и Rust-крейты на crates.io.'
+                en: 'Grew the code base to 99 repositories, 61 applications and 35 libraries, with 27 packages on PyPI and Rust crates on crates.io.',
+                ru: 'Вырастил кодовую базу до 99 репозиториев, 61 приложение и 35 библиотек, включая 27 пакетов на PyPI и Rust-крейты на crates.io.'
             },
 
             'exp2.title': { en: 'Technical Lead (CRM Transformation) · Architecture Consultant', ru: 'Technical Lead (трансформация CRM) · Архитектурный консультант' },
@@ -210,16 +210,16 @@
             'oss.6': { en: 'benchmark suite for TSP heuristics across Python, Rust and Go implementations.', ru: 'набор бенчмарков для эвристик TSP на Python, Rust и Go.' },
             'oss.7': { en: 'Linux desktop player on PyQt5 and GStreamer with a ten-band equaliser.', ru: 'десктопный плеер для Linux на PyQt5 и GStreamer с десятиполосным эквалайзером.' },
             'oss.8': { en: 'deterministic password library, ported to Rust, Go, C#, Kotlin and JavaScript.', ru: 'библиотека детерминированных паролей с портами на Rust, Go, C#, Kotlin и JavaScript.' },
-            'oss.link': { en: 'All 98 projects', ru: 'Все 98 проектов' },
+            'oss.link': { en: 'All 99 projects', ru: 'Все 99 проектов' },
             'oss.eco': { en: 'Ecosystems', ru: 'Экосистемы' },
             'oss.apps': { en: 'Applications catalogue', ru: 'Каталог приложений' },
             'oss.libs': { en: 'Libraries catalogue', ru: 'Каталог библиотек' },
 
             'index.title': { en: 'Project Index', ru: 'Индекс проектов' },
-            'index.count': { en: '98 projects', ru: '98 проектов' },
+            'index.count': { en: '99 projects', ru: '99 проектов' },
             'index.intro': {
-                en: 'All 98 public repositories with the primary language of each. Every name links to its project page.',
-                ru: 'Все 98 публичных репозиториев с указанием основного языка. Каждое название ведёт на страницу проекта.'
+                en: 'All 99 public repositories with the primary language of each. Every name links to its project page.',
+                ru: 'Все 99 публичных репозиториев с указанием основного языка. Каждое название ведёт на страницу проекта.'
             },
 
             'avail.body': {
@@ -246,8 +246,8 @@
                 ru: 'Ведущий R&D-разработчик и research engineer: 3 парадигмы с DOI, технический отчёт, 4 публикации на Zenodo и рабочие реализации на Python, Rust и Go. Основатель Smart Legion Lab.'
             },
             'doc.twitterDescription': {
-                en: '3 paradigms with DOI, a technical report, 4 Zenodo publications and working implementations in Python, Rust and Go. 98 repositories, 8 ecosystems.',
-                ru: '3 парадигмы с DOI, технический отчёт, 4 публикации на Zenodo и рабочие реализации на Python, Rust и Go. 98 репозиториев, 8 экосистем.'
+                en: '3 paradigms with DOI, a technical report, 4 Zenodo publications and working implementations in Python, Rust and Go. 99 repositories, 8 ecosystems.',
+                ru: '3 парадигмы с DOI, технический отчёт, 4 публикации на Zenodo и рабочие реализации на Python, Rust и Go. 99 репозиториев, 8 экосистем.'
             },
             'nav.other': { en: 'Python / Architect resume', ru: 'Резюме Python / Architect' },
 
@@ -265,8 +265,8 @@
                 ru: 'Автор 3 парадигм с зарегистрированными DOI на Zenodo (<strong>Pointer-Based Security, Local Data Regeneration, Position-Candidate-Hypothesis</strong>) и технического отчёта по детерминированному игровому движку. 4 публикации с DOI, более 1500 просмотров и скачиваний за первый год.'
             },
             'about.p3': {
-                en: 'Every research model is backed by working code in <strong>Python, Rust and Go</strong>: security libraries, TSP solvers, deterministic generators, 2FA systems and password managers. Engineering base: 98 repositories, 60 applications, 35 libraries and 8 ecosystems.',
-                ru: 'Каждая исследовательская модель подтверждена рабочим кодом на <strong>Python, Rust и Go</strong>: security-библиотеки, TSP-солверы, детерминированные генераторы, системы 2FA и менеджеры паролей. Инженерная база: 98 репозиториев, 60 приложений, 35 библиотек и 8 экосистем.'
+                en: 'Every research model is backed by working code in <strong>Python, Rust and Go</strong>: security libraries, TSP solvers, deterministic generators, 2FA systems and password managers. Engineering base: 99 repositories, 61 applications, 35 libraries and 8 ecosystems.',
+                ru: 'Каждая исследовательская модель подтверждена рабочим кодом на <strong>Python, Rust и Go</strong>: security-библиотеки, TSP-солверы, детерминированные генераторы, системы 2FA и менеджеры паролей. Инженерная база: 99 репозиториев, 61 приложение, 35 библиотек и 8 экосистем.'
             },
 
             'target.1': { en: '<strong>Lead R&amp;D Engineer</strong> - research direction, prototypes, benchmarks and product transfer.', ru: '<strong>Ведущий R&amp;D-разработчик</strong> - исследовательское направление, прототипы, бенчмарки и внедрение в продукт.' },
@@ -370,8 +370,8 @@
                 ru: 'Проводил технологические аудиты и оптимизацию сложных вычислительных и архитектурных узлов для коммерческих проектов.'
             },
             'exp1.6': {
-                en: 'Engineering base: 98 repositories, 60 applications, 35 libraries on PyPI and crates.io, 13 interactive browser demonstrations.',
-                ru: 'Инженерная база: 98 репозиториев, 60 приложений, 35 библиотек на PyPI и crates.io, 13 интерактивных браузерных демонстраций.'
+                en: 'Engineering base: 99 repositories, 61 applications, 35 libraries on PyPI and crates.io, 14 interactive browser demonstrations.',
+                ru: 'Инженерная база: 99 репозиториев, 61 приложение, 35 библиотек на PyPI и crates.io, 14 интерактивных браузерных демонстраций.'
             },
 
             'exp2.title': { en: 'Technical Lead (CRM Transformation) · Architecture Consultant', ru: 'Technical Lead (трансформация CRM) · Архитектурный консультант' },
@@ -433,11 +433,11 @@
             'base.1.desc': { en: 'full texts, DOIs, articles and reference implementations.', ru: 'полные тексты, DOI, статьи и референсные реализации.' },
             'base.2': { en: '8 ecosystems', ru: '8 экосистем' },
             'base.2.desc': { en: 'security, 2FA, repository automation, project management, deterministic generators, NP-hard optimisation, neural networks and research.', ru: 'безопасность, 2FA, автоматизация репозиториев, управление проектами, детерминированные генераторы, NP-сложная оптимизация, нейросети и исследования.' },
-            'base.3': { en: '13 interactive demos', ru: '13 интерактивных демо' },
+            'base.3': { en: '14 interactive demos', ru: '14 интерактивных демо' },
             'base.3.desc': { en: 'neural networks and browser experiments that train live without frameworks.', ru: 'нейросети и браузерные эксперименты, которые обучаются в реальном времени без фреймворков.' },
             'base.4': { en: '35 libraries', ru: '35 библиотек' },
             'base.4.desc': { en: '27 on PyPI with Rust equivalents on crates.io.', ru: '27 на PyPI и аналоги на Rust на crates.io.' },
-            'base.projects': { en: 'All 98 projects', ru: 'Все 98 проектов' },
+            'base.projects': { en: 'All 99 projects', ru: 'Все 99 проектов' },
             'base.apps': { en: 'Applications catalogue', ru: 'Каталог приложений' },
 
             'avail.body': {
