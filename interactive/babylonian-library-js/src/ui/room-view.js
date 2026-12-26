@@ -1,27 +1,6 @@
-import { unit } from '../core/hash.js';
 import { bookLabel } from '../core/room.js';
-
-const SPINE_PALETTE = [
-  [12, 36, 35],
-  [32, 32, 35],
-  [44, 30, 33],
-  [96, 20, 31],
-  [168, 24, 29],
-  [212, 28, 33],
-  [266, 22, 35],
-  [338, 28, 33],
-];
-
-function spineColors(seed, tone) {
-  const [hue, saturation, lightness] = SPINE_PALETTE[tone % SPINE_PALETTE.length];
-  const shift = (unit(seed, 7) - 0.5) * 6;
-  const base = Math.round(lightness + shift);
-  return [
-    `hsl(${hue} ${saturation}% ${base + 10}%)`,
-    `hsl(${hue} ${saturation}% ${base}%)`,
-    `hsl(${hue} ${saturation}% ${Math.max(12, base - 9)}%)`,
-  ];
-}
+import { DIRECTION_NAMES } from '../core/coords.js';
+import { spineColors } from './palette.js';
 
 function element(tag, className, attributes = {}) {
   const node = document.createElement(tag);
@@ -56,6 +35,9 @@ function buildBook(book) {
 
 function buildShelf(shelf) {
   const node = element('div', 'shelf', { 'data-shelf': shelf.index });
+  const number = element('span', 'shelf-no', { 'aria-hidden': 'true' });
+  number.textContent = String(shelf.index + 1);
+  node.appendChild(number);
   for (const book of shelf.books) {
     node.appendChild(buildBook(book));
   }
@@ -72,14 +54,21 @@ function buildDoorWall(wall) {
   node.appendChild(element('div', 'wall-plaster'));
   node.appendChild(element('div', 'wall-light'));
 
+  const tag = element('div', 'wall-tag', { 'aria-hidden': 'true' });
+  tag.textContent = `Corridor ${DIRECTION_NAMES[wall.index]}`;
+  node.appendChild(tag);
+
   const doorway = element('button', 'doorway', {
     type: 'button',
     'data-action': 'walk',
-    'aria-label': 'Walk through this corridor',
+    'aria-label': `Walk through the corridor to the ${DIRECTION_NAMES[wall.index]}`,
   });
   const label = element('span', 'door-label');
   label.textContent = 'corridor';
   doorway.appendChild(label);
+  const arrow = element('span', 'door-arrow', { 'aria-hidden': 'true' });
+  arrow.textContent = '\u2192';
+  doorway.appendChild(arrow);
   node.appendChild(doorway);
 
   const up = element('button', 'stair stair-up', {
@@ -106,10 +95,19 @@ function buildDoorWall(wall) {
 }
 
 function buildBookWall(wall) {
-  const node = element('div', 'wall is-books', { 'data-wall': wall.index, 'data-kind': 'books' });
+  const node = element('div', 'wall is-books', {
+    'data-wall': wall.index,
+    'data-kind': 'books',
+    'aria-label': `Wall ${wall.index + 1}, book shelves`,
+  });
   node.style.setProperty('--i', wall.index);
   node.appendChild(element('div', 'wall-plaster'));
   node.appendChild(element('div', 'wall-light'));
+
+  const tag = element('div', 'wall-tag', { 'aria-hidden': 'true' });
+  tag.textContent = `Wall ${wall.index + 1} \u00b7 books`;
+  node.appendChild(tag);
+
   const shelves = element('div', 'shelves', { 'aria-hidden': 'true' });
   for (const shelf of wall.shelves) {
     shelves.appendChild(buildShelf(shelf));

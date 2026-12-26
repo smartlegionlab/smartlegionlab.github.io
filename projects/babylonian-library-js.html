@@ -130,7 +130,8 @@
         <div class="uk-margin-bottom">
             <div class="app-sheet app-sheet-pad">
                 <p class="text-light"><strong>Babylonian Library JS</strong> is a working, infinite Library of Babel in a single custom element. A hash of the library seed and the room coordinates produces the room, its shelves, the spine colours, every book seed and every character of every page on demand. Nothing is stored.</p>
-                <p class="text-light">The result is a real library rather than a simulation: the same address always returns the same page, addresses can be shared, and each site that embeds the element with its own <code>seed</code> gets a different infinite collection with the same geometry.</p>
+                <p class="text-light">The result is a real library rather than a simulation: the same address always returns the same page, addresses can be shared, and each site that embeds the element with its own <code>seed</code> gets a different infinite collection with the same geometry. Current release: <strong>1.2.0</strong>.</p>
+                <p class="text-light">The room is readable from above as well as from inside. A live hexagon map shows the six walls, the four book walls with shelf marks, the two corridors and the current view; a shelf browser lists all 640 books as a grid; and a 2D view replaces the 3D room with the map and the shelves, which works on narrow portrait screens where a horizontal gallery does not fit.</p>
                 <p class="text-light uk-margin-remove">The element is framework-free, has no build step, no package manager and no dependencies. Styles live inside a shadow root, so the host page cannot break the library and the library cannot break the host page. It works offline after the module is loaded.</p>
             </div>
         </div>
@@ -194,13 +195,17 @@
                             <tr><td>Click a spine or shelf</td><td>Open the nearest book</td></tr>
                             <tr><td>Click a corridor wall or doorway</td><td>Walk through that corridor</td></tr>
                             <tr><td>Click a staircase</td><td>Change level</td></tr>
+                            <tr><td>Click a wall on the hexagon map</td><td>Face that wall and open its shelves</td></tr>
+                            <tr><td>Click a corridor arrow on the map</td><td>Walk through that corridor</td></tr>
+                            <tr><td><code>Map</code>, <code>Books</code>, <code>2D</code></td><td>Full map, shelf grid, flat 2D view</td></tr>
+                            <tr><td>Click the address chip</td><td>Copy a deep link to the current position</td></tr>
                             <tr><td>Touch pad, lower left</td><td>Turn, walk, climb, descend, pull a book</td></tr>
                             <tr><td>Left / Right, PageUp / PageDown in the reader</td><td>Turn pages</td></tr>
                             <tr><td><code>Esc</code></td><td>Close the book, modal or help</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <p class="text-light small uk-margin-remove">On touch screens, swiping horizontally turns the room and the touch pad handles turning, walking, levels and books. The address chip shows the hexagon as <code>q.r.z</code>. The same numbers always open the same room.</p>
+                <p class="text-light small uk-margin-remove">On touch screens, swiping horizontally turns the room and the touch pad handles turning, walking, levels and books. The address chip shows the hexagon as <code>q.r.z</code>. The hexagon map in the lower right draws the current room from above: gold lines are book walls with shelf marks, broken lines with an outward arrow are corridors, and the arrow from the centre is the current view. The label under the map shows the level and the facing direction. The same numbers always open the same room.</p>
             </div>
         </div>
 
@@ -220,7 +225,8 @@
                 <pre class="text-light small">.my-library {
     width: min(1100px, 100%);
 }</pre>
-                <p class="text-light small uk-margin-remove">Attributes: <code>seed</code>, <code>alphabet</code>, <code>theme</code>, <code>quality</code>, <code>deep-link</code>, <code>remember</code>, <code>start</code>. Events: <code>bbl:roomchange</code>, <code>bbl:bookopen</code>, <code>bbl:bookclose</code>, <code>bbl:pageturn</code>, <code>bbl:bookmark</code>.</p>
+                <p class="text-light">Attributes: <code>seed</code>, <code>alphabet</code>, <code>theme</code>, <code>quality</code>, <code>deep-link</code>, <code>remember</code> and <code>start</code>. A coarse pointer gets <code>quality="low"</code> when the attribute is absent. <code>deep-link</code> keeps the room, facing, alphabet and open book in <code>#bbl=...</code>.</p>
+                <p class="text-light small uk-margin-remove">Events: <code>bbl:roomchange</code>, <code>bbl:bookopen</code>, <code>bbl:bookclose</code>, <code>bbl:pageturn</code> and <code>bbl:bookmark</code>. The JavaScript API exposes <code>goTo</code>, <code>openBook</code>, <code>randomBook</code>, <code>randomRoom</code>, <code>getState</code>, <code>getSummary</code> and <code>destroy</code>.</p>
             </div>
         </div>
 
@@ -241,9 +247,10 @@
     styles.js      the whole shadow-root stylesheet
     template.js    markup of the scene, HUD, reader and modals
     room-view.js   turns a room model into 3D wall and book nodes
+    palette.js     deterministic spine colours shared by 3D and 2D views
+    hexmap.js      the top-down hexagon map as inline SVG
+    shelves.js     the wall and shelf picker with a 32-book grid
     effects.js     dust particles and film grain
-    minimap.js     the gallery map
-    hexmap.js      the hexagon map with doors, stairs and facing
     component.js   the custom element and all interaction
   index.js         entry point, registration, global API</pre>
                 <pre class="text-light small">roomSeed = fmix32(combine(librarySeed, q, r, z))
@@ -260,8 +267,11 @@ character i of page p = ALPHABET[fmix32(seed ^ imul((p - 1) * 3200 + i, GOLDEN))
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>The scene is CSS 3D, not WebGL. Real DOM text stays selectable in the reader, spines use native hit testing, and the room costs nothing at idle.</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Atmosphere is a canvas layer with dust motes, generated film grain and CSS lamp light. The particle count scales with area, the device pixel ratio is capped at two, and animation stops when the tab is hidden.</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>quality="low"</code> and <code>prefers-reduced-motion</code> remove the effect layers.</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Tests need only Python 3, Google Chrome and curl. <code>./tests/run.sh</code> runs 25 core checks and 26 browser checks in headless Chrome.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Tests need only Python 3, Google Chrome and curl. <code>./tests/run.sh</code> runs 26 core checks and 36 browser checks in headless Chrome.</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>The host is focusable and labelled, all controls are buttons with labels, and room, page and address changes are announced through a polite live region.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>The 3D shelves are decorative. The <code>Books</code> button opens a keyboard-accessible wall and shelf picker with a grid of 640 named books; the <code>E</code> key remains the quick path.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>The hexagon map is inline SVG, with corridors and book walls exposed as labelled buttons reachable with <code>Tab</code> and activated with <code>Enter</code> or <code>Space</code>.</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i><code>prefers-reduced-motion</code> removes dust, grain, lamp flicker, the rotation hint animation and transitions. The 2D view is the intended way to browse shelves on a phone held upright.</li>
                     <li class="uk-margin-remove-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>The reader traps focus, restores it on close, and <code>Escape</code> closes the reader and dialogs.</li>
                 </ul>
             </div>

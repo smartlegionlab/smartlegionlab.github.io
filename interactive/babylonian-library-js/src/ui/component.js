@@ -25,7 +25,8 @@ import { STYLES } from './styles.js';
 import { TEMPLATE } from './template.js';
 import { buildRoom, renderRoom, setWallVisibility } from './room-view.js';
 import { Atmosphere, createGrainDataUrl } from './effects.js';
-import { drawMinimap } from './minimap.js';
+import { renderHexMap } from './hexmap.js';
+import { renderShelfPicker } from './shelves.js';
 
 export const VERSION = '1.2.0';
 const DEFAULT_TAG = 'babylonian-library';
@@ -71,6 +72,9 @@ export class BabylonianLibraryElement extends HTMLElement {
     this._toastTimer = 0;
     this._atmosphere = null;
     this._grain = null;
+    this._flat = false;
+    this._shelfWall = null;
+    this._shelfShelf = 0;
     this._refs = this._collectRefs();
     this._boundHandlers = {};
   }
@@ -86,10 +90,18 @@ export class BabylonianLibraryElement extends HTMLElement {
       room: this._shadow.querySelector('.room'),
       fx: this._shadow.querySelector('.fx'),
       shade: this._shadow.querySelector('.step-shade'),
+      flat: byField('flat'),
+      flatAddress: byField('flat-address'),
+      flatMap: byField('flat-map'),
+      flatPicker: byField('flat-picker'),
+      mapView: byField('map'),
+      mapLarge: byField('map-large'),
+      mapActions: byField('map-actions'),
+      shelfPicker: byField('shelf-picker'),
+      rotateHint: byField('rotate-hint'),
       address: byField('address'),
       gallery: byField('gallery'),
       level: byField('level'),
-      minimap: this._shadow.querySelector('.minimap'),
       announce: byField('announce'),
       toast: this._shadow.querySelector('.toast'),
       tooltip: this._shadow.querySelector('.tooltip'),
@@ -156,6 +168,9 @@ export class BabylonianLibraryElement extends HTMLElement {
         seed: this.getAttribute('seed') || undefined,
         alphabet: this.getAttribute('alphabet') || undefined,
       });
+      this._flat = this._readView();
+      this._refs.shell.classList.toggle('is-flat', this._flat);
+      if (this._readFlag('rotate-hint')) this._refs.rotateHint.classList.add('is-dismissed');
       this._installGrain();
       this._fillAbout();
       this._restore();
@@ -298,7 +313,11 @@ export class BabylonianLibraryElement extends HTMLElement {
   _zoom() {
     const rect = this._refs.stage.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    const scale = Math.max(0.32, Math.min(1.85, Math.max(rect.width / SCENE_WIDTH, rect.height / SCENE_HEIGHT)));
+    const portrait = rect.width / rect.height < 0.9;
+    const fit = portrait
+      ? rect.width / 760
+      : Math.max(rect.width / SCENE_WIDTH, rect.height / SCENE_HEIGHT);
+    const scale = Math.max(0.32, Math.min(1.85, fit));
     this.style.setProperty('--zoom', scale.toFixed(3));
   }
 
@@ -320,7 +339,7 @@ export class BabylonianLibraryElement extends HTMLElement {
       this._location = startRoom;
       const stored = this._readStored();
       const sameRoom = stored && stored.q === startRoom.q && stored.r === startRoom.r && stored.z === startRoom.z;
-      this._facing = sameRoom ? stored.f : bookWallFacing(startRoom.z);
+      this._facing = sameRoom && !isDoor(startRoom.z, stored.f) ? stored.f : bookWallFacing(startRoom.z);
       this._link = null;
       return;
     }
@@ -336,7 +355,7 @@ export class BabylonianLibraryElement extends HTMLElement {
       const stored = this._readStored();
       if (stored) {
         this._location = { q: stored.q, r: stored.r, z: stored.z };
-        this._facing = stored.f;
+        this._facing = isDoor(stored.z, stored.f) ? bookWallFacing(stored.z) : stored.f;
         return;
       }
     }
@@ -394,14 +413,217 @@ export class BabylonianLibraryElement extends HTMLElement {
     const doors = doorWalls(this._location.z).map((wall) => DIRECTION_NAMES[wall]);
     this._refs.address.textContent = formatHex(this._location);
     this._refs.gallery.textContent = `${formatFloor(this._location.z)} | facing ${DIRECTION_NAMES[this._facing]} | corridor ${doors.join('/')}`;
-    this._refs.level.textContent = formatFloor(this._location.z);
+    this._refs.level.textContent = `${formatFloor(this._location.z)} \u00b7 ${DIRECTION_NAMES[this._facing]}`;
+    this._renderMaps();
+    this._announce(`Hexagon ${this._location.q}, ${this._location.r}, level ${this._location.z}. Facing ${DIRECTION_NAMES[this._facing]}.`);
+  }
+
+  _colors() {
     const styles = getComputedStyle(this);
-    drawMinimap(this._refs.minimap, {
-      room: this._location,
+    return {
       accent: styles.getPropertyValue('--bbl-accent').trim() || '#e0a84e',
       muted: styles.getPropertyValue('--bbl-muted').trim() || '#a08b6f',
+    };
+  }
+
+  _renderMaps() {
+    if (!this._room) return;
+    const { accent, muted } = this._colors();
+    const levelLabel = `${formatHex(this._location)} \u00b7 ${formatFloor(this._location.z)} \u00b7 facing ${DIRECTION_NAMES[this._facing]}`;
+    const options = {
+      room: this._location,
+      facing: this._facing,
+      levelLabel,
+      accent,
+      muted,
+    };
+    if (this._refs.mapView) renderHexMap(this._refs.mapView, options);
+    if (this._refs.mapLarge) renderHexMap(this._refs.mapLarge, options);
+    if (this._refs.flatMap) renderHexMap(this._refs.flatMap, options);
+    this._renderMapActions(accent);
+    if (this._flat) this._renderFlatPanels(accent);
+  }
+
+  _renderMapActions(accent) {
+    if (!this._refs.mapActions) return;
+    const parts = [];
+    for (let wall = 0; wall < 6; wall += 1) {
+      if (isDoor(this._location.z, wall)) {
+        parts.push(`<button class="btn" type="button" data-action="map-walk" data-wall="${wall}">Walk ${DIRECTION_NAMES[wall]}</button>`);
+      } else {
+        parts.push(`<button class="btn" type="button" data-action="map-wall" data-wall="${wall}" style="border-color:${accent}">Wall ${wall + 1} \u00b7 ${DIRECTION_NAMES[wall]}</button>`);
+      }
+    }
+    parts.push('<button class="btn" type="button" data-action="map-shelves">Shelves here</button>');
+    parts.push('<button class="btn" type="button" data-action="floor-up">Level up</button>');
+    parts.push('<button class="btn" type="button" data-action="floor-down">Level down</button>');
+    this._refs.mapActions.innerHTML = parts.join('');
+  }
+
+  _shelfOptions(accent) {
+    const bookWalls = this._room.walls.filter((wall) => wall.kind === 'books');
+    let wall = this._shelfWall;
+    const current = Number.isInteger(wall) ? this._room.walls[wall] : null;
+    if (!current || current.kind !== 'books') {
+      wall = this._room.walls[this._facing] && this._room.walls[this._facing].kind === 'books'
+        ? this._facing
+        : bookWalls[0].index;
+      this._shelfWall = wall;
+    }
+    const colors = accent ? { accent } : this._colors();
+    return {
+      room: this._room,
+      wall,
+      shelf: this._shelfShelf,
+      accent: colors.accent,
+    };
+  }
+
+  _renderFlatPanels(accent) {
+    if (!this._refs.flatAddress) return;
+    this._refs.flatAddress.textContent = `${formatHex(this._location)} \u00b7 ${formatFloor(this._location.z)} \u00b7 facing ${DIRECTION_NAMES[this._facing]}`;
+    renderShelfPicker(this._refs.flatPicker, this._shelfOptions(accent));
+  }
+
+  _renderShelves() {
+    if (!this._room) return;
+    const options = this._shelfOptions();
+    if (this._refs.shelfPicker) renderShelfPicker(this._refs.shelfPicker, options);
+    if (this._flat && this._refs.flatPicker) renderShelfPicker(this._refs.flatPicker, options);
+  }
+
+  _readView() {
+    return this._readFlag('view');
+  }
+
+  _readFlag(name) {
+    try {
+      return window.localStorage.getItem(`bbl:${name}`) === '1';
+    } catch (error) {
+      return false;
+    }
+  }
+
+  _writeFlag(name, value) {
+    try {
+      window.localStorage.setItem(`bbl:${name}`, value ? '1' : '0');
+    } catch (error) {
+      return;
+    }
+  }
+
+  _applyView(flat, persist = true) {
+    this._flat = Boolean(flat);
+    this._refs.shell.classList.toggle('is-flat', this._flat);
+    for (const button of this._shadow.querySelectorAll('[data-action="toggle-2d"]')) {
+      button.textContent = button.classList.contains('map-tool')
+        ? (this._flat ? '3D' : '2D')
+        : (this._flat ? '3D room' : '2D view');
+    }
+    if (this._flat) this._renderFlatPanels();
+    else this._zoom();
+    if (persist) this._writeFlag('view', this._flat);
+  }
+
+  _dismissRotate() {
+    this._refs.rotateHint.classList.add('is-dismissed');
+    this._writeFlag('rotate-hint', true);
+  }
+
+  _focusFlatPicker() {
+    const picker = this._refs.flatPicker;
+    if (!picker) return;
+    picker.scrollTop = 0;
+    const first = picker.querySelector('[data-shelf-wall].is-active') || picker.querySelector('[data-shelf-wall]');
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  _selectWall(wall) {
+    const target = this._room.walls[wall];
+    if (!target || target.kind !== 'books') return;
+    if (this._busy) {
+      this._toast('Finish the step first.');
+      return;
+    }
+    this._faceWall(wall);
+    this._shelfWall = wall;
+    this._shelfShelf = 0;
+    this._updateHud();
+    this._syncHash();
+    this._save();
+    if (this._flat) {
+      this._renderShelves();
+      this._focusFlatPicker();
+    } else {
+      this._openShelves(wall);
+    }
+  }
+
+  _openShelves(wall) {
+    if (this._busy) {
+      this._toast('Finish the step first.');
+      return;
+    }
+    if (Number.isInteger(wall) && this._room.walls[normalizeWall(wall)]
+      && this._room.walls[normalizeWall(wall)].kind === 'books') {
+      this._shelfWall = normalizeWall(wall);
+      this._shelfShelf = 0;
+    }
+    const options = this._shelfOptions();
+    if (this._room.walls[this._facing] && this._room.walls[this._facing].kind !== 'books'
+      && options.wall !== this._facing) {
+      this._faceWall(options.wall);
+      this._updateHud();
+      this._syncHash();
+      this._save();
+    }
+    this._renderShelves();
+    if (this._flat) {
+      this._focusFlatPicker();
+      return;
+    }
+    this._openModal('shelves');
+  }
+
+  _openShelfBook(wall, shelf, index) {
+    if (this._busy) {
+      this._toast('Finish the step first.');
+      return;
+    }
+    this._closeModal();
+    this._openBook({ wall, shelf, index }, 1);
+  }
+
+  _randomShelfBook() {
+    const options = this._shelfOptions();
+    const wall = this._room.walls[options.wall];
+    const shelf = wall.shelves[options.shelf];
+    const index = Math.floor(Math.random() * shelf.books.length);
+    this._openShelfBook(wall.index, shelf.index, index);
+  }
+
+  _copyAddress() {
+    const address = encodeAddress({
+      room: this._location,
+      facing: this._facing,
+      alphabet: this._library.alphabet,
     });
-    this._announce(`Hexagon ${this._location.q}, ${this._location.r}, level ${this._location.z}. Facing ${DIRECTION_NAMES[this._facing]}.`);
+    let text = address;
+    try {
+      const url = new URL(window.location.href);
+      url.hash = address.slice(1);
+      text = url.toString();
+    } catch (error) {
+      text = address;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => this._toast('Address copied to the clipboard.'),
+        () => this._toast(formatHex(this._location)),
+      );
+    } else {
+      this._toast(formatHex(this._location));
+    }
   }
 
   _announce(text) {
@@ -568,6 +790,7 @@ export class BabylonianLibraryElement extends HTMLElement {
 
   _changeFloor(delta) {
     if (this._busy || this._book) return;
+    this._closeModal();
     const z = this._location.z + delta;
     if (z > 1000 || z < -1000) return;
     const next = floorNeighbor(this._location, delta);
@@ -888,6 +1111,8 @@ export class BabylonianLibraryElement extends HTMLElement {
     }
     modal.hidden = false;
     if (name === 'bookmarks') this._renderBookmarks();
+    if (name === 'map') this._renderMaps();
+    if (name === 'shelves') this._renderShelves();
     if (name === 'goto') {
       this._refs.gotoInput.value = `${this._location.q}, ${this._location.r}, ${this._location.z}`;
       this._refs.gotoResult.textContent = `Current hexagon ${formatHex(this._location)}.`;
@@ -1019,6 +1244,28 @@ export class BabylonianLibraryElement extends HTMLElement {
       this._goToBookmark(Number(bookmark.dataset.bookmark));
       return;
     }
+    const shelfWall = event.target.closest('[data-shelf-wall]');
+    if (shelfWall) {
+      this._shelfWall = Number(shelfWall.dataset.shelfWall);
+      this._shelfShelf = 0;
+      this._renderShelves();
+      return;
+    }
+    const shelfLevel = event.target.closest('[data-shelf-level]');
+    if (shelfLevel) {
+      this._shelfShelf = Number(shelfLevel.dataset.shelfLevel);
+      this._renderShelves();
+      return;
+    }
+    const pickerBook = event.target.closest('[data-open-book]');
+    if (pickerBook) {
+      this._openShelfBook(
+        Number(pickerBook.dataset.wall),
+        Number(pickerBook.dataset.shelf),
+        Number(pickerBook.dataset.index),
+      );
+      return;
+    }
     const bookNode = event.target.closest('.book');
     if (bookNode && this._refs.room.contains(bookNode)) {
       this._openBook({
@@ -1040,12 +1287,7 @@ export class BabylonianLibraryElement extends HTMLElement {
     }
     const actionNode = event.target.closest('[data-action]');
     if (!actionNode) {
-      if (this._refs.stage.contains(event.target)) {
-        this.focus({ preventScroll: true });
-        this._openNearestBookIn(this._refs.room, event.clientX, event.clientY);
-        return;
-      }
-      this.focus();
+      if (this._refs.stage.contains(event.target)) this.focus({ preventScroll: true });
       return;
     }
     const action = actionNode.dataset.action;
@@ -1116,6 +1358,34 @@ export class BabylonianLibraryElement extends HTMLElement {
       case 'copy-link':
         this._copyLink();
         break;
+      case 'copy-address':
+        this._copyAddress();
+        break;
+      case 'map':
+        this._openModal('map');
+        break;
+      case 'shelves':
+        this._openShelves();
+        break;
+      case 'map-wall':
+        this._selectWall(Number(actionNode.dataset.wall));
+        break;
+      case 'map-walk':
+        this._closeModal();
+        this._walkWall(Number(actionNode.dataset.wall));
+        break;
+      case 'map-shelves':
+        this._openShelves(this._facing);
+        break;
+      case 'shelf-random':
+        this._randomShelfBook();
+        break;
+      case 'toggle-2d':
+        this._applyView(!this._flat);
+        break;
+      case 'dismiss-rotate':
+        this._dismissRotate();
+        break;
       default:
         break;
     }
@@ -1147,6 +1417,15 @@ export class BabylonianLibraryElement extends HTMLElement {
         this._trapIn(this._refs.readerCard, event);
       }
       return;
+    }
+    if ((key === 'Enter' || key === ' ') && event.target && event.target.closest
+      && !event.target.matches('button, input, a')) {
+      const target = event.target.closest('[data-action]');
+      if (target && this._shadow.contains(target)) {
+        event.preventDefault();
+        target.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true }));
+        return;
+      }
     }
     if (event.target instanceof HTMLInputElement) return;
     switch (key) {
@@ -1275,7 +1554,7 @@ export class BabylonianLibraryElement extends HTMLElement {
   }
 
   openBook(address, page = 1) {
-    this._openBook(address, page);
+    return this._openBook(address, page);
   }
 
   randomBook() {

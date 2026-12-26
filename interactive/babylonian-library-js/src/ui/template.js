@@ -14,12 +14,31 @@ export const TEMPLATE = `
     <div class="step-shade"></div>
   </div>
 
+  <div class="flat" data-field="flat">
+    <div class="flat-head">
+      <div class="flat-title">
+        <span class="chip-label">2D gallery</span>
+        <span class="flat-address" data-field="flat-address">0.0.0</span>
+      </div>
+      <div class="flat-actions">
+        <button class="btn" type="button" data-action="map">Full map</button>
+        <button class="btn" type="button" data-action="goto">Go to</button>
+        <button class="btn" type="button" data-action="bookmarks">Bookmarks</button>
+        <button class="btn" type="button" data-action="toggle-2d">3D room</button>
+      </div>
+    </div>
+    <div class="flat-body">
+      <div class="flat-map" data-field="flat-map"></div>
+      <div class="flat-picker" data-field="flat-picker"></div>
+    </div>
+  </div>
+
   <div class="hud hud-top">
-    <div class="chip">
+    <button class="chip" type="button" data-action="copy-address" title="Copy this address">
       <span class="chip-label">Hexagon</span>
       <span class="chip-value" data-field="address">0.0.0</span>
       <span class="chip-sub" data-field="gallery">gallery</span>
-    </div>
+    </button>
     <div class="actions">
       <button class="btn" type="button" data-action="book">Pull a book</button>
       <button class="btn" type="button" data-action="goto">Go to</button>
@@ -42,9 +61,29 @@ export const TEMPLATE = `
       <button class="pad-btn" type="button" data-action="book" aria-label="Pull a book" title="Pull a book">B</button>
       <button class="pad-btn" type="button" data-action="floor-down" aria-label="Descend one level" title="Descend one level">&#8681;</button>
     </div>
-    <div class="minimap-wrap">
+    <div class="map-wrap">
+      <div class="map-tools">
+        <button class="map-tool" type="button" data-action="map" title="Open the full hexagon map">Map</button>
+        <button class="map-tool" type="button" data-action="shelves" title="Browse the shelves">Books</button>
+        <button class="map-tool" type="button" data-action="toggle-2d" title="Switch to the 2D gallery">2D</button>
+      </div>
+      <div class="hexmap" data-field="map" aria-label="Current hexagon map"></div>
       <span class="minimap-label" data-field="level">Level 0</span>
-      <canvas class="minimap" width="196" height="46"></canvas>
+    </div>
+  </div>
+
+  <div class="rotate-hint" data-field="rotate-hint">
+    <div class="rotate-copy">
+      <span class="rotate-phone" aria-hidden="true"></span>
+      <div>
+        <b>Turn the phone for the 3D room</b>
+        <p>The map and the shelves work in portrait as well.</p>
+      </div>
+    </div>
+    <div class="rotate-actions">
+      <button class="btn" type="button" data-action="toggle-2d">2D view</button>
+      <button class="btn" type="button" data-action="map">Map</button>
+      <button class="btn btn-icon" type="button" data-action="dismiss-rotate" aria-label="Dismiss the rotation hint">x</button>
     </div>
   </div>
 
@@ -80,6 +119,36 @@ export const TEMPLATE = `
     </div>
   </div>
 
+  <div class="modal-overlay" data-modal="map" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Hexagon map">
+      <button class="btn btn-icon modal-close" type="button" data-action="modal-close" aria-label="Close map">x</button>
+      <h2>Hexagon map</h2>
+      <p>One hexagon, six walls. The arrow is your view. Gold walls hold books, the broken walls with an arrow open into the next hexagon.</p>
+      <div class="map-large" data-field="map-large"></div>
+      <ul class="map-legend">
+        <li><i class="legend-books"></i> books, click for shelves</li>
+        <li><i class="legend-door"></i> corridor, click to walk</li>
+        <li><i class="legend-facing"></i> your view</li>
+      </ul>
+      <div class="map-actions" data-field="map-actions"></div>
+      <div class="modal-actions">
+        <button class="btn" type="button" data-action="modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" data-modal="shelves" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-label="Shelves">
+      <button class="btn btn-icon modal-close" type="button" data-action="modal-close" aria-label="Close shelves">x</button>
+      <h2>Shelves</h2>
+      <p>Four book walls, five shelves, thirty-two books each. Choose a wall, then a shelf, then a book.</p>
+      <div class="shelf-picker" data-field="shelf-picker"></div>
+      <div class="modal-actions">
+        <button class="btn" type="button" data-action="modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-overlay" data-modal="help" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-label="Help">
       <button class="btn btn-icon modal-close" type="button" data-action="modal-close" aria-label="Close help">x</button>
@@ -96,6 +165,8 @@ export const TEMPLATE = `
         <li>On touch screens, use the pad in the lower left: turn, walk, climb, descend, pull a book.</li>
         <li>In the reader: <b>Left</b> / <b>Right</b>, <b>PageUp</b> / <b>PageDown</b>, <b>Esc</b> to close.</li>
       </ul>
+      <h3>Reading the map</h3>
+      <p>The map in the lower right shows the hexagon from above. Gold lines are book walls with shelf marks, broken lines with an arrow are corridors, and the arrow from the centre is your view. Click a wall on the map to face it, click a corridor to walk. The <b>Books</b> button opens every shelf as a grid.</p>
       <h3>The address</h3>
       <p>The chip in the corner shows the hexagon as <code>q.r.z</code>. Every address is permanent: the same numbers always open the same room, the same shelf, the same page.</p>
       <div class="modal-actions">
@@ -132,7 +203,7 @@ export const TEMPLATE = `
       <h3>Project</h3>
       <p>
         <a href="https://github.com/smartlegionlab/babylonian-library-js" target="_blank" rel="noopener">github.com/smartlegionlab/babylonian-library-js</a><br>
-        version <b data-field="about-version">1.1.1</b><br>
+        version <b data-field="about-version">1.2.0</b><br>
         <a href="https://smartlegionlab.github.io" target="_blank" rel="noopener">smartlegionlab.github.io</a>
       </p>
       <div class="modal-actions">
