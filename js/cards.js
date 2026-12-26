@@ -101,7 +101,7 @@
 
     function loadGallery() {
         if (!gallery.promise) {
-            gallery.promise = fetch('/data/gallery/gallery.json', { credentials: 'same-origin' })
+            gallery.promise = fetch('/data/gallery/gallery.json', { credentials: 'same-origin', cache: 'no-cache' })
                 .then(function (response) { return response.ok ? response.json() : null; })
                 .then(function (data) {
                     (data && data.items ? data.items : []).forEach(function (item) {

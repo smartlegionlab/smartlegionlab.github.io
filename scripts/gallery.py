@@ -248,6 +248,15 @@ def discover() -> dict[str, dict[str, Any]]:
             "projectDescription": "Terminal adventure that teaches Linux commands across 18 missions, XP and ranks.",
             "category": "game",
         },
+        {
+            "source": "/data/images/technical/smart-2fa-manager-desktop/logo.png",
+            "repo": "smart-2fa-manager-desktop",
+            "name": "desktop.png",
+            "page": "/projects/smart-2fa-manager-desktop.html",
+            "projectTitle": "Smart 2FA Manager Desktop",
+            "projectDescription": "Offline, independent TOTP 2FA manager for Linux with graphical interface. No cloud, no phone required. Store secrets locally, generate codes, create encrypted backups, and sync with Google Authenticator via QR codes.",
+            "category": "desktop",
+        },
     ]
     for extra in extras:
         key = image_id(extra["repo"], extra["name"])
