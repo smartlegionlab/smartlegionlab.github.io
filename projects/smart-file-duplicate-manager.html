@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart File Duplicate Manager · Alexander Suvorov Sr.</title>
-    <meta name="description" content="Smart File Duplicate Manager - App for finding and managing duplicate files. Written in Python using PyQt5. Multi-threaded scanning, duplicate management, move, restore, and dark theme.">
+    <meta name="description" content="Smart File Duplicate Manager - Python and PyQt5 desktop app for finding and managing duplicate files on Windows, Linux and macOS. Multi-stage detection with byte-level confirmation, checkboxes and groups, reversible move with JSON logs, restore and dark theme.">
     <meta name="author" content="Alexander Suvorov Sr.">
     <meta name="copyright" content="Smart Legion Lab">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://smartlegionlab.com/projects/smart-file-duplicate-manager.html">
     <link rel="author" href="https://github.com/smartlegionlab">
     <meta property="og:title" content="Smart File Duplicate Manager · Alexander Suvorov Sr.">
-    <meta property="og:description" content="App for finding and managing duplicate files. Written in Python using PyQt5. Multi-threaded scanning, duplicate management, move, restore, and dark theme.">
+    <meta property="og:description" content="Python and PyQt5 desktop manager for duplicate files: multi-stage detection with byte-level confirmation, reversible move with JSON logs, restore and dark theme.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://smartlegionlab.com/projects/smart-file-duplicate-manager.html">
     <meta property="og:site_name" content="Smart Legion Lab">
@@ -21,7 +21,7 @@
     <meta property="og:image:alt" content="Smart File Duplicate Manager">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Smart File Duplicate Manager · Alexander Suvorov Sr.">
-    <meta name="twitter:description" content="App for finding and managing duplicate files. Written in Python using PyQt5. Multi-threaded scanning, duplicate management, move, restore, and dark theme.">
+    <meta name="twitter:description" content="Python and PyQt5 desktop manager for duplicate files: multi-stage detection with byte-level confirmation, reversible move with JSON logs, restore and dark theme.">
     <meta name="twitter:image" content="https://smartlegionlab.com/data/gallery/smart-file-duplicate-manager/smart-file-duplicate-manager-full.webp">
     <meta name="theme-color" content="#0d1117">
     <link href="../uikit/css/uikit.min.css" rel="stylesheet">
@@ -95,6 +95,7 @@
                 <a target="_blank" href="https://github.com/smartlegionlab/smart-file-duplicate-manager" class="uk-button uk-button-default app-pill" rel="noopener">GitHub <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
                 <a target="_blank" href="https://github.com/smartlegionlab/smart-file-duplicate-manager/blob/master/LICENSE" class="uk-button uk-button-default app-pill" rel="noopener">License <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
                 <a target="_blank" href="https://github.com/smartlegionlab/smart-file-duplicate-manager/blob/master/DISCLAIMER.md" class="uk-button uk-button-default app-pill" rel="noopener">Disclaimer <i class="bi bi-box-arrow-up-right uk-margin-small-left"></i></a>
+                <a href="/projects/smart-file-duplicate-manager-rs.html" class="uk-button uk-button-default app-pill">Rust Version</a>
             </div>
         </div>
 
@@ -105,6 +106,15 @@
                 </p>
                 <p class="text-light">
                     <strong>Platforms:</strong> Windows, Linux, macOS.
+                </p>
+                <p class="text-light uk-margin-remove-bottom">
+                    A fast command-line counterpart written in Rust is available:
+                    <a href="/projects/smart-file-duplicate-manager-rs.html" class="text-primary">smart-file-duplicate-manager-rs</a>.
+                    It is a different tool, not a replacement. This Python version is the desktop interface with checkboxes,
+                    groups, move with JSON logs, restore and a dark theme; duplicates are only moved, never deleted.
+                    The Rust CLI version targets speed and automation: byte-level confirmation, a multi-stage pipeline,
+                    a reversible XDG trash, dry-run by default, reusable JSON reports, shell output and a sampling mode.
+                    Both projects are actively maintained.
                 </p>
             </div>
         </div>
@@ -131,15 +141,15 @@
                 <p class="text-light"><strong>Duplicate Search</strong></p>
                 <ul class="uk-list">
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Multi-stage pipeline: scan, group by size, prefix hash (4 KB), full hash, byte-by-byte confirmation</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Fast directory walk (os.scandir) and multi-threaded scanning</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Fast directory walk using <code>os.scandir</code> and multi-threaded scanning that uses all available processor cores</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Byte-level accuracy: duplicates confirmed byte by byte, not only by a hash</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Filters by file size and extension</li>
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Path exclusion and hidden files (excluded by default)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Filters by file size (minimum and maximum) and extension (include or exclude)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Path exclusion by substring match; hidden files are excluded by default</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Reversible by design: files are only moved, never deleted</li>
                 </ul>
                 <p class="text-light uk-margin-top"><strong>Duplicate Management</strong></p>
                 <ul class="uk-list">
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Automatically determines the primary file in each group (Oldest/Newest, Smallest/Largest, Shortest/Longest Path)</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Automatically determines the primary file in each group (Oldest/Newest, Smallest/Largest, Shortest/Longest Path); all other files are marked as duplicates</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Manually select files in each group (checkboxes)</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Ability to change the primary file in a group</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Globally select all duplicates / deselect all</li>
@@ -158,7 +168,8 @@
                 </ul>
                 <p class="text-light uk-margin-top"><strong>Interface</strong></p>
                 <ul class="uk-list">
-                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Three resizable panels with headers and inner scrollbars</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Three resizable panels: scan settings, duplicate groups with statistics, group details and file list</li>
+                    <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Panel headers and inner scrollbars when the content does not fit</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Search by file name</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Progress bar and status bar</li>
                     <li class="uk-margin-bottom"><i class="bi bi-check-circle-fill text-primary uk-margin-small-right"></i>Confirmation of all important actions</li>
@@ -171,19 +182,74 @@
             <li>
                 <a class="uk-accordion-title" href="#"><i class="bi bi-gear uk-margin-small-right text-primary"></i> Installation & Run</a>
                 <div class="uk-accordion-content">
-                <p class="text-light"><strong>System Requirements:</strong> Python 3.8+, Windows / Linux / macOS</p>
+                <p class="text-light"><strong>System Requirements:</strong> Python 3.8+, Windows / Linux / macOS. Git and curl are needed only for the system-wide installer.</p>
+                <p class="text-light fw-bold uk-margin-top">Option 1 - run from source (no system install)</p>
                 <pre class="text-light small">
 # Cloning the repository
 git clone https://github.com/smartlegionlab/smart-file-duplicate-manager.git
 cd smart-file-duplicate-manager
-python -m venv venv
+python3 -m venv venv
 source venv/bin/activate
 # Installing dependencies
 pip install -r requirements.txt
 # Running
 python app.py</pre>
-                <p class="text-light small uk-margin-top"><strong>Dependencies:</strong> PyQt5 - GUI · xxhash - fast hashing (optional)</p>
+                <p class="text-light small uk-margin-top"><strong>Dependencies:</strong> PyQt5 - GUI · xxhash - fast hashing (falls back to hashlib when it is not installed)</p>
+                <p class="text-light small">Nothing is installed system-wide. To run again later, activate the environment and start <code>app.py</code> from the same folder.</p>
 
+                <p class="text-light fw-bold uk-margin-top">Option 2 - install system-wide (recommended)</p>
+                <pre class="text-light small">
+curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-file-duplicate-manager/master/install.sh | bash</pre>
+                <p class="text-light small uk-margin-top">The installer uses the local checkout when it is started from a cloned repository, otherwise it downloads the source into a temporary directory that is removed afterwards. It installs the application to <code>~/.local/share/smart-file-duplicate-manager/</code>, creates a dedicated virtual environment there, adds the launcher <code>~/.local/bin/smart-file-duplicate-manager</code>, writes the menu entry <code>~/.local/share/applications/smart-file-duplicate-manager.desktop</code> with quoted paths in <code>Exec</code> and <code>Path</code> set to the installation directory, and refreshes the desktop database. No root and no sudo are required.</p>
+                <p class="text-light small">From a cloned repository, run <code>./install.sh</code>. It installs from the local checkout, ignores any local <code>.venv/</code> or <code>venv/</code>, and creates its own environment under the installation path.</p>
+                <p class="text-light small"><strong>Desktop shortcut (opt-in):</strong> pass <code>SFDM_CREATE_DESKTOP_SHORTCUT=1</code> to <code>bash</code>, not to <code>curl</code>:</p>
+                <pre class="text-light small">
+curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-file-duplicate-manager/master/install.sh | SFDM_CREATE_DESKTOP_SHORTCUT=1 bash</pre>
+                <p class="text-light small uk-margin-top">The variable can be exported beforehand as well. On GNOME desktop icons are hidden by default; the shortcut may show an "Unsecured Application Launcher" warning that requires a one-time Allow Launching confirmation.</p>
+
+                <p class="text-light fw-bold uk-margin-top">Uninstall</p>
+                <pre class="text-light small">
+./uninstall.sh
+
+curl -fsSL https://raw.githubusercontent.com/smartlegionlab/smart-file-duplicate-manager/master/uninstall.sh | bash</pre>
+                <p class="text-light small uk-margin-top">The uninstaller stops running instances and removes the application directory with its virtual environment, the launcher, the menu entry and the desktop shortcut when present. It never touches <code>~/duplicates/</code>: moved files and restore logs are your data.</p>
+
+                <p class="text-light fw-bold uk-margin-top">Installation paths</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Item</th><th>Path</th></tr></thead>
+                        <tbody>
+                            <tr><td>Application files</td><td><code>~/.local/share/smart-file-duplicate-manager/</code></td></tr>
+                            <tr><td>Virtual environment</td><td><code>~/.local/share/smart-file-duplicate-manager/venv/</code></td></tr>
+                            <tr><td>Launcher</td><td><code>~/.local/bin/smart-file-duplicate-manager</code></td></tr>
+                            <tr><td>Application menu entry</td><td><code>~/.local/share/applications/smart-file-duplicate-manager.desktop</code></td></tr>
+                            <tr><td>Working directory (<code>Path=</code>)</td><td><code>~/.local/share/smart-file-duplicate-manager/</code></td></tr>
+                            <tr><td>Desktop shortcut (opt-in)</td><td><code>~/Desktop/smart-file-duplicate-manager.desktop</code></td></tr>
+                            <tr><td>User data (duplicates and logs)</td><td><code>~/duplicates/</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title" href="#"><i class="bi bi-window-desktop uk-margin-small-right text-primary"></i> Desktop Integration (Linux)</a>
+                <div class="uk-accordion-content">
+                <p class="text-light small">If the application was installed with <code>install.sh</code>, the menu entry already exists. Open <strong>File -&gt; Desktop Integration...</strong> to create or remove <code>.desktop</code> files from a running copy. The dialog shows the exact targets before anything is written.</p>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-small">
+                        <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+                        <tbody>
+                            <tr><td>Menu</td><td><code>~/.local/share/applications/smart-file-duplicate-manager.desktop</code></td></tr>
+                            <tr><td>Desktop</td><td><code>&lt;desktop directory&gt;/smart-file-duplicate-manager.desktop</code>, taken from <code>XDG_DESKTOP_DIR</code>, then <code>xdg-user-dir DESKTOP</code>, then <code>~/Desktop</code></td></tr>
+                            <tr><td>Exec</td><td>The absolute path of the virtual environment Python followed by <code>app.py</code>, both in quotes</td></tr>
+                            <tr><td>Working directory (<code>Path=</code>)</td><td>The project root, which is the installation directory for an installed copy</td></tr>
+                            <tr><td>Icon</td><td><code>data/icons/icon.png</code> of the running copy, otherwise the system theme icon</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-light small uk-margin-top"><strong>Create Entry:</strong> writes files with mode <code>755</code>, <code>Version=1.0</code>, quoted paths and the marker <code>X-Smart-File-Duplicate-Manager-Generated=true</code>. An existing file with the same name is replaced, so stale or broken shortcuts can be recreated from this dialog. After writing the menu entry, the application runs <code>update-desktop-database</code> when that tool is available.</p>
+                <p class="text-light small"><strong>Remove Entries:</strong> after confirmation removes both files created by this dialog or by <code>install.sh</code>. On GNOME a desktop shortcut may require a one-time Allow Launching confirmation.</p>
                 </div>
             </li>
             <li>
